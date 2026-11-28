@@ -3,7 +3,7 @@ import { chromium } from "playwright-core";
 const url = process.argv[2] ?? "http://localhost:3000/";
 const out = process.argv[3] ?? "work/shots/landing-scale.png";
 
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch({ channel: "msedge" });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
 await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
 await page.waitForTimeout(1200);
