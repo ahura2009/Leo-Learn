@@ -26,11 +26,9 @@ export function AuthScreen({ children }: { children: ReactNode }) {
 export function AuthHeading({
   kicker,
   title,
-  subtitle,
 }: {
   kicker: string;
   title: string;
-  subtitle?: string;
 }) {
   return (
     <header className={styles.authHead}>
@@ -39,7 +37,6 @@ export function AuthHeading({
         {kicker}
       </p>
       <h1 className={styles.title}>{title}</h1>
-      {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
     </header>
   );
 }

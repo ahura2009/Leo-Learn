@@ -79,7 +79,6 @@ export default function SignInPage() {
       <AuthHeading
         kicker="خوش برگشتی"
         title="ورود به لئو"
-        subtitle="برای ادامهٔ تمرین‌ها، شمارهٔ موبایل و رمزت را وارد کن."
       />
       <form className={styles.form} onSubmit={submit} noValidate>
         <PhoneField

@@ -164,40 +164,6 @@
   color: var(--text);
 }
 
-/* خط طلایی کوتاه زیر تیتر؛ هم‌زمان با ورود کارت کشیده می‌شود. */
-.title::after {
-  display: block;
-  width: 42px;
-  height: 2px;
-  margin: 12px auto 0;
-  border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--gold) 30%,
-    var(--gold) 70%,
-    transparent
-  );
-  content: "";
-  animation: lineIn 0.7s 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes lineIn {
-  from {
-    width: 0;
-    opacity: 0;
-  }
-}
-
-.subtitle {
-  margin-top: 10px;
-  max-width: 38ch;
-  font-size: 14.5px;
-  line-height: 1.95;
-  color: var(--text-secondary);
-  text-wrap: balance;
-}
-
 .form {
   display: flex;
   flex-direction: column;
@@ -268,7 +234,7 @@
 
 .eyeButton {
   position: absolute;
-  inset-inline-end: 8px;
+  right: 8px;
   top: 50%;
   display: grid;
   place-items: center;
@@ -468,6 +434,12 @@
   padding-inline-end: 52px;
   direction: ltr;
   text-align: left;
+}
+
+/* چشمِ خود مرورگر (Edge) کنار دکمهٔ ما دوتایی می‌شد */
+.passwordInput::-ms-reveal,
+.passwordInput::-ms-clear {
+  display: none;
 }
 
 .strength {

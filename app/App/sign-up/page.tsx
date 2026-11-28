@@ -104,7 +104,6 @@ export default function SignUpPage() {
       <AuthHeading
         kicker="شروع رایگان"
         title="حسابت را بساز"
-        subtitle="کمتر از یک دقیقه وقت می‌برد؛ بعدش اولین سناریو منتظرت است."
       />
       <form className={styles.form} onSubmit={submit} noValidate>
         <div className={styles.field}>

@@ -61,7 +61,6 @@ export default function ForgotPasswordPage() {
       <AuthHeading
         kicker="بازیابی حساب"
         title="رمزت را فراموش کردی؟"
-        subtitle="شمارهٔ موبایلت را وارد کن؛ کد بازیابی برایت پیامک می‌شود."
       />
 
       <form className={styles.form} onSubmit={submit} noValidate>

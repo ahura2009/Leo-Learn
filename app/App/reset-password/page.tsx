@@ -178,7 +178,6 @@ export default function ResetPasswordPage() {
       <AuthHeading
         kicker="رمز تازه"
         title="رمز تازه بگذار"
-        subtitle="کدی که پیامک شد را همراه رمز جدیدت وارد کن."
       />
 
       <form className={styles.form} onSubmit={submit} noValidate>
