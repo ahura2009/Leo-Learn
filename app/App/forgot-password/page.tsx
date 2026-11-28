@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { AuthScreen } from "../components/auth/AuthScreen";
+import { AuthScreen, AuthHeading } from "../components/auth/AuthScreen";
 import { AuthBanner } from "../components/auth/AuthBanner";
 import { PhoneField } from "../components/auth/PhoneField";
 import { SubmitButton } from "../components/auth/ui-kit";
@@ -58,9 +58,13 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthScreen aside={false}>
-      <h1 className={styles.srOnly}>بازیابی رمز عبور</h1>
+      <AuthHeading
+        kicker="بازیابی حساب"
+        title="رمزت را فراموش کردی؟"
+        subtitle="شمارهٔ موبایلت را وارد کن؛ کد بازیابی برایت پیامک می‌شود."
+      />
 
-      <form className={`${styles.form} ${styles.formFlush}`} onSubmit={submit} noValidate>
+      <form className={styles.form} onSubmit={submit} noValidate>
         <PhoneField
           country={phone.country}
           national={phone.national}

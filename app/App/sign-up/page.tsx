@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { AuthScreen } from "../components/auth/AuthScreen";
+import { AuthScreen, AuthHeading } from "../components/auth/AuthScreen";
 import { AuthBanner } from "../components/auth/AuthBanner";
 import { PhoneField } from "../components/auth/PhoneField";
 import { PasswordField } from "../components/auth/PasswordField";
@@ -100,9 +100,13 @@ export default function SignUpPage() {
   };
 
   return (
-    <AuthScreen aside={false}>
-      <h1 className={styles.srOnly}>ثبت‌نام در Leo Learn</h1>
-      <form className={`${styles.form} ${styles.formFlush}`} onSubmit={submit} noValidate>
+    <AuthScreen>
+      <AuthHeading
+        kicker="شروع رایگان"
+        title="حسابت را بساز"
+        subtitle="کمتر از یک دقیقه وقت می‌برد؛ بعدش اولین سناریو منتظرت است."
+      />
+      <form className={styles.form} onSubmit={submit} noValidate>
         <div className={styles.field}>
           <label className={styles.label} htmlFor="signup-name">
             نام

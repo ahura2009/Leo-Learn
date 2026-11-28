@@ -33,81 +33,67 @@ export function AuthScreen({
   );
 }
 
-function BrandPanel() {
+/* سرصفحهٔ دیده‌شدنی فرم‌ها؛ هم‌زبان تیترهای لندینگ. */
+export function AuthHeading({
+  kicker,
+  title,
+  subtitle,
+}: {
+  kicker: string;
+  title: string;
+  subtitle?: string;
+}) {
   return (
-    <aside className={styles.brandPanel} aria-label="دربارهٔ Leo Learn">
-      <div>
-        <div className={styles.brandTop}>
-          <Logo className={styles.logoImage} />
-        </div>
-
-        <h2 className={styles.brandTitle}>
-          انگلیسی را
-          <br />
-          در زندگی واقعی تمرین کن
-        </h2>
-        <p className={styles.brandLead}>
-          لئو موقعیت‌های واقعی را جلوی تو می‌آورد؛ از سفارش در کافه تا
-          گفت‌وگو با همکار.
-        </p>
-
-        <ul className={styles.brandList}>
-          <li className={styles.brandItem}>
-            <span className={styles.brandBullet} aria-hidden="true">
-              <CheckIcon />
-            </span>
-            تمرین کوتاه روزانه، بدون کتاب و کلاس
-          </li>
-          <li className={styles.brandItem}>
-            <span className={styles.brandBullet} aria-hidden="true">
-              <CheckIcon />
-            </span>
-            پیشرفت و زنجیرهٔ روزهایت در حساب خودت
-          </li>
-          <li className={styles.brandItem}>
-            <span className={styles.brandBullet} aria-hidden="true">
-              <CheckIcon />
-            </span>
-            ورود امن با موبایل و کد پیامکی
-          </li>
-        </ul>
-      </div>
-
-      <div className={styles.leoWrap}>
-        <span className={styles.leo}>
-          <Image
-            src={assetPath("/images/leo-avatar.webp")}
-            alt=""
-            width={160}
-            height={160}
-            className={styles.leoImage}
-          />
-        </span>
-        <div className={styles.leoBubble}>
-          <p className={styles.leoName}>لئو</p>
-          <p className={styles.leoText}>
-            نگران اشتباه نباش؛ من همین‌جا هستم تا با هم تمرین کنیم.
-          </p>
-        </div>
-      </div>
-    </aside>
+    <header className={styles.authHead}>
+      <p className={styles.kicker}>
+        <span className={styles.kickerDot} aria-hidden="true" />
+        {kicker}
+      </p>
+      <h1 className={styles.title}>{title}</h1>
+      {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
+    </header>
   );
 }
 
-function CheckIcon() {
+function BrandPanel() {
   return (
-    <svg
-      width="13"
-      height="13"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m4 12.5 5 5L20 6.5" />
-    </svg>
+    <aside className={styles.brandPanel} aria-label="دربارهٔ Leo Learn">
+      <div className={styles.brandTop}>
+        <Logo className={styles.logoImage} />
+      </div>
+
+      <div className={styles.brandCopy}>
+        <p className={styles.brandKicker}>تمرین موقعیت‌های واقعی</p>
+        <h2 className={styles.brandTitle}>
+          انگلیسی را همان‌جایی تمرین کن که لازمش داری
+        </h2>
+        <p className={styles.brandLead}>
+          از سفارش در کافه تا مصاحبهٔ کاری؛ لئو موقعیت را جلوی تو می‌آورد و
+          قدم‌به‌قدم همراهت می‌ماند.
+        </p>
+      </div>
+
+      <div className={styles.brandFig}>
+        <div className={styles.leoBubble}>
+          <span className={styles.leoName}>لئو</span>
+          <p className={styles.leoText}>سلام! آماده‌ای از کافه شروع کنیم؟</p>
+        </div>
+        <Image
+          src={assetPath("/images/leo-hero.webp")}
+          alt=""
+          width={1254}
+          height={1254}
+          sizes="(max-width: 960px) 0px, 380px"
+          className={styles.leoHero}
+          priority
+        />
+      </div>
+
+      <ul className={styles.brandChips}>
+        <li className={styles.brandChip}>سناریوی واقعی</li>
+        <li className={styles.brandChip}>تمرین کوتاه روزانه</li>
+        <li className={styles.brandChip}>پیشرفت در حساب خودت</li>
+      </ul>
+    </aside>
   );
 }

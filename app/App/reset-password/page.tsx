@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
-import { AuthScreen } from "../components/auth/AuthScreen";
+import { AuthScreen, AuthHeading } from "../components/auth/AuthScreen";
 import { AuthBanner } from "../components/auth/AuthBanner";
 import { OtpField } from "../components/auth/OtpField";
 import { PasswordField } from "../components/auth/PasswordField";
@@ -175,9 +175,13 @@ export default function ResetPasswordPage() {
 
   return (
     <AuthScreen aside={false}>
-      <h1 className={styles.srOnly}>گذاشتن رمز تازه</h1>
+      <AuthHeading
+        kicker="رمز تازه"
+        title="رمز تازه بگذار"
+        subtitle="کدی که پیامک شد را همراه رمز جدیدت وارد کن."
+      />
 
-      <form className={`${styles.form} ${styles.formFlush}`} onSubmit={submit} noValidate>
+      <form className={styles.form} onSubmit={submit} noValidate>
         <p className={styles.hint}>
           کد تأیید به{" "}
           <span dir="ltr">{maskPhone(pending.challenge.phone)}</span> پیامک شد؛

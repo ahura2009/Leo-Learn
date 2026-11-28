@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
-import { AuthScreen } from "../components/auth/AuthScreen";
+import { AuthScreen, AuthHeading } from "../components/auth/AuthScreen";
 import { AuthBanner } from "../components/auth/AuthBanner";
 import { OtpField } from "../components/auth/OtpField";
 import { SubmitButton, useCountdown } from "../components/auth/ui-kit";
@@ -155,9 +155,12 @@ export default function VerifyPage() {
 
   return (
     <AuthScreen aside={false}>
-      <h1 className={styles.srOnly}>تأیید شمارهٔ موبایل</h1>
+      <AuthHeading
+        kicker="یک قدم مانده"
+        title="شماره‌ات را تأیید کن"
+      />
 
-      <form className={`${styles.form} ${styles.formFlush}`} onSubmit={submit} noValidate>
+      <form className={styles.form} onSubmit={submit} noValidate>
         <p className={styles.hint}>
           کد {pending.challenge.codeLength} رقمی به{" "}
           <span dir="ltr">{maskPhone(pending.challenge.phone)}</span> پیامک شد.
