@@ -227,8 +227,6 @@
 .main {
   min-width: 0;
   width: 100%;
-  max-width: var(--app-width);
-  margin-inline: auto;
   padding: 34px 44px 64px;
   font-size: var(--app-text);
 }
