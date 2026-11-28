@@ -191,7 +191,13 @@ export function AppNav() {
         >
           {group.title ? (
             group.href ? (
-              <Link href={group.href} className={styles.sectionLink}>
+              <Link
+                href={group.href}
+                className={`${styles.sectionLink} ${
+                  isActive(group.href) ? styles.sectionActive : ""
+                }`}
+                aria-current={isActive(group.href) ? "page" : undefined}
+              >
                 {group.title}
               </Link>
             ) : (

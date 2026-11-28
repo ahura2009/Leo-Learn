@@ -37,6 +37,12 @@
   opacity: 1;
 }
 
+/* وقتی خودِ صفحهٔ فهرست ابزارها باز است. */
+.sectionActive {
+  color: var(--gold);
+  opacity: 1;
+}
+
 .sectionLink:focus-visible {
   outline: 2px solid rgba(244, 189, 13, 0.6);
   outline-offset: 3px;
