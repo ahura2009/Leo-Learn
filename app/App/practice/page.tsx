@@ -114,7 +114,7 @@ function ScenarioCard({
               alt=""
               width={640}
               height={853}
-              sizes="(max-width: 719px) 46vw, (max-width: 1079px) 31vw, 258px"
+              sizes="(max-width: 719px) 46vw, (max-width: 1079px) 31vw, 300px"
               loading={eager ? "eager" : "lazy"}
               className={styles.image}
             />

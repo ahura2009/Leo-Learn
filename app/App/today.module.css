@@ -544,12 +544,12 @@
 
 /* ---------- دسکتاپ پهن: دو ستون ---------- */
 
-/* از ۱۱۲۰ به بالا محتوا پهن است؛ کارت درس ستون اصلی را می‌گیرد و
+/* از ۱۲۰۰ به بالا محتوا پهن است؛ کارت درس ستون اصلی را می‌گیرد و
    لئو و پیشنهاد در ریل کنارش می‌نشینند تا هیچ‌جای صفحه خالی نماند. */
-@media (min-width: 1120px) {
+@media (min-width: 1200px) {
   .dashboard {
     display: grid;
-    grid-template-columns: minmax(320px, 0.85fr) minmax(0, 2fr);
+    grid-template-columns: minmax(300px, 0.78fr) minmax(0, 2fr);
     grid-template-areas:
       "greeting lesson"
       "suggestion lesson"

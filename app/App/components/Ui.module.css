@@ -3,14 +3,14 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  max-width: 980px;
+  gap: 32px;
+  max-width: 1320px;
 }
 
 .head {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .eyebrow {
@@ -18,18 +18,18 @@
   align-items: center;
   gap: 8px;
   align-self: flex-start;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border: 1px solid rgba(244, 189, 13, 0.22);
   border-radius: var(--radius-pill);
   background: rgba(244, 189, 13, 0.09);
   color: #ffcc3d;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 
 .title {
   font-family: var(--font-heading);
-  font-size: 34px;
+  font-size: 40px;
   font-weight: 800;
   line-height: 1.45;
   letter-spacing: -0.3px;
@@ -37,8 +37,8 @@
 }
 
 .lead {
-  max-width: 620px;
-  font-size: 15px;
+  max-width: 720px;
+  font-size: 16.5px;
   line-height: 2;
   color: var(--text-secondary);
 }
@@ -63,19 +63,19 @@
 
 .cardTitle {
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--text);
 }
 
 .muted {
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.9;
   color: var(--text-secondary);
 }
 
 .meta {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -111,14 +111,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 50px;
-  padding: 0 26px;
+  height: 54px;
+  padding: 0 28px;
   border: 0;
   border-radius: var(--radius-md);
   background: var(--gold);
   color: #241a00;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -150,14 +150,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 50px;
-  padding: 0 22px;
+  height: 54px;
+  padding: 0 24px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.03);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -185,21 +185,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 7px 14px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 
 .levelChip {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
   background: rgba(244, 189, 13, 0.14);
   color: var(--gold);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -216,7 +216,7 @@
 
 .bar {
   position: relative;
-  height: 6px;
+  height: 7px;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
@@ -237,16 +237,16 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  padding: 30px;
+  padding: 34px;
   border: 1px dashed var(--hairline-strong);
   border-radius: var(--radius-lg);
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 15.5px;
 }
 
 @media (max-width: 760px) {
   .title {
-    font-size: 27px;
+    font-size: 31px;
   }
 
   .grid2,

@@ -3,9 +3,8 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   width: 100%;
-  max-width: 1080px;
 }
 
 /* ---------- سرصفحه ---------- */
@@ -14,21 +13,21 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
   padding-top: 2px;
 }
 
 .headText {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
 }
 
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 800;
   line-height: 1.45;
   letter-spacing: -0.4px;
@@ -36,9 +35,9 @@
 }
 
 .lead {
-  max-width: 620px;
+  max-width: 760px;
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15.5px;
   line-height: 2;
   color: var(--text-secondary);
 }
@@ -50,10 +49,10 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  width: 88px;
-  height: 88px;
+  width: 104px;
+  height: 104px;
   border: 1px solid rgba(244, 189, 13, 0.22);
-  border-radius: 22px;
+  border-radius: 24px;
   background:
     radial-gradient(120% 120% at 50% 0%, rgba(244, 189, 13, 0.18), transparent 66%),
     rgba(255, 255, 255, 0.02);
@@ -62,7 +61,7 @@
 
 .heroNumber {
   font-family: var(--font-heading);
-  font-size: 30px;
+  font-size: 36px;
   font-weight: 800;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -70,7 +69,7 @@
 }
 
 .heroLabel {
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
@@ -123,10 +122,10 @@
 .filters {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px;
+  gap: 14px;
+  padding: 14px;
   border: 1px solid var(--hairline);
-  border-radius: 22px;
+  border-radius: 24px;
   background:
     radial-gradient(100% 160% at 100% 0%, rgba(244, 189, 13, 0.055), transparent 55%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
@@ -136,13 +135,13 @@
 .railRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
 }
 
 .rail {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex: 1 1 auto;
   min-width: 0;
   padding-block: 2px 4px;
@@ -166,7 +165,7 @@
   gap: 6px;
   padding-inline: 4px;
   color: var(--text-muted);
-  font-size: 11.5px;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 
@@ -182,9 +181,9 @@
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 7px 0 6px;
+  gap: 9px;
+  height: 52px;
+  padding: 0 8px 0 7px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   background: linear-gradient(
@@ -217,9 +216,9 @@
 .tabIcon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   background: var(--accent-soft);
   color: var(--accent);
   transition:
@@ -230,7 +229,7 @@
 
 .tabLabel {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -238,13 +237,13 @@
 .tabCount {
   display: grid;
   place-items: center;
-  min-width: 21px;
-  height: 20px;
-  padding: 0 6px;
+  min-width: 23px;
+  height: 22px;
+  padding: 0 7px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.055);
   color: var(--text-muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   transition:
@@ -279,19 +278,19 @@
 .tools {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-top: 11px;
+  gap: 10px;
+  padding-top: 13px;
   border-top: 1px solid var(--hairline);
 }
 
 .search {
   display: flex;
   align-items: center;
-  gap: 9px;
-  flex: 1 1 200px;
+  gap: 10px;
+  flex: 1 1 220px;
   min-width: 0;
-  height: 42px;
-  padding: 0 12px;
+  height: 48px;
+  padding: 0 14px;
   border: 1px solid var(--hairline);
   border-radius: 12px;
   background: rgba(7, 12, 22, 0.4);
@@ -314,7 +313,7 @@
   background: none;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -329,14 +328,14 @@
 
 .select select {
   appearance: none;
-  height: 42px;
-  padding-inline: 14px 34px;
+  height: 48px;
+  padding-inline: 16px 38px;
   border: 1px solid var(--hairline);
   border-radius: 12px;
   background: rgba(7, 12, 22, 0.4);
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 12.5px;
+  font-size: 14px;
   outline: none;
   cursor: pointer;
   transition:
@@ -370,14 +369,14 @@
 
 .clear {
   flex: 0 0 auto;
-  height: 42px;
-  padding: 0 14px;
+  height: 48px;
+  padding: 0 16px;
   border: 1px solid var(--hairline);
   border-radius: 12px;
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 13.5px;
   cursor: pointer;
   transition:
     border-color 0.16s ease,
@@ -409,13 +408,13 @@
 }
 
 .resultCount {
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .resultNote {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
@@ -424,24 +423,24 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   animation: groupRise 0.32s ease both;
 }
 
 .groupHead {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
 .groupIcon {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--accent-line);
-  border-radius: 10px;
+  border-radius: 11px;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -450,7 +449,7 @@
   flex: 0 0 auto;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 15.5px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--text);
   white-space: nowrap;
@@ -461,11 +460,11 @@
   flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
-  min-width: 21px;
-  height: 21px;
-  padding: 0 7px;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 8px;
   border: 1px solid var(--accent-line);
-  border-radius: 7px;
+  border-radius: 8px;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.01)),
     var(--accent-soft);
@@ -473,7 +472,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 4px 12px -7px var(--accent-glow);
   color: var(--accent);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -484,7 +483,7 @@
   min-width: 0;
   margin: 0;
   overflow: hidden;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -497,7 +496,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -514,7 +513,7 @@
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--hairline);
-  border-radius: 18px;
+  border-radius: 20px;
   background: linear-gradient(180deg, var(--surface-raised), var(--surface));
   transition:
     transform 0.18s ease,
@@ -575,7 +574,7 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--accent);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3px;
 }
@@ -594,7 +593,7 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: rgba(245, 247, 251, 0.94);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -602,15 +601,15 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   flex: 1;
-  padding: 12px 13px 13px;
+  padding: 16px 17px 17px;
 }
 
 .name {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
@@ -622,7 +621,7 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: 11.5px;
+  font-size: 13.5px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
@@ -633,15 +632,15 @@
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 10px;
 }
 
 .categoryTag {
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -649,9 +648,9 @@
 .previewTag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 11.5px;
   white-space: nowrap;
 }
 
@@ -674,13 +673,21 @@
 @media (min-width: 720px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
   }
 }
 
 @media (min-width: 1080px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* دسکتاپ پهن: پنج کارت در ردیف تا عرض صفحه پر شود. */
+@media (min-width: 1500px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
@@ -696,21 +703,21 @@
   }
 
   .title {
-    font-size: 26px;
+    font-size: 30px;
   }
 
   .lead {
-    font-size: 12.5px;
+    font-size: 14.5px;
   }
 
   .heroStat {
-    width: 72px;
-    height: 72px;
-    border-radius: 18px;
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
   }
 
   .heroNumber {
-    font-size: 24px;
+    font-size: 28px;
   }
 
   .groupHint {

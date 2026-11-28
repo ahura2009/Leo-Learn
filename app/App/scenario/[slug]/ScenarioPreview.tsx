@@ -61,7 +61,7 @@ export function ScenarioPreview({ scenario }: { scenario: Scenario }) {
               alt=""
               width={640}
               height={853}
-              sizes="(max-width: 900px) 100vw, 360px"
+              sizes="(max-width: 900px) 100vw, 420px"
               className={styles.heroImg}
               priority
             />

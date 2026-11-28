@@ -228,218 +228,226 @@ export default function ProfilePage() {
 
       {error ? <AuthBanner variant="error">{error}</AuthBanner> : null}
 
-      {/* ---------- هویت ---------- */}
-      <section className={styles.hero}>
-        <div className={styles.avatarWrap}>
-          <Avatar
-            id={form.avatar}
-            name={form.name || profile.name}
-            size={78}
-          />
-          {practicedToday ? (
-            <span className={styles.avatarDot} title="امروز تمرین کرده‌ای" />
-          ) : null}
-        </div>
-
-        <div className={styles.heroBody}>
-          <p className={styles.heroName}>{form.name || profile.name}</p>
-          <p className={form.bio ? styles.heroBio : styles.heroBioEmpty}>
-            {form.bio || "یک خط دربارهٔ خودت بنویس تا پروفایلت شخصی شود."}
-          </p>
-          <div className={styles.heroChips}>
-            <span className={styles.chipGold}>
-              {form.level} · {levelLabel[form.level]}
-            </span>
-            <span className={styles.chip}>{goalsSummary}</span>
+      <div className={styles.cols}>
+        <div className={styles.colMain}>
+        {/* ---------- هویت ---------- */}
+        <section className={styles.hero}>
+          <div className={styles.avatarWrap}>
+            <Avatar
+              id={form.avatar}
+              name={form.name || profile.name}
+              size={88}
+            />
+            {practicedToday ? (
+              <span className={styles.avatarDot} title="امروز تمرین کرده‌ای" />
+            ) : null}
           </div>
-        </div>
 
-        <button
-          type="button"
-          className={styles.heroEdit}
-          onClick={() => setPicker("details")}
-          aria-label="ویرایش نام، معرفی و آواتار"
-        >
-          <Icon name="pencil" size={15} />
-        </button>
-      </section>
+          <div className={styles.heroBody}>
+            <p className={styles.heroName}>{form.name || profile.name}</p>
+            <p className={form.bio ? styles.heroBio : styles.heroBioEmpty}>
+              {form.bio || "یک خط دربارهٔ خودت بنویس تا پروفایلت شخصی شود."}
+            </p>
+            <div className={styles.heroChips}>
+              <span className={styles.chipGold}>
+                {form.level} · {levelLabel[form.level]}
+              </span>
+              <span className={styles.chip}>{goalsSummary}</span>
+            </div>
+          </div>
 
-      {/* ---------- برنامهٔ شخصی ---------- */}
-      <section className={styles.plan} aria-labelledby="plan">
-        <header className={styles.planHead}>
-          <h2 id="plan" className={styles.planTitle}>
-            برنامهٔ شخصی
-          </h2>
-          <p className={styles.planNote}>
-            با عوض شدن هر کدام از این چهار مورد، برنامهٔ تمرینت باید از نو چیده
-            شود.
-          </p>
-        </header>
-
-        <div className={styles.rows}>
-          <SettingRow
-            icon="level"
-            tint="blue"
-            label="سطح یادگیری"
-            value={`${form.level} · ${levelLabel[form.level]}`}
-            onClick={() => setPicker("level")}
-          />
-          <SettingRow
-            icon="target"
-            tint="gold"
-            label="هدف‌های یادگیری"
-            value={goalsSummary}
-            onClick={openGoals}
-          />
-          <SettingRow
-            icon="calendar"
-            tint="mint"
-            label="برنامهٔ تمرین"
-            value={scheduleSummary || "روز و ساعتی انتخاب نشده"}
-            onClick={openSchedule}
-          />
-          <SettingRow
-            icon="clock"
-            tint="violet"
-            label="هدف روزانه"
-            value={`${form.dailyMinutes} دقیقه تمرین در روز`}
-            onClick={() => setPicker("daily")}
-          />
-        </div>
-
-        <div className={styles.planActions}>
-          <Link href="/App/subscription" className={styles.redesign}>
-            <Icon name="spark" size={16} />
-            بازطراحی برنامه
-          </Link>
           <button
             type="button"
-            className={styles.discardBtn}
-            onClick={discard}
-            disabled={!changed || busy}
+            className={styles.heroEdit}
+            onClick={() => setPicker("details")}
+            aria-label="ویرایش نام، معرفی و آواتار"
           >
-            لغو تغییرات
+            <Icon name="pencil" size={15} />
           </button>
-        </div>
-      </section>
+        </section>
 
-      {/* ---------- سنجش سطح ---------- */}
-      <section className={styles.rows} aria-label="سنجش سطح">
-        <SettingRow
-          icon="exam"
-          label="آزمون تعیین سطح"
-          value="سطحت را با یک آزمون کوتاه بسنج"
-          soon
-        />
-      </section>
+        {/* ---------- برنامهٔ شخصی ---------- */}
+        <section className={styles.plan} aria-labelledby="plan">
+          <header className={styles.planHead}>
+            <h2 id="plan" className={styles.planTitle}>
+              برنامهٔ شخصی
+            </h2>
+            <p className={styles.planNote}>
+              با عوض شدن هر کدام از این چهار مورد، برنامهٔ تمرینت باید از نو چیده
+              شود.
+            </p>
+          </header>
 
-      {/* ---------- آمار ---------- */}
-      <section className={styles.stats} aria-label="آمار من">
-        <StatTile
-          tint="gold"
-          icon="flame"
-          label="روز پیوسته"
-          value={streak}
-        />
-        <StatTile
-          tint="blue"
-          icon="check"
-          label="درس تمام‌شده"
-          value={lessons}
-        />
-        <StatTile
-          tint="violet"
-          icon="book"
-          label="واژه در دفتر"
-          value={words}
-        />
-        <StatTile
-          tint="mint"
-          icon="calendar"
-          label="روز تمرین"
-          value={practiceDays}
-        />
-      </section>
-
-      {/* ---------- زنجیره ---------- */}
-      <section className={styles.streakCard} aria-labelledby="streak">
-        <h2 id="streak" className={styles.srOnly}>
-          زنجیرهٔ روزهای پیوسته
-        </h2>
-
-        <div className={styles.streakRows}>
-          <div className={styles.streakRow}>
-            <span className={`${styles.streakIcon} ${styles.gold}`}>
-              <Icon name="flame" size={16} />
-            </span>
-            <span className={styles.streakLabel}>روزهای پیایی</span>
-            <span className={styles.streakValue}>{streak}</span>
+          <div className={styles.rows}>
+            <SettingRow
+              icon="level"
+              tint="blue"
+              label="سطح یادگیری"
+              value={`${form.level} · ${levelLabel[form.level]}`}
+              onClick={() => setPicker("level")}
+            />
+            <SettingRow
+              icon="target"
+              tint="gold"
+              label="هدف‌های یادگیری"
+              value={goalsSummary}
+              onClick={openGoals}
+            />
+            <SettingRow
+              icon="calendar"
+              tint="mint"
+              label="برنامهٔ تمرین"
+              value={scheduleSummary || "روز و ساعتی انتخاب نشده"}
+              onClick={openSchedule}
+            />
+            <SettingRow
+              icon="clock"
+              tint="violet"
+              label="هدف روزانه"
+              value={`${form.dailyMinutes} دقیقه تمرین در روز`}
+              onClick={() => setPicker("daily")}
+            />
           </div>
-          <div className={styles.streakRow}>
-            <span className={`${styles.streakIcon} ${styles.peach}`}>
-              <Icon name="trophy" size={16} />
-            </span>
-            <span className={styles.streakLabel}>بهترین رکورد</span>
-            <span className={styles.streakValue}>{best}</span>
+
+          <div className={styles.planActions}>
+            <Link href="/App/subscription" className={styles.redesign}>
+              <Icon name="spark" size={16} />
+              بازطراحی برنامه
+            </Link>
+            <button
+              type="button"
+              className={styles.discardBtn}
+              onClick={discard}
+              disabled={!changed || busy}
+            >
+              لغو تغییرات
+            </button>
           </div>
+        </section>
+
+        {/* ---------- سنجش سطح ---------- */}
+        <section className={styles.rows} aria-label="سنجش سطح">
+          <SettingRow
+            icon="exam"
+            label="آزمون تعیین سطح"
+            value="سطحت را با یک آزمون کوتاه بسنج"
+            soon
+          />
+        </section>
         </div>
 
-        <ol className={styles.week}>
-          {week.map((cell) => (
-            <li key={cell.key} className={styles.dayItem}>
-              <span
-                className={`${styles.dayDot} ${
-                  cell.practiced ? styles.dayOn : ""
-                } ${cell.isToday ? styles.dayToday : ""}`}
-                aria-label={
-                  cell.practiced ? `${cell.label}: تمرین شده` : cell.label
-                }
-              >
-                {cell.practiced ? <Icon name="check" size={12} /> : null}
+        <div className={styles.colSide}>
+        {/* ---------- آمار ---------- */}
+        <section className={styles.stats} aria-label="آمار من">
+          <StatTile
+            tint="gold"
+            icon="flame"
+            label="روز پیوسته"
+            value={streak}
+          />
+          <StatTile
+            tint="blue"
+            icon="check"
+            label="درس تمام‌شده"
+            value={lessons}
+          />
+          <StatTile
+            tint="violet"
+            icon="book"
+            label="واژه در دفتر"
+            value={words}
+          />
+          <StatTile
+            tint="mint"
+            icon="calendar"
+            label="روز تمرین"
+            value={practiceDays}
+          />
+        </section>
+
+        {/* ---------- زنجیره ---------- */}
+        <section className={styles.streakCard} aria-labelledby="streak">
+          <h2 id="streak" className={styles.srOnly}>
+            زنجیرهٔ روزهای پیوسته
+          </h2>
+
+          <div className={styles.streakRows}>
+            <div className={styles.streakRow}>
+              <span className={`${styles.streakIcon} ${styles.gold}`}>
+                <Icon name="flame" size={16} />
               </span>
-              <span
-                className={`${styles.dayLabel} ${
-                  cell.isToday ? styles.dayLabelToday : ""
-                }`}
-              >
-                {cell.label}
+              <span className={styles.streakLabel}>روزهای پیایی</span>
+              <span className={styles.streakValue}>{streak}</span>
+            </div>
+            <div className={styles.streakRow}>
+              <span className={`${styles.streakIcon} ${styles.peach}`}>
+                <Icon name="trophy" size={16} />
               </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ---------- روش لئو ---------- */}
-      <section className={styles.promo}>
-        <div className={styles.promoTop}>
-          <Avatar id="leo" name="لئو" size={56} />
-          <div className={styles.promoHead}>
-            <p className={styles.promoKicker}>روش لئو</p>
-            <p className={styles.promoTitle}>سه قدم تا حرف زدن</p>
+              <span className={styles.streakLabel}>بهترین رکورد</span>
+              <span className={styles.streakValue}>{best}</span>
+            </div>
           </div>
+
+          <ol className={styles.week}>
+            {week.map((cell) => (
+              <li key={cell.key} className={styles.dayItem}>
+                <span
+                  className={`${styles.dayDot} ${
+                    cell.practiced ? styles.dayOn : ""
+                  } ${cell.isToday ? styles.dayToday : ""}`}
+                  aria-label={
+                    cell.practiced ? `${cell.label}: تمرین شده` : cell.label
+                  }
+                >
+                  {cell.practiced ? <Icon name="check" size={12} /> : null}
+                </span>
+                <span
+                  className={`${styles.dayLabel} ${
+                    cell.isToday ? styles.dayLabelToday : ""
+                  }`}
+                  title={cell.label}
+                  aria-hidden="true"
+                >
+                  {cell.label.slice(0, 1)}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ---------- روش لئو ---------- */}
+        <section className={styles.promo}>
+          <div className={styles.promoTop}>
+            <Avatar id="leo" name="لئو" size={56} />
+            <div className={styles.promoHead}>
+              <p className={styles.promoKicker}>روش لئو</p>
+              <p className={styles.promoTitle}>سه قدم تا حرف زدن</p>
+            </div>
+          </div>
+
+          <p className={styles.promoText}>
+            یادگیری از موقعیت شروع می‌شود، نه از فهرست لغت. هر درس همین سه قدم را
+            طی می‌کند.
+          </p>
+
+          <div className={styles.srcRow}>
+            <span className={styles.srcItem}>
+              <b>S</b> موقعیت
+            </span>
+            <span className={styles.srcItem}>
+              <b>R</b> واقعی
+            </span>
+            <span className={styles.srcItem}>
+              <b>C</b> زمینه
+            </span>
+          </div>
+
+          <Link href="/App" className={styles.promoBtn}>
+            تمرین امروز
+          </Link>
+        </section>
         </div>
-
-        <p className={styles.promoText}>
-          یادگیری از موقعیت شروع می‌شود، نه از فهرست لغت. هر درس همین سه قدم را
-          طی می‌کند.
-        </p>
-
-        <div className={styles.srcRow}>
-          <span className={styles.srcItem}>
-            <b>S</b> موقعیت
-          </span>
-          <span className={styles.srcItem}>
-            <b>R</b> واقعی
-          </span>
-          <span className={styles.srcItem}>
-            <b>C</b> زمینه
-          </span>
-        </div>
-
-        <Link href="/App" className={styles.promoBtn}>
-          تمرین امروز
-        </Link>
-      </section>
+      </div>
 
       {/* ---------- حساب ---------- */}
       <section className={styles.account} aria-labelledby="account">

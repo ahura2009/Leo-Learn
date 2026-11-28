@@ -2,7 +2,7 @@
 
 .statValue {
   font-family: var(--font-heading);
-  font-size: 34px;
+  font-size: 40px;
   font-weight: 800;
   color: var(--gold);
   line-height: 1.2;
@@ -11,7 +11,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -22,26 +22,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 15px 18px;
+  padding: 18px 20px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
   background: var(--surface);
 }
 
 .name {
-  margin: 0 0 3px;
+  margin: 0 0 4px;
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text);
 }
 
 .link {
-  padding: 7px 16px;
+  padding: 8px 18px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 14px;
   transition:
     color 0.16s ease,
     border-color 0.16s ease;
@@ -64,8 +64,8 @@
 .word {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 15px;
+  gap: 10px;
+  padding: 11px 17px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   background: var(--surface-raised);
@@ -73,6 +73,6 @@
 
 .wordEn {
   direction: ltr;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--text);
 }
