@@ -39,7 +39,7 @@ function LessonRunner({
   scenario: Scenario;
   saved: ScenarioProgress | undefined;
 }) {
-  const { patchScenario, completeScenario } = useApp();
+  const { patchScenario, completeScenario, noteMistake } = useApp();
   const totalSteps = scenario.steps.length + 1; // + نتیجه
 
   const [stepIndex, setStepIndex] = useState(() =>
@@ -95,6 +95,7 @@ function LessonRunner({
         key={stepIndex}
         step={step}
         onDone={() => goTo(stepIndex + 1)}
+        onMiss={() => noteMistake(scenario.slug, stepIndex)}
       />
     );
   } else if (step.type === "build") {
@@ -103,6 +104,7 @@ function LessonRunner({
         key={stepIndex}
         step={step}
         onDone={() => goTo(stepIndex + 1)}
+        onMiss={() => noteMistake(scenario.slug, stepIndex)}
       />
     );
   } else {
@@ -111,6 +113,9 @@ function LessonRunner({
         key={stepIndex}
         turns={step.turns}
         saved={saved?.turns ?? []}
+        onMiss={(turnIndex) =>
+          noteMistake(scenario.slug, stepIndex, turnIndex)
+        }
         onTurnDone={(turnIndex) => {
           patchScenario(scenario.slug, (current) => {
             const turns = [...current.turns];

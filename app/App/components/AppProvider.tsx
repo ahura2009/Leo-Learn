@@ -8,11 +8,16 @@ import { profileFromUser } from "../lib/auth/user";
 import { useAuth } from "./AuthProvider";
 import {
   activateUser,
+  addWords,
   completeScenario,
+  finishReview,
   getServerSnapshot,
   getSnapshot,
+  noteMistake,
   patchScenario,
   resetProgress,
+  reviewSentence,
+  reviewWord,
   subscribe,
   updateProgress,
 } from "../lib/store";
@@ -71,6 +76,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     updateProgress,
     patchScenario,
     completeScenario,
+    noteMistake,
+    reviewWord,
+    reviewSentence,
+    addWords,
+    finishReview,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

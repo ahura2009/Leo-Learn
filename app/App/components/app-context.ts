@@ -33,6 +33,13 @@ export type AppContextValue = {
     updater: (current: ScenarioProgress) => ScenarioProgress,
   ) => void;
   completeScenario: (slug: string, words: Phrase[]) => void;
+  /** ثبت مرحله‌ای که در درس خراب شد — ورودی جلسهٔ مرور */
+  noteMistake: (slug: string, stepIndex: number, turnIndex?: number) => void;
+  reviewWord: (en: string, remembered: boolean) => void;
+  reviewSentence: (slug: string, key: string, remembered: boolean) => void;
+  addWords: (words: Phrase[]) => void;
+  /** پایان جلسهٔ مرور؛ روز را در زنجیره ثبت می‌کند */
+  finishReview: () => void;
 };
 
 export const AppContext = createContext<AppContextValue | null>(null);

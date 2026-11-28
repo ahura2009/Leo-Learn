@@ -11,6 +11,7 @@ import {
   todayState,
 } from "./lib/dashboard";
 import { scenarioMeta } from "./lib/scenarios";
+import { dueReviewCount } from "./lib/review";
 import { levelLabel } from "./lib/types";
 import { assetPath } from "@/lib/asset-path";
 import ui from "./components/Ui.module.css";
@@ -52,6 +53,7 @@ export default function TodayPage() {
   const suggestion = dailySuggestion(progress, lesson);
   const today = todayState(progress, lesson, profile.name);
   const wordCount = Object.keys(progress.words).length;
+  const due = dueReviewCount(progress);
   const lessonHref = `/App/scenario/${lesson.meta.slug}`;
 
   return (
@@ -223,6 +225,32 @@ export default function TodayPage() {
         </h2>
 
         <div className={styles.quickGrid}>
+          <Link href="/App/review" className={styles.quickCard}>
+            <span className={styles.quickIcon} aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M20.4 11.6a8.4 8.4 0 1 1-2.5-6.2" />
+                <path d="M20.6 4.2v5.2h-5.2" />
+                <path d="M9 12.2l2.2 2.2 4-4.4" />
+              </svg>
+            </span>
+            <span className={styles.quickName}>مرور روزانه</span>
+            <span className={styles.quickHint}>
+              {due.total > 0
+                ? `${due.total.toLocaleString("fa-IR")} کار سررسیده`
+                : "چیزی برای مرور نیست"}
+            </span>
+            <Arrow />
+          </Link>
+
           <Link href="/App/practice" className={styles.quickCard}>
             <span className={styles.quickIcon} aria-hidden="true">
               <svg

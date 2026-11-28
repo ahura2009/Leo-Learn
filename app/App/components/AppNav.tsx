@@ -4,17 +4,55 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./AppNav.module.css";
 
-/* هفت مقصد اپ. روی دسکتاپ ستونِ کناری راست، روی باریک‌تر
-   نوار پایین — همان لندینگ، فقط جای دیگر. */
+/* منوی اپ، دسته‌بندی‌شده. روی دسکتاپ ستونِ کناری راست و روی باریک‌تر
+   نوار پایین — همان لندینگ، فقط جای دیگر. «امروز» تنها می‌آید و بقیه
+   زیر تیترهای مربوط: یادگیری، ابزارها و حساب. */
 
-const items = [
-  { href: "/App", label: "امروز", icon: "home" },
-  { href: "/App/practice", label: "تمرین", icon: "practice" },
-  { href: "/App/grammar", label: "گرامر", icon: "grammar" },
-  { href: "/App/tools", label: "ابزارها", icon: "tools" },
-  { href: "/App/progress", label: "پیشرفت", icon: "chart" },
-  { href: "/App/profile", label: "پروفایل", icon: "user" },
-  { href: "/App/settings", label: "تنظیمات", icon: "settings" },
+type NavItem = {
+  href: string;
+  label: string;
+  icon: string;
+};
+
+type NavGroup = {
+  /** تیتر گروه؛ گروه اول تیتر ندارد. */
+  title?: string;
+  /** اگر تیتر به صفحه‌ای مثل فهرست ابزارها برود. */
+  href?: string;
+  items: NavItem[];
+};
+
+const groups: NavGroup[] = [
+  {
+    items: [{ href: "/App", label: "امروز", icon: "home" }],
+  },
+  {
+    title: "یادگیری",
+    items: [
+      { href: "/App/review", label: "تمرین", icon: "repeat" },
+      { href: "/App/practice", label: "سناریوها", icon: "pin" },
+      { href: "/App/grammar", label: "گرامر", icon: "grammar" },
+      { href: "/App/tools/cards", label: "فلش‌کارت‌ها", icon: "cards" },
+      { href: "/App/tools/pronounce", label: "تلفظ", icon: "speaker" },
+    ],
+  },
+  {
+    title: "ابزارها",
+    href: "/App/tools",
+    items: [
+      { href: "/App/tools/text", label: "بررسی متن", icon: "text" },
+      { href: "/App/tools/dictionary", label: "دیکشنری", icon: "dictionary" },
+    ],
+  },
+  {
+    title: "حساب",
+    items: [
+      { href: "/App/progress", label: "پیشرفت", icon: "chart" },
+      { href: "/App/profile", label: "پروفایل", icon: "user" },
+      { href: "/App/settings", label: "تنظیمات", icon: "settings" },
+      { href: "/App/subscription", label: "اشتراک", icon: "spark" },
+    ],
+  },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -38,12 +76,19 @@ function Icon({ name }: { name: string }) {
       </svg>
     );
   }
-  if (name === "practice") {
+  if (name === "repeat") {
     return (
       <svg {...common}>
-        <circle cx="12" cy="12" r="8.4" />
-        <circle cx="12" cy="12" r="4.4" />
-        <circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="none" />
+        <path d="M20 12a8 8 0 1 1-2.4-5.7" />
+        <path d="M20 4.2v4.2h-4.2" />
+      </svg>
+    );
+  }
+  if (name === "pin") {
+    return (
+      <svg {...common}>
+        <path d="M12 21s-6.5-5.4-6.5-10.3a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z" />
+        <circle cx="12" cy="10.4" r="2.4" />
       </svg>
     );
   }
@@ -66,13 +111,46 @@ function Icon({ name }: { name: string }) {
       </svg>
     );
   }
-  if (name === "tools") {
+  if (name === "cards") {
     return (
       <svg {...common}>
-        <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
-        <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
-        <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
-        <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+        <rect x="3.5" y="6.5" width="17" height="13" rx="2.5" />
+        <path d="M6.5 3.5h11" />
+      </svg>
+    );
+  }
+  if (name === "speaker") {
+    return (
+      <svg {...common}>
+        <path d="M11 5 6 9H3v6h3l5 4V5z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+      </svg>
+    );
+  }
+  if (name === "text") {
+    return (
+      <svg {...common}>
+        <path d="M6 3h8l4 4v14H6z" />
+        <path d="M14 3v4h4" />
+        <path d="M9 12h6" />
+        <path d="M9 16h4" />
+      </svg>
+    );
+  }
+  if (name === "dictionary") {
+    return (
+      <svg {...common}>
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+        <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20" />
+        <path d="M9 8h6" />
+      </svg>
+    );
+  }
+  if (name === "spark") {
+    return (
+      <svg {...common}>
+        <path d="M12 3.5 14 9.5l6 2-6 2-2 6-2-6-6-2 6-2z" />
       </svg>
     );
   }
@@ -95,30 +173,50 @@ function Icon({ name }: { name: string }) {
 export function AppNav() {
   const pathname = usePathname();
 
-  const isActive = (href: string) =>
-    href === "/App"
-      ? /\/App\/?$/.test(pathname)
-      : pathname.includes(href);
+  const isActive = (href: string) => {
+    if (href === "/App") return /\/App\/?$/.test(pathname);
+    /* فهرست ابزارها فقط روی خودش روشن است، نه روی صفحهٔ هر ابزار. */
+    if (href === "/App/tools") return /\/App\/tools\/?$/.test(pathname);
+    return pathname.includes(href);
+  };
 
   return (
     <nav className={styles.nav} aria-label="منوی اپ">
-      <span className={styles.sectionLabel}>منو</span>
-      <ul className={styles.list}>
-        {items.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className={`${styles.item} ${
-                isActive(item.href) ? styles.active : ""
-              }`}
-              aria-current={isActive(item.href) ? "page" : undefined}
-            >
-              <Icon name={item.icon} />
-              <span className={styles.label}>{item.label}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {groups.map((group) => (
+        <div
+          key={group.title ?? "main"}
+          className={styles.group}
+          role={group.title ? "group" : undefined}
+          aria-label={group.title}
+        >
+          {group.title ? (
+            group.href ? (
+              <Link href={group.href} className={styles.sectionLink}>
+                {group.title}
+              </Link>
+            ) : (
+              <span className={styles.sectionLabel}>{group.title}</span>
+            )
+          ) : null}
+
+          <ul className={styles.list}>
+            {group.items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`${styles.item} ${
+                    isActive(item.href) ? styles.active : ""
+                  }`}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                >
+                  <Icon name={item.icon} />
+                  <span className={styles.label}>{item.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }

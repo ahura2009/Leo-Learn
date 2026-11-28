@@ -10,19 +10,28 @@ type ChooseData = Extract<Step, { type: "choose" }>;
 export function ChooseStep({
   step,
   onDone,
+  onMiss,
 }: {
   step: ChooseData;
   onDone: () => void;
+  onMiss?: () => void;
 }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
+  const [missed, setMissed] = useState(false);
 
   const correct = picked !== null && picked === step.answer;
 
   const pick = (index: number) => {
     if (correct) return;
     setPicked(index);
-    if (index === step.answer) setSolved(true);
+    if (index === step.answer) {
+      setSolved(true);
+    } else if (!missed) {
+      /* فقط اولین انتخاب غلط این مرحله در مرور ثبت می‌شود */
+      setMissed(true);
+      onMiss?.();
+    }
   };
 
   return (

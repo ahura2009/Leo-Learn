@@ -145,7 +145,7 @@ export default function VerifyPage() {
 
   if (pending === undefined) {
     return (
-      <AuthScreen aside={false}>
+      <AuthScreen>
         <p className={styles.hint}>در حال آماده‌سازی…</p>
       </AuthScreen>
     );
@@ -154,7 +154,7 @@ export default function VerifyPage() {
   if (pending === null) return null;
 
   return (
-    <AuthScreen aside={false}>
+    <AuthScreen>
       <AuthHeading
         kicker="یک قدم مانده"
         title="شماره‌ات را تأیید کن"

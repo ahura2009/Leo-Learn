@@ -17,9 +17,11 @@ function normalize(text: string): string {
 export function BuildStep({
   step,
   onDone,
+  onMiss,
 }: {
   step: BuildData;
   onDone: () => void;
+  onMiss?: () => void;
 }) {
   /* کاشی‌ها با شناسه، چون ممکن است یک کلمه دو بار بیاید */
   const pool = useMemo(
@@ -28,10 +30,20 @@ export function BuildStep({
   );
   const [used, setUsed] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
+  const [missed, setMissed] = useState(false);
 
   const sentence = used.map((id) => pool[id].text).join(" ");
   const isCorrect = normalize(sentence) === normalize(step.answer);
   const canCheck = used.length > 0;
+
+  /* فقط اولین بررسی غلط این مرحله در مرور ثبت می‌شود */
+  const check = () => {
+    setChecked(true);
+    if (!isCorrect && !missed) {
+      setMissed(true);
+      onMiss?.();
+    }
+  };
 
   const add = (id: number) => {
     if (checked) return;
@@ -96,7 +108,7 @@ export function BuildStep({
               type="button"
               className={styles.primary}
               disabled={!canCheck}
-              onClick={() => setChecked(true)}
+              onClick={check}
             >
               بررسی
             </button>

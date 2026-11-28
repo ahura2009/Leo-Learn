@@ -13,11 +13,14 @@ export function RoleplayStep({
   saved,
   onTurnDone,
   onDone,
+  onMiss,
 }: {
   turns: Turn[];
   saved: Done[];
   onTurnDone: (turnIndex: number) => void;
   onDone: () => void;
+  /** نوبتی که با دو ناج به پاسخ آماده رسید — برای جلسهٔ مرور */
+  onMiss?: (turnIndex: number) => void;
 }) {
   const [turnIndex, setTurnIndex] = useState(saved.length);
   const [input, setInput] = useState("");
@@ -99,6 +102,7 @@ export function RoleplayStep({
     setNudgesUsed(nextNudges);
 
     if (nextNudges >= 2) {
+      onMiss?.(turnIndex);
       setForced(true);
       setHint(null);
       return;

@@ -1,14 +1,23 @@
-/* ناوبری اپ — دسکتاپ: فهرست داخل ستون راست / باریک: نوار پایین */
+/* ناوبری اپ — دسکتاپ: گروه‌های دسته‌بندی‌شده در ستون راست / باریک: نوار پایین */
 
 .nav {
   display: flex;
   flex-direction: column;
+  gap: 18px;
   margin-block-end: auto;
 }
 
-.sectionLabel {
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.sectionLabel,
+.sectionLink {
   display: block;
-  margin: 0 0 8px;
+  margin: 0 0 1px;
   padding-inline-start: 12px;
   color: var(--text-muted);
   font-size: 10.5px;
@@ -16,10 +25,28 @@
   opacity: 0.85;
 }
 
+/* تیتر «ابزارها» خودش به فهرست ابزارها می‌رود. */
+.sectionLink {
+  transition:
+    color 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.sectionLink:hover {
+  color: var(--gold);
+  opacity: 1;
+}
+
+.sectionLink:focus-visible {
+  outline: 2px solid rgba(244, 189, 13, 0.6);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 .list {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -30,12 +57,12 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 11px 12px;
+  padding: 9px 12px;
   border: 1px solid transparent;
   border-radius: 12px;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   transition:
     background 0.16s ease,
@@ -98,14 +125,22 @@
 }
 
 @media (max-width: 900px) {
+  /* نوار پایین: همهٔ گروه‌ها یک ردیفِ افقی که در صورت جا نشدن اسکرول می‌شود. */
   .nav {
-    display: block;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 4px;
     position: fixed;
     z-index: 20;
     right: 12px;
     left: 12px;
     bottom: 12px;
+    margin-block-end: 0;
     padding: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
     border: 1px solid var(--hairline);
     border-radius: 18px;
     background: rgba(13, 19, 32, 0.94);
@@ -113,7 +148,17 @@
     -webkit-backdrop-filter: blur(12px);
   }
 
-  .sectionLabel {
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* در نوار، تیتر گروه‌ها جا نمی‌شود؛ خانه‌ها کنار هم می‌نشینند. */
+  .group {
+    display: contents;
+  }
+
+  .sectionLabel,
+  .sectionLink {
     display: none;
   }
 
@@ -133,37 +178,26 @@
 
   .list {
     flex-direction: row;
-    justify-content: space-between;
-    gap: 0;
+    gap: 2px;
   }
 
-  /* هر خانهٔ نوار به یک اندازه؛ لینک تمام عرض خانه را می‌گیرد. */
+  /* هر خانه به اندازهٔ محتوای خود؛ ردیف از عرض قاب بیرون می‌زند و اسکرول می‌شود. */
   .list > li {
     display: flex;
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 0 0 auto;
   }
 
   .item {
     flex-direction: column;
     gap: 3px;
-    width: 100%;
-    min-width: 0;
-    padding: 8px 0;
-    font-size: 11px;
+    min-width: 66px;
+    padding: 8px 10px;
+    font-size: 10.5px;
     letter-spacing: -0.2px;
   }
 
-  /* هفت مقصد جا شود؛ آیکون کمی جمع‌تر */
   .item svg {
     width: 18px;
     height: 18px;
-  }
-}
-
-/* زیر ۴۰۰px عنوان‌ها یک پله کوچک‌تر می‌شوند تا از قاب بیرون نزنند. */
-@media (max-width: 400px) {
-  .item {
-    font-size: 10.5px;
   }
 }

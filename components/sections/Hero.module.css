@@ -6,7 +6,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 56px 0 72px;
+  padding: 96px 0 72px;
   /* پس‌زمینه اینجا تعریف نمی‌شود — هاله‌ها در globals.css روی کل
      صفحه پخش‌اند تا بافت یکپارچه بماند. */
 }
@@ -68,7 +68,7 @@
   max-width: 640px;
   margin-top: 22px;
   font-family: var(--font-body);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 2;
   color: var(--text-secondary);
@@ -92,7 +92,7 @@
   padding: 0 38px;
   border-radius: var(--radius-md);
   font-family: var(--font-body);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -213,7 +213,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.7;
   color: var(--text);
@@ -427,7 +427,7 @@
   }
 
   .subtitle {
-    font-size: 20.5px;
+    font-size: 18.5px;
   }
 
   .actions {

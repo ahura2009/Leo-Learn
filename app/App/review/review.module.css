@@ -1,0 +1,481 @@
+/* جلسهٔ مرور روزانه — یک ستون، حداکثر ۷۶۰؛ رنگ از توکن‌های روت. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- معرفی ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.statValue {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.startCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid rgba(244, 189, 13, 0.32);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    160deg,
+    rgba(244, 189, 13, 0.14) 0%,
+    rgba(22, 31, 49, 0.9) 62%
+  );
+}
+
+.startKicker {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffcc3d;
+}
+
+.startTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.startNote {
+  margin: 10px 0 0;
+  max-width: 430px;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--text-secondary);
+}
+
+.startButton {
+  flex: none;
+}
+
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 30px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.how {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 26px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.howTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.howList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howList li {
+  position: relative;
+  padding-right: 20px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.howList li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.howList strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- جلسه ---------- */
+
+.sessionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exit {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.exit:hover {
+  color: var(--gold);
+}
+
+.counter {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.kind {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.promptWord {
+  margin: 6px 0 0;
+  font-family: var(--font-heading);
+  font-size: 33px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--text);
+  text-align: center;
+}
+
+.promptSentence {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.peer {
+  align-self: flex-start;
+  max-width: 92%;
+  margin: 2px 0 0;
+  padding: 13px 17px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  border-top-right-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.promptNote {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.input {
+  width: 100%;
+  height: 58px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  letter-spacing: 0.2px;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(244, 189, 13, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.input:disabled {
+  opacity: 0.72;
+}
+
+.hint {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(244, 189, 13, 0.08);
+  color: #ffcc3d;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.feedbackRight {
+  border-color: rgba(120, 200, 140, 0.42);
+  background: rgba(120, 200, 140, 0.08);
+}
+
+.feedbackClose {
+  border-color: rgba(244, 189, 13, 0.42);
+  background: rgba(244, 189, 13, 0.07);
+}
+
+.feedbackWrong {
+  border-color: rgba(220, 120, 120, 0.34);
+  background: rgba(220, 120, 120, 0.06);
+}
+
+.feedbackTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.answerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.answer {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.feedbackNote {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.hintButton {
+  height: 54px;
+  padding: 0 22px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.hintButton:hover:not(:disabled) {
+  border-color: rgba(244, 189, 13, 0.35);
+  color: var(--gold);
+}
+
+.hintButton:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.footnote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- نتیجه ---------- */
+
+.doneCard {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.doneScore {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.doneScore span {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.doneText {
+  margin: 0;
+  max-width: 560px;
+  font-size: 15.5px;
+  line-height: 2;
+  color: var(--text-secondary);
+}
+
+/* ---------- باریک ---------- */
+
+@media (max-width: 640px) {
+  .startCard {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px;
+  }
+
+  .startButton {
+    width: 100%;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 14px 12px;
+  }
+
+  .statValue {
+    font-size: 24px;
+  }
+
+  .statLabel {
+    font-size: 11.5px;
+  }
+
+  .promptWord {
+    font-size: 28px;
+  }
+
+  .promptSentence {
+    font-size: 19px;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+
+  .doneScore {
+    font-size: 44px;
+  }
+}

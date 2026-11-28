@@ -90,14 +90,33 @@ export type ScenarioProgress = {
   chooseAnswers: Record<number, number>;
   buildAnswer: Record<number, string>;
   turns: { turnIndex: number; attempts: number; done: boolean }[];
+  /** مرحله‌هایی که در درس خراب شده‌اند — ورودی جلسهٔ مرور */
+  mistakes?: Record<string, MistakeMark>;
   startedAt: string;
   /** آخرین فعالیت در این سناریو — مبنای «آخرین درس» در داشبورد */
   updatedAt?: string;
   completedAt?: string;
 };
 
+/** یک مرحلهٔ خراب‌شده و زمان مرور بعدی‌اش. */
+export type MistakeMark = {
+  /** شمارهٔ مرحله در سناریو */
+  stepIndex: number;
+  /** در گفت‌وگو، شمارهٔ نوبتی که خراب شد */
+  turnIndex?: number;
+  /** آخرین باری که این مرحله خراب شد */
+  at: string;
+  /** چند بار خراب شده — فاصلهٔ بعدی را تعیین می‌کند */
+  misses: number;
+  /** تاریخ سررسید مرور بعدی (ISO) */
+  dueAt: string;
+};
+
+/** نسخهٔ فعلی دادهٔ پیشرفت؛ خواندن نسخه‌های قدیمی‌تر مهاجرت می‌شود. */
+export const PROGRESS_VERSION = 3;
+
 export type Progress = {
-  version: 2;
+  version: typeof PROGRESS_VERSION;
   scenarios: Record<string, ScenarioProgress>;
   words: Record<string, { fa: string; seen: number; lastSeenAt: string }>;
   days: string[];

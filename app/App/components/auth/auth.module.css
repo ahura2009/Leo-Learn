@@ -3,84 +3,103 @@
 
 .screen {
   position: relative;
-  display: flex;
-  align-items: safe center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 40px 20px;
+  padding: 52px 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(80% 60% at 50% -12%, rgba(0, 37, 111, 0.5), transparent 70%),
+    linear-gradient(180deg, #0a1120 0%, #080d18 100%);
+}
+
+/* هالهٔ آرام پشت کارت: آبی سمت چپ، طلایی سمت راست — بی‌صدا نفس می‌کشد. */
+.aura {
+  position: absolute;
+  z-index: -2;
+  inset: -25%;
+  background:
+    radial-gradient(closest-side, rgba(37, 99, 235, 0.26), transparent) 22% 74% /
+      58% 44% no-repeat,
+    radial-gradient(closest-side, rgba(244, 189, 13, 0.13), transparent) 78% 18% /
+      46% 36% no-repeat;
+  animation: auraDrift 26s ease-in-out infinite alternate;
+}
+
+/* شبکهٔ نقطه‌ای محو؛ فقط پشت کارت پیدا است و به لبه‌ها آب می‌شود. */
+.dotField {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.09) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(58% 52% at 50% 44%, #000, transparent 72%);
+  -webkit-mask-image: radial-gradient(58% 52% at 50% 44%, #000, transparent 72%);
 }
 
 .frame {
-  display: grid;
-  grid-template-columns: 468px minmax(0, 1fr);
-  gap: 26px;
   width: 100%;
-  max-width: 1100px;
-  align-items: stretch;
-}
-
-.frameSingle {
-  grid-template-columns: minmax(0, 470px);
-  max-width: 470px;
-}
-
-/* ستون فرم (سمت راست در RTL) */
-.formPanel {
-  display: flex;
-  align-items: flex-start;
-  min-width: 0;
+  max-width: 432px;
 }
 
 .card {
   position: relative;
   width: 100%;
-  margin-inline: auto;
-  padding: 38px 36px 34px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 24px;
+  padding: 34px 32px 30px;
+  border-radius: 26px;
   background:
-    radial-gradient(120% 80% at 100% 0%, rgba(0, 37, 111, 0.42), transparent 62%),
-    linear-gradient(180deg, #172136 0%, #121a2b 100%);
+    radial-gradient(120% 80% at 50% -20%, rgba(244, 189, 13, 0.09), transparent 58%),
+    linear-gradient(180deg, rgba(23, 33, 54, 0.94) 0%, rgba(14, 21, 36, 0.97) 100%);
   box-shadow:
-    0 36px 90px rgba(0, 0, 0, 0.42),
+    0 40px 100px -30px rgba(0, 0, 0, 0.78),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  animation: cardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* خط طلایی نازک روی لبهٔ بالای کارت — امضای برند */
+/* لبهٔ گرادیانی نازک: سرد از بالا، گرم به پایین. */
 .card::before {
   position: absolute;
-  top: 0;
-  inset-inline: 44px;
-  height: 1px;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
   background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(244, 189, 13, 0.8),
-    transparent
+    180deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05) 38%,
+    rgba(244, 189, 13, 0.28)
   );
   content: "";
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
-.compactBrand {
-  display: none;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 24px;
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
-/* صفحه‌هایی که ستون برند ندارند (ورود): نشان کوچک بالای کارت */
-.cardSolo {
-  padding: 32px 30px;
-}
-
-.cardSolo .compactBrand {
-  display: flex;
-  margin-bottom: 22px;
-}
-
-.formFlush {
-  margin-top: 0;
+@keyframes auraDrift {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+  }
 }
 
 .srOnly {
@@ -95,54 +114,88 @@
   border: 0;
 }
 
-/* لوگوی اصلی؛ ارتفاع پیش‌فرض برای نشان کوچک بالای کارت،
-   و در ستون برند کمی بزرگ‌تر. */
+/* لوگوی برند، وسط بالای کارت. */
 .logoImage {
-  --logo-height: 36px;
+  --logo-height: 40px;
 }
 
-.brandTop .logoImage {
-  --logo-height: 50px;
+.brandMark {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 22px;
 }
 
 .authHead {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .kicker {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-size: 12.5px;
+  padding: 5px 12px;
+  border: 1px solid rgba(244, 189, 13, 0.22);
+  border-radius: var(--radius-pill);
+  background: rgba(244, 189, 13, 0.06);
+  font-size: 12px;
   font-weight: 700;
   color: var(--gold);
 }
 
 .kickerDot {
   flex: none;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(244, 189, 13, 0.13);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.14);
 }
 
 .title {
-  margin: 10px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--text);
 }
 
+/* خط طلایی کوتاه زیر تیتر؛ هم‌زمان با ورود کارت کشیده می‌شود. */
+.title::after {
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold) 30%,
+    var(--gold) 70%,
+    transparent
+  );
+  content: "";
+  animation: lineIn 0.7s 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes lineIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+}
+
 .subtitle {
-  margin-top: 6px;
+  margin-top: 10px;
+  max-width: 34ch;
   font-size: 14.5px;
   line-height: 1.95;
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 .form {
@@ -715,157 +768,6 @@
   color: var(--text-muted);
 }
 
-/* ---------- ستون برند ---------- */
-
-.brandPanel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 32px 34px 26px;
-  overflow: hidden;
-  border: 1px solid rgba(244, 189, 13, 0.2);
-  border-radius: 24px;
-  background:
-    radial-gradient(70% 50% at 88% 0%, rgba(244, 189, 13, 0.16), transparent 62%),
-    radial-gradient(90% 75% at 6% 100%, rgba(0, 37, 111, 0.55), transparent 72%),
-    linear-gradient(180deg, #131d31 0%, #0d1524 100%);
-  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.42);
-}
-
-/* هالهٔ طلایی محو پشت لئو */
-.brandPanel::before {
-  position: absolute;
-  inset: auto -60px -120px auto;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(244, 189, 13, 0.14),
-    transparent 68%
-  );
-  content: "";
-}
-
-.brandTop {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brandCopy {
-  position: relative;
-  z-index: 1;
-}
-
-.brandKicker {
-  margin: 0;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.brandTitle {
-  margin: 8px 0 0;
-  font-family: var(--font-heading);
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.55;
-  color: var(--text);
-  text-wrap: balance;
-}
-
-.brandLead {
-  margin-top: 8px;
-  max-width: 36ch;
-  font-size: 14.5px;
-  line-height: 2;
-  color: var(--text-secondary);
-}
-
-.brandFig {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  min-height: 236px;
-}
-
-.leoHero {
-  width: 100%;
-  max-width: 292px;
-  height: auto;
-  object-fit: contain;
-  object-position: bottom center;
-  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.42));
-}
-
-.leoBubble {
-  position: relative;
-  align-self: flex-start;
-  max-width: 210px;
-  margin: 0 0 -14px 10px;
-  padding: 10px 13px;
-  border: 1px solid rgba(244, 189, 13, 0.26);
-  border-radius: 14px 14px 14px 4px;
-  background: rgba(11, 18, 32, 0.85);
-  backdrop-filter: blur(8px);
-}
-
-/* دنبالهٔ حباب، رو به سر لئو */
-.leoBubble::after {
-  position: absolute;
-  bottom: -6px;
-  inset-inline-start: 22px;
-  width: 11px;
-  height: 11px;
-  background: rgba(11, 18, 32, 0.92);
-  transform: rotate(45deg);
-  content: "";
-}
-
-.leoName {
-  font-family: var(--font-heading);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.leoText {
-  margin-top: 2px;
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--text-secondary);
-}
-
-.brandChips {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.brandChip {
-  padding: 5px 11px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 12.5px;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
 /* ---------- مودال قوانین ---------- */
 
 .modalBackdrop {
@@ -938,35 +840,26 @@
 
 /* ---------- واکنش‌گرا ---------- */
 
-@media (max-width: 980px) {
+@media (max-width: 520px) {
   .screen {
-    padding: 22px 16px 40px;
-    align-items: flex-start;
-  }
-
-  .frame {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 500px;
-  }
-
-  .formPanel {
-    order: 1;
-  }
-
-  .brandPanel {
-    display: none;
-  }
-
-  .compactBrand {
-    display: flex;
+    padding: 28px 14px 36px;
   }
 
   .card {
-    padding: 28px 24px 26px;
+    padding: 28px 22px 26px;
+    border-radius: 22px;
   }
 
   .title {
-    font-size: 28px;
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .aura,
+  .title::after {
+    animation: none;
   }
 }
 

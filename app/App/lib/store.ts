@@ -2,6 +2,11 @@
 
 import type { Phrase, Progress, ScenarioProgress } from "./types";
 import {
+  answerMistake,
+  answerWord,
+  recordMistake,
+} from "./review";
+import {
   clearLegacyStorage,
   clearProgress,
   emptyProgress,
@@ -23,7 +28,7 @@ export type Snapshot = {
 
 const SERVER_SNAPSHOT: Snapshot = {
   ready: false,
-  progress: { version: 2, scenarios: {}, words: {}, days: [], streak: 0 },
+  progress: emptyProgress(),
 };
 
 let snapshot: Snapshot = SERVER_SNAPSHOT;
@@ -136,4 +141,53 @@ export function resetProgress() {
   clearLegacyStorage();
   snapshot = { ready: true, progress: emptyProgress() };
   emit();
+}
+
+/* ---------- جلسهٔ مرور ---------- */
+
+/** ثبت خرابی یک مرحلهٔ درس تا در جلسهٔ مرور برگردد. */
+export function noteMistake(
+  slug: string,
+  stepIndex: number,
+  turnIndex?: number,
+) {
+  updateProgress((current) =>
+    recordMistake(current, slug, stepIndex, new Date(), turnIndex),
+  );
+}
+
+export function reviewWord(en: string, remembered: boolean) {
+  updateProgress((current) =>
+    answerWord(current, en, remembered, new Date()),
+  );
+}
+
+export function reviewSentence(
+  slug: string,
+  key: string,
+  remembered: boolean,
+) {
+  updateProgress((current) =>
+    answerMistake(current, slug, key, remembered, new Date()),
+  );
+}
+
+/** واژه‌های تازه به دفتر — برای شروع مرور وقتی دفتر خالی است. */
+export function addWords(words: Phrase[]) {
+  const now = new Date().toISOString();
+
+  updateProgress((current) => {
+    const next = { ...current.words };
+    for (const word of words) {
+      if (!next[word.en]) {
+        next[word.en] = { fa: word.fa, seen: 0, lastSeenAt: now };
+      }
+    }
+    return { ...current, words: next };
+  });
+}
+
+/** پایان جلسهٔ مرور، روز را هم در زنجیره ثبت می‌کند. */
+export function finishReview() {
+  updateProgress((current) => markPracticed(current));
 }

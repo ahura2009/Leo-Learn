@@ -1,6 +1,7 @@
 "use client";
 
 import type { Progress } from "./types";
+import { emptyProgress, normalizeProgress } from "./progress.ts";
 
 /* ذخیره‌سازی محلی — بدون سرور. هر خواندن/نوشتن داخل try/catch است،
    چون حالت خصوصی مرورگر می‌تواند دسترسی را با خطا رد کند.
@@ -14,9 +15,7 @@ function progressKey(userId: string): string {
   return `leo-learn:progress:${userId}`;
 }
 
-export function emptyProgress(): Progress {
-  return { version: 2, scenarios: {}, words: {}, days: [], streak: 0 };
-}
+export { emptyProgress };
 
 function readJSON<T>(key: string): T | null {
   try {
@@ -36,17 +35,9 @@ function writeJSON(key: string, value: unknown) {
 }
 
 export function readProgress(userId: string): Progress {
-  const raw = readJSON<Progress & { version?: number }>(progressKey(userId));
-  /* نسخهٔ قدیمی دموی لندینگ نسخه نداشت؛ مهاجرت نمی‌کنیم و از صفر می‌شود. */
-  if (!raw || raw.version !== 2) return emptyProgress();
-
-  return {
-    version: 2,
-    scenarios: raw.scenarios ?? {},
-    words: raw.words ?? {},
-    days: Array.isArray(raw.days) ? raw.days : [],
-    streak: typeof raw.streak === "number" ? raw.streak : 0,
-  };
+  const raw = readJSON<unknown>(progressKey(userId));
+  /* نسخهٔ ۲ → ۳ مهاجرت می‌شود؛ دادهٔ بدون نسخه (دموی لندینگ) از صفر. */
+  return normalizeProgress(raw) ?? emptyProgress();
 }
 
 export function writeProgress(userId: string, progress: Progress) {

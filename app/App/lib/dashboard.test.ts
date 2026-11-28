@@ -8,11 +8,11 @@ import {
   pickTodayState,
   type LessonMeta,
 } from "./dashboard-core.ts";
-import { currentStreak, todayKey } from "./storage.ts";
+import { currentStreak, emptyProgress, todayKey } from "./storage.ts";
 import type { Progress } from "./types.ts";
 
 function empty(): Progress {
-  return { version: 2, scenarios: {}, words: {}, days: [], streak: 0 };
+  return emptyProgress();
 }
 
 const metas: LessonMeta[] = [
