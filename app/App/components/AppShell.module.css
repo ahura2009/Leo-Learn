@@ -65,46 +65,6 @@
   color: var(--text);
 }
 
-/* ---------- آمار پایین ستون ---------- */
-
-.stats {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 10px 8px 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.statRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 7px 4px;
-}
-
-.statLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--text-muted);
-}
-
-.statLabel svg {
-  color: rgba(244, 189, 13, 0.75);
-}
-
-.statValue {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-
 /* ---------- محتوا ---------- */
 
 .main {
@@ -219,13 +179,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* فقط نوار پایین می‌ماند؛ برند و آمار پنهان می‌شوند. */
+  /* فقط نوار پایین می‌ماند؛ برند پنهان می‌شود. */
   .side {
     display: contents;
   }
 
-  .sideTop,
-  .stats {
+  .sideTop {
     display: none;
   }
 

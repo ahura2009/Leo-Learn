@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./AppNav.module.css";
 
-/* شش مقصد اپ. روی دسکتاپ ستونِ کناری راست، روی باریک‌تر
+/* هفت مقصد اپ. روی دسکتاپ ستونِ کناری راست، روی باریک‌تر
    نوار پایین — همان لندینگ، فقط جای دیگر. */
 
 const items = [
@@ -14,6 +14,7 @@ const items = [
   { href: "/App/tools", label: "ابزارها", icon: "tools" },
   { href: "/App/progress", label: "پیشرفت", icon: "chart" },
   { href: "/App/profile", label: "پروفایل", icon: "user" },
+  { href: "/App/settings", label: "تنظیمات", icon: "settings" },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -72,6 +73,14 @@ function Icon({ name }: { name: string }) {
         <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
         <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
         <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+      </svg>
+    );
+  }
+  if (name === "settings") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="3.1" />
+        <path d="M19.2 14.4a1.6 1.6 0 0 0 .32 1.77l.06.06a1.9 1.9 0 1 1-2.69 2.69l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V20a1.9 1.9 0 1 1-3.8 0v-.08a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.9 1.9 0 1 1-2.69-2.69l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H4a1.9 1.9 0 1 1 0-3.8h.08a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a1.9 1.9 0 1 1 2.69-2.69l.06.06a1.6 1.6 0 0 0 1.77.32h.08A1.6 1.6 0 0 0 10.8 4.6V4a1.9 1.9 0 1 1 3.8 0v.08a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.9 1.9 0 1 1 2.69 2.69l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97H20a1.9 1.9 0 1 1 0 3.8h-.08a1.6 1.6 0 0 0-1.47.97z" />
       </svg>
     );
   }

@@ -163,6 +163,95 @@
   color: var(--gold);
 }
 
+/* ---------- برنامهٔ شخصی ---------- */
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.planHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 4px;
+}
+
+.planTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.planNote {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.planActions {
+  display: flex;
+  gap: 8px;
+}
+
+.redesign {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--gold);
+  color: #241a00;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 800;
+  transition:
+    background 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.redesign:hover {
+  background: #ffd23f;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -14px rgba(244, 189, 13, 0.7);
+}
+
+.discardBtn {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background 0.16s ease;
+}
+
+.discardBtn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+
+.discardBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
 /* ---------- ردیف‌های تنظیمات ---------- */
 
 .rows {

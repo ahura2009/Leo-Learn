@@ -1,0 +1,70 @@
+/* اشتراک — صفحهٔ مقصد دکمهٔ بازطراحی، فعلاً فقط یک کارت توضیح. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.lead {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--text-secondary);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 18px;
+  border: 1px solid rgba(244, 189, 13, 0.24);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(244, 189, 13, 0.12), transparent 68%),
+    var(--surface);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.back {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

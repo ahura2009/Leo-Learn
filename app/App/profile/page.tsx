@@ -264,36 +264,67 @@ export default function ProfilePage() {
         </button>
       </section>
 
-      {/* ---------- تنظیمات ---------- */}
-      <section className={styles.rows} aria-label="تنظیمات پروفایل">
-        <SettingRow
-          icon="level"
-          tint="blue"
-          label="سطح یادگیری"
-          value={`${form.level} · ${levelLabel[form.level]}`}
-          onClick={() => setPicker("level")}
-        />
-        <SettingRow
-          icon="target"
-          tint="gold"
-          label="هدف‌های یادگیری"
-          value={goalsSummary}
-          onClick={openGoals}
-        />
-        <SettingRow
-          icon="calendar"
-          tint="mint"
-          label="برنامهٔ تمرین"
-          value={scheduleSummary || "روز و ساعتی انتخاب نشده"}
-          onClick={openSchedule}
-        />
-        <SettingRow
-          icon="clock"
-          tint="violet"
-          label="هدف روزانه"
-          value={`${form.dailyMinutes} دقیقه در روز`}
-          onClick={() => setPicker("daily")}
-        />
+      {/* ---------- برنامهٔ شخصی ---------- */}
+      <section className={styles.plan} aria-labelledby="plan">
+        <header className={styles.planHead}>
+          <h2 id="plan" className={styles.planTitle}>
+            برنامهٔ شخصی
+          </h2>
+          <p className={styles.planNote}>
+            با عوض شدن هر کدام از این چهار مورد، برنامهٔ تمرینت باید از نو چیده
+            شود.
+          </p>
+        </header>
+
+        <div className={styles.rows}>
+          <SettingRow
+            icon="level"
+            tint="blue"
+            label="سطح یادگیری"
+            value={`${form.level} · ${levelLabel[form.level]}`}
+            onClick={() => setPicker("level")}
+          />
+          <SettingRow
+            icon="target"
+            tint="gold"
+            label="هدف‌های یادگیری"
+            value={goalsSummary}
+            onClick={openGoals}
+          />
+          <SettingRow
+            icon="calendar"
+            tint="mint"
+            label="برنامهٔ تمرین"
+            value={scheduleSummary || "روز و ساعتی انتخاب نشده"}
+            onClick={openSchedule}
+          />
+          <SettingRow
+            icon="clock"
+            tint="violet"
+            label="هدف روزانه"
+            value={`${form.dailyMinutes} دقیقه تمرین در روز`}
+            onClick={() => setPicker("daily")}
+          />
+        </div>
+
+        <div className={styles.planActions}>
+          <Link href="/App/subscription" className={styles.redesign}>
+            <Icon name="spark" size={16} />
+            بازطراحی برنامه
+          </Link>
+          <button
+            type="button"
+            className={styles.discardBtn}
+            onClick={discard}
+            disabled={!changed || busy}
+          >
+            لغو تغییرات
+          </button>
+        </div>
+      </section>
+
+      {/* ---------- سنجش سطح ---------- */}
+      <section className={styles.rows} aria-label="سنجش سطح">
         <SettingRow
           icon="exam"
           label="آزمون تعیین سطح"
@@ -647,6 +678,27 @@ export default function ProfilePage() {
               </button>
             ))}
           </div>
+
+          <label className={styles.field}>
+            <span className={styles.fieldLabel}>مقدار دقیقهٔ تمرین</span>
+            <input
+              className={styles.input}
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={180}
+              step={5}
+              dir="ltr"
+              value={form.dailyMinutes}
+              disabled={busy}
+              onChange={(event) => {
+                const next = Number.parseInt(event.target.value, 10);
+                if (Number.isFinite(next) && next > 0) {
+                  edit({ dailyMinutes: Math.min(180, next) });
+                }
+              }}
+            />
+          </label>
         </Modal>
       ) : null}
 
@@ -1014,6 +1066,14 @@ function Icon({ name, size = 18 }: { name: string; size?: number }) {
     return (
       <svg {...common}>
         <path d="M4.5 6.5h15M9 6.5V4.5h6v2M6.5 6.5 7.5 20h9l1-13.5" />
+      </svg>
+    );
+  }
+  if (name === "spark") {
+    return (
+      <svg {...common}>
+        <path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z" />
+        <path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" />
       </svg>
     );
   }
