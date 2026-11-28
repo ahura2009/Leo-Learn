@@ -102,6 +102,7 @@ export function AppNav() {
 
   return (
     <nav className={styles.nav} aria-label="منوی اپ">
+      <span className={styles.sectionLabel}>منو</span>
       <ul className={styles.list}>
         {items.map((item) => (
           <li key={item.href}>

@@ -69,20 +69,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className={styles.sideTop}>
           <Link href="/" className={styles.brand} aria-label="Leo Learn">
             <Logo className={styles.brandLogo} />
-            <span className={styles.brandTag}>اپ تمرین</span>
           </Link>
 
           {profile ? (
-            <div className={styles.who}>
-              <Avatar
-                id={profile.avatar}
-                name={profile.name}
-                size={26}
-              />
-              <p className={styles.greeting}>
-                سلام، <strong>{profile.name}</strong>
-              </p>
-            </div>
+            <Link href="/App/profile" className={styles.who}>
+              <span className={styles.whoAvatar}>
+                <Avatar id={profile.avatar} name={profile.name} size={34} />
+              </span>
+
+              <span className={styles.whoText}>
+                <span className={styles.whoHello}>سلام</span>
+                <strong className={styles.whoName}>{profile.name}</strong>
+              </span>
+
+              <span className={styles.whoLevel}>{profile.level}</span>
+
+              <svg
+                className={styles.whoChevron}
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </Link>
           ) : null}
         </div>
 
