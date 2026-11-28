@@ -112,9 +112,9 @@ function ScenarioCard({
             <Image
               src={assetPath(item.photo)}
               alt=""
-              width={480}
-              height={300}
-              sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 340px"
+              width={640}
+              height={853}
+              sizes="(max-width: 719px) 46vw, (max-width: 1079px) 31vw, 258px"
               loading={eager ? "eager" : "lazy"}
               className={styles.image}
             />
@@ -372,15 +372,11 @@ export default function PracticePage() {
               <span className={styles.groupIcon}>
                 <CategoryIcon name={group.name} />
               </span>
-              <div className={styles.groupText}>
-                <h2 id={`group-${group.name}`} className={styles.groupTitle}>
-                  {categoryLabel[group.name]}
-                </h2>
-                <p className={styles.groupHint}>
-                  {categoryHint[group.name]}
-                </p>
-              </div>
+              <h2 id={`group-${group.name}`} className={styles.groupTitle}>
+                {categoryLabel[group.name]}
+              </h2>
               <span className={styles.groupCount}>{group.items.length}</span>
+              <p className={styles.groupHint}>{categoryHint[group.name]}</p>
             </header>
 
             <ul className={styles.grid}>

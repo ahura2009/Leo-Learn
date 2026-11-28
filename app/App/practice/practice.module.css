@@ -446,15 +446,8 @@
   color: var(--accent);
 }
 
-.groupText {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  flex: 1;
-  min-width: 0;
-}
-
 .groupTitle {
+  flex: 0 0 auto;
   margin: 0;
   font-family: var(--font-heading);
   font-size: 15.5px;
@@ -463,7 +456,32 @@
   white-space: nowrap;
 }
 
+/* شمارنده کنار عنوان می‌نشیند، نه ته ردیف؛ قرص کوچک با هالهٔ رنگ دسته. */
+.groupCount {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 7px;
+  border: 1px solid var(--accent-line);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.01)),
+    var(--accent-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 12px -7px var(--accent-glow);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 .groupHint {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   overflow: hidden;
   font-size: 11.5px;
@@ -472,26 +490,14 @@
   text-overflow: ellipsis;
 }
 
-.groupCount {
-  display: grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- کارت‌ها ---------- */
 
+/* کارت عمودی: عکس پرتره و تمام‌قد، متن زیرش.
+   عکس‌ها ۳:۴ ذخیره شده‌اند؛ قاب هم ۳:۴ است تا هیچ لبه‌ای بریده نشود. */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -518,39 +524,43 @@
 
 .card:hover {
   border-color: var(--accent-line);
-  box-shadow: 0 18px 34px -26px var(--accent-glow);
-  transform: translateY(-2px);
+  box-shadow: 0 24px 40px -30px var(--accent-glow);
+  transform: translateY(-3px);
 }
 
 .media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--surface-raised);
 }
 
+/* سایهٔ کوتاه پایین عکس تا پلاک دقیقه خوانا بماند — بقیهٔ عکس دست‌نخورده می‌ماند. */
 .media::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: auto 0 0 0;
+  height: 38%;
   background: linear-gradient(
     to top,
-    rgba(8, 13, 24, 0.72) 0%,
-    rgba(8, 13, 24, 0.08) 46%,
-    transparent 62%
+    rgba(8, 13, 24, 0.62) 0%,
+    rgba(8, 13, 24, 0.12) 52%,
+    transparent 100%
   );
   pointer-events: none;
 }
 
 .image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: filter 0.24s ease;
 }
 
+/* زوم روی عکس خودش برش می‌آورد؛ جای آن فقط روشن‌ترش می‌کنیم. */
 .card:hover .image {
-  transform: scale(1.045);
+  filter: brightness(1.07) saturate(1.04);
 }
 
 .level {
@@ -563,6 +573,7 @@
   border-radius: var(--radius-pill);
   background: rgba(9, 14, 25, 0.74);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--accent);
   font-size: 10.5px;
   font-weight: 700;
@@ -572,26 +583,34 @@
 .minutes {
   position: absolute;
   z-index: 1;
-  inset-block-end: 9px;
-  inset-inline-end: 11px;
-  color: rgba(245, 247, 251, 0.92);
-  font-size: 11px;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 14, 25, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(245, 247, 251, 0.94);
+  font-size: 10px;
   font-weight: 500;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   flex: 1;
-  padding: 11px 13px 13px;
+  padding: 12px 13px 13px;
 }
 
 .name {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
@@ -603,8 +622,8 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: 12px;
-  line-height: 1.85;
+  font-size: 11.5px;
+  line-height: 1.8;
   color: var(--text-secondary);
 }
 
@@ -614,7 +633,7 @@
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  padding-top: 9px;
+  padding-top: 8px;
 }
 
 .categoryTag {
@@ -652,15 +671,16 @@
   }
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 
 @media (min-width: 1080px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -694,6 +714,13 @@
   }
 
   .groupHint {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  /* در دو ستون باریک، نشان «فقط نمایش» جا نمی‌شود. */
+  .previewTag {
     display: none;
   }
 }
