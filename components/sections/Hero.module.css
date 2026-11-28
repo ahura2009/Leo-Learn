@@ -455,12 +455,11 @@
   }
 }
 
-/* متن‌های چندخطی دو طرف هم‌تراز می‌شوند تا لبهٔ راست و چپ یکسان بماند */
+/* متن‌ها وسط‌چین می‌شوند */
 .subtitle,
 .text,
 .cardText,
 .cardQuestion,
 .answer {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: center;
 }

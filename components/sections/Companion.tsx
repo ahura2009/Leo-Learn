@@ -11,7 +11,7 @@ import styles from "./Companion.module.css";
 const roles = [
   {
     name: "گارسون کافه",
-    desc: "سفارش غذا و نوشیدنی",
+    desc: "غذا و نوشیدنی سفارش بده",
     image: "/images/Leo/leo-barista.webp",
     alt: "لئو با پیش‌بند گارسون کافه",
     width: 1235,
@@ -19,7 +19,7 @@ const roles = [
   },
   {
     name: "مصاحبه‌گر",
-    desc: "مصاحبهٔ شغلی و معرفی خود",
+    desc: "خودت رو معرفی کن",
     image: "/images/Leo/leo-interview.webp",
     alt: "لئو در نقش مصاحبه‌گر شغلی",
     width: 1254,
@@ -27,7 +27,7 @@ const roles = [
   },
   {
     name: "همکار جدید",
-    desc: "گفت‌وگوی روزمرهٔ محیط کار",
+    desc: "با همکارت گپ بزن",
     image: "/images/Leo/leo-colleague.webp",
     alt: "لئو در نقش همکار جدید",
     width: 1235,
@@ -35,7 +35,7 @@ const roles = [
   },
   {
     name: "پزشک",
-    desc: "توضیح علائم و شکایت",
+    desc: "علائمت رو بگو",
     image: "/images/Leo/leo-doctor.webp",
     alt: "لئو در نقش پزشک",
     width: 1235,
@@ -169,9 +169,7 @@ export function Companion() {
             </h2>
 
             <p className={styles.text}>
-              هر موقعیتی یک آدم می‌خواهد. لئو همان آدم می‌شود — گارسون،
-              مصاحبه‌گر، همکار یا پزشک — و انگلیسی جواب می‌دهد تا تو در امنیت
-              کامل تمرین کنی.
+              هر موقعیتی یه آدم می‌خواد. لئو همون آدم می‌شه — گارسون، مصاحبه‌گر، همکار یا پزشک — و انگلیسی جواب می‌ده تا تو با خیال راحت تمرین کنی.
             </p>
 
             <ul className={styles.roles}>

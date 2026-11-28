@@ -6,6 +6,8 @@
 
 .companion {
   padding: 96px 0 32px;
+  /* حلقه چند پیکسل از ستون بیرون می‌زند؛ سرریزش نباید صفحه را بکشد. */
+  overflow: hidden;
 }
 
 .inner {
@@ -20,7 +22,7 @@
 .panel {
   position: relative;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 0.95fr 1.1fr;
   align-items: center;
   gap: 56px;
   padding: 0;
@@ -168,7 +170,7 @@
   position: absolute;
   /* نسبی، نه ثابت — وگرنه در ستون باریک از کادر بیرون می‌زند و
      صفحه را افقی اسکرول‌پذیر می‌کند. */
-  width: min(560px, 122%);
+  width: min(620px, 130%);
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(
@@ -190,7 +192,8 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 780px;
+  width: 116%;
+  max-width: 900px;
   /* کمی بلندتر از عرض — فضای بالا برای لئوی پشتی که از پسِ لئوی جلو
      بیرون می‌زند و دیده می‌شود */
   aspect-ratio: 1 / 1.02;
@@ -228,7 +231,7 @@
 
   /* شعاع حلقه. با عرض صحنه مقیاس می‌گیرد، نه با پیکسل ثابت. */
   --radius: 155px;
-  --radius: 33cqw;
+  --radius: 36cqw;
 }
 
 .mediaImage {
@@ -237,8 +240,8 @@
   /* با هر چهار جهت صفر و margin:auto، کارت خودبه‌خود وسط صحنه
      می‌نشیند و مرکز چرخشش هم همان‌جاست. */
   margin: auto;
-  width: 76%;
-  height: 84%;
+  width: 82%;
+  height: 88%;
   object-fit: contain;
 
   /* ترتیب از بیرون به درون: بلندی، موقعیت روی حلقه، شعاع، پادچرخش،
@@ -347,12 +350,11 @@
   }
 }
 
-/* متن‌های چندخطی دو طرف هم‌تراز می‌شوند تا لبهٔ راست و چپ یکسان بماند */
+/* متن‌ها وسط‌چین می‌شوند */
 .subtitle,
 .text,
 .cardText,
 .cardQuestion,
 .answer {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: center;
 }
