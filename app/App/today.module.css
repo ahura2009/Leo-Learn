@@ -1,9 +1,10 @@
-/* داشبورد «امروز» — موبایل‌فرست، تک‌ستونی؛ دسکتاپ فقط فاصله‌ها را باز می‌کند */
+/* داشبورد «امروز» — موبایل‌فرست و تک‌ستونی؛ روی دسکتاپ دو ستون:
+   ریل کنار (لئو + پیشنهاد) و کارت درس که پهنای صفحه را پر می‌کند. */
 
 .dashboard {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   width: 100%;
   max-width: 620px;
 }
@@ -13,7 +14,7 @@
 .greeting {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .leoRow {
@@ -26,8 +27,8 @@
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 64px;
+  height: 64px;
   overflow: hidden;
   border: 1px solid rgba(244, 189, 13, 0.32);
   border-radius: 50%;
@@ -49,10 +50,10 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: 13px 16px;
+  padding: 16px 20px;
   border: 1px solid var(--hairline);
-  border-radius: 16px;
-  border-top-right-radius: 6px;
+  border-radius: 18px;
+  border-top-right-radius: 7px;
   background: var(--surface-raised);
 }
 
@@ -71,15 +72,15 @@
 }
 
 .leoName {
-  margin: 0 0 2px;
-  font-size: 11.5px;
+  margin: 0 0 3px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--gold);
 }
 
 .leoText {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15.5px;
   line-height: 1.9;
   color: var(--text);
 }
@@ -93,13 +94,13 @@
 .dayPill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 7px;
+  padding: 7px 14px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.035);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 
@@ -112,20 +113,39 @@
 /* ---------- ۲. آخرین درس ---------- */
 
 .lessonCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--hairline);
-  border-radius: 20px;
-  background: var(--surface);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      90% 120% at 100% 0%,
+      rgba(244, 189, 13, 0.07),
+      transparent 62%
+    ),
+    linear-gradient(180deg, var(--surface-raised), var(--surface));
+  box-shadow:
+    0 34px 70px -46px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+/* عکس قاب‌شده داخل کارت می‌نشیند، نه چسبیده به لبه؛
+   دو سایهٔ لایه‌ای (مشکی برای عمق، طلایی برای هالهٔ برند) و یک خط نور بالا. */
 .lessonMedia {
   position: relative;
-  width: 100%;
+  margin: 10px 10px 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
   /* عکس سناریو ۳:۴ ذخیره شده؛ قاب همان نسبت است تا چیزی بریده نشود. */
   aspect-ratio: 3 / 4;
   background: var(--surface-raised);
+  box-shadow:
+    0 24px 44px -26px rgba(0, 0, 0, 0.9),
+    0 18px 52px -32px rgba(244, 189, 13, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .lessonImage {
@@ -133,17 +153,36 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: saturate(1.06) contrast(1.03);
+}
+
+/* وینیت: لبه‌ها کمی فرو می‌روند تا عکس گرد و عمیق بنشیند. */
+.lessonMedia::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(
+      130% 105% at 50% 0%,
+      transparent 52%,
+      rgba(6, 10, 18, 0.5) 100%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 22%);
+  pointer-events: none;
 }
 
 /* محو شدن لبهٔ پایین عکس تا عنوان نرم بنشیند */
 .lessonMedia::after {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: auto 0 0 0;
-  height: 45%;
+  height: 38%;
   background: linear-gradient(
     to top,
-    rgba(17, 24, 39, 0.85),
+    rgba(17, 24, 39, 0.78),
+    rgba(17, 24, 39, 0.18) 46%,
     rgba(17, 24, 39, 0)
   );
   pointer-events: none;
@@ -153,29 +192,31 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 1;
-  padding: 4px 12px;
-  border: 1px solid rgba(244, 189, 13, 0.35);
+  z-index: 2;
+  padding: 5px 13px;
+  border: 1px solid rgba(244, 189, 13, 0.42);
   border-radius: var(--radius-pill);
-  background: rgba(11, 18, 32, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(11, 18, 32, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--gold);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 10px 22px -12px #000,
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .lessonBody {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 18px 18px;
+  gap: 10px;
+  padding: 20px 22px 22px;
 }
 
 .kicker {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--gold);
 }
@@ -183,7 +224,7 @@
 .lessonTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 23px;
+  font-size: 27px;
   font-weight: 800;
   line-height: 1.4;
   color: var(--text);
@@ -191,13 +232,13 @@
 
 .lessonMeta {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
 .lessonProgress {
   position: relative;
-  height: 5px;
+  height: 6px;
   margin-top: 4px;
   overflow: hidden;
   border-radius: 999px;
@@ -215,19 +256,19 @@
 .lessonActions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 16px;
+  margin-top: 12px;
 }
 
 .lessonCta {
   flex: 1;
-  height: 48px;
+  height: 54px;
 }
 
 .lessonLink {
   flex: 0 0 auto;
-  padding: 0 6px;
-  font-size: 13px;
+  padding: 0 8px;
+  font-size: 15px;
   color: var(--text-secondary);
   white-space: nowrap;
   transition: color 0.16s ease;
@@ -242,8 +283,8 @@
 .suggestion {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px;
+  gap: 8px;
+  padding: 22px;
   border: 1px solid rgba(148, 176, 255, 0.22);
   border-radius: 18px;
   background: linear-gradient(
@@ -261,24 +302,24 @@
 }
 
 .suggestionLabel {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #a9bcff;
 }
 
 .suggestionMinutes {
-  padding: 3px 9px;
+  padding: 4px 11px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 
 .suggestionTitle {
   margin: 2px 0 0;
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
@@ -286,7 +327,7 @@
 
 .suggestionBody {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.9;
   color: var(--text-secondary);
 }
@@ -296,13 +337,13 @@
   align-items: center;
   gap: 6px;
   align-self: flex-start;
-  margin-top: 8px;
-  padding: 9px 16px;
+  margin-top: 10px;
+  padding: 11px 20px;
   border: 1px solid rgba(148, 176, 255, 0.35);
   border-radius: var(--radius-pill);
   background: rgba(148, 176, 255, 0.1);
   color: #c8d4ff;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   transition:
     background 0.16s ease,
@@ -319,13 +360,13 @@
 .quick {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .quickTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 17.5px;
   font-weight: 700;
   color: var(--text);
 }
@@ -333,16 +374,16 @@
 .quickGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px;
 }
 
 .quickCard {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 15px;
+  gap: 6px;
+  padding: 18px;
   border: 1px solid var(--hairline);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--surface);
   transition:
     border-color 0.16s ease,
@@ -363,24 +404,35 @@
 .quickIcon {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 4px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 6px;
+  border-radius: 11px;
   background: rgba(244, 189, 13, 0.12);
   color: var(--gold);
 }
 
 .quickName {
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text);
 }
 
 .quickHint {
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
+}
+
+/* فلش انتهای کارت — فقط در چیدمان ردیفی دسکتاپ دیده می‌شود. */
+.quickArrow {
+  display: none;
+  color: var(--text-muted);
+  transition: color 0.16s ease;
+}
+
+.quickCard:hover .quickArrow {
+  color: var(--gold);
 }
 
 /* ---------- دسکتاپ ---------- */
@@ -393,9 +445,9 @@
   }
 
   .lessonMedia {
-    flex: 0 0 40%;
+    flex: 0 0 44%;
     height: auto;
-    max-width: 340px;
+    max-width: 400px;
     aspect-ratio: 3 / 4;
   }
 
@@ -406,15 +458,14 @@
 }
 
 @media (min-width: 900px) {
-  /* یک ستون پُرعرض: سلام، کارت درس، پیشنهاد، دسترسی سریع.
-     هیچ گرید چندردیفه‌ای در کار نیست تا فضای خالی بزرگ نماند. */
+  /* یک ستون پرعرض: سلام، کارت درس، پیشنهاد، دسترسی سریع. */
   .dashboard {
     max-width: none;
-    gap: 16px;
+    gap: 18px;
   }
 
   .lessonBody {
-    padding: 26px 32px;
+    padding: 30px 38px;
     /* محتوای ستون متن وسطِ ستون می‌نشیند تا کنار عکس پرترهٔ بلند توازن داشته باشد. */
     align-items: center;
     text-align: center;
@@ -423,11 +474,11 @@
   .lessonProgress,
   .lessonActions {
     width: 100%;
-    max-width: 440px;
+    max-width: 480px;
   }
 
   .lessonTitle {
-    font-size: 26px;
+    font-size: 31px;
   }
 
   /* متن پیشنهاد در عرض پهن پخش می‌شود، دکمه کنارش می‌نشیند. */
@@ -435,8 +486,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    column-gap: 26px;
-    padding: 20px 22px;
+    column-gap: 28px;
+    padding: 22px 24px;
   }
 
   .suggestionHead,
@@ -453,7 +504,112 @@
 
   /* با دو یا سه کارت، ردیف کامل پر می‌شود. */
   .quickGrid {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  /* کارت‌های پهن به ردیف افقی تبدیل می‌شوند: آیکون، عنوان و فلش. */
+  .quickCard {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon name arrow"
+      "icon hint arrow";
+    align-content: center;
+    align-items: center;
+    column-gap: 16px;
+    padding: 20px 22px;
+  }
+
+  .quickIcon {
+    grid-area: icon;
+    margin-bottom: 0;
+  }
+
+  .quickName {
+    grid-area: name;
+    align-self: end;
+  }
+
+  .quickHint {
+    grid-area: hint;
+    align-self: start;
+  }
+
+  .quickArrow {
+    grid-area: arrow;
+    display: grid;
+    place-items: center;
+  }
+}
+
+/* ---------- دسکتاپ پهن: دو ستون ---------- */
+
+/* از ۱۱۲۰ به بالا محتوا پهن است؛ کارت درس ستون اصلی را می‌گیرد و
+   لئو و پیشنهاد در ریل کنارش می‌نشینند تا هیچ‌جای صفحه خالی نماند. */
+@media (min-width: 1120px) {
+  .dashboard {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.85fr) minmax(0, 2fr);
+    grid-template-areas:
+      "greeting lesson"
+      "suggestion lesson"
+      "quick quick";
+    align-items: start;
+    gap: 18px 22px;
+  }
+
+  .greeting {
+    grid-area: greeting;
+  }
+
+  .lessonCard {
+    grid-area: lesson;
+    align-self: stretch;
+  }
+
+  .suggestion {
+    grid-area: suggestion;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 24px;
+  }
+
+  .suggestionCta {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 0;
+  }
+
+  /* در کارت پهن، متن از لبه شروع می‌شود و ستون تُخلی نمی‌ماند. */
+  .lessonBody {
+    align-items: flex-start;
+    padding: 34px 40px;
+    text-align: start;
+  }
+
+  .lessonProgress,
+  .lessonActions {
+    max-width: none;
+  }
+
+  .lessonTitle {
+    font-size: 34px;
+    line-height: 1.35;
+  }
+
+  .lessonMeta {
+    font-size: 15px;
+  }
+
+  .quick {
+    grid-area: quick;
+  }
+
+  .quickGrid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
 }
 
