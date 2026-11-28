@@ -114,15 +114,15 @@
   border: 0;
 }
 
-/* لوگوی برند، وسط بالای کارت. */
+/* لوگوی برند، آزاد بالای کارت. */
 .logoImage {
-  --logo-height: 40px;
+  --logo-height: 38px;
 }
 
 .brandMark {
   display: flex;
   justify-content: center;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .authHead {
@@ -191,11 +191,11 @@
 
 .subtitle {
   margin-top: 10px;
-  max-width: 34ch;
+  max-width: 38ch;
   font-size: 14.5px;
   line-height: 1.95;
   color: var(--text-secondary);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .form {
