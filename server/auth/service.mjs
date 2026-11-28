@@ -46,7 +46,18 @@ const GOALS = new Set([
   "media",
   "family",
 ]);
-const AVATARS = new Set(["leo", "sun", "sky", "mint", "rose", "violet"]);
+const AVATARS = new Set([
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8",
+  "a9",
+  "a10",
+]);
 const DAILY_MINUTES = new Set([5, 10, 15, 30]);
 const BIO_MAX = 60;
 const MAX_GOALS = 3;

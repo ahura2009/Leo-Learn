@@ -200,11 +200,11 @@ test("شخصی‌سازی پروفایل: آواتار، بیو و هدف روز
   });
 
   const updated = await service.updateProfile(user.id, {
-    avatar: "violet",
+    avatar: "a5",
     bio: "دارم برای سفر تمرین می‌کنم.",
     dailyMinutes: 15,
   });
-  assert.equal(updated.avatar, "violet");
+  assert.equal(updated.avatar, "a5");
   assert.equal(updated.bio, "دارم برای سفر تمرین می‌کنم.");
   assert.equal(updated.dailyMinutes, 15);
 

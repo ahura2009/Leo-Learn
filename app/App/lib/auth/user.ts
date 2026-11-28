@@ -20,7 +20,7 @@ export function profileFromUser(user: AuthUser | null): Profile | null {
       (day) => Number.isInteger(day) && day >= 0 && day <= 6,
     ),
     scheduleTime: user.scheduleTime ?? "",
-    avatar: user.avatar ?? "leo",
+    avatar: user.avatar ?? "a1",
     bio: user.bio ?? "",
     dailyMinutes: user.dailyMinutes ?? 10,
     createdAt: user.createdAt,

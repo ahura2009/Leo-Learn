@@ -112,8 +112,8 @@ export default function TodayPage() {
               src={assetPath(lesson.meta.photo)}
               alt=""
               width={640}
-              height={360}
-              sizes="(max-width: 720px) 100vw, 560px"
+              height={853}
+              sizes="(max-width: 899px) 100vw, 300px"
               className={styles.lessonImage}
               priority
             />

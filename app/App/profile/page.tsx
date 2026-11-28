@@ -600,7 +600,7 @@ export default function ProfilePage() {
                   aria-pressed={form.avatar === item.id}
                   aria-label={`آواتار ${item.label}`}
                 >
-                  <Avatar id={item.id} name={item.label} size={44} />
+                  <Avatar id={item.id} name={item.label} size={48} />
                 </button>
               ))}
             </div>

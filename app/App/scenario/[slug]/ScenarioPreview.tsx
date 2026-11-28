@@ -60,7 +60,8 @@ export function ScenarioPreview({ scenario }: { scenario: Scenario }) {
               src={assetPath(meta.photo)}
               alt=""
               width={640}
-              height={440}
+              height={853}
+              sizes="(max-width: 900px) 100vw, 360px"
               className={styles.heroImg}
               priority
             />

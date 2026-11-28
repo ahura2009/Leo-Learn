@@ -61,8 +61,8 @@
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  padding: 4px;
-  border-radius: 30px;
+  padding: 3px;
+  border-radius: 50%;
   background: rgba(244, 189, 13, 0.1);
   border: 1px solid rgba(244, 189, 13, 0.22);
 }
@@ -1011,15 +1011,15 @@
 .avatarGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .avatarPick {
   display: grid;
   place-items: center;
-  padding: 4px;
-  border: 1px solid transparent;
-  border-radius: 16px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
   transition:
@@ -1028,7 +1028,7 @@
 }
 
 .avatarPick:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .avatarPicked {

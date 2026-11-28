@@ -61,10 +61,14 @@
 }
 
 .heroImage {
+  justify-self: end;
+  width: 100%;
+  max-width: 360px;
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  aspect-ratio: 16 / 11;
+  /* همان نسبت عکس‌های سناریو؛ تصویر کامل دیده می‌شود و بریده نمی‌شود. */
+  aspect-ratio: 3 / 4;
 }
 
 .heroImg {

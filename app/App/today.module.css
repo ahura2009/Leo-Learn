@@ -123,12 +123,13 @@
 .lessonMedia {
   position: relative;
   width: 100%;
-  /* ارتفاع قطعی: aspect-ratio با تصویر height:100% قابل اتکا نیست. */
-  height: 220px;
+  /* عکس سناریو ۳:۴ ذخیره شده؛ قاب همان نسبت است تا چیزی بریده نشود. */
+  aspect-ratio: 3 / 4;
   background: var(--surface-raised);
 }
 
 .lessonImage {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -384,29 +385,45 @@
 
 /* ---------- دسکتاپ ---------- */
 
+@media (min-width: 720px) {
+  /* عکس پرتره کنار متن می‌نشیند؛ ارتفاعش را نسبت ۳:۴ می‌سازد، نه کشش ردیف. */
+  .lessonCard {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .lessonMedia {
+    flex: 0 0 40%;
+    height: auto;
+    max-width: 340px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .lessonBody {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 @media (min-width: 900px) {
-  /* یک ستون پُرعرض: سلام، کارت درس افقی، پیشنهاد، دسترسی سریع.
+  /* یک ستون پُرعرض: سلام، کارت درس، پیشنهاد، دسترسی سریع.
      هیچ گرید چندردیفه‌ای در کار نیست تا فضای خالی بزرگ نماند. */
   .dashboard {
     max-width: none;
     gap: 16px;
   }
 
-  .lessonCard {
-    flex-direction: row;
-    align-items: stretch;
-  }
-
-  .lessonMedia {
-    flex: 0 0 44%;
-    height: auto;
-    aspect-ratio: 16 / 11;
-  }
-
   .lessonBody {
-    flex: 1;
-    justify-content: center;
-    padding: 22px 24px;
+    padding: 26px 32px;
+    /* محتوای ستون متن وسطِ ستون می‌نشیند تا کنار عکس پرترهٔ بلند توازن داشته باشد. */
+    align-items: center;
+    text-align: center;
+  }
+
+  .lessonProgress,
+  .lessonActions {
+    width: 100%;
+    max-width: 440px;
   }
 
   .lessonTitle {
