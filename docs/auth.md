@@ -64,7 +64,7 @@
 | `POST /auth/challenges/resend` | `{challengeId}` | `200 {challenge}` |
 | `POST /auth/password/forgot` | `{phone}` | `200 {challenge}` (همیشه) |
 | `POST /auth/password/reset` | `{challengeId, code, password}` | `200 {user}` + کوکی |
-| `PATCH /auth/profile` | `{name?, level?, goal?}` | `200 {user}` |
+| `PATCH /auth/profile` | `{name?, level?, goal?, goals?, scheduleDays?, scheduleTime?, avatar?, bio?, dailyMinutes?}` | `200 {user}` |
 | `GET /health` | — | `200 {ok}` |
 
 `challenge`:
@@ -89,10 +89,21 @@
   "name": "سارا",
   "level": "A2",
   "goal": "travel",
+  "goals": ["travel", "exam", "study"],
+  "scheduleDays": [0, 2, 4],
+  "scheduleTime": "18:30",
+  "avatar": "leo",
+  "bio": "برای سفر تمرین می‌کنم.",
+  "dailyMinutes": 10,
   "createdAt": "2026-11-24T09:19:58.588Z",
   "onboardedAt": "2026-11-24T09:26:31.000Z"
 }
 ```
+
+اگر `goals` فرستاده شود، سرور آن را جدا می‌کند، حداکثر سه هدف نگه می‌دارد
+و `goal` را هم‌گام با اولین هدف به‌روز می‌کند تا بقیهٔ اپ همان فیلد ساده را
+بخواند. `scheduleDays` چه‌بعد از حذف تکرار مرتب می‌شود (۰ = شنبه … ۶ = جمعه)،
+`scheduleTime` قالب `HH:MM` می‌خواهد و رشتهٔ خالی یعنی «بدون ساعت».
 
 ### خطاها
 

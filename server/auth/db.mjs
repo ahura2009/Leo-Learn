@@ -22,6 +22,9 @@ export function openDatabase(path) {
       avatar        TEXT,
       bio           TEXT,
       daily_minutes INTEGER,
+      goals         TEXT,
+      schedule_days TEXT,
+      schedule_time TEXT,
       password_hash TEXT NOT NULL,
       verified_at   TEXT,
       onboarded_at  TEXT,
@@ -72,6 +75,9 @@ export function openDatabase(path) {
     ["avatar", "TEXT"],
     ["bio", "TEXT"],
     ["daily_minutes", "INTEGER"],
+    ["goals", "TEXT"],
+    ["schedule_days", "TEXT"],
+    ["schedule_time", "TEXT"],
   ]) {
     if (!columns.has(name)) {
       db.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
@@ -116,8 +122,8 @@ export function updateUser(db, id, patch) {
   db.prepare(
     `UPDATE users
         SET name = ?, level = ?, goal = ?, avatar = ?, bio = ?,
-            daily_minutes = ?, password_hash = ?, verified_at = ?,
-            onboarded_at = ?, updated_at = ?
+            daily_minutes = ?, goals = ?, schedule_days = ?, schedule_time = ?,
+            password_hash = ?, verified_at = ?, onboarded_at = ?, updated_at = ?
       WHERE id = ?`,
   ).run(
     next.name,
@@ -126,6 +132,9 @@ export function updateUser(db, id, patch) {
     next.avatar ?? null,
     next.bio ?? null,
     next.daily_minutes ?? null,
+    next.goals ?? null,
+    next.schedule_days ?? null,
+    next.schedule_time ?? null,
     next.password_hash,
     next.verified_at,
     next.onboarded_at,

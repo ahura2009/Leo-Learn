@@ -19,6 +19,9 @@ export const DEMO_USER: AuthUser = {
   name: DEMO_ACCOUNT.name,
   level: "A2",
   goal: "travel",
+  goals: ["travel", "work", "daily"],
+  scheduleDays: [0, 2, 4],
+  scheduleTime: "18:00",
   avatar: "leo",
   bio: "",
   dailyMinutes: 10,
@@ -54,6 +57,16 @@ export function getDemoUser(): AuthUser {
             : DEMO_USER.goal,
         avatar:
           typeof saved.avatar === "string" ? saved.avatar : DEMO_USER.avatar,
+        goals: Array.isArray(saved.goals)
+          ? (saved.goals as Goal[])
+          : DEMO_USER.goals,
+        scheduleDays: Array.isArray(saved.scheduleDays)
+          ? (saved.scheduleDays as number[])
+          : DEMO_USER.scheduleDays,
+        scheduleTime:
+          typeof saved.scheduleTime === "string"
+            ? saved.scheduleTime
+            : DEMO_USER.scheduleTime,
         bio: typeof saved.bio === "string" ? saved.bio : DEMO_USER.bio,
         dailyMinutes:
           typeof saved.dailyMinutes === "number"
@@ -72,6 +85,9 @@ export function saveDemoProfile(patch: {
   name?: string;
   level?: string;
   goal?: string;
+  goals?: string[];
+  scheduleDays?: number[];
+  scheduleTime?: string;
   avatar?: string;
   bio?: string;
   dailyMinutes?: number;
@@ -84,6 +100,9 @@ export function saveDemoProfile(patch: {
         name: next.name,
         level: next.level,
         goal: next.goal,
+        goals: next.goals,
+        scheduleDays: next.scheduleDays,
+        scheduleTime: next.scheduleTime,
         avatar: next.avatar,
         bio: next.bio,
         dailyMinutes: next.dailyMinutes,

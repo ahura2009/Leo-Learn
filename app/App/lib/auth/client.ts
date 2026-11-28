@@ -193,6 +193,9 @@ export const authApi = {
     name?: string;
     level?: Level;
     goal?: Goal;
+    goals?: Goal[];
+    scheduleDays?: number[];
+    scheduleTime?: string;
     avatar?: string;
     bio?: string;
     dailyMinutes?: number;

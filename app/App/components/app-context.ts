@@ -4,7 +4,18 @@ import { createContext, useContext } from "react";
 import type { Phrase, Profile, Progress, ScenarioProgress } from "../lib/types";
 
 export type ProfilePatch = Partial<
-  Pick<Profile, "name" | "level" | "goal" | "avatar" | "bio" | "dailyMinutes">
+  Pick<
+    Profile,
+    | "name"
+    | "level"
+    | "goal"
+    | "goals"
+    | "scheduleDays"
+    | "scheduleTime"
+    | "avatar"
+    | "bio"
+    | "dailyMinutes"
+  >
 >;
 
 export type AppContextValue = {

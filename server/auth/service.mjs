@@ -49,6 +49,8 @@ const GOALS = new Set([
 const AVATARS = new Set(["leo", "sun", "sky", "mint", "rose", "violet"]);
 const DAILY_MINUTES = new Set([5, 10, 15, 30]);
 const BIO_MAX = 60;
+const MAX_GOALS = 3;
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 const LOCK_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILED_LOGINS = 6;
 const MAX_RESENDS_PER_CHALLENGE = 5;
@@ -58,6 +60,16 @@ const CHALLENGE_WINDOW_MS = 60 * 60 * 1000;
    شمارش حساب‌ها از راه زمان پاسخ ساده نشود. */
 const DUMMY_HASH = await hashPassword("leo-learn-timing-guard");
 
+function parseJsonArray(raw) {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw);
+    return Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 function publicUser(row) {
   if (!row) return null;
   return {
@@ -66,6 +78,9 @@ function publicUser(row) {
     name: row.name,
     level: row.level,
     goal: row.goal,
+    goals: parseJsonArray(row.goals),
+    scheduleDays: parseJsonArray(row.schedule_days),
+    scheduleTime: row.schedule_time ?? null,
     avatar: row.avatar ?? null,
     bio: row.bio ?? null,
     dailyMinutes: row.daily_minutes ?? null,
@@ -514,6 +529,41 @@ export function createAuthService({ db, config, sms, now = () => Date.now(), log
           throw errors.badRequest("daily_minutes_invalid");
         }
         patch.daily_minutes = minutes;
+      }
+
+      if (body?.goals !== undefined) {
+        if (!Array.isArray(body.goals)) throw errors.badRequest("goals_invalid");
+        const goals = [...new Set(body.goals)];
+        if (goals.length === 0 || goals.length > MAX_GOALS) {
+          throw errors.badRequest("goals_count_invalid");
+        }
+        if (goals.some((item) => !GOALS.has(item))) {
+          throw errors.badRequest("goal_invalid");
+        }
+        patch.goals = JSON.stringify(goals);
+        /* هدف اصلی همان اولی است تا بقیهٔ اپ یک فیلد ساده داشته باشد. */
+        patch.goal = goals[0];
+      }
+
+      if (body?.scheduleDays !== undefined) {
+        if (!Array.isArray(body.scheduleDays)) {
+          throw errors.badRequest("schedule_days_invalid");
+        }
+        const days = [...new Set(body.scheduleDays)].map(Number);
+        if (days.some((day) => !Number.isInteger(day) || day < 0 || day > 6)) {
+          throw errors.badRequest("schedule_days_invalid");
+        }
+        patch.schedule_days = JSON.stringify(days.sort((a, b) => a - b));
+      }
+
+      if (body?.scheduleTime !== undefined) {
+        const time = typeof body.scheduleTime === "string"
+          ? body.scheduleTime.trim()
+          : "";
+        if (time && !TIME_PATTERN.test(time)) {
+          throw errors.badRequest("schedule_time_invalid");
+        }
+        patch.schedule_time = time || null;
       }
 
       const nextLevel = patch.level ?? user.level;

@@ -11,6 +11,12 @@ export type AuthUser = {
   name: string | null;
   level: Level | null;
   goal: Goal | null;
+  /** تا سه هدف انتخاب‌شده */
+  goals: Goal[] | null;
+  /** روزهای تمرین: ۰ = شنبه … ۶ = جمعه */
+  scheduleDays: number[] | null;
+  /** ساعت تمرین به شکل HH:MM */
+  scheduleTime: string | null;
   /** شناسهٔ آواتار انتخابی کاربر */
   avatar: string | null;
   /** یک خط دربارهٔ خودم */

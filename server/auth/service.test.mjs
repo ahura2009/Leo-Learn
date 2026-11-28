@@ -226,6 +226,52 @@ test("شخصی‌سازی پروفایل: آواتار، بیو و هدف روز
   );
 });
 
+test("هدف‌های چندگانه و برنامهٔ هفتگی ذخیره می‌شوند", async () => {
+  const { service, codes } = makeService();
+
+  const challenge = await service.signUpStart({ name: "سارا", phone, password });
+  const { user } = await service.signUpVerify({
+    challengeId: challenge.challengeId,
+    code: codes[0],
+  });
+
+  const saved = await service.updateProfile(user.id, {
+    goals: ["travel", "exam", "study"],
+    scheduleDays: [4, 0, 2],
+    scheduleTime: "18:30",
+  });
+
+  assert.deepEqual(saved.goals, ["travel", "exam", "study"]);
+  /* هدف اصلی هم‌گام با اولین هدف می‌ماند. */
+  assert.equal(saved.goal, "travel");
+  assert.deepEqual(saved.scheduleDays, [0, 2, 4]);
+  assert.equal(saved.scheduleTime, "18:30");
+
+  await assert.rejects(
+    () => service.updateProfile(user.id, { goals: [] }),
+    /goals_count_invalid|BAD_REQUEST/i,
+  );
+  await assert.rejects(
+    () =>
+      service.updateProfile(user.id, {
+        goals: ["travel", "work", "daily", "study"],
+      }),
+    /goals_count_invalid|BAD_REQUEST/i,
+  );
+  await assert.rejects(
+    () => service.updateProfile(user.id, { goals: ["gaming"] }),
+    /goal_invalid|BAD_REQUEST/i,
+  );
+  await assert.rejects(
+    () => service.updateProfile(user.id, { scheduleDays: [7] }),
+    /schedule_days_invalid|BAD_REQUEST/i,
+  );
+  await assert.rejects(
+    () => service.updateProfile(user.id, { scheduleTime: "25:00" }),
+    /schedule_time_invalid|BAD_REQUEST/i,
+  );
+});
+
 test("ورودی نامعتبر رد می‌شود", async () => {
   const { service } = makeService();
 

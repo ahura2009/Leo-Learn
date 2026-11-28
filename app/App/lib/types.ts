@@ -57,13 +57,33 @@ export type Scenario = {
 export type Profile = {
   name: string;
   level: Level;
+  /** هدف اصلی — همان اولین هدفِ انتخاب‌شده */
   goal: Goal;
+  /** تا سه هدفی که کاربر انتخاب کرده است */
+  goals: Goal[];
+  /** روزهای تمرین: ۰ = شنبه … ۶ = جمعه */
+  scheduleDays: number[];
+  /** ساعت تمرین به شکل HH:MM؛ رشتهٔ خالی یعنی تعیین نشده */
+  scheduleTime: string;
   avatar: string;
   bio: string;
   dailyMinutes: number;
   createdAt: string;
   onboardedAt: string;
 };
+
+/** روزهای هفته به ترتیب تقویم ایرانی */
+export const WEEKDAYS = [
+  "شنبه",
+  "یکشنبه",
+  "دوشنبه",
+  "سه‌شنبه",
+  "چهارشنبه",
+  "پنجشنبه",
+  "جمعه",
+] as const;
+
+export const MAX_GOALS = 3;
 
 export type ScenarioProgress = {
   stepIndex: number;
