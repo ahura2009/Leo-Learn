@@ -388,7 +388,7 @@ export default function ReviewPage() {
                       دوباره بنویسم
                     </button>
                   ) : null}
-                  <button type="submit" className={ui.button}>
+                  <button type="submit" className={ui.button} autoFocus>
                     {remaining > 0 ? "ادامه" : "دیدن نتیجه"}
                   </button>
                 </>
