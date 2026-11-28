@@ -105,7 +105,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <AppNav />
       </aside>
 
-      <main className={styles.main}>{children}</main>
+      <main className={styles.main}>
+        {/* کلید = مسیر: با هر جابه‌جایی، محتوای صفحه از نو سوار می‌شود و
+            انیمیشن ورود صفحه و تیتر دوباره پخش می‌شود. */}
+        <div key={pathname} className={styles.route}>
+          {children}
+        </div>
+      </main>
     </div>
   );
 }

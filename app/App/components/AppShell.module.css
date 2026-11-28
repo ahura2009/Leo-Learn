@@ -179,6 +179,49 @@
   transform: translateX(-3px);
 }
 
+/* ---------- ورود صفحه ---------- */
+
+/* کلیدِ این div خودِ مسیر است؛ پس با هر جابه‌جایی از نو سوار می‌شود و
+   این انیمیشن‌ها دوباره پخش می‌شوند. صفحه سریع روشن می‌شود تا تیتر
+   بتواند بعد از آن، دیده‌شدنی بالا بیاید. */
+.route {
+  animation: routeIn 0.24s ease-out both;
+}
+
+/* تیتر بالای صفحه یک پله بلندتر و کمی دیرتر می‌آید تا عوض شدنش حس شود. */
+.route h1 {
+  animation: titleIn 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s both;
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes titleIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.42em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route,
+  .route h1 {
+    animation: none;
+  }
+}
+
 /* ---------- محتوا ---------- */
 
 .main {
