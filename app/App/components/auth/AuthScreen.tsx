@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { Logo } from "@/components/brand/Logo";
 import { assetPath } from "@/lib/asset-path";
 import styles from "./auth.module.css";
 
@@ -21,8 +22,7 @@ export function AuthScreen({
         <div className={styles.formPanel}>
           <div className={`${styles.card} ${aside ? "" : styles.cardSolo}`}>
             <div className={styles.compactBrand}>
-              <span className={styles.logoMark}>L</span>
-              <span className={styles.logoWord}>Leo Learn</span>
+              <Logo className={styles.logoImage} priority />
             </div>
             {children}
           </div>
@@ -38,8 +38,7 @@ function BrandPanel() {
     <aside className={styles.brandPanel} aria-label="دربارهٔ Leo Learn">
       <div>
         <div className={styles.brandTop}>
-          <span className={styles.logoMark}>L</span>
-          <span className={styles.logoWord}>Leo Learn</span>
+          <Logo className={styles.logoImage} />
         </div>
 
         <h2 className={styles.brandTitle}>

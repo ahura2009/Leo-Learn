@@ -75,24 +75,14 @@
   border: 0;
 }
 
-.logoMark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(150deg, var(--gold), #d99f04);
-  color: #211700;
-  font-family: var(--font-heading);
-  font-size: 19px;
-  font-weight: 900;
+/* لوگوی اصلی؛ ارتفاع پیش‌فرض برای نشان کوچک بالای کارت،
+   و در ستون برند کمی بزرگ‌تر. */
+.logoImage {
+  --logo-height: 36px;
 }
 
-.logoWord {
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--text);
+.brandTop .logoImage {
+  --logo-height: 50px;
 }
 
 .kicker {

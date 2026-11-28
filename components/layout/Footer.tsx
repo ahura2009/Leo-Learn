@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 import styles from "./Footer.module.css";
 
 const columns = [
@@ -27,11 +28,7 @@ export function Footer() {
         {/* برند — ستون پهن */}
         <div className={styles.brand}>
           <div className={styles.logo}>
-            <span className={styles.logoMark}>L</span>
-            <span className={styles.logoBlock}>
-              <span className={styles.logoText}>Leo Learn</span>
-              <span className={styles.logoTagline}>انگلیسی رو زندگی کن</span>
-            </span>
+            <Logo className={styles.logoImage} />
           </div>
 
           <p className={styles.about}>

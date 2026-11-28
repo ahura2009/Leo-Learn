@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { Logo } from "@/components/brand/Logo";
 import { messageFor } from "../lib/auth/types";
 import { useAuth } from "./AuthProvider";
 import { useApp } from "./AppProvider";
@@ -67,11 +68,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className={styles.side}>
         <div className={styles.sideTop}>
           <Link href="/" className={styles.brand} aria-label="Leo Learn">
-            <span className={styles.mark}>L</span>
-            <span className={styles.brandText}>
-              <span className={styles.brandName}>Leo Learn</span>
-              <span className={styles.brandTag}>اپ تمرین</span>
-            </span>
+            <Logo className={styles.brandLogo} />
+            <span className={styles.brandTag}>اپ تمرین</span>
           </Link>
 
           {profile ? (

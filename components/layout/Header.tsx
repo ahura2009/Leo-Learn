@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 import { HeaderNav } from "./HeaderNav";
 import styles from "./Header.module.css";
 
@@ -8,11 +9,7 @@ export function Header() {
       <div className={styles.headerInner}>
         {/* لوگو — سمت راست (شروع در RTL) */}
         <Link href="/" className={styles.logo} aria-label="Leo Learn">
-          <span className={styles.logoMark}>L</span>
-          <span className={styles.logoBlock}>
-            <span className={styles.logoText}>Leo Learn</span>
-            <span className={styles.logoTagline}>انگلیسی رو زندگی کن</span>
-          </span>
+          <Logo className={styles.logoImage} priority />
         </Link>
 
         {/* منو — وسط */}

@@ -38,30 +38,9 @@
   gap: 10px;
 }
 
-.mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: linear-gradient(150deg, var(--gold), #d99f04);
-  color: #211700;
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 900;
-}
-
-.brandText {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.brandName {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--text);
+/* لوگوی اصلی؛ ارتفاعش را همین متغیر می‌دهد. */
+.brandLogo {
+  --logo-height: 42px;
 }
 
 .brandTag {
