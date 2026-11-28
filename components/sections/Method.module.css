@@ -39,7 +39,7 @@
 }
 
 .title {
-  max-width: 820px;
+  max-width: 100%;
   margin-top: 20px;
   font-family: var(--font-heading);
   font-size: 60px;
@@ -123,4 +123,14 @@
   font-weight: 400;
   line-height: 2;
   color: var(--text-secondary);
+}
+
+/* متن‌های چندخطی دو طرف هم‌تراز می‌شوند تا لبهٔ راست و چپ یکسان بماند */
+.subtitle,
+.text,
+.cardText,
+.cardQuestion,
+.answer {
+  text-align: justify;
+  text-justify: inter-word;
 }

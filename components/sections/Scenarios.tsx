@@ -72,7 +72,7 @@ export function Scenarios() {
         <span className={styles.badge}>سناریوها</span>
 
         <h2 id="scenarios-title" className={styles.title}>
-          قبل از موقعیت واقعی، تمرینش کن
+          بیست موقعیت، تمرین با لئو
         </h2>
 
         <p className={styles.subtitle}>

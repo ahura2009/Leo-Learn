@@ -165,9 +165,7 @@ export function Companion() {
             <span className={styles.badge}>یک همراه، هزار نقش</span>
 
             <h2 id="companion-title" className={styles.title}>
-              لئو نقش <span className={styles.titleAccent}>طرف مقابل</span>
-              <br />
-              را بازی می‌کند
+              لئو، <span className={styles.titleAccent}>طرف مقابل</span> تو
             </h2>
 
             <p className={styles.text}>

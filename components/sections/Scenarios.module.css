@@ -46,7 +46,7 @@
 }
 
 .title {
-  max-width: 760px;
+  max-width: 100%;
   margin-top: 20px;
   font-family: var(--font-heading);
   font-size: 60px;
@@ -71,6 +71,7 @@
 /* ماسک: کارت‌ها در دو انتها محو می‌شوند — انگار دور محیط می‌گردند */
 .carousel {
   position: relative;
+  overflow: hidden;
   margin-top: 52px;
   -webkit-mask-image: linear-gradient(
     to left,
@@ -256,4 +257,14 @@
   color: var(--text);
   text-align: center;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* متن‌های چندخطی دو طرف هم‌تراز می‌شوند تا لبهٔ راست و چپ یکسان بماند */
+.subtitle,
+.text,
+.cardText,
+.cardQuestion,
+.answer {
+  text-align: justify;
+  text-justify: inter-word;
 }

@@ -91,9 +91,7 @@ export function Why() {
       <div className={styles.inner}>
         <Reveal className={styles.head}>
           <h2 id="why-title" className={styles.title}>
-            کلی کتاب خوندی،
-            <br />
-            ولی نمی‌تونی حرف بزنی؟
+            کتاب خوانده‌ای، حرف نمی‌زنی؟
           </h2>
 
           <p className={styles.subtitle}>

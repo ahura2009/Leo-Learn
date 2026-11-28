@@ -38,7 +38,7 @@ export function Method() {
           <span className={styles.badge}>روش لئو</span>
 
           <h2 id="method-title" className={styles.title}>
-            روش <span>SRC</span> — سه قدم تا حرف زدن
+            روش سه‌قدمی <span>SRC</span> با لئو
           </h2>
 
           <p className={styles.subtitle}>

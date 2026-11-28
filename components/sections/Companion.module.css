@@ -75,7 +75,7 @@
 
 .text {
   margin-top: 14px;
-  max-width: 480px;
+  max-width: 100%;
   font-family: var(--font-body);
   font-size: 22.5px;
   font-weight: 400;
@@ -355,4 +355,14 @@
   .floorGlow {
     animation: none;
   }
+}
+
+/* متن‌های چندخطی دو طرف هم‌تراز می‌شوند تا لبهٔ راست و چپ یکسان بماند */
+.subtitle,
+.text,
+.cardText,
+.cardQuestion,
+.answer {
+  text-align: justify;
+  text-justify: inter-word;
 }

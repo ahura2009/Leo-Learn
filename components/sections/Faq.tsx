@@ -58,7 +58,7 @@ export function Faq() {
           <span className={styles.badge}>سؤالات متداول</span>
 
           <h2 id="faq-title" className={styles.title}>
-            هر چیزی که قبل از شروع باید بدانی
+            قبل از شروع، این‌ها را بدان
           </h2>
 
           <p className={styles.subtitle}>
