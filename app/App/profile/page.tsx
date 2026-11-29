@@ -8,6 +8,7 @@ import {
   useState,
   type CSSProperties,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
 import { useRequireProfile } from "../hooks/useRequireProfile";
@@ -66,6 +67,20 @@ type Draft = {
 };
 
 type Picker = "details" | "level" | "goals" | "schedule" | "daily" | null;
+type RowKey = Exclude<NonNullable<Picker>, "details">;
+
+/* جای کارت شناور روی صفحه. یا از لبهٔ پایین دکمه آویزان است (top) یا
+   وقتی پایین جا نیست، از لبهٔ بالایش (bottom) و رو به بالا باز می‌شود. */
+type Spot = {
+  top: number | null;
+  bottom: number | null;
+  right: number;
+  width: number;
+  maxHeight: number;
+  above: boolean;
+  lensX: number;
+  lensY: number;
+};
 
 const sameList = (a: unknown[], b: unknown[]) =>
   a.length === b.length && a.every((value, index) => value === b[index]);
@@ -85,14 +100,11 @@ export default function ProfilePage() {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [spot, setSpot] = useState<{
-    top: number;
-    right: number;
-    width: number;
-  } | null>(null);
+  const [spot, setSpot] = useState<Spot | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const editRef = useRef<HTMLButtonElement | null>(null);
+  const rowRefs = useRef<Partial<Record<RowKey, HTMLButtonElement | null>>>({});
 
   /* Esc هر لایهٔ باز را می‌بندد — کارت ویرایش هم مثل بقیه. */
   useEffect(() => {
@@ -104,19 +116,41 @@ export default function ProfilePage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [picker]);
 
-  /* کارت ویرایش از جعبهٔ هویت آویزان است، پس مختصاتش را از همان جعبه
-     می‌گیریم؛ با اسکرول و تغییر اندازه هم چسبیده می‌ماند. */
+  /* هر کارت از دکمهٔ خودش آویزان است، پس مختصاتش را همان لحظه از
+     دکمهٔ بازکننده می‌گیریم؛ با اسکرول و تغییر اندازه هم چسبیده می‌ماند.
+     اگر زیر دکمه جا نباشد، کارت رو به بالا باز می‌شود. */
   useEffect(() => {
-    if (picker !== "details") return;
-    const editButton = editRef.current;
+    if (!picker) return;
+    const anchor =
+      picker === "details" ? heroRef.current : rowRefs.current[picker];
+    if (!anchor) return;
 
     const measure = () => {
-      const rect = heroRef.current?.getBoundingClientRect();
-      if (!rect) return;
+      const rect = anchor.getBoundingClientRect();
+      const roomBelow = window.innerHeight - rect.bottom - 16;
+      const roomAbove = rect.top - 16;
+      /* کارت‌ها بلندتر از یک ردیف‌اند؛ اگر زیرِ دکمه جای کافی نباشد و
+         بالای آن جای بیشتری باشد، رو به بالا باز می‌شود تا فوترش نبرد. */
+      const above = roomBelow < 460 && roomAbove > roomBelow;
+      const width = Math.round(
+        Math.min(
+          picker === "details" ? 420 : 460,
+          rect.width - 8,
+          window.innerWidth - 24,
+        ),
+      );
+      const right = Math.round(
+        Math.min(window.innerWidth - rect.right, window.innerWidth - width - 12),
+      );
       setSpot({
-        top: Math.round(rect.bottom + 10),
-        right: Math.round(window.innerWidth - rect.right),
-        width: Math.round(Math.min(420, rect.width - 8)),
+        top: above ? null : Math.round(rect.bottom + 10),
+        bottom: above ? Math.round(window.innerHeight - rect.top + 10) : null,
+        right: Math.max(right, 12),
+        width,
+        maxHeight: Math.max(240, Math.min(above ? roomAbove : roomBelow, 560)),
+        above,
+        lensX: Math.round(rect.right - width / 2),
+        lensY: Math.round(above ? rect.top : rect.bottom),
       });
     };
 
@@ -128,20 +162,21 @@ export default function ProfilePage() {
       window.removeEventListener("resize", measure);
       /* اندازهٔ قبلی نمانَد تا بار بعد کارت سر جای درست باز شود. */
       setSpot(null);
-      /* برگرداندن فوکوس به همان مدادی که کارت را باز کرد. */
-      editButton?.focus({ preventScroll: true });
+      /* برگرداندن فوکوس به همان دکمه‌ای که کارت را باز کرد. */
+      const back = picker === "details" ? editRef.current : anchor;
+      back?.focus({ preventScroll: true });
     };
   }, [picker]);
 
   /* کارت تازه سوار شده؛ فوکوس را داخلش می‌بریم تا صفحه‌کلید هم جا نیفتد. */
-  const cardFocused = useRef(false);
+  const focusedFor = useRef<Picker>(null);
   useEffect(() => {
-    if (picker !== "details") {
-      cardFocused.current = false;
+    if (!picker || !spot) {
+      if (!picker) focusedFor.current = null;
       return;
     }
-    if (!spot || cardFocused.current) return;
-    cardFocused.current = true;
+    if (focusedFor.current === picker) return;
+    focusedFor.current = picker;
     cardRef.current?.focus({ preventScroll: true });
   }, [picker, spot]);
 
@@ -210,15 +245,19 @@ export default function ProfilePage() {
           .join(" · ")
       : "";
 
-  const openGoals = () => {
-    setPendingGoals(form.goals);
-    setPicker("goals");
-  };
-
-  const openSchedule = () => {
-    setPendingDays(form.scheduleDays);
-    setPendingTime(form.scheduleTime);
-    setPicker("schedule");
+  /* هر ردیف کارت خودش را باز می‌کند؛ کلیک دوباره همان ردیف می‌بنددش.
+     دو کارتی که پیش‌نویس دارند، لحظهٔ باز شدن از مقدار فعلی پر می‌شوند. */
+  const togglePicker = (key: RowKey) => {
+    if (picker === key) {
+      setPicker(null);
+      return;
+    }
+    if (key === "goals") setPendingGoals(form.goals);
+    if (key === "schedule") {
+      setPendingDays(form.scheduleDays);
+      setPendingTime(form.scheduleTime);
+    }
+    setPicker(key);
   };
 
   const closePicker = () => setPicker(null);
@@ -346,121 +385,6 @@ export default function ProfilePage() {
           >
             <Icon name={picker === "details" ? "close" : "pencil"} size={15} />
           </button>
-
-          {picker === "details" && spot && typeof document !== "undefined"
-            ? createPortal(
-                <>
-                  {/* پردهٔ ملایم: صفحه را سیاه نمی‌کند؛ فقط گوشهٔ هویت را از
-                      بقیه جدا می‌کند تا کارت همان‌جا، کنار اسم و آواتار، باز شود. */}
-                  <div
-                    className={styles.detailsScrim}
-                    aria-hidden="true"
-                    onMouseDown={closePicker}
-                  />
-
-                  <div
-                    className={styles.detailsAnchor}
-                    style={
-                      {
-                        "--card-top": `${spot.top}px`,
-                        "--card-right": `${spot.right}px`,
-                        "--card-width": `${spot.width}px`,
-                      } as CSSProperties
-                    }
-                  >
-                    <span className={styles.detailsTail} aria-hidden="true" />
-
-                    <div
-                      ref={cardRef}
-                      id="profile-details"
-                      className={styles.detailsCard}
-                      role="dialog"
-                      aria-label="ویرایش نام، معرفی و آواتار"
-                      tabIndex={-1}
-                      onMouseDown={(event) => event.stopPropagation()}
-                    >
-                      <div className={styles.detailsHead}>
-                        <div className={styles.detailsIntro}>
-                          <p className={styles.detailsKicker}>ویرایش پروفایل</p>
-                          <p className={styles.detailsNote}>
-                            لئو با همین اسم و همین چهره صدایت می‌زند.
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          className={styles.modalClose}
-                          onClick={closePicker}
-                          aria-label="بستن"
-                        >
-                          <Icon name="close" size={15} />
-                        </button>
-                      </div>
-      
-                      <label className={styles.field}>
-                        <span className={styles.fieldLabel}>نام نمایشی</span>
-                        <input
-                          className={styles.input}
-                          value={form.name}
-                          maxLength={24}
-                          disabled={busy}
-                          onChange={(event) => edit({ name: event.target.value })}
-                        />
-                      </label>
-      
-                      <label className={styles.field}>
-                        <span className={styles.fieldLabel}>
-                          دربارهٔ من
-                          <span className={styles.counter}>
-                            {form.bio.length}/{BIO_MAX}
-                          </span>
-                        </span>
-                        <textarea
-                          className={styles.textarea}
-                          value={form.bio}
-                          maxLength={BIO_MAX}
-                          rows={2}
-                          disabled={busy}
-                          placeholder="مثلاً: دارم برای سفر به استانبول انگلیسی تمرین می‌کنم."
-                          onChange={(event) => edit({ bio: event.target.value })}
-                        />
-                      </label>
-      
-                      <div className={styles.field}>
-                        <span className={styles.fieldLabel}>آواتار</span>
-                        <div className={styles.avatarGrid}>
-                          {AVATARS.map((item, index) => (
-                            <button
-                              key={item.id}
-                              type="button"
-                              className={`${styles.avatarPick} ${
-                                form.avatar === item.id ? styles.avatarPicked : ""
-                              }`}
-                              style={{ animationDelay: `${140 + index * 26}ms` }}
-                              onClick={() => edit({ avatar: item.id })}
-                              aria-pressed={form.avatar === item.id}
-                              aria-label={`آواتار ${item.label}`}
-                            >
-                              <Avatar id={item.id} name={item.label} size={48} />
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className={styles.detailsFoot}>
-                        <button
-                          type="button"
-                          className={styles.saveButton}
-                          onClick={closePicker}
-                        >
-                          تمام
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </>,
-                document.body,
-              )
-            : null}
         </section>
 
         {/* ---------- برنامهٔ شخصی ---------- */}
@@ -481,28 +405,48 @@ export default function ProfilePage() {
               tint="blue"
               label="سطح یادگیری"
               value={`${form.level} · ${levelLabel[form.level]}`}
-              onClick={() => setPicker("level")}
+              open={picker === "level"}
+              controls="profile-level"
+              anchorRef={(node) => {
+                if (node) rowRefs.current.level = node;
+              }}
+              onClick={() => togglePicker("level")}
             />
             <SettingRow
               icon="target"
               tint="gold"
               label="هدف‌های یادگیری"
               value={goalsSummary}
-              onClick={openGoals}
+              open={picker === "goals"}
+              controls="profile-goals"
+              anchorRef={(node) => {
+                if (node) rowRefs.current.goals = node;
+              }}
+              onClick={() => togglePicker("goals")}
             />
             <SettingRow
               icon="calendar"
               tint="mint"
               label="برنامهٔ تمرین"
               value={scheduleSummary || "روز و ساعتی انتخاب نشده"}
-              onClick={openSchedule}
+              open={picker === "schedule"}
+              controls="profile-schedule"
+              anchorRef={(node) => {
+                if (node) rowRefs.current.schedule = node;
+              }}
+              onClick={() => togglePicker("schedule")}
             />
             <SettingRow
               icon="clock"
               tint="violet"
               label="هدف روزانه"
               value={`${form.dailyMinutes} دقیقه تمرین در روز`}
-              onClick={() => setPicker("daily")}
+              open={picker === "daily"}
+              controls="profile-daily"
+              anchorRef={(node) => {
+                if (node) rowRefs.current.daily = node;
+              }}
+              onClick={() => togglePicker("daily")}
             />
           </div>
 
@@ -747,9 +691,12 @@ export default function ProfilePage() {
         <p className={styles.savedNote}>تغییرات ذخیره شد ✓</p>
       ) : null}
 
-      {/* ---------- مدال‌ها ---------- */}
-      {picker === "level" ? (
-        <Modal
+      {/* ---------- کارت‌های شناور ---------- */}
+      {picker === "level" && spot ? (
+        <Popover
+          id="profile-level"
+          spot={spot}
+          cardRef={cardRef}
           title="سطح یادگیری"
           onClose={closePicker}
           actions={
@@ -782,11 +729,14 @@ export default function ProfilePage() {
               </button>
             ))}
           </div>
-        </Modal>
+        </Popover>
       ) : null}
 
-      {picker === "daily" ? (
-        <Modal
+      {picker === "daily" && spot ? (
+        <Popover
+          id="profile-daily"
+          spot={spot}
+          cardRef={cardRef}
           title="هدف روزانه"
           onClose={closePicker}
           actions={
@@ -839,11 +789,14 @@ export default function ProfilePage() {
               }}
             />
           </label>
-        </Modal>
+        </Popover>
       ) : null}
 
-      {picker === "goals" ? (
-        <Modal
+      {picker === "goals" && spot ? (
+        <Popover
+          id="profile-goals"
+          spot={spot}
+          cardRef={cardRef}
           title="هدف‌های یادگیری"
           onClose={closePicker}
           actions={
@@ -894,11 +847,14 @@ export default function ProfilePage() {
               );
             })}
           </div>
-        </Modal>
+        </Popover>
       ) : null}
 
-      {picker === "schedule" ? (
-        <Modal
+      {picker === "schedule" && spot ? (
+        <Popover
+          id="profile-schedule"
+          spot={spot}
+          cardRef={cardRef}
           title="روز و ساعت تمرین"
           onClose={closePicker}
           actions={
@@ -971,7 +927,77 @@ export default function ProfilePage() {
               </button>
             ))}
           </div>
-        </Modal>
+        </Popover>
+      ) : null}
+
+      {picker === "details" && spot ? (
+        <Popover
+          id="profile-details"
+          spot={spot}
+          cardRef={cardRef}
+          title="ویرایش پروفایل"
+          note="لئو با همین اسم و همین چهره صدایت می‌زند."
+          onClose={closePicker}
+          actions={
+            <button
+              type="button"
+              className={styles.saveButton}
+              onClick={closePicker}
+            >
+              تمام
+            </button>
+          }
+        >
+          <label className={styles.field}>
+            <span className={styles.fieldLabel}>نام نمایشی</span>
+            <input
+              className={styles.input}
+              value={form.name}
+              maxLength={24}
+              disabled={busy}
+              onChange={(event) => edit({ name: event.target.value })}
+            />
+          </label>
+
+          <label className={styles.field}>
+            <span className={styles.fieldLabel}>
+              دربارهٔ من
+              <span className={styles.counter}>
+                {form.bio.length}/{BIO_MAX}
+              </span>
+            </span>
+            <textarea
+              className={styles.textarea}
+              value={form.bio}
+              maxLength={BIO_MAX}
+              rows={2}
+              disabled={busy}
+              placeholder="مثلاً: دارم برای سفر به استانبول انگلیسی تمرین می‌کنم."
+              onChange={(event) => edit({ bio: event.target.value })}
+            />
+          </label>
+
+          <div className={styles.field}>
+            <span className={styles.fieldLabel}>آواتار</span>
+            <div className={styles.avatarGrid}>
+              {AVATARS.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`${styles.avatarPick} ${
+                    form.avatar === item.id ? styles.avatarPicked : ""
+                  }`}
+                  style={{ animationDelay: `${140 + index * 26}ms` }}
+                  onClick={() => edit({ avatar: item.id })}
+                  aria-pressed={form.avatar === item.id}
+                  aria-label={`آواتار ${item.label}`}
+                >
+                  <Avatar id={item.id} name={item.label} size={48} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </Popover>
       ) : null}
     </div>
   );
@@ -979,48 +1005,90 @@ export default function ProfilePage() {
 
 /* ---------- قطعه‌های کوچک صفحه ---------- */
 
-function Modal({
+/* کارت شناور؛ از همان دکمه‌ای که بازش کرده آویزان می‌شود و با همان
+   نقطه، باز و بسته می‌شود — نه از وسط صفحه. */
+function Popover({
+  id,
+  spot,
   title,
+  note,
   onClose,
   actions,
+  cardRef,
   children,
 }: {
+  id: string;
+  spot: Spot;
   title: string;
+  note?: string;
   onClose: () => void;
-  actions: ReactNode;
+  actions?: ReactNode;
+  cardRef: RefObject<HTMLDivElement | null>;
   children: ReactNode;
 }) {
-  return (
+  return createPortal(
     <div
-      className={styles.modalBackdrop}
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
+      className={styles.popLayer}
+      style={
+        {
+          "--lens-x": `${spot.lensX}px`,
+          "--lens-y": `${spot.lensY}px`,
+        } as CSSProperties
+      }
     >
+      {/* پردهٔ ملایم: صفحه را سیاه نمی‌کند؛ فقط نور اطراف دکمه را کم
+          می‌کند تا کارت همان‌جا، کنار خودِ دکمه، باز شود. */}
       <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
+        className={styles.popScrim}
+        aria-hidden="true"
+        onMouseDown={onClose}
+      />
+
+      <div
+        className={`${styles.popAnchor} ${spot.above ? styles.popAbove : ""}`}
+        style={
+          {
+            "--pop-top": spot.top === null ? "auto" : `${spot.top}px`,
+            "--pop-bottom": spot.bottom === null ? "auto" : `${spot.bottom}px`,
+            "--pop-right": `${spot.right}px`,
+            "--pop-width": `${spot.width}px`,
+            "--pop-max": `${spot.maxHeight}px`,
+          } as CSSProperties
+        }
       >
-        <div className={styles.modalHead}>
-          <h2 className={styles.modalTitle}>{title}</h2>
-          <button
-            type="button"
-            className={styles.modalClose}
-            onClick={onClose}
-            aria-label="بستن"
-          >
-            <Icon name="close" size={16} />
-          </button>
+        <span className={styles.popTail} aria-hidden="true" />
+
+        <div
+          ref={cardRef}
+          id={id}
+          className={styles.popCard}
+          role="dialog"
+          aria-label={title}
+          tabIndex={-1}
+          onMouseDown={(event) => event.stopPropagation()}
+        >
+          <div className={styles.popHead}>
+            <div className={styles.popIntro}>
+              <p className={styles.popKicker}>{title}</p>
+              {note ? <p className={styles.popNote}>{note}</p> : null}
+            </div>
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={onClose}
+              aria-label="بستن"
+            >
+              <Icon name="close" size={15} />
+            </button>
+          </div>
+
+          {children}
+
+          {actions ? <div className={styles.popFoot}>{actions}</div> : null}
         </div>
-
-        {children}
-
-        <div className={styles.modalActions}>{actions}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -1031,6 +1099,9 @@ function SettingRow({
   value,
   onClick,
   soon,
+  open = false,
+  controls,
+  anchorRef,
 }: {
   icon: string;
   tint?: "gold" | "blue" | "violet" | "mint";
@@ -1038,6 +1109,9 @@ function SettingRow({
   value: string;
   onClick?: () => void;
   soon?: boolean;
+  open?: boolean;
+  controls?: string;
+  anchorRef?: (node: HTMLButtonElement | null) => void;
 }) {
   const content = (
     <>
@@ -1052,7 +1126,8 @@ function SettingRow({
         <span className={styles.soonChip}>به‌زودی</span>
       ) : (
         <span className={styles.rowChevron}>
-          <Icon name="chevron" size={16} />
+          {/* کارت که باز است، فلش جای خود را به ضربدر می‌دهد — همان زبان مدادِ آواتار. */}
+          <Icon name={open ? "close" : "chevron"} size={16} />
         </span>
       )}
     </>
@@ -1063,7 +1138,14 @@ function SettingRow({
   }
 
   return (
-    <button type="button" className={styles.row} onClick={onClick}>
+    <button
+      type="button"
+      ref={anchorRef}
+      className={`${styles.row} ${open ? styles.rowOpen : ""}`}
+      onClick={onClick}
+      aria-expanded={open}
+      aria-controls={controls}
+    >
       {content}
     </button>
   );

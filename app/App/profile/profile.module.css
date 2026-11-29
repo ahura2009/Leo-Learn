@@ -209,25 +209,35 @@
   }
 }
 
-/* ---------- کارت ویرایش، چسبیده به جعبهٔ هویت ---------- */
 
-/* به‌جای سیاه‌کردن کل صفحه، فقط نور مرکز کم می‌شود تا کارت همان گوشه
-   بماند و چشم از آن جدا نشود. */
-.detailsScrim {
+/* ---------- کارت شناور، آویزان از دکمهٔ بازکننده ---------- */
+
+/* لایهٔ ثابت روی صفحه؛ فقط جای کانونِ نور را به پرده می‌دهد.
+   کارت خودش روی همین نقطه، کنار همان دکمه، باز می‌شود. */
+.popLayer {
   position: fixed;
   inset: 0;
   z-index: 60;
+  pointer-events: none;
+}
+
+/* به‌جای سیاه‌کردن کل صفحه، فقط نور اطراف دکمه کم می‌شود تا کارت
+   همان‌جا بماند و چشم از آن جدا نشود. */
+.popScrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
   background: radial-gradient(
-    680px 500px at 84% 34%,
-    rgba(4, 8, 16, 0.04),
-    rgba(4, 8, 16, 0.6) 74%
+    620px 460px at var(--lens-x, 80%) var(--lens-y, 30%),
+    rgba(3, 7, 22, 0.02),
+    rgba(3, 7, 22, 0.58) 78%
   );
   backdrop-filter: blur(1.5px);
   -webkit-backdrop-filter: blur(1.5px);
-  animation: detailsScrimIn 0.26s ease-out both;
+  animation: popScrimIn 0.26s ease-out both;
 }
 
-@keyframes detailsScrimIn {
+@keyframes popScrimIn {
   from {
     opacity: 0;
   }
@@ -236,34 +246,46 @@
   }
 }
 
-/* لنگر کارت: همان نقطه‌ای که جعبهٔ هویت تمام می‌شود؛ کارت از همین‌جا
-   آویزان می‌شود، نه از وسط صفحه. */
-.detailsAnchor {
+/* لنگر کارت: همان لبهٔ دکمه؛ کارت از همین‌جا آویزان می‌شود، نه از
+   وسط صفحه. وقتی پایین جا نباشد، جای top و bottom عوض می‌شود. */
+.popAnchor {
   position: fixed;
-  top: var(--card-top, 120px);
-  right: var(--card-right, 24px);
-  z-index: 61;
-  width: var(--card-width, 420px);
+  top: var(--pop-top, auto);
+  bottom: var(--pop-bottom, auto);
+  right: var(--pop-right, 24px);
+  z-index: 1;
+  width: var(--pop-width, 420px);
   pointer-events: none;
 }
 
-/* نوکِ کوچک به سمت مداد — کارت معلق نیست، به جعبه وصل است. */
-.detailsTail {
+/* نوکِ کوچک به سمت دکمه — کارت معلق نیست، به دکمه وصل است. */
+.popTail {
   position: absolute;
   top: -7px;
-  right: 24px;
+  right: 26px;
   z-index: 0;
   width: 14px;
   height: 14px;
   border-top: 1px solid var(--hairline-strong);
   border-left: 1px solid var(--hairline-strong);
-  border-start-start-radius: 4px;
-  background: var(--surface-raised);
+  border-top-left-radius: 4px;
+  background: #0b1739;
   transform: rotate(45deg);
-  animation: detailsTailIn 0.3s ease-out 0.06s both;
+  animation: popTailIn 0.3s ease-out 0.06s both;
 }
 
-@keyframes detailsTailIn {
+/* کارتی که رو به بالا باز می‌شود، نوکش پایین است. */
+.popAbove .popTail {
+  top: auto;
+  bottom: -7px;
+  border-top: 0;
+  border-left: 0;
+  border-right: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+  border-radius: 0 0 4px 0;
+}
+
+@keyframes popTailIn {
   from {
     opacity: 0;
     transform: rotate(45deg) scale(0.4);
@@ -274,42 +296,50 @@
   }
 }
 
-.detailsCard {
+.popCard {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 13px;
   width: 100%;
-  max-height: calc(100dvh - var(--card-top, 120px) - 16px);
+  max-height: var(--pop-max, 520px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px;
   border: 1px solid var(--hairline-strong);
   border-radius: 18px;
+  /* پرتال بیرون شل اپ است؛ پس رنگ را مستقیم می‌دهیم، نه با توکن شل. */
   background:
     radial-gradient(
       130% 90% at 100% 0%,
       rgba(244, 189, 13, 0.13),
       transparent 62%
     ),
-    var(--surface-raised);
+    linear-gradient(180deg, #0b1739 0%, #070f2a 100%);
   box-shadow:
     0 36px 72px -30px rgba(0, 0, 0, 0.92),
     0 0 0 1px rgba(244, 189, 13, 0.04);
   pointer-events: auto;
-  /* کارت از گوشهٔ مداد، نه از مرکز، باز می‌شود. */
+  /* کارت از گوشهٔ دکمه، نه از مرکز، باز می‌شود. */
   transform-origin: 100% 0;
-  animation: detailsBloom 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: popBloom 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.detailsCard:focus {
+.popCard:focus {
   outline: none;
 }
 
-@keyframes detailsBloom {
+/* رو به بالا: مبدأ و جهتِ باز شدن آینه می‌شود. */
+.popAbove .popCard {
+  transform-origin: 100% 100%;
+  animation-name: popBloomUp;
+}
+
+@keyframes popBloom {
   0% {
     opacity: 0;
-    transform: translate3d(18px, -12px, 0) scale(0.7) rotate(-3deg);
+    transform: translate3d(16px, -10px, 0) scale(0.72) rotate(-2.5deg);
     filter: blur(8px);
   }
   55% {
@@ -326,8 +356,28 @@
   }
 }
 
+@keyframes popBloomUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 10px, 0) scale(0.72) rotate(2.5deg);
+    filter: blur(8px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  74% {
+    transform: translate3d(-2px, -3px, 0) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 /* برق طلایی که یک بار از لبهٔ بالای کارت می‌گذرد. */
-.detailsCard::after {
+.popCard::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -341,10 +391,10 @@
   );
   background-size: 240% 100%;
   background-position: 120% 0;
-  animation: detailsSheen 0.95s ease-out 0.08s both;
+  animation: popSheen 0.95s ease-out 0.08s both;
 }
 
-@keyframes detailsSheen {
+@keyframes popSheen {
   0% {
     background-position: 120% 0;
     opacity: 0;
@@ -359,29 +409,21 @@
 }
 
 /* بچه‌های کارت پله‌پله می‌نشینند؛ حس «وا شدن» می‌دهد نه «ظاهر شدن». */
-.detailsCard > * {
+.popCard > * {
   position: relative;
   z-index: 1;
-  animation: detailsItem 0.4s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation: popItem 0.4s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 
-.detailsCard > *:nth-child(1) {
-  animation-delay: 0.1s;
-}
+.popCard > *:nth-child(1) { animation-delay: 0.1s; }
+.popCard > *:nth-child(2) { animation-delay: 0.14s; }
+.popCard > *:nth-child(3) { animation-delay: 0.18s; }
+.popCard > *:nth-child(4) { animation-delay: 0.22s; }
+.popCard > *:nth-child(5) { animation-delay: 0.26s; }
+.popCard > *:nth-child(6) { animation-delay: 0.3s; }
+.popCard > *:nth-child(n + 7) { animation-delay: 0.34s; }
 
-.detailsCard > *:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.detailsCard > *:nth-child(3) {
-  animation-delay: 0.2s;
-}
-
-.detailsCard > *:nth-child(4) {
-  animation-delay: 0.25s;
-}
-
-@keyframes detailsItem {
+@keyframes popItem {
   from {
     opacity: 0;
     transform: translateY(9px);
@@ -393,7 +435,7 @@
 }
 
 /* آواتارها یکی‌یکی از کارت بیرون می‌جهند. */
-.detailsCard .avatarPick {
+.popCard .avatarPick {
   animation: avatarPop 0.45s cubic-bezier(0.2, 1.1, 0.35, 1) both;
 }
 
@@ -408,21 +450,21 @@
   }
 }
 
-.detailsHead {
+.popHead {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
 
-.detailsIntro {
+.popIntro {
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
 }
 
-.detailsKicker {
+.popKicker {
   margin: 0;
   font-family: var(--font-heading);
   font-size: 15.5px;
@@ -430,22 +472,24 @@
   color: var(--text);
 }
 
-.detailsNote {
+.popNote {
   margin: 0;
   font-size: 11.5px;
   line-height: 1.7;
   color: var(--text-muted);
 }
 
-.detailsFoot {
+.popFoot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
+  gap: 8px;
   padding-top: 2px;
 }
 
 @media (max-width: 719px) {
   /* روی موبایل کارت مثل یک برگه از پایین بالا می‌آید، بالای نوار پایین. */
-  .detailsAnchor {
+  .popAnchor {
     top: auto;
     right: 12px;
     left: 12px;
@@ -453,27 +497,28 @@
     width: auto;
   }
 
-  .detailsTail {
+  .popTail {
     display: none;
   }
 
   /* روی موبایل برگه روی محتوا می‌نشیند؛ پرده یکدست تیره‌تر می‌شود. */
-  .detailsScrim {
-    background: rgba(4, 8, 16, 0.62);
+  .popScrim {
+    background: rgba(3, 7, 22, 0.62);
   }
 
-  .detailsCard {
+  .popCard,
+  .popAbove .popCard {
     max-height: min(62dvh, 520px);
     transform-origin: 50% 100%;
-    animation: detailsSheet 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: popSheet 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .detailsCard::after {
+  .popCard::after {
     display: none;
   }
 }
 
-@keyframes detailsSheet {
+@keyframes popSheet {
   0% {
     opacity: 0;
     transform: translateY(30px) scale(0.94);
@@ -491,12 +536,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .detailsScrim,
-  .detailsCard,
-  .detailsCard::after,
-  .detailsCard > *,
-  .detailsCard .avatarPick,
-  .detailsTail,
+  .popScrim,
+  .popCard,
+  .popCard::after,
+  .popCard > *,
+  .popCard .avatarPick,
+  .popTail,
   .heroOpen .avatarWrap {
     animation: none;
   }
@@ -624,6 +669,17 @@
 
 .row:hover {
   background: rgba(255, 255, 255, 0.035);
+}
+
+/* ردیفی که کارتش باز است، هم‌زبان با مدادِ روشن می‌شود. */
+.rowOpen,
+.rowOpen:hover {
+  background: rgba(244, 189, 13, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(244, 189, 13, 0.16);
+}
+
+.rowOpen .rowChevron {
+  color: var(--gold);
 }
 
 .rowMuted {
@@ -1227,49 +1283,7 @@
   text-align: center;
 }
 
-/* ---------- مدال ---------- */
-
-.modalBackdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(4, 8, 16, 0.66);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-}
-
-.modal {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  width: 100%;
-  max-width: 460px;
-  max-height: 86vh;
-  overflow-y: auto;
-  padding: 18px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 20px;
-  background: var(--surface-raised);
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
-}
-
-.modalHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.modalTitle {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--text);
-}
+/* ---------- دکمهٔ بستن و راهنمای کارت ---------- */
 
 .modalClose {
   display: grid;
@@ -1292,12 +1306,6 @@
   font-size: 12px;
   line-height: 1.8;
   color: var(--text-muted);
-}
-
-.modalActions {
-  display: flex;
-  gap: 8px;
-  padding-top: 4px;
 }
 
 /* ---------- فرم ---------- */
