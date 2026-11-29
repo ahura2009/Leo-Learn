@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
 import { useRequireProfile } from "../hooks/useRequireProfile";
 import { useApp } from "../components/AppProvider";
 import { useAuth } from "../components/AuthProvider";
@@ -78,6 +85,65 @@ export default function ProfilePage() {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [spot, setSpot] = useState<{
+    top: number;
+    right: number;
+    width: number;
+  } | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const editRef = useRef<HTMLButtonElement | null>(null);
+
+  /* Esc هر لایهٔ باز را می‌بندد — کارت ویرایش هم مثل بقیه. */
+  useEffect(() => {
+    if (!picker) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPicker(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [picker]);
+
+  /* کارت ویرایش از جعبهٔ هویت آویزان است، پس مختصاتش را از همان جعبه
+     می‌گیریم؛ با اسکرول و تغییر اندازه هم چسبیده می‌ماند. */
+  useEffect(() => {
+    if (picker !== "details") return;
+    const editButton = editRef.current;
+
+    const measure = () => {
+      const rect = heroRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      setSpot({
+        top: Math.round(rect.bottom + 10),
+        right: Math.round(window.innerWidth - rect.right),
+        width: Math.round(Math.min(420, rect.width - 8)),
+      });
+    };
+
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+      /* اندازهٔ قبلی نمانَد تا بار بعد کارت سر جای درست باز شود. */
+      setSpot(null);
+      /* برگرداندن فوکوس به همان مدادی که کارت را باز کرد. */
+      editButton?.focus({ preventScroll: true });
+    };
+  }, [picker]);
+
+  /* کارت تازه سوار شده؛ فوکوس را داخلش می‌بریم تا صفحه‌کلید هم جا نیفتد. */
+  const cardFocused = useRef(false);
+  useEffect(() => {
+    if (picker !== "details") {
+      cardFocused.current = false;
+      return;
+    }
+    if (!spot || cardFocused.current) return;
+    cardFocused.current = true;
+    cardRef.current?.focus({ preventScroll: true });
+  }, [picker, spot]);
 
   if (!ready || !profile || !user) {
     return <div className={ui.empty}>در حال آماده‌سازی…</div>;
@@ -231,7 +297,12 @@ export default function ProfilePage() {
       <div className={styles.cols}>
         <div className={styles.colMain}>
         {/* ---------- هویت ---------- */}
-        <section className={styles.hero}>
+        <section
+          ref={heroRef}
+          className={`${styles.hero} ${
+            picker === "details" ? styles.heroOpen : ""
+          }`}
+        >
           <div className={styles.avatarWrap}>
             <Avatar
               id={form.avatar}
@@ -258,12 +329,138 @@ export default function ProfilePage() {
 
           <button
             type="button"
-            className={styles.heroEdit}
-            onClick={() => setPicker("details")}
-            aria-label="ویرایش نام، معرفی و آواتار"
+            ref={editRef}
+            className={`${styles.heroEdit} ${
+              picker === "details" ? styles.heroEditOpen : ""
+            }`}
+            onClick={() =>
+              setPicker(picker === "details" ? null : "details")
+            }
+            aria-label={
+              picker === "details"
+                ? "بستن ویرایش پروفایل"
+                : "ویرایش نام، معرفی و آواتار"
+            }
+            aria-expanded={picker === "details"}
+            aria-controls="profile-details"
           >
-            <Icon name="pencil" size={15} />
+            <Icon name={picker === "details" ? "close" : "pencil"} size={15} />
           </button>
+
+          {picker === "details" && spot && typeof document !== "undefined"
+            ? createPortal(
+                <>
+                  {/* پردهٔ ملایم: صفحه را سیاه نمی‌کند؛ فقط گوشهٔ هویت را از
+                      بقیه جدا می‌کند تا کارت همان‌جا، کنار اسم و آواتار، باز شود. */}
+                  <div
+                    className={styles.detailsScrim}
+                    aria-hidden="true"
+                    onMouseDown={closePicker}
+                  />
+
+                  <div
+                    className={styles.detailsAnchor}
+                    style={
+                      {
+                        "--card-top": `${spot.top}px`,
+                        "--card-right": `${spot.right}px`,
+                        "--card-width": `${spot.width}px`,
+                      } as CSSProperties
+                    }
+                  >
+                    <span className={styles.detailsTail} aria-hidden="true" />
+
+                    <div
+                      ref={cardRef}
+                      id="profile-details"
+                      className={styles.detailsCard}
+                      role="dialog"
+                      aria-label="ویرایش نام، معرفی و آواتار"
+                      tabIndex={-1}
+                      onMouseDown={(event) => event.stopPropagation()}
+                    >
+                      <div className={styles.detailsHead}>
+                        <div className={styles.detailsIntro}>
+                          <p className={styles.detailsKicker}>ویرایش پروفایل</p>
+                          <p className={styles.detailsNote}>
+                            لئو با همین اسم و همین چهره صدایت می‌زند.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          className={styles.modalClose}
+                          onClick={closePicker}
+                          aria-label="بستن"
+                        >
+                          <Icon name="close" size={15} />
+                        </button>
+                      </div>
+      
+                      <label className={styles.field}>
+                        <span className={styles.fieldLabel}>نام نمایشی</span>
+                        <input
+                          className={styles.input}
+                          value={form.name}
+                          maxLength={24}
+                          disabled={busy}
+                          onChange={(event) => edit({ name: event.target.value })}
+                        />
+                      </label>
+      
+                      <label className={styles.field}>
+                        <span className={styles.fieldLabel}>
+                          دربارهٔ من
+                          <span className={styles.counter}>
+                            {form.bio.length}/{BIO_MAX}
+                          </span>
+                        </span>
+                        <textarea
+                          className={styles.textarea}
+                          value={form.bio}
+                          maxLength={BIO_MAX}
+                          rows={2}
+                          disabled={busy}
+                          placeholder="مثلاً: دارم برای سفر به استانبول انگلیسی تمرین می‌کنم."
+                          onChange={(event) => edit({ bio: event.target.value })}
+                        />
+                      </label>
+      
+                      <div className={styles.field}>
+                        <span className={styles.fieldLabel}>آواتار</span>
+                        <div className={styles.avatarGrid}>
+                          {AVATARS.map((item, index) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              className={`${styles.avatarPick} ${
+                                form.avatar === item.id ? styles.avatarPicked : ""
+                              }`}
+                              style={{ animationDelay: `${140 + index * 26}ms` }}
+                              onClick={() => edit({ avatar: item.id })}
+                              aria-pressed={form.avatar === item.id}
+                              aria-label={`آواتار ${item.label}`}
+                            >
+                              <Avatar id={item.id} name={item.label} size={48} />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className={styles.detailsFoot}>
+                        <button
+                          type="button"
+                          className={styles.saveButton}
+                          onClick={closePicker}
+                        >
+                          تمام
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </>,
+                document.body,
+              )
+            : null}
         </section>
 
         {/* ---------- برنامهٔ شخصی ---------- */}
@@ -551,71 +748,6 @@ export default function ProfilePage() {
       ) : null}
 
       {/* ---------- مدال‌ها ---------- */}
-      {picker === "details" ? (
-        <Modal
-          title="نام، معرفی و آواتار"
-          onClose={closePicker}
-          actions={
-            <button
-              type="button"
-              className={styles.saveButton}
-              onClick={closePicker}
-            >
-              تمام
-            </button>
-          }
-        >
-          <label className={styles.field}>
-            <span className={styles.fieldLabel}>نام نمایشی</span>
-            <input
-              className={styles.input}
-              value={form.name}
-              maxLength={24}
-              disabled={busy}
-              onChange={(event) => edit({ name: event.target.value })}
-            />
-          </label>
-
-          <label className={styles.field}>
-            <span className={styles.fieldLabel}>
-              دربارهٔ من
-              <span className={styles.counter}>
-                {form.bio.length}/{BIO_MAX}
-              </span>
-            </span>
-            <textarea
-              className={styles.textarea}
-              value={form.bio}
-              maxLength={BIO_MAX}
-              rows={2}
-              disabled={busy}
-              placeholder="مثلاً: دارم برای سفر به استانبول انگلیسی تمرین می‌کنم."
-              onChange={(event) => edit({ bio: event.target.value })}
-            />
-          </label>
-
-          <div className={styles.field}>
-            <span className={styles.fieldLabel}>آواتار</span>
-            <div className={styles.avatarGrid}>
-              {AVATARS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`${styles.avatarPick} ${
-                    form.avatar === item.id ? styles.avatarPicked : ""
-                  }`}
-                  onClick={() => edit({ avatar: item.id })}
-                  aria-pressed={form.avatar === item.id}
-                  aria-label={`آواتار ${item.label}`}
-                >
-                  <Avatar id={item.id} name={item.label} size={48} />
-                </button>
-              ))}
-            </div>
-          </div>
-        </Modal>
-      ) : null}
-
       {picker === "level" ? (
         <Modal
           title="سطح یادگیری"
