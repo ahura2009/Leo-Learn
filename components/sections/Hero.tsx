@@ -18,25 +18,6 @@ export function Hero() {
         {/* متن — سمت راست */}
         <div className={styles.content}>
           <Reveal>
-            <span className={styles.badge}>
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z" />
-              </svg>
-              رفیق انگلیسیت
-            </span>
-          </Reveal>
-
-          <Reveal delay={100}>
             <h1 id="hero-title" className={styles.title}>
               برای هر موقعیت،
               <br />
@@ -44,13 +25,13 @@ export function Hero() {
             </h1>
           </Reveal>
 
-          <Reveal delay={180}>
+          <Reveal delay={80}>
             <p className={styles.subtitle}>
               از سفارش توی کافه تا مصاحبهٔ کاری، با لئو انگلیسی حرف بزن. بازخورد فارسی بگیر و با تمرین‌هایی که به سطحت می‌خوره جلو برو.
             </p>
           </Reveal>
 
-          <Reveal delay={260}>
+          <Reveal delay={160}>
             <div className={styles.actions}>
               <Link href="/App/sign-up" className={styles.primary}>
                 رایگان شروع کن!

@@ -1,231 +1,470 @@
 /* ============================================================
    Why — بخش «قابلیت‌ها» (لنگر #features)
-   چیدمان تحریریه‌ای: تیتر در ستون کنار، و فهرست شماره‌دار
-   قابلیت‌ها در ستون مقابل. روی موبایل به‌صورت عمودی می‌نشیند.
+   صحنهٔ «جملهٔ نیمه‌تمام»: حبابی که باید گفته شود، شناور بالای
+   قفسهٔ کتابی که خوانده شده؛ بینشان سیمی که وصل نمی‌شود.
+   چهار نکته در دو ستون، کنار صحنه. زیر ۹۸۰px صحنه اول می‌آید
+   و نکته‌ها زیرش می‌نشینند.
    ============================================================ */
 
 .why {
   position: relative;
-  padding: 96px 0 40px;
+  padding: 104px 0 48px;
+  overflow: hidden;
 }
 
-/* هالهٔ گرم و محو، پشت ستون تیتر — فقط برای عمق، نه برای توجه */
+/* پرسش بزرگ و محو، پشت گوشهٔ خالیِ تیتر — فقط عمق، نه توجه */
 .why::before {
-  content: "";
+  content: "؟";
   position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    42% 58% at 86% 12%,
-    rgba(244, 189, 13, 0.07) 0%,
-    rgba(244, 189, 13, 0) 70%
-  );
+  inset-inline-end: 1%;
+  top: 34px;
+  font-family: var(--font-heading);
+  font-size: clamp(240px, 32vw, 460px);
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(244, 189, 13, 0.045);
   pointer-events: none;
+  user-select: none;
 }
 
 .inner {
   position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 76px;
-  align-items: start;
-}
-
-/* ---------- ستون سرِ بخش ---------- */
+/* ---------- سرِ بخش ---------- */
 
 .head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  max-width: 880px;
   text-align: right;
-  /* سرِ بخش در ارتفاع پنل وسط می‌نشیند تا فضای خالیِ یک‌طرفه نماند */
-  align-self: center;
 }
 
-/* خط طلایی کوتاه بالای تیتر — همان «روح» بخش */
-.rule {
-  display: block;
-  width: 52px;
-  height: 3px;
-  margin-bottom: 24px;
-  border-radius: 2px;
-  background: linear-gradient(
-    270deg,
-    var(--gold) 0%,
-    rgba(244, 189, 13, 0.15) 100%
-  );
-}
-
-.title {
-  max-width: 100%;
-  font-family: var(--font-heading);
-  font-size: 54px;
-  font-weight: 800;
-  line-height: 1.45;
-  letter-spacing: -0.4px;
-  color: var(--text);
-}
-
-.titleAccent {
-  color: var(--gold);
-}
-
-.subtitle {
-  max-width: 390px;
-  margin-top: 22px;
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 2.05;
-  color: var(--text-secondary);
-}
-
-/* ---------- فهرست قابلیت‌ها ---------- */
-
-.list {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 6px 28px;
-  list-style: none;
-  border: 1px solid var(--hairline);
-  border-radius: 22px;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 31, 49, 0.55) 0%,
-    rgba(17, 24, 39, 0.32) 100%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-}
-
-.list > li {
-  border-bottom: 1px solid var(--hairline);
-}
-
-.list > li:last-child {
-  border-bottom: 0;
-}
-
-/* قاب Reveal؛ ردیف داخلش تمام عرض را پر می‌کند.
-   حاشیهٔ منفی باعث می‌شود زمینهٔ هاور کمی بیرون‌تر از متن بنشیند. */
-.rowWrap {
-  min-width: 0;
-  padding-inline: 14px;
-  margin-inline: -14px;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr) auto;
-  gap: 18px;
-  align-items: start;
-  padding: 25px 6px;
-  border-radius: 12px;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
-}
-
-/* شمارهٔ ردیف */
-.index {
-  padding-top: 7px;
-  /* رقم‌ها راست‌به‌چپ برنمی‌گردند، پس جهت خودشان را جدا می‌کنیم */
-  direction: ltr;
-  unicode-bidi: isolate;
-  text-align: right;
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border: 1px solid rgba(244, 189, 13, 0.22);
+  border-radius: var(--radius-pill);
+  background: rgba(244, 189, 13, 0.07);
+  color: #ffcc3d;
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-  transition: color 0.25s ease;
+  line-height: 1.6;
 }
 
-.cardTitle {
+.eyebrowDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.title {
+  margin-top: 24px;
   font-family: var(--font-heading);
-  font-size: 26px;
+  font-size: clamp(34px, 4.7vw, 62px);
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+/* هایلایت تخت طلایی — عبارت کلیدی تیتر */
+.mark {
+  display: inline;
+  padding: 0.04em 0.18em 0.1em;
+  border-radius: 6px;
+  background: var(--gold);
+  color: #1a1300;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 2;
+  color: var(--text-secondary);
+}
+
+/* ---------- صحنه ---------- */
+
+.stage {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.82fr) minmax(0, 1.55fr)
+    minmax(0, 0.82fr);
+  gap: 34px;
+  align-items: center;
+  margin-top: 54px;
+}
+
+/* ---------- نکته‌ها ---------- */
+
+.noteCol {
+  min-width: 0;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 13px;
+  align-items: start;
+}
+
+.noteNum {
+  padding-top: 3px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+}
+
+.noteBody {
+  min-width: 0;
+}
+
+.noteTitle {
+  font-family: var(--font-heading);
+  font-size: 21px;
   font-weight: 700;
   line-height: 1.55;
   color: var(--text);
 }
 
-.cardText {
-  margin-top: 6px;
+.noteText {
+  margin-top: 5px;
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 400;
-  line-height: 1.95;
+  line-height: 1.9;
   color: var(--text-secondary);
 }
 
-/* آیکون در حلقهٔ محو؛ رنگش فقط روی هاور طلایی می‌شود */
-.cardIcon {
+/* ---------- صحنهٔ مرکزی: حباب، سیم، قفسه ---------- */
+
+.artifact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.bubble {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  padding: 24px 26px 22px;
+  border: 1px solid rgba(244, 189, 13, 0.3);
+  border-radius: 20px;
+  background: var(--charcoal);
+}
+
+/* دُم حباب — رو به پایین، به سمت سیم */
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-right: 1px solid rgba(244, 189, 13, 0.3);
+  border-bottom: 1px solid rgba(244, 189, 13, 0.3);
+  background: var(--charcoal);
+  transform: rotate(45deg);
+}
+
+.bubbleTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(255, 204, 61, 0.85);
+}
+
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2.2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 189, 13, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(244, 189, 13, 0);
+  }
+}
+
+.line {
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.7vw, 21px);
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: left;
+  color: var(--text);
+}
+
+/* جای خالی جمله — روی هاور، واژه‌ای که بلدی ظاهر می‌شود */
+.blank {
+  position: relative;
+  display: inline-block;
+  min-width: 3.6em;
+  height: 1.15em;
+  margin: 0 0.16em;
+  border-bottom: 1.5px dashed rgba(244, 189, 13, 0.55);
+  text-align: center;
+  vertical-align: baseline;
+}
+
+.blankWord {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-top: 2px;
-  border: 1px solid var(--hairline);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.88em;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.bubble:hover .blankWord,
+.bubble:focus-within .blankWord {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stall {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--text-muted);
+  transition: opacity 0.35s ease;
+}
+
+.bubble:hover .stall {
+  opacity: 0.4;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 5px;
+  background: var(--gold);
+  animation: blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- سیم دوتکه ---------- */
+
+.wire {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 0 4px;
+}
+
+.seg {
+  width: 1px;
+  height: 15px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(244, 189, 13, 0.45) 0 3px,
+    transparent 3px 7px
+  );
+}
+
+.spark {
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(244, 189, 13, 0.6);
+  transform: rotate(45deg);
+}
+
+/* ---------- قفسه ---------- */
+
+.shelfWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.shelfLabel {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: var(--text-muted);
+}
+
+.shelf {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding-bottom: 12px;
+}
+
+/* لبهٔ قفسه — خطی که در دو سرش محو می‌شود */
+.shelf::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 18%,
+    rgba(255, 255, 255, 0.2) 82%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.book {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: var(--book-w);
+  height: var(--book-h);
+  padding: 12px 0 13px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px 3px 1px 1px;
+  background: rgba(255, 255, 255, 0.035);
   color: var(--text-muted);
   transition:
-    color 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
 
-/* ---------- هاور ---------- */
-
-.rowWrap:hover .row,
-.rowWrap:focus-within .row {
-  background: rgba(244, 189, 13, 0.045);
-  transform: translateX(-6px);
+/* نوارهای بالای عطف */
+.book::before,
+.book::after {
+  content: "";
+  position: absolute;
+  inset-inline: 4px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.09);
 }
 
-.rowWrap:hover .index,
-.rowWrap:focus-within .index {
-  color: var(--gold);
+.book::before {
+  top: 10px;
 }
 
-.rowWrap:hover .cardIcon,
-.rowWrap:focus-within .cardIcon {
-  border-color: rgba(244, 189, 13, 0.42);
-  background: rgba(244, 189, 13, 0.12);
-  color: var(--gold);
+.book::after {
+  bottom: 10px;
+}
+
+.bookLabel {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.bookGold {
+  background: rgba(244, 189, 13, 0.11);
+  border-color: rgba(244, 189, 13, 0.4);
+  color: #ffcc3d;
+}
+
+.artifact:hover .book {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.artifact:hover .bookGold {
+  border-color: rgba(244, 189, 13, 0.6);
+  background: rgba(244, 189, 13, 0.16);
 }
 
 /* ---------- تبلت ---------- */
 
 @media (max-width: 980px) {
-  .layout {
+  .why {
+    padding: 88px 0 36px;
+  }
+
+  .stage {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
+    gap: 34px;
+    margin-top: 44px;
   }
 
-  .head {
-    padding-top: 0;
-    align-items: center;
-    text-align: center;
+  .artifact {
+    order: -1;
   }
 
-  .rule {
-    margin-inline: auto;
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 30px;
   }
 
-  .title {
-    font-size: 44px;
-  }
-
-  .subtitle {
-    max-width: 560px;
+  .noteCol {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
   }
 }
 
@@ -237,41 +476,75 @@
   }
 
   .title {
-    font-size: 34px;
-    line-height: 1.5;
+    margin-top: 20px;
+    font-size: 30px;
+    line-height: 1.52;
+  }
+
+  .mark {
+    padding: 0.04em 0.13em 0.1em;
   }
 
   .subtitle {
-    margin-top: 16px;
+    margin-top: 14px;
     font-size: 16.5px;
   }
 
-  .layout {
-    gap: 34px;
+  .stage {
+    gap: 30px;
+    margin-top: 34px;
   }
 
-  .row {
-    grid-template-columns: 1.9em minmax(0, 1fr) auto;
-    gap: 12px;
-    padding: 20px 2px 20px 0;
+  .bubble {
+    padding: 20px 20px 18px;
+    border-radius: 17px;
   }
 
-  .index {
-    padding-top: 5px;
-    font-size: 12.5px;
+  .line {
+    font-size: 16.5px;
+    line-height: 1.85;
   }
 
-  .cardTitle {
-    font-size: 21px;
+  .stall {
+    font-size: 14px;
   }
 
-  .cardText {
-    font-size: 15.5px;
-    line-height: 1.9;
+  .blank {
+    min-width: 3.2em;
   }
 
-  .cardIcon {
-    width: 38px;
-    height: 38px;
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .noteTitle {
+    font-size: 19px;
+  }
+
+  .noteText {
+    font-size: 15px;
+  }
+
+  /* قفسه کمی جمع‌تر تا در باریک‌ترین عرض هم بیرون نزند */
+  .book {
+    height: calc(var(--book-h) * 0.82);
+    width: calc(var(--book-w) * 0.9);
+  }
+
+  .bookLabel {
+    font-size: 11px;
+  }
+}
+
+/* اگر کاربر حرکت را کم کرده باشد */
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .caret {
+    animation: none;
+  }
+
+  .caret {
+    opacity: 0.5;
   }
 }

@@ -35,23 +35,7 @@
   align-items: flex-start;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border: 1px solid rgba(244, 189, 13, 0.22);
-  border-radius: var(--radius-pill);
-  background: rgba(244, 189, 13, 0.09);
-  color: #ffcc3d;
-  font-family: var(--font-body);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
 .title {
-  margin-top: 26px;
   font-family: var(--font-heading);
   font-size: clamp(40px, 5.2vw, 78px);
   font-weight: 800;
