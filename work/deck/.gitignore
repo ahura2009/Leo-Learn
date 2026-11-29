@@ -1,0 +1,14 @@
+node_modules/
+preview/
+xml/
+ord/
+tf/
+test-*.mjs
+test-*.pptx
+test-*.png
+*.log
+zwnj.txt
+seps.txt
+native.png
+gdi.png
+zoom-*.png
