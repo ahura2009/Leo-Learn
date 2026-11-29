@@ -1,119 +1,277 @@
 /* ============================================================
-   Why — بخش چرا
-   بَج وسط‌چین → تیتر دوخطی وسط‌چین → زیرتیتر → چهار کارت در یک ردیف
+   Why — بخش «قابلیت‌ها» (لنگر #features)
+   چیدمان تحریریه‌ای: تیتر در ستون کنار، و فهرست شماره‌دار
+   قابلیت‌ها در ستون مقابل. روی موبایل به‌صورت عمودی می‌نشیند.
    ============================================================ */
 
 .why {
   position: relative;
-  padding: 96px 0 32px;
+  padding: 96px 0 40px;
+}
+
+/* هالهٔ گرم و محو، پشت ستون تیتر — فقط برای عمق، نه برای توجه */
+.why::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    42% 58% at 86% 12%,
+    rgba(244, 189, 13, 0.07) 0%,
+    rgba(244, 189, 13, 0) 70%
+  );
+  pointer-events: none;
 }
 
 .inner {
+  position: relative;
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-/* ---------- سرِ بخش ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 76px;
+  align-items: start;
+}
+
+/* ---------- ستون سرِ بخش ---------- */
 
 .head {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: right;
+  /* سرِ بخش در ارتفاع پنل وسط می‌نشیند تا فضای خالیِ یک‌طرفه نماند */
+  align-self: center;
+}
+
+/* خط طلایی کوتاه بالای تیتر — همان «روح» بخش */
+.rule {
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-bottom: 24px;
+  border-radius: 2px;
+  background: linear-gradient(
+    270deg,
+    var(--gold) 0%,
+    rgba(244, 189, 13, 0.15) 100%
+  );
 }
 
 .title {
   max-width: 100%;
-  margin-top: 0;
   font-family: var(--font-heading);
-  font-size: 60px;
+  font-size: 54px;
   font-weight: 800;
-  line-height: 1.55;
-  letter-spacing: -0.3px;
+  line-height: 1.45;
+  letter-spacing: -0.4px;
   color: var(--text);
 }
 
-.subtitle {
-  max-width: 620px;
-  margin-top: 16px;
-  font-family: var(--font-body);
-  font-size: 17.5px;
-  font-weight: 400;
-  line-height: 2;
-  color: var(--text-secondary);
-}
-
-/* ---------- ردیف کارت‌ها ---------- */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-top: 56px;
-}
-
-/* هر کارت داخل قاب Reveal است؛ آن قاب ستون grid می‌شود
-   و کارت داخلش تمام ارتفاع را پر می‌کند. */
-.cards > * {
-  min-width: 0;
-}
-
-.card {
-  height: 100%;
-  padding: 30px 28px 34px;
-  border: 1px solid var(--hairline);
-  border-radius: 18px;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 31, 49, 0.9) 0%,
-    rgba(17, 24, 39, 0.9) 100%
-  );
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.card:hover {
-  border-color: rgba(244, 189, 13, 0.26);
-  transform: translateY(-2px);
-}
-
-/* آیکون در مربعِ گرد، بالای کارت و در سمت راست */
-.cardIcon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(244, 189, 13, 0.12);
+.titleAccent {
   color: var(--gold);
 }
 
+.subtitle {
+  max-width: 390px;
+  margin-top: 22px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 2.05;
+  color: var(--text-secondary);
+}
+
+/* ---------- فهرست قابلیت‌ها ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 6px 28px;
+  list-style: none;
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 31, 49, 0.55) 0%,
+    rgba(17, 24, 39, 0.32) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.list > li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.list > li:last-child {
+  border-bottom: 0;
+}
+
+/* قاب Reveal؛ ردیف داخلش تمام عرض را پر می‌کند.
+   حاشیهٔ منفی باعث می‌شود زمینهٔ هاور کمی بیرون‌تر از متن بنشیند. */
+.rowWrap {
+  min-width: 0;
+  padding-inline: 14px;
+  margin-inline: -14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  padding: 25px 6px;
+  border-radius: 12px;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* شمارهٔ ردیف */
+.index {
+  padding-top: 7px;
+  /* رقم‌ها راست‌به‌چپ برنمی‌گردند، پس جهت خودشان را جدا می‌کنیم */
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
 .cardTitle {
-  margin-top: 18px;
   font-family: var(--font-heading);
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text);
 }
 
 .cardText {
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: var(--font-body);
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 400;
   line-height: 1.95;
   color: var(--text-secondary);
 }
 
-/* متن‌ها وسط‌چین می‌شوند */
-.subtitle,
-.text,
-.cardText,
-.cardQuestion,
-.answer {
-  text-align: center;
+/* آیکون در حلقهٔ محو؛ رنگش فقط روی هاور طلایی می‌شود */
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 2px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+/* ---------- هاور ---------- */
+
+.rowWrap:hover .row,
+.rowWrap:focus-within .row {
+  background: rgba(244, 189, 13, 0.045);
+  transform: translateX(-6px);
+}
+
+.rowWrap:hover .index,
+.rowWrap:focus-within .index {
+  color: var(--gold);
+}
+
+.rowWrap:hover .cardIcon,
+.rowWrap:focus-within .cardIcon {
+  border-color: rgba(244, 189, 13, 0.42);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
+}
+
+/* ---------- تبلت ---------- */
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .head {
+    padding-top: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .rule {
+    margin-inline: auto;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .subtitle {
+    max-width: 560px;
+  }
+}
+
+/* ---------- موبایل ---------- */
+
+@media (max-width: 640px) {
+  .why {
+    padding: 72px 0 28px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 1.5;
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    font-size: 16.5px;
+  }
+
+  .layout {
+    gap: 34px;
+  }
+
+  .row {
+    grid-template-columns: 1.9em minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 20px 2px 20px 0;
+  }
+
+  .index {
+    padding-top: 5px;
+    font-size: 12.5px;
+  }
+
+  .cardTitle {
+    font-size: 21px;
+  }
+
+  .cardText {
+    font-size: 15.5px;
+    line-height: 1.9;
+  }
+
+  .cardIcon {
+    width: 38px;
+    height: 38px;
+  }
 }

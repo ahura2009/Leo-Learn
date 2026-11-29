@@ -85,30 +85,50 @@ const cards = [
   },
 ];
 
+// شماره‌های فارسی، فقط برای تزیین ترتیب
+const numbers = ["۰۱", "۰۲", "۰۳", "۰۴"];
+
 export function Why() {
   return (
     <section id="features" className={styles.why} aria-labelledby="why-title">
       <div className={styles.inner}>
-        <Reveal className={styles.head}>
-          <h2 id="why-title" className={styles.title}>
-            کتاب خوانده‌ای، حرف نمی‌زنی؟
-          </h2>
+        <div className={styles.layout}>
+          <Reveal className={styles.head}>
+            <span className={styles.rule} aria-hidden="true" />
+            <h2 id="why-title" className={styles.title}>
+              کتاب خوانده‌ای،
+              <br />
+              حرف <span className={styles.titleAccent}>نمی‌زنی؟</span>
+            </h2>
 
-          <p className={styles.subtitle}>
-            واژه و گرامر رو که بلد باشی، هنوز نصف راهه؛ برای حرف زدن باید تمرین کنی.
-          </p>
-        </Reveal>
+            <p className={styles.subtitle}>
+              واژه و گرامر رو که بلد باشی، هنوز نصف راهه؛ برای حرف زدن باید
+              تمرین کنی.
+            </p>
+          </Reveal>
 
-        <div className={styles.cards}>
-          {cards.map((card, index) => (
-            <Reveal key={card.title} delay={index * 90}>
-              <article className={styles.card}>
-                <span className={styles.cardIcon}>{card.icon}</span>
-                <h3 className={styles.cardTitle}>{card.title}</h3>
-                <p className={styles.cardText}>{card.text}</p>
-              </article>
-            </Reveal>
-          ))}
+          <ul className={styles.list}>
+            {cards.map((card, index) => (
+              <li key={card.title}>
+                <Reveal delay={index * 80} className={styles.rowWrap}>
+                  <article className={styles.row}>
+                    <span className={styles.index} aria-hidden="true">
+                      {numbers[index]}
+                    </span>
+
+                    <div className={styles.body}>
+                      <h3 className={styles.cardTitle}>{card.title}</h3>
+                      <p className={styles.cardText}>{card.text}</p>
+                    </div>
+
+                    <span className={styles.cardIcon} aria-hidden="true">
+                      {card.icon}
+                    </span>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
