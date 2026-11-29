@@ -72,6 +72,8 @@
   font-weight: 400;
   line-height: 2;
   color: var(--text-secondary);
+  /* هم‌تراز با تیتر و نشان بالای خود — نه وسط‌چین */
+  text-align: right;
 }
 
 /* ---------- دکمه‌ها ---------- */
@@ -453,13 +455,4 @@
   .bubble {
     animation: none;
   }
-}
-
-/* متن‌ها وسط‌چین می‌شوند */
-.subtitle,
-.text,
-.cardText,
-.cardQuestion,
-.answer {
-  text-align: center;
 }

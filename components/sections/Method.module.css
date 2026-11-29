@@ -124,12 +124,3 @@
   line-height: 2;
   color: var(--text-secondary);
 }
-
-/* متن‌ها وسط‌چین می‌شوند */
-.subtitle,
-.text,
-.cardText,
-.cardQuestion,
-.answer {
-  text-align: center;
-}

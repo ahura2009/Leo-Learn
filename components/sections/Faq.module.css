@@ -196,6 +196,8 @@
   font-weight: 400;
   line-height: 2.1;
   color: var(--text-secondary);
+  /* هم‌تراز با سؤالِ بالای خود — نه وسط‌چین */
+  text-align: right;
 }
 
 /* ---------- موبایل ---------- */
@@ -236,13 +238,4 @@
   .subtitle {
     font-size: 17px;
   }
-}
-
-/* متن‌ها وسط‌چین می‌شوند */
-.subtitle,
-.text,
-.cardText,
-.cardQuestion,
-.answer {
-  text-align: center;
 }

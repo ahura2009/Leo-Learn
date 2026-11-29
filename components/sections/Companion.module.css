@@ -73,6 +73,7 @@
   font-weight: 400;
   line-height: 2;
   color: var(--text-secondary);
+  text-align: right;
 }
 
 /* ---------- فهرست نقش‌ها ---------- */
@@ -348,13 +349,4 @@
   .floorGlow {
     animation: none;
   }
-}
-
-/* متن‌ها وسط‌چین می‌شوند */
-.subtitle,
-.text,
-.cardText,
-.cardQuestion,
-.answer {
-  text-align: center;
 }
