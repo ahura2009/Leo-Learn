@@ -13,6 +13,7 @@ import {
 } from "../lib/scenarios";
 import { LEVELS, levelLabel, type Level } from "../lib/types";
 import { assetPath } from "@/lib/asset-path";
+import { LevelBadge } from "../components/LevelBadge";
 import ui from "../components/Ui.module.css";
 import styles from "./practice.module.css";
 
@@ -119,7 +120,9 @@ function ScenarioCard({
               className={styles.image}
             />
           ) : null}
-          <span className={styles.level}>{item.level}</span>
+          <span className={styles.level}>
+            <LevelBadge level={item.level} size="sm" />
+          </span>
           <span className={styles.minutes}>{item.minutes} دقیقه</span>
         </div>
 

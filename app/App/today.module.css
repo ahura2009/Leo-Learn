@@ -1,5 +1,5 @@
 /* داشبورد «امروز» — موبایل‌فرست و تک‌ستونی؛ روی دسکتاپ دو ستون:
-   ریل کنار (لئو + پیشنهاد) و کارت درس که پهنای صفحه را پر می‌کند. */
+   ریل کنار (زنجیره + پیشنهاد) و کارت درس که پهنای صفحه را پر می‌کند. */
 
 .dashboard {
   display: flex;
@@ -9,105 +9,203 @@
   max-width: 620px;
 }
 
-/* ---------- ۱. لئو ---------- */
+/* ---------- ۱. زنجیرهٔ تمرین ---------- */
 
-.greeting {
+.streak {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid rgba(244, 189, 13, 0.4);
+  border-radius: 22px;
+  background: transparent;
+  isolation: isolate;
 }
 
-.leoRow {
-  display: flex;
-  align-items: flex-start;
+/* هالهٔ طلاییِ نرم که پشت عدد می‌نشیند. */
+.streakGlow {
+  position: absolute;
+  z-index: -1;
+  inset: -40% -20% auto auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 189, 13, 0.22),
+    rgba(244, 189, 13, 0) 68%
+  );
+  pointer-events: none;
+  animation: glowPulse 4.5s ease-in-out infinite;
+}
+
+.streakTop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   gap: 12px;
 }
 
-.leoAvatar {
-  flex: 0 0 auto;
+/* شعلهٔ طلایی با تپش آرام. */
+.flame {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  overflow: hidden;
-  border: 1px solid rgba(244, 189, 13, 0.32);
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(244, 189, 13, 0.45);
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 30%,
-    rgba(244, 189, 13, 0.2),
-    rgba(22, 31, 49, 0.9)
-  );
-}
-
-.leoImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.08) translateY(2px);
-}
-
-.leoBubble {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  padding: 16px 20px;
-  border: 1px solid var(--hairline);
-  border-radius: 18px;
-  border-top-right-radius: 7px;
-  background: var(--surface-raised);
-}
-
-/* دُم حباب رو به آواتار */
-.leoBubble::before {
-  content: "";
-  position: absolute;
-  top: 14px;
-  right: -5px;
-  width: 9px;
-  height: 9px;
-  border-top: 1px solid var(--hairline);
-  border-right: 1px solid var(--hairline);
-  background: var(--surface-raised);
-  transform: rotate(45deg);
-}
-
-.leoName {
-  margin: 0 0 3px;
-  font-size: 13px;
-  font-weight: 600;
+  background: rgba(244, 189, 13, 0.12);
   color: var(--gold);
+  box-shadow: 0 0 22px -6px rgba(244, 189, 13, 0.65);
+  animation: flameBeat 2.4s ease-in-out infinite;
 }
 
-.leoText {
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.9;
-  color: var(--text);
-}
-
-.dayStrip {
+.streakCount {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
 }
 
-.dayPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.035);
-  color: var(--text-secondary);
-  font-size: 13.5px;
+.streakNum {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 28px rgba(244, 189, 13, 0.35);
+}
+
+.streakUnit {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
   white-space: nowrap;
 }
 
-.dayDone {
-  border-color: rgba(244, 189, 13, 0.34);
-  background: rgba(244, 189, 13, 0.1);
+.streakState {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.streakStateOn {
+  border-color: rgba(61, 220, 151, 0.45);
+  background: rgba(61, 220, 151, 0.1);
+  color: #3ddc97;
+}
+
+/* هفت روز اخیر — از قدیمی‌ترین (راست) تا امروز (چپ). */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.dayDot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  color: transparent;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.dayDone .dayDot {
+  border-color: rgba(244, 189, 13, 0.55);
+  background: rgba(244, 189, 13, 0.16);
   color: var(--gold);
+}
+
+.dayToday .dayDot {
+  box-shadow: 0 0 0 2px rgba(244, 189, 13, 0.28);
+}
+
+.dayLabel {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.dayDone .dayLabel {
+  color: var(--gold);
+}
+
+.streakFoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.streakBar {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.streakBarFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c8940a, var(--gold));
+  transition: width 0.6s cubic-bezier(0.22, 0.68, 0.28, 1);
+}
+
+.streakGoal {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+@keyframes flameBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame,
+  .streakGlow {
+    animation: none;
+  }
 }
 
 /* ---------- ۲. آخرین درس ---------- */
@@ -119,16 +217,7 @@
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: 22px;
-  background:
-    radial-gradient(
-      90% 120% at 100% 0%,
-      rgba(244, 189, 13, 0.07),
-      transparent 62%
-    ),
-    linear-gradient(180deg, var(--surface-raised), var(--surface));
-  box-shadow:
-    0 34px 70px -46px rgba(0, 0, 0, 0.95),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: transparent;
 }
 
 /* عکس قاب‌شده داخل کارت می‌نشیند، نه چسبیده به لبه؛
@@ -193,18 +282,6 @@
   top: 12px;
   right: 12px;
   z-index: 2;
-  padding: 5px 13px;
-  border: 1px solid rgba(244, 189, 13, 0.42);
-  border-radius: var(--radius-pill);
-  background: rgba(11, 18, 32, 0.74);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--gold);
-  font-size: 12.5px;
-  font-weight: 600;
-  box-shadow:
-    0 10px 22px -12px #000,
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .lessonBody {
@@ -285,13 +362,9 @@
   flex-direction: column;
   gap: 8px;
   padding: 22px;
-  border: 1px solid rgba(148, 176, 255, 0.22);
+  border: 1px solid rgba(148, 176, 255, 0.3);
   border-radius: 18px;
-  background: linear-gradient(
-    160deg,
-    rgba(60, 92, 180, 0.16),
-    rgba(22, 31, 49, 0.85)
-  );
+  background: transparent;
 }
 
 .suggestionHead {
@@ -551,15 +624,15 @@
     display: grid;
     grid-template-columns: minmax(300px, 0.78fr) minmax(0, 2fr);
     grid-template-areas:
-      "greeting lesson"
+      "streak lesson"
       "suggestion lesson"
       "quick quick";
     align-items: start;
     gap: 18px 22px;
   }
 
-  .greeting {
-    grid-area: greeting;
+  .streak {
+    grid-area: streak;
   }
 
   .lessonCard {

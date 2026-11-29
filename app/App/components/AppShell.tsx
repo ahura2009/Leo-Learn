@@ -9,6 +9,7 @@ import { useAuth } from "./AuthProvider";
 import { useApp } from "./AppProvider";
 import { AppNav } from "./AppNav";
 import { Avatar } from "./Avatar";
+import { LevelBadge } from "./LevelBadge";
 import styles from "./AppShell.module.css";
 
 /* شل اپ: هدر بالا، ستون ناوبری راست، محتوا وسط.
@@ -67,22 +68,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className={styles.shell}>
       <aside className={styles.side}>
         <div className={styles.sideTop}>
-          <Link href="/" className={styles.brand} aria-label="Leo Learn">
-            <Logo className={styles.brandLogo} />
+          <Link href="/" className={styles.brand} aria-label="لئو لرن">
+            <span className={styles.brandMark}>
+              <Logo className={styles.brandLogo} />
+            </span>
+            <span className={styles.brandText}>
+              <strong className={styles.brandFa}>لئو لرن</strong>
+              <span className={styles.brandEn}>Leo Learn</span>
+            </span>
           </Link>
 
           {profile ? (
             <Link href="/App/profile" className={styles.who}>
               <span className={styles.whoAvatar}>
-                <Avatar id={profile.avatar} name={profile.name} size={34} />
+                <Avatar id={profile.avatar} name={profile.name} size={38} />
               </span>
 
               <span className={styles.whoText}>
-                <span className={styles.whoHello}>سلام</span>
                 <strong className={styles.whoName}>{profile.name}</strong>
+                <LevelBadge level={profile.level} size="sm" />
               </span>
-
-              <span className={styles.whoLevel}>{profile.level}</span>
 
               <svg
                 className={styles.whoChevron}

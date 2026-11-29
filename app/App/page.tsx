@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRequireProfile } from "./hooks/useRequireProfile";
 import { useApp } from "./components/AppProvider";
+import { LevelBadge } from "./components/LevelBadge";
 import {
   dailySuggestion,
   lastLesson,
@@ -12,13 +13,52 @@ import {
 } from "./lib/dashboard";
 import { scenarioMeta } from "./lib/scenarios";
 import { dueReviewCount } from "./lib/review";
-import { levelLabel } from "./lib/types";
+import { todayKey } from "./lib/storage";
 import { assetPath } from "@/lib/asset-path";
 import ui from "./components/Ui.module.css";
 import styles from "./today.module.css";
 
-/* اولویت صفحه: ۱) لئو و حالت امروز ۲) آخرین درس ۳) تمرین پیشنهادی
+/* اولویت صفحه: ۱) زنجیرهٔ تمرین ۲) آخرین درس ۳) تمرین پیشنهادی
    ۴) دسترسی سریع. آمار اضافه نمایش داده نمی‌شود. */
+
+/* نام روزهای هفته؛ getDay() از یکشنبه صفر شروع می‌شود. */
+const WEEKDAY_FA = [
+  "یکشنبه",
+  "دوشنبه",
+  "سه‌شنبه",
+  "چهارشنبه",
+  "پنجشنبه",
+  "جمعه",
+  "شنبه",
+];
+
+const MILESTONES = [7, 14, 30, 60, 100, 180, 365];
+
+function nextMilestone(streak: number): number {
+  return (
+    MILESTONES.find((step) => step > streak) ??
+    Math.ceil((streak + 1) / 365) * 365
+  );
+}
+
+/* هفت روز اخیر، قدیمی‌تر در راست (شروع خواندن در RTL) و امروز در چپ. */
+function lastWeek(progressDays: string[]) {
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (6 - i));
+    return date;
+  });
+
+  return days.map((date, i) => {
+    const key = todayKey(date);
+    return {
+      key,
+      label: WEEKDAY_FA[date.getDay()],
+      done: progressDays.includes(key),
+      today: i === 6,
+    };
+  });
+}
 
 /* فلش انتهای کارت‌های دسترسی سریع؛ در موبایل پنهان است. */
 function Arrow() {
@@ -56,73 +96,89 @@ export default function TodayPage() {
   const due = dueReviewCount(progress);
   const lessonHref = `/App/scenario/${lesson.meta.slug}`;
 
+  const week = lastWeek(progress.days);
+  const goal = nextMilestone(today.streak);
+  const goalPct = Math.min(Math.round((today.streak / goal) * 100), 100);
+
   return (
     <div className={styles.dashboard}>
-      {/* ---------- ۱. لئو و امروز ---------- */}
-      <section className={styles.greeting} aria-label="سلام لئو">
-        <div className={styles.leoRow}>
-          <span className={styles.leoAvatar}>
-            <Image
-              src={assetPath("/images/leo-avatar.webp")}
-              alt=""
-              width={200}
-              height={200}
-              className={styles.leoImage}
-              priority
-            />
+      {/* ---------- ۱. زنجیرهٔ تمرین ---------- */}
+      <section className={styles.streak} aria-label="زنجیرهٔ تمرین">
+        <div className={styles.streakGlow} aria-hidden="true" />
+
+        <div className={styles.streakTop}>
+          <span className={styles.flame} aria-hidden="true">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="none"
+            >
+              <path d="M12 2.6c.4 3.2 2.2 4.4 3.6 6.1A7.6 7.6 0 0 1 18 13.6c0 3.9-2.7 6.8-6 6.8s-6-2.9-6-6.8c0-2.2 1-4 2.3-5.5.2 1.4.9 2.4 1.9 2.9C10 8.9 11.4 5.8 12 2.6z" />
+            </svg>
           </span>
 
-          <div className={styles.leoBubble}>
-            <p className={styles.leoName}>لئو</p>
-            <p className={styles.leoText}>{today.leoLine}</p>
+          <div className={styles.streakCount}>
+            <strong className={styles.streakNum}>
+              {today.streak.toLocaleString("fa-IR")}
+            </strong>
+            <span className={styles.streakUnit}>روز پیوسته</span>
           </div>
+
+          <span
+            className={`${styles.streakState} ${
+              today.practiced ? styles.streakStateOn : ""
+            }`}
+          >
+            {today.practiced ? "امروز ثبت شد" : "امروز ثبت نشده"}
+          </span>
         </div>
 
-        <div className={styles.dayStrip}>
-          <span
-            className={`${styles.dayPill} ${today.practiced ? styles.dayDone : ""}`}
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+        <ol className={styles.week} aria-label="هفت روز اخیر">
+          {week.map((day) => (
+            <li
+              key={day.key}
+              className={`${styles.day} ${day.done ? styles.dayDone : ""} ${
+                day.today ? styles.dayToday : ""
+              }`}
             >
-              {today.practiced ? (
-                <path d="m4 12.5 5 5L20 6.5" />
-              ) : (
-                <>
-                  <circle cx="12" cy="12" r="8.5" />
-                  <path d="M12 8v4.5l3 1.8" />
-                </>
-              )}
-            </svg>
-            {today.practiced ? "امروز تمرین کرده‌ای" : "امروز هنوز شروع نکرده‌ای"}
-          </span>
+              <span className={styles.dayDot} aria-hidden="true">
+                {day.done ? (
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m4 12.5 5 5L20 6.5" />
+                  </svg>
+                ) : null}
+              </span>
+              <span className={styles.dayLabel}>{day.label.slice(0, 1)}</span>
+            </li>
+          ))}
+        </ol>
 
-          {today.streak > 0 ? (
-            <span className={styles.dayPill}>
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3s5 4.2 5 9a5 5 0 0 1-10 0c0-1.6.7-2.9 1.5-3.9C9 9.8 10 11 10 12c0-3 2-5.5 2-9z" />
-              </svg>
-              {today.streak} روز پیوسته
-            </span>
-          ) : null}
+        <div className={styles.streakFoot}>
+          <div
+            className={styles.streakBar}
+            role="img"
+            aria-label={`${goalPct} درصد تا ${goal} روز`}
+          >
+            <span
+              className={styles.streakBarFill}
+              style={{ width: `${goalPct}%` }}
+            />
+          </div>
+          <span className={styles.streakGoal}>
+            {today.streak.toLocaleString("fa-IR")} از{" "}
+            {goal.toLocaleString("fa-IR")} روز
+          </span>
         </div>
       </section>
 
@@ -141,7 +197,7 @@ export default function TodayPage() {
             />
           ) : null}
           <span className={styles.lessonLevel}>
-            {levelLabel[lesson.meta.level]}
+            <LevelBadge level={lesson.meta.level} label />
           </span>
         </div>
 

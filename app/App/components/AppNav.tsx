@@ -19,6 +19,8 @@ type NavGroup = {
   title?: string;
   /** اگر تیتر به صفحه‌ای مثل فهرست ابزارها برود. */
   href?: string;
+  /** رنگ آیکون‌های همین گروه. */
+  tone?: "learn" | "tools" | "account";
   items: NavItem[];
 };
 
@@ -28,6 +30,7 @@ const groups: NavGroup[] = [
   },
   {
     title: "یادگیری",
+    tone: "learn",
     items: [
       { href: "/App/review", label: "تمرین", icon: "repeat" },
       { href: "/App/practice", label: "سناریوها", icon: "pin" },
@@ -39,6 +42,7 @@ const groups: NavGroup[] = [
   {
     title: "ابزارها",
     href: "/App/tools",
+    tone: "tools",
     items: [
       { href: "/App/tools/text", label: "بررسی متن", icon: "text" },
       { href: "/App/tools/dictionary", label: "دیکشنری", icon: "dictionary" },
@@ -46,6 +50,7 @@ const groups: NavGroup[] = [
   },
   {
     title: "حساب",
+    tone: "account",
     items: [
       { href: "/App/progress", label: "پیشرفت", icon: "chart" },
       { href: "/App/profile", label: "پروفایل", icon: "user" },
@@ -62,7 +67,7 @@ function Icon({ name }: { name: string }) {
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.8,
+    strokeWidth: 2.05,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
@@ -213,9 +218,12 @@ export function AppNav() {
                   className={`${styles.item} ${
                     isActive(item.href) ? styles.active : ""
                   }`}
+                  data-tone={group.tone ?? "learn"}
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
-                  <Icon name={item.icon} />
+                  <span className={styles.iconTile} aria-hidden="true">
+                    <Icon name={item.icon} />
+                  </span>
                   <span className={styles.label}>{item.label}</span>
                 </Link>
               </li>

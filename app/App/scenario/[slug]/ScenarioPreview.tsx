@@ -6,8 +6,9 @@ import { useRequireProfile } from "../../hooks/useRequireProfile";
 import { useApp } from "../../components/AppProvider";
 import { PhraseCard } from "../../components/PhraseCard";
 import { getScenarioMeta } from "../../lib/scenarios";
-import { levelLabel, type Scenario } from "../../lib/types";
+import { type Scenario } from "../../lib/types";
 import { assetPath } from "@/lib/asset-path";
+import { LevelBadge } from "../../components/LevelBadge";
 import ui from "../../components/Ui.module.css";
 import styles from "./preview.module.css";
 
@@ -35,9 +36,7 @@ export function ScenarioPreview({ scenario }: { scenario: Scenario }) {
       <div className={styles.hero}>
         <div className={styles.heroText}>
           <div className={styles.chips}>
-            <span className={ui.levelChip}>
-              {scenario.level} · {levelLabel[scenario.level]}
-            </span>
+            <LevelBadge level={scenario.level} label />
             <span className={ui.chip}>{scenario.minutes} دقیقه</span>
             <span className={ui.chip}>{scenario.setting}</span>
           </div>
