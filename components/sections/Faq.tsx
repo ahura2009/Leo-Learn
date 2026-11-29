@@ -55,8 +55,6 @@ export function Faq() {
     <section id="faq" className={styles.faq} aria-labelledby="faq-title">
       <div className={styles.inner}>
         <Reveal className={styles.head}>
-          <span className={styles.badge}>سؤالات متداول</span>
-
           <h2 id="faq-title" className={styles.title}>
             قبل از شروع، این‌ها رو بدون
           </h2>

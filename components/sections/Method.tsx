@@ -35,8 +35,6 @@ export function Method() {
     <section id="how" className={styles.method} aria-labelledby="method-title">
       <div className={styles.inner}>
         <Reveal className={styles.head}>
-          <span className={styles.badge}>روش لئو</span>
-
           <h2 id="method-title" className={styles.title}>
             روش سه‌قدمی <span>SRC</span> با لئو
           </h2>

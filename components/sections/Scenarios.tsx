@@ -69,8 +69,6 @@ export function Scenarios() {
       aria-labelledby="scenarios-title"
     >
       <Reveal className={styles.head}>
-        <span className={styles.badge}>سناریوها</span>
-
         <h2 id="scenarios-title" className={styles.title}>
           قبل از موقعیت، تمرینش کن!
         </h2>

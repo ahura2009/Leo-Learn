@@ -28,6 +28,7 @@ type Station = {
   text: string;
   lessons: string;
   scenarios: string;
+  color: string;
   x: number;
   y: number;
   side: "left" | "right";
@@ -41,6 +42,7 @@ const stations: Station[] = [
     text: "از احوال‌پرسی و معرفی خودت تا سفارش ساده توی کافه. از همون روز اول حرفت رو می‌زنی.",
     lessons: "۲۴",
     scenarios: "۱۰",
+    color: "#f4bd0d",
     x: 580,
     y: 470,
     side: "right",
@@ -52,6 +54,7 @@ const stations: Station[] = [
     text: "خرید، پرسیدن آدرس، قرار گذاشتن. جمله‌ها کوتاهن، ولی دیگه کارت راه می‌افته.",
     lessons: "۲۲",
     scenarios: "۱۲",
+    color: "#f19a4a",
     x: 420,
     y: 1100,
     side: "left",
@@ -63,6 +66,7 @@ const stations: Station[] = [
     text: "تجربه‌هات رو تعریف می‌کنی، نظر می‌دی و توی گفت‌وگوهای روزمره سرِ پا می‌مونی.",
     lessons: "۲۰",
     scenarios: "۱۴",
+    color: "#e8746b",
     x: 580,
     y: 1730,
     side: "right",
@@ -74,6 +78,7 @@ const stations: Station[] = [
     text: "بدون اینکه تو ذهنت ترجمه کنی جواب می‌دی؛ بحث، توضیح دادن و کارهای اداری.",
     lessons: "۱۸",
     scenarios: "۱۴",
+    color: "#b483f2",
     x: 420,
     y: 2360,
     side: "left",
@@ -85,6 +90,7 @@ const stations: Station[] = [
     text: "اصطلاح‌ها، طعنه و لحن‌ها رو می‌گیری. متن‌های طولانی و رسمی هم رامت می‌شن.",
     lessons: "۱۶",
     scenarios: "۱۲",
+    color: "#5d8ff5",
     x: 580,
     y: 2990,
     side: "right",
@@ -92,25 +98,16 @@ const stations: Station[] = [
   {
     code: "C2",
     level: "تسلط",
-    title: "مثل خودی",
+    title: "مثل یک نیتیو",
     text: "هر جا، هر لحن، هر سرعت. انگلیسی برات می‌شه زبان دومِ واقعی، نه یه درسِ مدرسه.",
     lessons: "۱۴",
     scenarios: "۱۰",
+    color: "#3fd0b0",
     x: 420,
     y: 3440,
     side: "left",
   },
 ];
-
-/* میان‌ایستگاه‌ها — نقاط عطف کوچک روی نقشه.
-   این yها وسط هر قوس هستند، یعنی جایی که مسیر دقیقاً از x=500 می‌گذرد. */
-const waypoints = [
-  { label: "واژه‌های روزمره", y: 785, align: "end" },
-  { label: "گوش دادن و تکرار", y: 1415, align: "start" },
-  { label: "اولین مکالمه‌های کامل", y: 2045, align: "end" },
-  { label: "لحن و اصطلاح", y: 2675, align: "start" },
-  { label: "بحث بدون ترجمه", y: 3219, align: "end" },
-] as const;
 
 const faCount = ["۱", "۲", "۳", "۴", "۵", "۶"];
 
@@ -137,6 +134,61 @@ const contourRings = [
 
 const pctX = (x: number) => `${(x / VIEW_W) * 100}%`;
 const pctY = (y: number) => `${(y / VIEW_H) * 100}%`;
+
+/* ---------- رنگ مسیر ----------
+   هر ایستگاه یک رنگ دارد. رنگ ایستگاه قبلی تا نزدیک ایستگاه بعدی
+   می‌ماند و بعد در طول چند درصد آرام به رنگ بعدی محو می‌شود. */
+const FADE = 150 / VIEW_H;
+
+const routeStops: { at: number; color: string }[] = [];
+
+stations.forEach((station, i) => {
+  const at = station.y / VIEW_H;
+
+  if (i === 0) {
+    routeStops.push({ at: 0, color: station.color });
+    routeStops.push({ at: at - FADE, color: station.color });
+    return;
+  }
+
+  routeStops.push({ at: at - FADE, color: stations[i - 1].color });
+  routeStops.push({ at: at + FADE, color: station.color });
+});
+
+const hexToRgb = (hex: string): [number, number, number] => [
+  parseInt(hex.slice(1, 3), 16),
+  parseInt(hex.slice(3, 5), 16),
+  parseInt(hex.slice(5, 7), 16),
+];
+
+const mixColor = (from: string, to: string, t: number) => {
+  const [r1, g1, b1] = hexToRgb(from);
+  const [r2, g2, b2] = hexToRgb(to);
+  const r = Math.round(r1 + (r2 - r1) * t);
+  const g = Math.round(g1 + (g2 - g1) * t);
+  const b = Math.round(b1 + (b2 - b1) * t);
+  return `rgb(${r} ${g} ${b})`;
+};
+
+/* رنگ زیرِ نشانگر باید دقیقاً همان رنگی باشد که روی مسیر می‌بیند */
+const colorAt = (progress: number) => {
+  let color = routeStops.length > 0 ? routeStops[0].color : stations[0].color;
+
+  for (let i = 1; i < routeStops.length; i += 1) {
+    const stop = routeStops[i];
+    if (progress <= stop.at) {
+      const prev = routeStops[i - 1];
+      const span = stop.at - prev.at;
+      const raw = span > 0 ? (progress - prev.at) / span : 1;
+      const t = Math.min(Math.max(raw, 0), 1);
+      const smooth = t * t * (3 - 2 * t);
+      return mixColor(prev.color, stop.color, smooth);
+    }
+    color = stop.color;
+  }
+
+  return color;
+};
 
 export function Path() {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -345,24 +397,6 @@ export function Path() {
   return (
     <section id="path" className={styles.path} aria-labelledby="path-title">
       <div className={styles.head}>
-        <span className={styles.badge}>
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z" />
-            <path d="M9 3v15M15 6v15" />
-          </svg>
-          مسیر یادگیری
-        </span>
-
         <h2 id="path-title" className={styles.title}>
           کل راه از <bdi>A1</bdi> تا{" "}
           <span className={styles.accent}>C2</span>، روی یک نقشه
@@ -526,18 +560,6 @@ export function Path() {
           >
             نقطهٔ شروع
           </div>
-
-          {waypoints.map((point) => (
-            <span
-              key={point.label}
-              className={styles.waypoint}
-              data-align={point.align}
-              style={{ "--y": pctY(point.y) } as CSSProperties}
-              aria-hidden="true"
-            >
-              {point.label}
-            </span>
-          ))}
 
           {stations.map((station, i) => (
             <span

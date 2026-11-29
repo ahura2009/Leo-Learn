@@ -162,8 +162,6 @@ export function Companion() {
         <Reveal className={styles.panel}>
           {/* متن — راست */}
           <div className={styles.content}>
-            <span className={styles.badge}>یک همراه، هزار نقش</span>
-
             <h2 id="companion-title" className={styles.title}>
               لئو، <span className={styles.titleAccent}>طرف مقابل</span> تو
             </h2>

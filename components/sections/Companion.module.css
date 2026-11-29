@@ -36,20 +36,6 @@
   align-items: flex-start;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 15px;
-  border: 1px solid rgba(244, 189, 13, 0.26);
-  border-radius: var(--radius-pill);
-  background: rgba(244, 189, 13, 0.1);
-  color: #ffcc3d;
-  font-family: var(--font-body);
-  font-size: 15.5px;
-  font-weight: 500;
-  line-height: 1.7;
-}
 
 .title {
   margin-top: 20px;
