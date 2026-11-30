@@ -7,19 +7,20 @@ import styles from "./Path.module.css";
 /* نقشه یک بوم ثابت دارد. درصد موقعیتِ کارت‌ها و گره‌ها از همین
    دو عدد در می‌آید تا HTML و SVG دقیقاً روی هم بیفتند. */
 const VIEW_W = 1000;
-const VIEW_H = 3800;
+const VIEW_H = 3050;
 
-/* مسیر از نقطهٔ شروع (۵۰۰،۶۰) مارپیچ می‌چرخد و روی هر ایستگاه
+/* مسیر از نقطهٔ شروع (۵۰۰،۸۰) مارپیچ می‌چرخد و روی هر ایستگاه
    یک گره دارد؛ آخرِ مسیر دوباره به وسط برمی‌گردد. */
-const ROUTE_D =
-  "M 500 60 " +
-  "C 540 180 580 300 580 470 " +
-  "C 580 720 420 850 420 1100 " +
-  "C 420 1350 580 1480 580 1730 " +
-  "C 580 1980 420 2110 420 2360 " +
-  "C 420 2610 580 2740 580 2990 " +
-  "C 580 3180 420 3260 420 3440 " +
-  "C 420 3560 470 3620 500 3680";
+const ROUTE_D = [
+  "M 500 80",
+  "C 520 220 580 330 580 500",
+  "C 580 640 420 810 420 950",
+  "C 420 1090 580 1260 580 1400",
+  "C 580 1540 420 1710 420 1850",
+  "C 420 1990 580 2160 580 2300",
+  "C 580 2440 420 2610 420 2750",
+  "C 420 2850 465 2930 500 3000",
+].join(" ");
 
 type Station = {
   code: string;
@@ -44,7 +45,7 @@ const stations: Station[] = [
     scenarios: "۱۰",
     color: "#f4bd0d",
     x: 580,
-    y: 470,
+    y: 500,
     side: "right",
   },
   {
@@ -56,7 +57,7 @@ const stations: Station[] = [
     scenarios: "۱۲",
     color: "#f19a4a",
     x: 420,
-    y: 1100,
+    y: 950,
     side: "left",
   },
   {
@@ -68,7 +69,7 @@ const stations: Station[] = [
     scenarios: "۱۴",
     color: "#e8746b",
     x: 580,
-    y: 1730,
+    y: 1400,
     side: "right",
   },
   {
@@ -80,7 +81,7 @@ const stations: Station[] = [
     scenarios: "۱۴",
     color: "#b483f2",
     x: 420,
-    y: 2360,
+    y: 1850,
     side: "left",
   },
   {
@@ -92,7 +93,7 @@ const stations: Station[] = [
     scenarios: "۱۲",
     color: "#5d8ff5",
     x: 580,
-    y: 2990,
+    y: 2300,
     side: "right",
   },
   {
@@ -104,7 +105,7 @@ const stations: Station[] = [
     scenarios: "۱۰",
     color: "#3fd0b0",
     x: 420,
-    y: 3440,
+    y: 2750,
     side: "left",
   },
 ];
@@ -113,89 +114,49 @@ const faCount = ["۱", "۲", "۳", "۴", "۵", "۶"];
 
 /* خطوط تراز نقشه — فقط بافت، هیچ معنای داده‌ای ندارند */
 const contours = [
-  "M -60 210 C 90 140 210 260 380 230 S 700 130 1060 220",
-  "M -60 500 C 160 440 300 560 460 520 S 780 430 1060 510",
-  "M -60 780 C 120 730 220 830 380 800 S 720 700 1060 790",
-  "M -60 1180 C 150 1110 300 1250 470 1200 S 800 1090 1060 1170",
-  "M -60 1460 C 100 1400 240 1520 400 1480 S 730 1360 1060 1450",
-  "M -60 1900 C 170 1830 320 1970 480 1910 S 790 1810 1060 1890",
-  "M -60 2280 C 130 2220 260 2340 420 2300 S 750 2180 1060 2260",
-  "M -60 2700 C 160 2640 300 2760 460 2710 S 770 2600 1060 2680",
-  "M -60 3060 C 110 3000 250 3120 410 3080 S 740 2960 1060 3040",
-  "M -60 3460 C 150 3400 300 3520 470 3470 S 790 3360 1060 3440",
+  "M -60 160 C 90 100 210 210 380 180 S 700 90 1060 170",
+  "M -60 430 C 160 370 300 480 460 440 S 780 350 1060 430",
+  "M -60 700 C 120 640 220 740 380 710 S 720 620 1060 690",
+  "M -60 980 C 150 920 300 1030 470 990 S 800 900 1060 970",
+  "M -60 1230 C 100 1170 240 1280 400 1240 S 730 1150 1060 1220",
+  "M -60 1520 C 170 1460 320 1570 480 1520 S 790 1430 1060 1500",
+  "M -60 1770 C 130 1710 260 1820 420 1780 S 750 1690 1060 1750",
+  "M -60 2060 C 160 2000 300 2110 460 2060 S 770 1970 1060 2040",
+  "M -60 2340 C 110 2280 250 2390 410 2350 S 740 2260 1060 2330",
+  "M -60 2610 C 150 2550 300 2660 470 2610 S 790 2530 1060 2600",
+  "M -60 2880 C 120 2820 270 2930 430 2890 S 760 2810 1060 2870",
 ];
 
 const contourRings = [
-  { cx: 770, cy: 640, rotate: -18 },
-  { cx: 245, cy: 1585, rotate: 12 },
-  { cx: 705, cy: 2470, rotate: -8 },
-  { cx: 300, cy: 3240, rotate: 22 },
+  { cx: 770, cy: 610, rotate: -18 },
+  { cx: 245, cy: 1280, rotate: 12 },
+  { cx: 705, cy: 1970, rotate: -8 },
+  { cx: 300, cy: 2620, rotate: 22 },
 ];
 
 const pctX = (x: number) => `${(x / VIEW_W) * 100}%`;
 const pctY = (y: number) => `${(y / VIEW_H) * 100}%`;
 
-/* ---------- رنگ مسیر ----------
-   هر ایستگاه یک رنگ دارد. رنگ ایستگاه قبلی تا نزدیک ایستگاه بعدی
-   می‌ماند و بعد در طول چند درصد آرام به رنگ بعدی محو می‌شود. */
-const FADE = 150 / VIEW_H;
+/* خط همرنگ ایستگاهی است که از آن رد شده‌ای؛ رنگ فقط در یک فاصلهٔ
+   کوتاه پیش از رسیدن به ایستگاه بعدی عوض می‌شود. */
+const routeStops = stations.flatMap((station, i) => {
+  if (i === 0) return [{ at: 0, color: station.color }];
 
-const routeStops: { at: number; color: string }[] = [];
-
-stations.forEach((station, i) => {
-  const at = station.y / VIEW_H;
-
-  if (i === 0) {
-    routeStops.push({ at: 0, color: station.color });
-    routeStops.push({ at: at - FADE, color: station.color });
-    return;
-  }
-
-  routeStops.push({ at: at - FADE, color: stations[i - 1].color });
-  routeStops.push({ at: at + FADE, color: station.color });
+  const previous = stations[i - 1];
+  return [
+    { at: station.y - 80, color: previous.color },
+    { at: station.y - 12, color: station.color },
+  ];
 });
 
-const hexToRgb = (hex: string): [number, number, number] => [
-  parseInt(hex.slice(1, 3), 16),
-  parseInt(hex.slice(3, 5), 16),
-  parseInt(hex.slice(5, 7), 16),
-];
-
-const mixColor = (from: string, to: string, t: number) => {
-  const [r1, g1, b1] = hexToRgb(from);
-  const [r2, g2, b2] = hexToRgb(to);
-  const r = Math.round(r1 + (r2 - r1) * t);
-  const g = Math.round(g1 + (g2 - g1) * t);
-  const b = Math.round(b1 + (b2 - b1) * t);
-  return `rgb(${r} ${g} ${b})`;
-};
-
-/* رنگ زیرِ نشانگر باید دقیقاً همان رنگی باشد که روی مسیر می‌بیند */
-const colorAt = (progress: number) => {
-  let color = routeStops.length > 0 ? routeStops[0].color : stations[0].color;
-
-  for (let i = 1; i < routeStops.length; i += 1) {
-    const stop = routeStops[i];
-    if (progress <= stop.at) {
-      const prev = routeStops[i - 1];
-      const span = stop.at - prev.at;
-      const raw = span > 0 ? (progress - prev.at) / span : 1;
-      const t = Math.min(Math.max(raw, 0), 1);
-      const smooth = t * t * (3 - 2 * t);
-      return mixColor(prev.color, stop.color, smooth);
-    }
-    color = stop.color;
-  }
-
-  return color;
-};
+/* نسخهٔ نیم‌شفافِ رنگ ایستگاه برای خطوط راهنما و قاب‌ها */
+const alpha = (hex: string, value: string) => `${hex}${value}`;
 
 export function Path() {
   const mapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
   const glowRef = useRef<SVGPathElement>(null);
-  const markerRef = useRef<HTMLDivElement>(null);
   const railFillRef = useRef<HTMLSpanElement>(null);
   const hudFillRef = useRef<HTMLSpanElement>(null);
   const hudCodeRef = useRef<HTMLSpanElement>(null);
@@ -216,7 +177,7 @@ export function Path() {
     const mobileQuery = window.matchMedia("(max-width: 899px)");
 
     /* طول مسیر یک بار حساب می‌شود؛ بعد با dashoffset همان مقدار
-       جلو می‌رویم تا خط طلایی دقیقاً تا پای نشانگر برسد. */
+       جلو می‌رویم تا خطِ مسیر دقیقاً تا نقطهٔ اسکرول برسد. */
     const length = route.getTotalLength();
     route.style.strokeDasharray = `${length}`;
     route.style.strokeDashoffset = `${length}`;
@@ -229,7 +190,6 @@ export function Path() {
 
     let stageTop = 0;
     let stageH = 1;
-    let stageW = 1;
     let nodeYs: number[] = stations.map(() => 0);
     let frame = 0;
     let resizeFrame = 0;
@@ -247,13 +207,15 @@ export function Path() {
           faCount[stations.length - 1]
         }`;
       }
+      mapEl.style.setProperty("--tone", station.color);
+      mapEl.style.setProperty("--tone-line", alpha(station.color, "8c"));
+      mapEl.style.setProperty("--tone-soft", alpha(station.color, "1f"));
     };
 
     const measure = () => {
       const rect = stage.getBoundingClientRect();
       stageTop = rect.top + window.scrollY;
       stageH = stage.offsetHeight || 1;
-      stageW = stage.offsetWidth || 1;
 
       const mobile = mobileQuery.matches;
 
@@ -273,8 +235,6 @@ export function Path() {
 
       const ratio = Math.min(Math.max(y / stageH, 0), 1);
 
-      /* در انتهای مسیر، نشانگر دقیقاً روی نقطهٔ قله می‌نشیند؛
-         نقطه را محو می‌کنیم تا روی هم نیفتند. */
       mapEl.classList.toggle(styles.isDone, ratio > 0.985);
 
       if (hudFillRef.current) {
@@ -287,31 +247,26 @@ export function Path() {
       if (!mobileQuery.matches) {
         /* ارتفاع دید کاربر را به طولِ مسیر تبدیل می‌کنیم: مسیر در y
            یکنوا بالا می‌رود، پس جست‌وجوی دودویی روی طول کار می‌کند
-           و نشانگر همیشه دقیقاً زیر خطِ دید می‌ماند. */
+           و نوکِ خط زرد همیشه دقیقاً همان ارتفاعِ اسکرول است. */
         const viewY = ratio * VIEW_H;
         let lo = 0;
         let hi = length;
 
-        for (let i = 0; i < 20; i += 1) {
+        for (let i = 0; i < 22; i += 1) {
           const mid = (lo + hi) / 2;
           if (route.getPointAtLength(mid).y < viewY) lo = mid;
           else hi = mid;
         }
 
-        const point = route.getPointAtLength(lo);
-        const xPx = (point.x / VIEW_W) * stageW;
-        const yPx = (point.y / VIEW_H) * stageH;
-
-        if (markerRef.current) {
-          markerRef.current.style.transform = `translate3d(${xPx}px, ${yPx}px, 0)`;
-        }
         route.style.strokeDashoffset = `${length - lo}`;
         if (glow) glow.style.strokeDashoffset = `${length - lo}`;
       }
 
+      /* ایستگاه همان لحظه‌ای «فعلی» می‌شود که نوکِ خط به گره‌اش برسد؛
+         نه یک قدم زودتر و نه یک قدم دیرتر. */
       let index = -1;
       for (let i = 0; i < nodeYs.length; i += 1) {
-        if (y + 24 >= nodeYs[i]) index = i;
+        if (y >= nodeYs[i] - 1) index = i;
       }
 
       if (index !== activeIndex) {
@@ -520,6 +475,26 @@ export function Path() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
+            {/* هر ایستگاه یک رنگ دارد و خطِ پیشرفت همان‌جا به رنگ آن درمی‌آید */}
+            <defs>
+              <linearGradient
+                id="path-route-color"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2={VIEW_H}
+              >
+                {routeStops.map((stop) => (
+                  <stop
+                    key={`${stop.at}-${stop.color}`}
+                    offset={`${(stop.at / VIEW_H) * 100}%`}
+                    stopColor={stop.color}
+                  />
+                ))}
+              </linearGradient>
+            </defs>
+
             <path
               className={styles.routeShadow}
               d={ROUTE_D}
@@ -555,7 +530,7 @@ export function Path() {
 
           <div
             className={styles.startFlag}
-            style={{ "--y": pctY(60) } as CSSProperties}
+            style={{ "--y": pctY(80) } as CSSProperties}
             aria-hidden="true"
           >
             نقطهٔ شروع
@@ -572,6 +547,9 @@ export function Path() {
                 {
                   "--x": pctX(station.x),
                   "--y": pctY(station.y),
+                  "--tone": station.color,
+                  "--tone-line": alpha(station.color, "8c"),
+                  "--tone-soft": alpha(station.color, "1f"),
                 } as CSSProperties
               }
               aria-hidden="true"
@@ -579,12 +557,6 @@ export function Path() {
               {station.code}
             </span>
           ))}
-
-          <div className={styles.marker} ref={markerRef} aria-hidden="true">
-            <span className={styles.markerPulse} />
-            <span className={styles.markerDot} />
-            <span className={styles.markerLabel}>شما اینجا</span>
-          </div>
 
           {stations.map((station, i) => (
             <article
@@ -594,13 +566,21 @@ export function Path() {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              style={{ "--y": pctY(station.y) } as CSSProperties}
+              style={
+                {
+                  "--y": pctY(station.y),
+                  "--tone": station.color,
+                  "--tone-line": alpha(station.color, "66"),
+                  "--tone-soft": alpha(station.color, "14"),
+                } as CSSProperties
+              }
             >
               <div className={styles.cardTop}>
                 <span className={styles.code} dir="ltr">
                   {station.code}
                 </span>
                 <span className={styles.levelChip}>{station.level}</span>
+                <span className={styles.step}>ایستگاه {faCount[i]}</span>
               </div>
 
               <h3 className={styles.cardTitle}>{station.title}</h3>
@@ -617,7 +597,7 @@ export function Path() {
 
           <div
             className={styles.finish}
-            style={{ "--y": pctY(3680) } as CSSProperties}
+            style={{ "--y": pctY(3000) } as CSSProperties}
             aria-hidden="true"
           >
             <svg
@@ -641,8 +621,8 @@ export function Path() {
           <p>
             از اولین «سلام» تا گفت‌وگوی بی‌ترجمه — همه‌اش همین شش ایستگاه است.
           </p>
-          <Link href="/App/sign-up" className={styles.cta}>
-            از ایستگاه اول شروع کن
+          <Link href="/App/scenario/cafe-order" className={styles.cta}>
+            از سناریوی اول شروع کن
           </Link>
         </div>
       </div>
