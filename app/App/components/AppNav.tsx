@@ -61,10 +61,18 @@ const groups: NavGroup[] = [
   },
 ];
 
-function Icon({ name }: { name: string }) {
+/* آیکون‌های منو — از صفحهٔ «امروز» هم استفاده می‌شوند تا همه‌جا
+   یک مجموعه باشد. */
+export function NavIcon({
+  name,
+  size = 20,
+}: {
+  name: string;
+  size?: number;
+}) {
   const common = {
-    width: 20,
-    height: 20,
+    width: size,
+    height: size,
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
@@ -234,7 +242,7 @@ export function AppNav() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
                   <span className={styles.iconTile} aria-hidden="true">
-                    <Icon name={item.icon} />
+                    <NavIcon name={item.icon} />
                   </span>
                   <span className={styles.label}>{item.label}</span>
                 </Link>

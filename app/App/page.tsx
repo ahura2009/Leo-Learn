@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useRequireProfile } from "./hooks/useRequireProfile";
 import { useApp } from "./components/AppProvider";
 import { LevelBadge } from "./components/LevelBadge";
+import { NavIcon } from "./components/AppNav";
+import { grammarTopics } from "./lib/grammar";
+import { dueWords, glossary } from "./lib/tools";
 import {
   dailySuggestion,
   lastLesson,
@@ -60,17 +63,17 @@ function lastWeek(progressDays: string[]) {
   });
 }
 
-/* فلش انتهای کارت‌های دسترسی سریع؛ در موبایل پنهان است. */
-function Arrow() {
+/* فلش کارت‌های هاب بخش‌ها؛ همان جهتِ خواندن. */
+function HubArrow() {
   return (
-    <span className={styles.quickArrow} aria-hidden="true">
+    <span className={styles.hubGo} aria-hidden="true">
       <svg
-        width="18"
-        height="18"
+        width="15"
+        height="15"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
@@ -99,6 +102,119 @@ export default function TodayPage() {
   const week = lastWeek(progress.days);
   const goal = nextMilestone(today.streak);
   const goalPct = Math.min(Math.round((today.streak / goal) * 100), 100);
+
+  /* ---------- هاب بخش‌ها ---------- */
+  const completedCount = Object.values(progress.scenarios).filter(
+    (item) => item.completedAt,
+  ).length;
+  const practiceDays = new Set(progress.days).size;
+  const readyCount = scenarioMeta.filter((item) => item.available).length;
+  const dueWordsCount = dueWords(progress.words).length;
+
+  const hubGroups: {
+    title: string;
+    tone: "learn" | "tools" | "account";
+    items: { href: string; label: string; hint: string; icon: string }[];
+  }[] = [
+    {
+      title: "یادگیری",
+      tone: "learn",
+      items: [
+        {
+          href: "/App/review",
+          label: "تمرین",
+          hint:
+            due.total > 0
+              ? `${due.total.toLocaleString("fa-IR")} کار سررسیده`
+              : "مرور امروز انجام شده",
+          icon: "repeat",
+        },
+        {
+          href: "/App/practice",
+          label: "سناریوها",
+          hint: `${scenarioMeta.length.toLocaleString("fa-IR")} موقعیت · ${readyCount.toLocaleString("fa-IR")} درس آماده`,
+          icon: "pin",
+        },
+        {
+          href: "/App/grammar",
+          label: "گرامر",
+          hint: `${grammarTopics.length.toLocaleString("fa-IR")} موضوع در پنج سطح`,
+          icon: "grammar",
+        },
+        {
+          href: "/App/tools/cards",
+          label: "فلش‌کارت‌ها",
+          hint:
+            dueWordsCount > 0
+              ? `${dueWordsCount.toLocaleString("fa-IR")} واژه آمادهٔ مرور`
+              : wordCount > 0
+                ? `${wordCount.toLocaleString("fa-IR")} واژه در دفتر`
+                : "دفترت خالی است",
+          icon: "cards",
+        },
+        {
+          href: "/App/tools/pronounce",
+          label: "تلفظ",
+          hint: "پخش آهسته، طبیعی و تند",
+          icon: "speaker",
+        },
+      ],
+    },
+    {
+      title: "ابزارها",
+      tone: "tools",
+      items: [
+        {
+          href: "/App/tools/dictionary",
+          label: "دیکشنری",
+          hint: `${glossary.length.toLocaleString("fa-IR")} واژه + دفتر تو`,
+          icon: "dictionary",
+        },
+        {
+          href: "/App/tools/text",
+          label: "بررسی متن",
+          hint: "نمرهٔ خوانایی و سطح تخمینی",
+          icon: "text",
+        },
+      ],
+    },
+    {
+      title: "حساب",
+      tone: "account",
+      items: [
+        {
+          href: "/App/progress",
+          label: "پیشرفت",
+          hint: `${completedCount.toLocaleString("fa-IR")} سناریو · ${practiceDays.toLocaleString("fa-IR")} روز تمرین`,
+          icon: "chart",
+        },
+        {
+          href: "/App/achievements",
+          label: "دستاوردها",
+          hint: "نشان‌ها و خلاصهٔ کل اپ",
+          icon: "trophy",
+        },
+        {
+          href: "/App/subscription",
+          label: "اشتراک",
+          hint: "پنج پلن و قیمت‌ها",
+          icon: "spark",
+        },
+        {
+          href: "/App/profile",
+          label: "پروفایل",
+          hint: `سطح ${profile.level} · ${profile.name}`,
+          icon: "user",
+        },
+        {
+          href: "/App/settings",
+          label: "تنظیمات",
+          hint: "یادآور، صدا و نمایش",
+          icon: "settings",
+        },
+      ],
+    },
+  ];
 
   return (
     <div className={styles.dashboard}>
@@ -274,110 +390,52 @@ export default function TodayPage() {
         </Link>
       </section>
 
-      {/* ---------- ۴. دسترسی سریع ---------- */}
-      <section className={styles.quick} aria-labelledby="quick">
-        <h2 id="quick" className={styles.quickTitle}>
-          دسترسی سریع
-        </h2>
+      {/* ---------- ۴. همهٔ بخش‌ها ---------- */}
+      <section className={styles.hub} aria-labelledby="hub">
+        <div className={styles.hubHead}>
+          <span className={styles.hubKicker}>همهٔ بخش‌ها</span>
+          <h2 id="hub" className={styles.hubTitle}>
+            هر بخشی، از همین صفحه
+          </h2>
+          <p className={styles.hubLead}>
+            یادگیری، ابزارها و حسابت — هر کدام یک در دارد.
+          </p>
+        </div>
 
-        <div className={styles.quickGrid}>
-          <Link href="/App/review" className={styles.quickCard}>
-            <span className={styles.quickIcon} aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M20.4 11.6a8.4 8.4 0 1 1-2.5-6.2" />
-                <path d="M20.6 4.2v5.2h-5.2" />
-                <path d="M9 12.2l2.2 2.2 4-4.4" />
-              </svg>
-            </span>
-            <span className={styles.quickName}>مرور روزانه</span>
-            <span className={styles.quickHint}>
-              {due.total > 0
-                ? `${due.total.toLocaleString("fa-IR")} کار سررسیده`
-                : "چیزی برای مرور نیست"}
-            </span>
-            <Arrow />
-          </Link>
+        <div className={styles.hubPanels}>
+          {hubGroups.map((group) => (
+            <div key={group.title} className={styles.hubGroup}>
+              <div className={styles.hubGroupHead}>
+                <h3 className={styles.hubGroupTitle}>{group.title}</h3>
+                <span className={styles.hubCount}>
+                  {group.items.length.toLocaleString("fa-IR")}
+                </span>
+              </div>
 
-          <Link href="/App/practice" className={styles.quickCard}>
-            <span className={styles.quickIcon} aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="8.4" />
-                <circle cx="12" cy="12" r="4.4" />
-                <circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="none" />
-              </svg>
-            </span>
-            <span className={styles.quickName}>تمرین موقعیت‌ها</span>
-            <span className={styles.quickHint}>
-              {scenarioMeta.length} موقعیت برای تمرین
-            </span>
-            <Arrow />
-          </Link>
+              <ul className={styles.hubGrid}>
+                {group.items.map((item) => (
+                  <li key={item.href} className={styles.hubItem}>
+                    <Link
+                      href={item.href}
+                      className={styles.hubCard}
+                      data-tone={group.tone}
+                    >
+                      <span className={styles.hubIcon} aria-hidden="true">
+                        <NavIcon name={item.icon} size={18} />
+                      </span>
 
-          <Link href="/App/progress" className={styles.quickCard}>
-            <span className={styles.quickIcon} aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
-                <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20" />
-              </svg>
-            </span>
-            <span className={styles.quickName}>مرور لغات</span>
-            <span className={styles.quickHint}>
-              {wordCount > 0 ? `${wordCount} واژه` : "بعد از اولین درس"}
-            </span>
-            <Arrow />
-          </Link>
+                      <span className={styles.hubText}>
+                        <span className={styles.hubName}>{item.label}</span>
+                        <span className={styles.hubHint}>{item.hint}</span>
+                      </span>
 
-          {resume ? (
-            <Link
-              href={`/App/scenario/${resume.meta.slug}/lesson`}
-              className={`${styles.quickCard} ${styles.quickWide}`}
-            >
-              <span className={styles.quickIcon} aria-hidden="true">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </span>
-              <span className={styles.quickName}>{resume.meta.title}</span>
-              <span className={styles.quickHint}>درس نیمه‌کاره — ادامه بده</span>
-              <Arrow />
-            </Link>
-          ) : null}
+                      <HubArrow />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
     </div>
