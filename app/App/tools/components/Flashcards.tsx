@@ -58,8 +58,8 @@ export function Flashcards() {
         <div className={styles.emptyState}>
           <p className={styles.emptyTitle}>دفتر واژه‌هایت خالی است.</p>
           <p className={styles.subHint}>
-            با تمام‌کردن یک درس، واژه‌هایش خودکار اینجا می‌آیند. می‌توانی از
-            دیکشنری هم اضافه کنی یا با یک بستهٔ آماده شروع کنی.
+            واژه‌های هر درس بعد از تمام‌شدنش خودکار اینجا می‌آیند؛ از دیکشنری
+            هم می‌شود واژه اضافه کرد.
           </p>
           <div className={styles.actions}>
             <button
@@ -265,8 +265,7 @@ export function Flashcards() {
           <p className={styles.subHint}>
             {nearestLabel
               ? `مرور بعدی: ${nearestLabel}.`
-              : "همهٔ واژه‌ها زمان‌بندی شده‌اند."}{" "}
-            اگر دوست داری می‌توانی همه را یک بار دیگر ببینی.
+              : "همهٔ واژه‌ها زمان‌بندی شده‌اند."}
           </p>
           <div className={styles.actions}>
             <button

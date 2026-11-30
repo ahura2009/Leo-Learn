@@ -201,7 +201,7 @@ export function Dictionary() {
             «{query.trim()}» در واژه‌نامه پیدا نشد.
           </p>
           <p className={styles.subHint}>
-            می‌توانی معنی‌اش را خودت بنویسی تا به فلش‌کارت‌ها اضافه شود.
+            معنی فارسی را بنویس تا همین واژه به دفتر واژه‌ها اضافه شود.
           </p>
 
           <form className={styles.addForm} onSubmit={submitCustom}>

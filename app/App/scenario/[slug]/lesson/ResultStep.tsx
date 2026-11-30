@@ -21,8 +21,7 @@ export function ResultStep({
       <p className={styles.kicker}>۵ · نتیجه</p>
       <h2 className={styles.title}>درس را تمام کردی</h2>
       <p className={styles.hint}>
-        حالا می‌توانی در کافه سفارش بدهی و قیمت را بپرسی — همان هدفی که از اول
-        داشتی.
+        این درس سفارش در کافه و پرسیدن قیمت را تمرین کرد.
       </p>
 
       <section className={styles.resultSection}>

@@ -112,8 +112,8 @@ export function TextCheck() {
             <section className={styles.sub}>
               <h2 className={styles.subTitle}>واژه‌های بلند متن</h2>
               <p className={styles.subHint}>
-                واژه‌های هشت حرفی و بیشتر، پرتکرارترها اول. هر کدام را باز کن
-                تا در دیکشنری دنبالش بگردی.
+                واژه‌های هشت‌حرفی و بیشتر، پرتکرارها اول؛ هر کدام به دیکشنری
+                همان واژه می‌رود.
               </p>
               <ul className={styles.chips}>
                 {analysis.longWords.map(({ word, count }) => {

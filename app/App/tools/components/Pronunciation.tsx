@@ -34,8 +34,8 @@ export function Pronunciation() {
             مرورگرت صدای انگلیسی پخش نمی‌کند.
           </p>
           <p className={styles.subHint}>
-            این ابزار از موتور صدای خود مرورگر استفاده می‌کند. با کروم، اج یا
-            سافاری دوباره امتحان کن.
+            این ابزار از موتور صدای خود مرورگر استفاده می‌کند؛ Chrome، Edge و
+            Safari از آن پشتیبانی می‌کنند.
           </p>
         </div>
       </div>
@@ -103,8 +103,7 @@ export function Pronunciation() {
         <section className={styles.sub}>
           <h2 className={styles.subTitle}>واژه‌به‌واژه</h2>
           <p className={styles.subHint}>
-            روی هر واژه بزن تا تنها همان شنیده شود؛ برای جاهایی که یک واژه
-            سخت را نمی‌فهمی.
+            هر واژه تنها خودش پخش می‌شود.
           </p>
           <ul className={styles.chips}>
             {words.map((word, position) => (
