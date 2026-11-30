@@ -1,8 +1,8 @@
 import type { Level } from "./types";
 
 /* فهرست موضوع‌های گرامر — شناسنامهٔ هر موضوع.
-   فهرست فقط نام و سطح را نشان می‌دهد؛ توضیح و نمونه مال صفحهٔ خودِ
-   موضوع است و از همان‌جا خوانده می‌شود. */
+   فهرست فقط نام و سطح را نشان می‌دهد؛ توضیح، نمونه و تعداد کارت در داده
+   می‌ماند و در رابط کاربری نمایش داده نمی‌شود. */
 
 export type GrammarGroup = "tenses" | "structure";
 
@@ -268,6 +268,146 @@ export const grammarTopics: GrammarTopic[] = [
       fa: "هرگز چنین جمعیتی ندیده بودم.",
     },
     cards: 10,
+    ready: false,
+  },
+  {
+    slug: "future-continuous",
+    name: "Future Continuous",
+    fa: "آیندهٔ استمراری",
+    level: "A2",
+    group: "tenses",
+    summary: "کاری که در لحظه‌ای مشخص در آینده در جریان خواهد بود.",
+    preview: {
+      en: "This time tomorrow I will be flying to Tehran.",
+      fa: "فردا همین موقع در حال پرواز به تهران خواهم بود.",
+    },
+    cards: 11,
+    ready: false,
+  },
+  {
+    slug: "future-perfect",
+    name: "Future Perfect",
+    fa: "آیندهٔ کامل",
+    level: "B1",
+    group: "tenses",
+    summary: "کاری که پیش از زمانی مشخص در آینده تمام شده است.",
+    preview: {
+      en: "By next month she will have finished the course.",
+      fa: "تا ماه آینده او دوره را تمام کرده است.",
+    },
+    cards: 12,
+    ready: false,
+  },
+  {
+    slug: "past-perfect-continuous",
+    name: "Past Perfect Continuous",
+    fa: "گذشتهٔ کامل استمراری",
+    level: "B2",
+    group: "tenses",
+    summary: "کاری که پیش از اتفاقی در گذشته، مدتی ادامه داشته است.",
+    preview: {
+      en: "They had been waiting for an hour before the bus came.",
+      fa: "آن‌ها یک ساعت منتظر مانده بودند تا اتوبوس رسید.",
+    },
+    cards: 12,
+    ready: false,
+  },
+  {
+    slug: "future-perfect-continuous",
+    name: "Future Perfect Continuous",
+    fa: "آیندهٔ کامل استمراری",
+    level: "C1",
+    group: "tenses",
+    summary: "مدتی که تا لحظه‌ای در آینده ادامه خواهد داشت.",
+    preview: {
+      en: "By June I will have been working here for two years.",
+      fa: "تا خرداد دو سال از کارم در این‌جا گذشته است.",
+    },
+    cards: 12,
+    ready: false,
+  },
+  {
+    slug: "prepositions-of-time",
+    name: "Prepositions of Time",
+    fa: "حروف اضافهٔ زمان",
+    level: "A1",
+    group: "structure",
+    summary: "at، on و in — برای ساعت، روز و دوره‌های زمانی.",
+    preview: {
+      en: "The class starts at nine on Monday.",
+      fa: "کلاس دوشنبه ساعت نُه شروع می‌شود.",
+    },
+    cards: 12,
+    ready: false,
+  },
+  {
+    slug: "prepositions-of-place",
+    name: "Prepositions of Place",
+    fa: "حروف اضافهٔ مکان",
+    level: "A1",
+    group: "structure",
+    summary: "in، on و at — برای گفتن این‌که چیزی کجاست.",
+    preview: {
+      en: "The keys are on the table.",
+      fa: "کلیدها روی میز هستند.",
+    },
+    cards: 12,
+    ready: false,
+  },
+  {
+    slug: "question-tags",
+    name: "Question Tags",
+    fa: "دنبالهٔ سؤال",
+    level: "A2",
+    group: "structure",
+    summary: "یک عبارت کوتاه در پایان جمله برای تأیید گرفتن از مخاطب.",
+    preview: {
+      en: "You are coming, aren't you?",
+      fa: "تو داری می‌آیی، نه؟",
+    },
+    cards: 11,
+    ready: false,
+  },
+  {
+    slug: "indirect-questions",
+    name: "Indirect Questions",
+    fa: "سؤال غیرمستقیم",
+    level: "B1",
+    group: "structure",
+    summary: "آوردن سؤال در جمله‌ای مؤدبانه، بدون جابه‌جایی فاعل و فعل.",
+    preview: {
+      en: "Could you tell me where the station is?",
+      fa: "می‌شود بگویید ایستگاه کجاست؟",
+    },
+    cards: 12,
+    ready: false,
+  },
+  {
+    slug: "wish-if-only",
+    name: "Wish / If only",
+    fa: "wish و if only",
+    level: "B2",
+    group: "structure",
+    summary: "بیان آرزو برای وضعیتی بهتر یا پشیمانی از گذشته.",
+    preview: {
+      en: "I wish I had studied harder.",
+      fa: "ای کاش بیشتر درس خوانده بودم.",
+    },
+    cards: 12,
+    ready: false,
+  },
+  {
+    slug: "clauses-of-contrast",
+    name: "Clauses of Contrast",
+    fa: "جملات تضاد",
+    level: "C1",
+    group: "structure",
+    summary: "although، whereas و despite — وصل کردن دو بخشِ ناهم‌سو.",
+    preview: {
+      en: "Although it was raining, we walked home.",
+      fa: "هرچند باران می‌بارید، پیاده به خانه رفتیم.",
+    },
+    cards: 12,
     ready: false,
   },
 ];
