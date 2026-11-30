@@ -24,6 +24,9 @@ export function Logo({
       alt="Leo Learn"
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
+      /* ارتفاع لوگو در همهٔ جاها بین ۳۸ تا ۶۲ پیکسل است (عرض ~۵۰ تا ۸۰)؛
+         بدون این، مرورگر نسخهٔ ۶۴۰ پیکسلی را برای لوگوی کوچک می‌گیرد. */
+      sizes="80px"
       priority={priority}
       className={className ? `${styles.logo} ${className}` : styles.logo}
     />
