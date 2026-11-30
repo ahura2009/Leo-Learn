@@ -42,35 +42,43 @@
   color: var(--text-secondary);
 }
 
-.heroStat {
-  flex: 0 0 auto;
+/* ---------- نوار خلاصه ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--hairline);
+}
+
+.stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: 2px;
-  width: 104px;
-  height: 104px;
-  border: 1px solid rgba(244, 189, 13, 0.22);
-  border-radius: 24px;
-  background:
-    radial-gradient(120% 120% at 50% 0%, rgba(244, 189, 13, 0.18), transparent 66%),
-    rgba(255, 255, 255, 0.02);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--surface);
 }
 
-.heroNumber {
-  font-family: var(--font-heading);
-  font-size: 36px;
-  font-weight: 800;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  color: var(--gold);
-}
-
-.heroLabel {
+.statLabel {
   font-size: 12.5px;
   color: var(--text-muted);
+}
+
+.statValue {
+  /* عدد بالای برچسب می‌نشیند؛ در HTML اما dt پیش از dd است. */
+  order: -1;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- رنگ هر دسته ---------- */
@@ -527,6 +535,25 @@
   transform: translateY(-3px);
 }
 
+/* کارتی که درس کامل دارد: حاشیهٔ طلایی، لینک است و متن «باز کردن درس» دارد. */
+.cardReady {
+  border-color: rgba(244, 189, 13, 0.45);
+  background:
+    linear-gradient(180deg, rgba(244, 189, 13, 0.07), transparent 46%),
+    linear-gradient(180deg, var(--surface-raised), var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.cardReady:hover {
+  border-color: var(--gold);
+  box-shadow: 0 24px 44px -28px rgba(244, 189, 13, 0.5);
+}
+
+.cardReady:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .media {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -649,6 +676,39 @@
   opacity: 0.8;
 }
 
+.readyTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid rgba(244, 189, 13, 0.45);
+  border-radius: var(--radius-pill);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.readyTag svg {
+  flex: none;
+}
+
+.openLesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-top: 2px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cardReady:hover .openLesson {
+  color: #ffd23f;
+}
+
 @keyframes groupRise {
   from {
     opacity: 0;
@@ -701,33 +761,25 @@
     font-size: 14.5px;
   }
 
-  .heroStat {
-    width: 80px;
-    height: 80px;
-    border-radius: 20px;
-  }
-
-  .heroNumber {
-    font-size: 28px;
-  }
-
   .groupHint {
     display: none;
   }
 }
 
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 560px) {
-  /* در دو ستون باریک، نشان «فقط نمایش» جا نمی‌شود. */
+  /* در دو ستون باریک، نشان «بدون درس» جا نمی‌شود. */
   .previewTag {
     display: none;
   }
 }
 
 @media (max-width: 520px) {
-  .heroStat {
-    display: none;
-  }
-
   .tools {
     flex-wrap: wrap;
   }
@@ -761,4 +813,35 @@
     transition: none;
     transform: none;
   }
+}
+
+/* ---------- کارت بدون عکس ---------- */
+
+/* قاب عکس خالی جایش را با یک نوار کوتاه و آیکون دسته می‌دهد تا
+   کارت‌های بی‌عکس کوتاه‌تر و مرتب بمانند. */
+.mediaBare {
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  height: 92px;
+}
+
+.mediaBare::after {
+  display: none;
+}
+
+.mediaIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(244, 189, 13, 0.28);
+  border-radius: 12px;
+  background: rgba(244, 189, 13, 0.08);
+  color: var(--gold);
+}
+
+.mediaIcon svg {
+  width: 22px;
+  height: 22px;
 }

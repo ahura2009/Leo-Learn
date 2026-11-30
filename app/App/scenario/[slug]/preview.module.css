@@ -77,6 +77,165 @@
   object-fit: cover;
 }
 
+/* ---------- نوار عددهای درس ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--hairline);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 14px 18px;
+  background: var(--surface);
+}
+
+.factLabel {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.factValue {
+  /* عدد بالای برچسب می‌نشیند؛ در HTML اما dt پیش از dd است. */
+  order: -1;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- مراحل درس ---------- */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.stepNum {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(244, 189, 13, 0.35);
+  border-radius: 9px;
+  background: rgba(244, 189, 13, 0.1);
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stepHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepLabel {
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stepMeta {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.stepText {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* ---------- واژه‌های درس ---------- */
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "en speak"
+    "fa speak";
+  gap: 2px 10px;
+  align-items: center;
+  padding: 13px 15px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.wordEn {
+  grid-area: en;
+  direction: ltr;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.wordFa {
+  grid-area: fa;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.wordSpeak {
+  grid-area: speak;
+  align-self: center;
+  display: inline-flex;
+}
+
 .cta {
   display: flex;
   flex-direction: column;
@@ -87,5 +246,11 @@
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

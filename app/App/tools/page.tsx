@@ -43,28 +43,29 @@ export default function ToolsPage() {
         <span className={ui.eyebrow}>ابزارها</span>
         <h1 className={styles.title}>چهار ابزار برای کار روزمره</h1>
         <p className={styles.lead}>
-          متن انگلیسی‌ات را بسنج، واژه‌ای را معنی کن، واژه‌های دفترت را مرور
-          کن یا تلفظشان را بشنو. هیچ‌کدام به اینترنت نیاز ندارند.
+          بررسی متن، دیکشنری، فلش‌کارت و تلفظ — چهار ابزار مستقل در همین
+          صفحه.
         </p>
       </header>
 
-      <p className={styles.note}>
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
-          <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
-        </svg>
-        متن‌ها و واژه‌هایت از همین دستگاه بیرون نمی‌روند.
-      </p>
+      <dl className={styles.stats}>
+        <div className={styles.stat}>
+          <dt className={styles.statLabel}>واژه در دفتر</dt>
+          <dd className={styles.statValue}>{totalWords}</dd>
+        </div>
+        <div className={styles.stat}>
+          <dt className={styles.statLabel}>سررسیدهٔ مرور</dt>
+          <dd className={styles.statValue}>{due}</dd>
+        </div>
+        <div className={styles.stat}>
+          <dt className={styles.statLabel}>واژه در واژه‌نامه</dt>
+          <dd className={styles.statValue}>{glossary.length}</dd>
+        </div>
+        <div className={styles.stat}>
+          <dt className={styles.statLabel}>ابزار</dt>
+          <dd className={styles.statValue}>{tools.length}</dd>
+        </div>
+      </dl>
 
       <ul className={styles.grid}>
         {tools.map((tool) => (
