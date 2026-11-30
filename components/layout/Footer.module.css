@@ -31,11 +31,46 @@
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 14px;
 }
 
-/* لوگوی اصلی، دو خطی — ارتفاع با این متغیر تنظیم می‌شود. */
+/* لوگوی اصلی، دو خطی — ارتفاع با این متغیر تنظیم می‌شود.
+   تصویر تزئینی است؛ نام برند در متن کنارش نوشته شده. */
+.logoMark {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 .logoImage {
   --logo-height: 62px;
+}
+
+/* نام برند کنار لوگو؛ همان ساختار ستون ناوبری اپ:
+   فارسی در خط اول با فونت تیتر، انگلیسی کوچک و طلایی زیرش. */
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.wordmarkFa {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.wordmarkEn {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+  white-space: nowrap;
 }
 
 .about {
@@ -180,6 +215,19 @@
 @media (max-width: 560px) {
   .inner {
     padding: 40px 16px 32px;
+  }
+
+  /* لوگو و نام یک پله جمع می‌شوند تا ستون برند در موبایل نفس بکشد. */
+  .logo {
+    gap: 10px;
+  }
+
+  .logoImage {
+    --logo-height: 50px;
+  }
+
+  .wordmarkFa {
+    font-size: 19px;
   }
 
   .bottomInner {

@@ -55,7 +55,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 56px;
 }
@@ -109,4 +109,47 @@
   font-weight: 400;
   line-height: 2;
   color: var(--text-secondary);
+}
+
+/* ---------- موبایل ---------- */
+
+/* زیر ۹۰۰px سه ستون به یک ستون می‌رسد؛ تیتر و متن هم یک پله کوچک‌تر
+   می‌شوند تا کارت‌ها در عرض موبایل جا شوند. */
+@media (max-width: 900px) {
+  .method {
+    padding: 72px 0 24px;
+  }
+
+  .inner {
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 1.5;
+  }
+
+  .subtitle {
+    font-size: 16.5px;
+    line-height: 1.95;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 36px;
+  }
+
+  .cardTitle {
+    font-size: 24px;
+  }
+
+  .cardQuestion {
+    font-size: 15.5px;
+  }
+
+  .cardText {
+    font-size: 15.5px;
+    line-height: 1.95;
+  }
 }

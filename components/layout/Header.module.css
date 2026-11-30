@@ -32,12 +32,41 @@
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 /* لوگوی اصلی دو خطی است؛ ارتفاعش را همین متغیر می‌دهد. */
 .logoImage {
   --logo-height: 46px;
+}
+
+/* نام برند کنار لوگو — همان زبانِ ستون ناوبری اپ:
+   فارسی در خط اول با فونت تیتر، انگلیسی کوچک و محو زیرش. */
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.wordmarkFa {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.wordmarkEn {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+  white-space: nowrap;
 }
 
 /* ---------- منوی وسط ---------- */
@@ -136,4 +165,111 @@
 
 .cta:active {
   transform: translateY(0);
+}
+
+/* ---------- دکمهٔ منوی موبایل ---------- */
+
+/* روی دسکتاپ لازم نیست؛ فقط وقتی پنج لینک جا نمی‌شوند ظاهر می‌شود. */
+.menuButton {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.menuButton:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- باریک‌شدن هدر ---------- */
+
+/* زیر این عرض، پنج لینک در یک خط جا نمی‌شوند و صفحه را سرریز می‌کردند؛
+   همان منو از دکمهٔ منو به شکل کشویی زیر هدر باز می‌شود. */
+@media (max-width: 720px) {
+  .headerInner {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .menuButton {
+    display: grid;
+  }
+
+  .nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline: 12px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-md);
+    background: #0b1220;
+    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.95);
+    z-index: 60;
+  }
+
+  .header[data-menu="open"] .nav {
+    display: flex;
+  }
+
+  .navLink {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 15.5px;
+  }
+
+  .navLink:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .navLinkActive {
+    background: rgba(244, 189, 13, 0.1);
+  }
+
+  /* خط طلایی زیر لینک، در چیدمان عمودی معنا ندارد. */
+  .navLinkActive::after {
+    display: none;
+  }
+}
+
+/* روی موبایل نام فارسی می‌ماند و خط انگلیسی پنهان می‌شود؛
+   لوگو هم یک پله کوچک‌تر تا همه‌چیز در یک خط بماند. */
+@media (max-width: 560px) {
+  .logo {
+    gap: 8px;
+  }
+
+  .logoImage {
+    --logo-height: 36px;
+  }
+
+  .wordmarkFa {
+    font-size: 15px;
+  }
+
+  .wordmarkEn {
+    display: none;
+  }
+
+  .cta {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
 }

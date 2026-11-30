@@ -18,7 +18,7 @@ const ACTIVE_LINE = SCROLL_MARGIN + 16;
 /* بیشترین زمانی که بعد از کلیک، لینکِ کلیک‌شده فعال می‌ماند */
 const CLICK_LOCK_MS = 1500;
 
-export function HeaderNav() {
+export function HeaderNav({ onNavigate }: { onNavigate?: () => void }) {
   const [activeHref, setActiveHref] = useState(navItems[0].href);
   /* هنگام اسکرولِ نرمِ بعد از کلیک، اسکرول‌اسپای را قفل می‌کند تا هایلایت بین بخش‌ها نپرد */
   const pending = useRef<{ href: string; until: number } | null>(null);
@@ -98,7 +98,7 @@ export function HeaderNav() {
   }, []);
 
   return (
-    <nav className={styles.nav} aria-label="منوی اصلی">
+    <nav id="site-menu" className={styles.nav} aria-label="منوی اصلی">
       {navItems.map((item) => {
         const isActive = item.href === activeHref;
 
@@ -116,6 +116,7 @@ export function HeaderNav() {
                 href: item.href,
                 until: Date.now() + CLICK_LOCK_MS,
               };
+              onNavigate?.();
             }}
           >
             {item.label}

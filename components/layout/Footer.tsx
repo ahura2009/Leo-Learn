@@ -27,8 +27,15 @@ export function Footer() {
       <div className={styles.inner}>
         {/* برند — ستون پهن */}
         <div className={styles.brand}>
+          {/* لوگو + نام فارسی؛ لوگوی تصویری به‌تنهایی نام «لئو لرن» را نمی‌نویسد. */}
           <div className={styles.logo}>
-            <Logo className={styles.logoImage} />
+            <span className={styles.logoMark} aria-hidden="true">
+              <Logo className={styles.logoImage} />
+            </span>
+            <span className={styles.wordmark}>
+              <strong className={styles.wordmarkFa}>لئو لرن</strong>
+              <span className={styles.wordmarkEn}>Leo Learn</span>
+            </span>
           </div>
 
           <p className={styles.about}>
