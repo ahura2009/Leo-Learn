@@ -176,7 +176,6 @@ export default function ResetPasswordPage() {
   return (
     <AuthScreen>
       <AuthHeading
-        kicker="رمز تازه"
         title="رمز تازه بگذار"
       />
 

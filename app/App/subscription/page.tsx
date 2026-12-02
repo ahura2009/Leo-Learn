@@ -157,7 +157,6 @@ export default function SubscriptionPage() {
   return (
     <div className={ui.page}>
       <header className={ui.head}>
-        <span className={ui.eyebrow}>اشتراک</span>
         <h1 className={ui.title}>پلن‌ها و قیمت‌ها</h1>
         <p className={ui.lead}>
           پنج گزینهٔ اشتراک داری: رایگان، ماهانه، سه ماهه، سالانه و

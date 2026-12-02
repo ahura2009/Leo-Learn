@@ -102,7 +102,6 @@ export default function SignUpPage() {
   return (
     <AuthScreen>
       <AuthHeading
-        kicker="شروع رایگان"
         title="حسابت را بساز"
       />
       <form className={styles.form} onSubmit={submit} noValidate>

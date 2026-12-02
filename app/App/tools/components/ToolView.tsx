@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRequireProfile } from "../../hooks/useRequireProfile";
 import type { ToolMeta } from "../../lib/tools";
 import { ToolIcon } from "../ToolIcon";
@@ -21,23 +20,6 @@ export function ToolView({ tool }: { tool: ToolMeta }) {
 
   return (
     <div className={styles.page}>
-      <Link href="/App" className={styles.back}>
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 6l6 6-6 6" />
-        </svg>
-        امروز
-      </Link>
-
       <header className={styles.head}>
         <span className={styles.headIcon}>
           <ToolIcon name={tool.slug} size={22} />

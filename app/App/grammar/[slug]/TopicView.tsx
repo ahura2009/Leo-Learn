@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRequireProfile } from "../../hooks/useRequireProfile";
 import { groupLabel, type GrammarTopic } from "../../lib/grammar";
 import { levelLabel } from "../../lib/types";
@@ -19,23 +18,6 @@ export function TopicView({ topic }: { topic: GrammarTopic }) {
 
   return (
     <div className={styles.page}>
-      <Link href="/App/grammar" className={styles.back}>
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 18l6-6-6-6" />
-        </svg>
-        همهٔ موضوع‌ها
-      </Link>
-
       <header className={styles.head}>
         <div className={styles.titleRow}>
           <h1 className={styles.title} dir="ltr">

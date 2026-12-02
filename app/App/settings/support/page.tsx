@@ -17,7 +17,6 @@ export default function SupportPage() {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <span className={ui.eyebrow}>تنظیمات</span>
         <h1 className={styles.title}>پشتیبانی</h1>
       </header>
 

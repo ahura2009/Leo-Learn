@@ -264,7 +264,6 @@ export default function PracticePage() {
     <div className={styles.page}>
       <header className={styles.head}>
         <div className={styles.headText}>
-          <span className={ui.eyebrow}>تمرین</span>
           <h1 className={styles.title}>کدام موقعیت را تمرین کنیم؟</h1>
           <p className={styles.lead}>
             {scenarioMeta.length} موقعیت در {categories.length} دسته و{" "}

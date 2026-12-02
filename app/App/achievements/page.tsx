@@ -342,7 +342,6 @@ export default function AchievementsPage() {
   return (
     <div className={styles.page}>
       <header className={ui.head}>
-        <span className={ui.eyebrow}>دستاوردها</span>
         <h1 className={ui.title}>خلاصهٔ کل اپ</h1>
       </header>
 
@@ -360,7 +359,7 @@ export default function AchievementsPage() {
             <span
               className={styles.ring}
               style={{
-                background: `conic-gradient(var(--gold) ${earnedPct}%, rgba(255, 255, 255, 0.08) 0)`,
+                background: `conic-gradient(var(--text) ${earnedPct}%, rgba(255, 255, 255, 0.08) 0)`,
               }}
               role="img"
               aria-label={`${fa(earnedCount)} از ${fa(

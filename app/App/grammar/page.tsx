@@ -46,7 +46,6 @@ export default function GrammarPage() {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <span className={ui.eyebrow}>گرامر</span>
         <h1 className={styles.title}>قواعد گرامر</h1>
         <p className={styles.lead}>
           بیست‌وهفت موضوع در پنج سطح، از زمان‌های پایه تا ساختارهای پیشرفته.

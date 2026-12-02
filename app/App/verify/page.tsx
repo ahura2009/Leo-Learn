@@ -156,7 +156,6 @@ export default function VerifyPage() {
   return (
     <AuthScreen>
       <AuthHeading
-        kicker="یک قدم مانده"
         title="شماره‌ات را تأیید کن"
       />
 

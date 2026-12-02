@@ -59,7 +59,6 @@ export default function ForgotPasswordPage() {
   return (
     <AuthScreen>
       <AuthHeading
-        kicker="بازیابی حساب"
         title="رمزت را فراموش کردی؟"
       />
 

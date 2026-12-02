@@ -225,7 +225,6 @@ export default function ReviewPage() {
     return (
       <div className={`${styles.page} ${styles.introPage}`}>
         <header className={styles.head}>
-          <span className={ui.eyebrow}>مرور امروز</span>
           <h1 className={ui.title}>آنچه امروز باید برگردد</h1>
         </header>
 

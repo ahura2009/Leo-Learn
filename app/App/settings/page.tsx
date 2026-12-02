@@ -219,7 +219,6 @@ export default function SettingsPage() {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <span className={ui.eyebrow}>تنظیمات</span>
         <div className={styles.titleRow}>
           <h1 className={styles.title}>تنظیمات</h1>
           {saved ? (

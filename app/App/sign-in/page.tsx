@@ -77,7 +77,6 @@ export default function SignInPage() {
   return (
     <AuthScreen>
       <AuthHeading
-        kicker="خوش برگشتی"
         title="ورود به لئو"
       />
       <form className={styles.form} onSubmit={submit} noValidate>

@@ -255,7 +255,6 @@ export default function ProgressPage() {
   return (
     <div className={styles.page}>
       <header className={ui.head}>
-        <span className={ui.eyebrow}>پیشرفت</span>
         <h1 className={ui.title}>آنچه تا حالا ساخته‌ای</h1>
       </header>
 

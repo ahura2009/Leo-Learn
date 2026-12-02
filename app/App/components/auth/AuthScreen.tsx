@@ -23,19 +23,9 @@ export function AuthScreen({ children }: { children: ReactNode }) {
 }
 
 /* سرصفحهٔ دیده‌شدنی فرم‌ها؛ هم‌زبان تیترهای لندینگ. */
-export function AuthHeading({
-  kicker,
-  title,
-}: {
-  kicker: string;
-  title: string;
-}) {
+export function AuthHeading({ title }: { title: string }) {
   return (
     <header className={styles.authHead}>
-      <p className={styles.kicker}>
-        <span className={styles.kickerDot} aria-hidden="true" />
-        {kicker}
-      </p>
       <h1 className={styles.title}>{title}</h1>
     </header>
   );
