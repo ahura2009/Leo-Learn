@@ -10,22 +10,17 @@
   padding: 52px 20px;
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(80% 60% at 50% -12%, rgba(0, 37, 111, 0.5), transparent 70%),
-    linear-gradient(180deg, #0a1120 0%, #080d18 100%);
+  /* همان بوم مات اپ؛ صفحهٔ ورود هم روی #0B1220 تخت می‌نشیند. */
+  background: var(--app-bg);
 }
 
-/* هالهٔ آرام پشت کارت: آبی سمت چپ، طلایی سمت راست — بی‌صدا نفس می‌کشد. */
+/* هالهٔ آرام پشت کارت — خاموش است تا صفحه مثل بقیهٔ اپ تخت بماند. */
 .aura {
+  display: none;
   position: absolute;
   z-index: -2;
   inset: -25%;
-  background:
-    radial-gradient(closest-side, rgba(37, 99, 235, 0.26), transparent) 22% 74% /
-      58% 44% no-repeat,
-    radial-gradient(closest-side, rgba(244, 189, 13, 0.13), transparent) 78% 18% /
-      46% 36% no-repeat;
-  animation: auraDrift 26s ease-in-out infinite alternate;
+  background: none;
 }
 
 /* شبکهٔ نقطه‌ای محو؛ فقط پشت کارت پیدا است و به لبه‌ها آب می‌شود. */

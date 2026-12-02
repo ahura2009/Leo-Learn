@@ -281,6 +281,8 @@
   place-items: center;
   min-height: 100vh;
   padding: 40px 20px;
+  /* گرادیان body مال لندینگ است؛ این صفحه با بوم مات اپ پوشانده می‌شود. */
+  background-color: var(--app-bg);
 }
 
 .statusCard {
