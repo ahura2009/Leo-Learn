@@ -21,7 +21,7 @@ export function Logo({
   return (
     <Image
       src={assetPath("/images/leo-logo.png")}
-      alt="Leo Learn"
+      alt="Leo Lern"
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
       /* ارتفاع لوگو در همهٔ جاها بین ۳۸ تا ۶۲ پیکسل است (عرض ~۵۰ تا ۸۰)؛

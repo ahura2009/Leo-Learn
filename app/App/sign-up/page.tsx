@@ -202,7 +202,7 @@ export default function SignUpPage() {
               aria-describedby={errors.terms ? "signup-terms-error" : undefined}
             />
             <span>
-              قوانین و شرایط و سیاست دادهٔ Leo Learn را خوانده‌ام و می‌پذیرم.
+              قوانین و شرایط و سیاست دادهٔ Leo Lern را خوانده‌ام و می‌پذیرم.
             </span>
           </label>
           <button

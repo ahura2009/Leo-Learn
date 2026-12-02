@@ -74,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <span className={styles.brandText}>
               <strong className={styles.brandFa}>لئو لرن</strong>
-              <span className={styles.brandEn}>Leo Learn</span>
+              <span className={styles.brandEn}>Leo Lern</span>
             </span>
           </Link>
 

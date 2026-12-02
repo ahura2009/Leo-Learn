@@ -34,7 +34,7 @@ export function Footer() {
             </span>
             <span className={styles.wordmark}>
               <strong className={styles.wordmarkFa}>لئو لرن</strong>
-              <span className={styles.wordmarkEn}>Leo Learn</span>
+              <span className={styles.wordmarkEn}>Leo Lern</span>
             </span>
           </div>
 
@@ -86,7 +86,7 @@ export function Footer() {
       <div className={styles.bottom}>
         <div className={styles.bottomInner}>
           <p className={styles.copyright}>
-            © ۲۰۲۶ Leo Learn — همهٔ حقوق محفوظ است.
+            © ۲۰۲۶ Leo Lern — همهٔ حقوق محفوظ است.
           </p>
 
           <a href="#top" className={styles.toTop}>

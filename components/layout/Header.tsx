@@ -36,7 +36,7 @@ export function Header() {
           <Logo className={styles.logoImage} priority />
           <span className={styles.wordmark}>
             <strong className={styles.wordmarkFa}>لئو لرن</strong>
-            <span className={styles.wordmarkEn}>Leo Learn</span>
+            <span className={styles.wordmarkEn}>Leo Lern</span>
           </span>
         </Link>
 

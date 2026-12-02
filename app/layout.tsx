@@ -31,7 +31,7 @@ const iranYekan = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Leo Learn",
+  title: "Leo Lern",
   description: "همراه هوشمند یادگیری زبان انگلیسی",
 };
 

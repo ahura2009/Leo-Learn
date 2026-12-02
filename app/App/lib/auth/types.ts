@@ -87,7 +87,7 @@ export function messageFor(error: unknown): string {
 export function defaultMessage(code: AuthErrorCode): string {
   switch (code) {
     case "NOT_CONFIGURED":
-      return "سرور احراز هویت برای این نسخه تنظیم نشده است. برای فعال‌کردن ورود، بک‌اند Leo Learn باید مستقر و NEXT_PUBLIC_AUTH_API_URL تنظیم شود.";
+      return "سرور احراز هویت برای این نسخه تنظیم نشده است. برای فعال‌کردن ورود، بک‌اند Leo Lern باید مستقر و NEXT_PUBLIC_AUTH_API_URL تنظیم شود.";
     case "NETWORK":
       return "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کن و دوباره امتحان کن.";
     case "UNAVAILABLE":

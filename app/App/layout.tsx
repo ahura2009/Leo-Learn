@@ -5,7 +5,7 @@ import { AppShell } from "./components/AppShell";
 import "./app.css";
 
 export const metadata: Metadata = {
-  title: "Leo Learn — تمرین",
+  title: "Leo Lern — تمرین",
   description: "اپ تمرین انگلیسی لئو لرن",
 };
 
