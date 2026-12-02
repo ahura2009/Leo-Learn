@@ -188,10 +188,8 @@
     scrollbar-width: none;
     border: 1px solid var(--hairline);
     border-radius: 18px;
-    /* نوار شناور؛ همان سرمه‌ای برند تا روی بوم هم‌خانواده بماند. */
-    background: rgba(3, 11, 28, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    /* نوار شناور؛ همان سرمه‌ای بوم، یک پله عمیق‌تر تا روی محتوا شناور خوانده شود. */
+    background: rgba(14, 37, 62, 0.92);
   }
 
   .nav::-webkit-scrollbar {
