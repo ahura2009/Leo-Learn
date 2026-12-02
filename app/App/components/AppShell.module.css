@@ -3,9 +3,15 @@
 .shell {
   --side-width: 284px;
 
-  /* پس‌زمینهٔ تخت سرمه‌ای؛ رنگ از توکن‌های app.css می‌آید.
-     کارت‌ها رنگ جدا نمی‌گیرند؛ فقط دورشان خط می‌افتد،
-     پس سطح و صفحه یکی می‌مانند و کادر با Outline شناخته می‌شود. */
+  /* پس‌زمینهٔ رنگی: پایهٔ سرمه‌ای از app.css به‌علاوهٔ هاله‌های برند.
+     هاله‌ها روی viewport ثابت‌اند تا با اسکرول، رنگ صفحه تکان نخورد. */
+  background-color: var(--app-bg);
+  background-image: var(--app-bg-art);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+  /* کارت‌ها رنگ جدا نمی‌گیرند؛ فقط دورشان خط می‌افتد، پس سطح و صفحه
+     یکی می‌مانند و کادر با Outline شناخته می‌شود. */
   --surface: transparent;
   --surface-raised: rgba(255, 255, 255, 0.035);
   --hairline: rgba(255, 255, 255, 0.14);
@@ -16,7 +22,6 @@
   grid-template-columns: var(--side-width) minmax(0, 1fr);
   width: 100%;
   min-height: 100vh;
-  background: var(--app-bg);
 }
 
 /* ---------- ستون راست ---------- */
@@ -31,7 +36,14 @@
   padding: 24px 18px 22px;
   overflow-y: auto;
   border-inline-end: 1px solid var(--hairline);
-  background: var(--app-bg-deep);
+  /* ستون ناوبری یک پله تیره‌تر از محتوا می‌نشیند و همان هالهٔ آبی
+     بالای صفحه را محو نگه می‌دارد، تا کنارِ رنگ محتوا مرده نباشد. */
+  background-color: var(--app-bg-deep);
+  background-image: linear-gradient(
+    180deg,
+    rgba(41, 86, 205, 0.24) 0%,
+    rgba(41, 86, 205, 0) 46%
+  );
 }
 
 .sideTop {
@@ -277,8 +289,11 @@
 .bare {
   min-height: 100vh;
   width: 100%;
-  /* همان سرمه‌ای مات اپ، تا این صفحه‌ها هم‌رنگ بقیه باشند. */
-  background: var(--app-bg);
+  /* همان پس‌زمینهٔ رنگی اپ، تا این صفحه‌ها هم‌رنگ بقیه باشند. */
+  background-color: var(--app-bg);
+  background-image: var(--app-bg-art);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 /* وضعیت نشست — تا تصمیم نهایی، محتوای حساب‌دار پنهان است */
