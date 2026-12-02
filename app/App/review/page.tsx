@@ -2,20 +2,23 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
+import { NavIcon } from "../components/AppNav";
 import { SpeakButton } from "../components/SpeakButton";
 import { useApp } from "../components/AppProvider";
 import ui from "../components/Ui.module.css";
 import { useRequireProfile } from "../hooks/useRequireProfile";
+import { lastLesson } from "../lib/dashboard";
+import { grammarTopics, type GrammarTopic } from "../lib/grammar";
+import { readyLessonSlugs } from "../lib/grammar-lessons";
 import {
-  dueReviewCount,
   gradeTyped,
   reviewSession,
   type ReviewTask,
   type TypedVerdict,
 } from "../lib/review";
-import { getScenario, getScenarioMeta } from "../lib/scenarios";
+import { getScenario, getScenarioMeta, scenarioMeta } from "../lib/scenarios";
 import { REVIEW_LIMIT } from "../lib/srs";
-import { STARTER_PACK } from "../lib/tools";
+import { dueWords, glossary, STARTER_PACK } from "../lib/tools";
 import { currentStreak, todayKey } from "../lib/storage";
 import styles from "./review.module.css";
 
@@ -38,11 +41,40 @@ function nextMilestone(streak: number): number {
   );
 }
 
+/* نام روزهای هفته؛ getDay() از یکشنبه صفر شروع می‌شود. */
+const WEEKDAY_FA = [
+  "یکشنبه",
+  "دوشنبه",
+  "سه‌شنبه",
+  "چهارشنبه",
+  "پنجشنبه",
+  "جمعه",
+  "شنبه",
+];
+
+/* هفت روز اخیر، قدیمی‌تر در راست (شروع خواندن در RTL) و امروز در چپ. */
+function lastWeek(progressDays: string[]) {
+  return Array.from({ length: 7 }, (_, i) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (6 - i));
+    return date;
+  }).map((date, i) => {
+    const key = todayKey(date);
+    return {
+      key,
+      label: WEEKDAY_FA[date.getDay()],
+      done: progressDays.includes(key),
+      today: i === 6,
+    };
+  });
+}
+
+
 function fa(value: number): string {
   return value.toLocaleString("fa-IR");
 }
 
-type GlyphName = "check" | "again" | "cards" | "target" | "flame" | "arrow";
+type GlyphName = "check" | "again" | "flame" | "clock" | "arrow";
 
 function Glyph({ name, size = 14 }: { name: GlyphName; size?: number }) {
   const common = {
@@ -72,27 +104,18 @@ function Glyph({ name, size = 14 }: { name: GlyphName; size?: number }) {
       </svg>
     );
   }
-  if (name === "cards") {
-    return (
-      <svg {...common}>
-        <rect x="3.5" y="6" width="13" height="14" rx="2.5" />
-        <path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11" />
-      </svg>
-    );
-  }
-  if (name === "target") {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="8.4" />
-        <circle cx="12" cy="12" r="4.4" />
-        <circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
   if (name === "flame") {
     return (
       <svg {...common}>
         <path d="M12 3.4c.3 2.9 1.8 4 3.1 5.4a6.6 6.6 0 0 1 1.9 4.7c0 3.4-2.3 6-5 6s-5-2.6-5-6c0-1.9.8-3.4 1.9-4.7.2 1.2.8 2 1.6 2.5.5-2.2 1.5-4.8 1.5-7.9z" />
+      </svg>
+    );
+  }
+  if (name === "clock") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8.4" />
+        <path d="M12 7.4V12l3.1 1.9" />
       </svg>
     );
   }
@@ -122,13 +145,11 @@ export default function ReviewPage() {
 
   if (!ready || !profile) return LOADING;
 
-  const counts = dueReviewCount(progress);
   const task = queue[index];
   const streak = currentStreak(progress);
   const goalDays = nextMilestone(streak);
   const streakPct = Math.min(Math.round((streak / goalDays) * 100), 100);
   const practiced = progress.days.includes(todayKey());
-  const dailyGoal = profile.dailyMinutes;
 
   const settle = (target: ReviewTask, remembered: boolean) => {
     if (target.kind === "word") {
@@ -164,6 +185,21 @@ export default function ReviewPage() {
         en: word.en,
         fa: word.fa,
       })),
+    );
+  };
+
+  /* وقتی چیزی سررسید نیست، دفتر واژه خودش یک جلسهٔ آزاد می‌سازد؛
+     مرور آزاد زمان‌بندی SRS را جلو می‌برد، پس فقط با خواست کاربر. */
+  const freeReview = () => {
+    begin(
+      Object.entries(progress.words)
+        .slice(0, REVIEW_LIMIT)
+        .map(([en, entry]) => ({
+          kind: "word" as const,
+          id: `word:${en}`,
+          en,
+          fa: entry.fa,
+        })),
     );
   };
 
@@ -216,174 +252,336 @@ export default function ReviewPage() {
     const plannedSentences = planned.length - plannedWords;
     const sessionMinutes =
       planned.length > 0 ? Math.max(2, Math.round(planned.length / 2)) : 0;
-    const goalPct =
-      dailyGoal > 0
-        ? Math.min(Math.round((sessionMinutes / dailyGoal) * 100), 100)
-        : 0;
     const notebook = Object.keys(progress.words).length;
+
+    /* پیشنهاد گرامر هم‌سطح درس آخر؛ اگر نبود، اولین درس آماده. */
+    const lesson = lastLesson(progress);
+    const readyGrammar = readyLessonSlugs()
+      .map((slug) => grammarTopics.find((topic) => topic.slug === slug))
+      .filter((topic): topic is GrammarTopic => Boolean(topic));
+    const grammarPick =
+      readyGrammar.find((topic) => topic.level === lesson.meta.level) ??
+      readyGrammar[0];
+
+    const nextScenario =
+      scenarioMeta.find(
+        (meta) => meta.available && !progress.scenarios[meta.slug]?.completedAt,
+      ) ?? scenarioMeta.find((meta) => meta.available);
+
+    /* واژهٔ تلفظ از دفتر خودِ کاربر می‌آید تا تمرین واقعی باشد. */
+    const dueWordList = dueWords(progress.words);
+    const dueWordCount = dueWordList.length;
+    const speakWord =
+      dueWordList[0] ?? Object.keys(progress.words)[0] ?? "comfortable";
+
+    const week = lastWeek(progress.days);
+
+    /* هر ابزار یک کارت با CTA مشخص؛ مقصدها همان ابزارهای واقعی اپ‌اند. */
+    const toolCards = [
+      {
+        href: "/App/tools/cards",
+        icon: "cards",
+        name: "فلش‌کارت",
+        hint:
+          dueWordCount > 0
+            ? `${fa(dueWordCount)} واژهٔ امروز آمادهٔ مرور است.`
+            : notebook > 0
+              ? `${fa(notebook)} واژه در دفترت داری؛ یک دور مرورشان کن.`
+              : "با ۲۰ واژهٔ پرکاربرد شروع کن.",
+        cta: dueWordCount > 0 ? "مرور واژه‌ها" : "باز کردن فلش‌کارت‌ها",
+      },
+      {
+        href: `/App/tools/pronounce?word=${encodeURIComponent(speakWord)}`,
+        icon: "speaker",
+        name: "تلفظ",
+        hint: `«${speakWord}» را در سه سرعت بشنو و واژه‌به‌واژه تکرار کن.`,
+        cta: "شنیدن و تکرار",
+      },
+      {
+        href: "/App/tools/dictionary",
+        icon: "dictionary",
+        name: "دیکشنری",
+        hint: `${fa(glossary.length)} واژهٔ آماده و دفتر خودت، در یک جست‌وجو.`,
+        cta: "جست‌وجوی واژه",
+      },
+      {
+        href: "/App/tools/text",
+        icon: "text",
+        name: "بررسی متن",
+        hint: "متن انگلیسی‌ات را بچسبان؛ سطح و خوانایی‌اش را ببین.",
+        cta: "بررسی متن من",
+      },
+    ];
 
     return (
       <div className={`${styles.page} ${styles.introPage}`}>
         <header className={styles.head}>
-          <h1 className={ui.title}>آنچه امروز باید برگردد</h1>
+          <span className={styles.eyebrow}>
+            <span className={styles.eyebrowDot} aria-hidden="true" />
+            تمرین امروز · {WEEKDAY_FA[new Date().getDay()]}
+          </span>
+          <h1 className={styles.title}>امروز چه چیزی را تمرین کنیم؟</h1>
+          <p className={styles.lead}>
+            صف مرور، یک قدم گرامر و یک سناریوی تازه — همه از همین صفحه
+            شروع می‌شوند.
+          </p>
         </header>
 
-        <div className={styles.introGrid}>
-          <section className={styles.hero} aria-labelledby="review-overview">
+        {/* ---------- کارت امروز: یک پیام روشن و یک دکمهٔ اصلی ---------- */}
+        <section className={styles.today} aria-labelledby="review-today">
+          <div className={styles.todayMain}>
+            <p className={styles.todayKicker}>جلسهٔ امروز</p>
 
-            <div className={styles.heroTop}>
-              <span id="review-overview" className={styles.heroKicker}>
-                وضعیت امروز
+            <h2 id="review-today" className={styles.todayTitle}>
+              {planned.length > 0 ? (
+                <>
+                  <span className={styles.todayNum}>
+                    {fa(planned.length)}
+                  </span>
+                  کار منتظرته
+                </>
+              ) : (
+                "برای امروز چیزی سررسید نیست"
+              )}
+            </h2>
+
+            <p className={styles.todayLead}>
+              {planned.length > 0
+                ? "واژه‌ها و جمله‌هایی که وقت برگشتنشان رسیده — نه بیشتر، نه کمتر."
+                : notebook > 0
+                  ? `دفترت ${fa(notebook)} واژه دارد و هیچ‌کدام امروز سررسید نیست.`
+                  : "دفتر واژه‌ات هنوز خالی است؛ با ۲۰ واژهٔ پرکاربرد شروع کن."}
+            </p>
+
+            {planned.length > 0 ? (
+              <ul className={styles.mix}>
+                <li className={styles.mixItem}>
+                  <span
+                    className={styles.mixDot}
+                    data-kind="word"
+                    aria-hidden="true"
+                  />
+                  {fa(plannedWords)} واژه
+                </li>
+                <li className={styles.mixItem}>
+                  <span
+                    className={styles.mixDot}
+                    data-kind="sentence"
+                    aria-hidden="true"
+                  />
+                  {fa(plannedSentences)} جمله
+                </li>
+                <li className={styles.mixItem}>
+                  <Glyph name="clock" size={13} />
+                  حدود {fa(sessionMinutes)} دقیقه
+                </li>
+              </ul>
+            ) : null}
+
+            <div className={styles.todayActions}>
+              {planned.length > 0 ? (
+                <button
+                  type="button"
+                  className={`${ui.button} ${styles.todayCta}`}
+                  onClick={() => begin()}
+                >
+                  شروع مرور
+                  <Glyph name="arrow" size={18} />
+                </button>
+              ) : notebook > 0 ? (
+                <button
+                  type="button"
+                  className={`${ui.button} ${styles.todayCta}`}
+                  onClick={freeReview}
+                >
+                  مرور آزاد واژه‌ها
+                  <Glyph name="arrow" size={18} />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={`${ui.button} ${styles.todayCta}`}
+                  onClick={addStarterPack}
+                >
+                  {fa(STARTER_PACK.length)} واژهٔ پرکاربرد را اضافه کن
+                  <Glyph name="arrow" size={18} />
+                </button>
+              )}
+
+              <Link
+                href={
+                  notebook > 0
+                    ? "/App/progress"
+                    : "/App/scenario/cafe-order/lesson"
+                }
+                className={styles.todayLink}
+              >
+                {notebook > 0 ? "دیدن دفتر واژه‌ها" : "رفتن به درس کافه"}
+                <Glyph name="arrow" size={14} />
+              </Link>
+            </div>
+          </div>
+
+          <div className={styles.todaySide}>
+            <div className={styles.sideTop}>
+              <span className={styles.flame} aria-hidden="true">
+                <Glyph name="flame" size={19} />
               </span>
+              <div className={styles.sideStreak}>
+                <strong className={styles.sideNum}>{fa(streak)}</strong>
+                <span className={styles.sideUnit}>روز پیوسته</span>
+              </div>
               <span
-                className={`${styles.heroState} ${
-                  practiced ? styles.heroStateOn : ""
+                className={`${styles.state} ${
+                  practiced ? styles.stateOn : ""
                 }`}
               >
                 {practiced ? "امروز ثبت شد" : "امروز ثبت نشده"}
               </span>
             </div>
 
-            <div className={styles.heroMain}>
-              <div className={styles.ringCol}>
-                <div
-                  className={styles.ring}
-                  style={{ "--pct": `${streakPct}%` } as CSSProperties}
-                  role="img"
-                  aria-label={`${fa(streak)} روز پیوسته از ${fa(goalDays)} روز`}
+            <ol className={styles.week} aria-label="هفت روز اخیر">
+              {week.map((day) => (
+                <li
+                  key={day.key}
+                  className={`${styles.day} ${
+                    day.done ? styles.dayDone : ""
+                  } ${day.today ? styles.dayToday : ""}`}
                 >
-                  <span className={styles.ringInner}>
-                    <strong className={styles.ringNum}>{fa(streak)}</strong>
-                    <span className={styles.ringUnit}>روز پیوسته</span>
+                  <span className={styles.dayDot} aria-hidden="true">
+                    {day.done ? <Glyph name="check" size={12} /> : null}
                   </span>
-                </div>
-                <span className={styles.ringCaption}>
-                  {fa(streak)} از {fa(goalDays)} روز
-                </span>
-              </div>
+                  <span className={styles.dayLabel}>
+                    {day.label.slice(0, 1)}
+                  </span>
+                </li>
+              ))}
+            </ol>
 
-              <div className={styles.heroStats}>
-                <div className={styles.heroStat}>
-                  <span className={styles.heroIcon} aria-hidden="true">
-                    <Glyph name="cards" size={14} />
-                  </span>
-                  <span className={`${styles.heroNum} ${styles.heroNumGold}`}>
-                    {fa(counts.total)}
-                  </span>
-                  <span className={styles.heroLabel}>کار سررسیده</span>
-                  <span className={styles.heroMeta}>
-                    {fa(counts.words)} واژه · {fa(counts.sentences)} جمله
-                  </span>
-                </div>
-
-                <div className={styles.heroStat}>
-                  <span className={styles.heroIcon} aria-hidden="true">
-                    <Glyph name="target" size={14} />
-                  </span>
-                  <span className={styles.heroNum}>{fa(dailyGoal)}</span>
-                  <span className={styles.heroLabel}>دقیقه در روز</span>
-                  <span className={styles.heroMeta}>هدف تمرین روزانه</span>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.heroFoot}>
+            <div className={styles.goalRow}>
               <div
                 className={styles.goalBar}
                 role="img"
-                aria-label={`${fa(sessionMinutes)} از ${fa(
-                  dailyGoal,
-                )} دقیقهٔ روزانه`}
+                aria-label={`${fa(streakPct)} درصد تا ${fa(goalDays)} روز`}
               >
                 <span
                   className={styles.goalFill}
-                  style={{ width: `${goalPct}%` }}
+                  style={{ width: `${streakPct}%` }}
                 />
               </div>
               <span className={styles.goalText}>
-                {fa(sessionMinutes)} از {fa(dailyGoal)} دقیقه
+                {fa(streak)} از {fa(goalDays)} روز
               </span>
             </div>
-          </section>
 
-          {counts.total > 0 ? (
-            <section className={styles.startCard} aria-labelledby="review-start">
-              <div className={styles.startBody}>
-                <p className={styles.startKicker}>
-                  <Glyph name="flame" size={13} />
-                  جلسهٔ امروز
-                </p>
-                <h2 id="review-start" className={styles.startTitle}>
-                  {fa(planned.length)} کار، حدود {fa(sessionMinutes)} دقیقه
-                </h2>
+            <Link href="/App/progress" className={styles.sideCta}>
+              مسیر پیشرفت
+              <Glyph name="arrow" size={14} />
+            </Link>
+          </div>
+        </section>
 
-                <div className={styles.startMix}>
-                  <span className={styles.mixPill}>
-                    <span
-                      className={styles.mixDot}
-                      data-kind="word"
-                      aria-hidden="true"
-                    />
-                    {fa(plannedWords)} واژه
+        {/* ---------- قدم بعدی: دو مسیر هم‌سطح کاربر ---------- */}
+        <section className={styles.section} aria-labelledby="review-next">
+          <header className={styles.sectionHead}>
+            <h2 id="review-next" className={styles.sectionTitle}>
+              قدم بعدی
+            </h2>
+            <p className={styles.sectionLead}>
+              بر اساس درس آخر و سطح خودت انتخاب شده‌اند.
+            </p>
+          </header>
+
+          <div className={styles.nextGrid}>
+            {grammarPick ? (
+              <Link
+                href={`/App/grammar/${grammarPick.slug}`}
+                className={`${styles.feature} ${styles.featureGold}`}
+              >
+                <span className={styles.featureTop}>
+                  <span className={styles.featureIcon} aria-hidden="true">
+                    <NavIcon name="grammar" size={18} />
                   </span>
-                  {plannedSentences > 0 ? (
-                    <span className={styles.mixPill}>
-                      <span
-                        className={styles.mixDot}
-                        data-kind="sentence"
-                        aria-hidden="true"
-                      />
-                      {fa(plannedSentences)} جمله
-                    </span>
-                  ) : null}
-                </div>
+                  <span className={styles.featureKicker}>گرامر پیشنهادی</span>
+                  <span className={styles.featureLevel}>
+                    سطح {grammarPick.level}
+                  </span>
+                </span>
 
-                <button
-                  type="button"
-                  className={`${ui.button} ${styles.startButton}`}
-                  onClick={() => begin()}
-                >
-                  شروع مرور
-                  <Glyph name="arrow" size={18} />
-                </button>
+                <h3 className={styles.featureTitle}>{grammarPick.fa}</h3>
+                <p className={styles.featureMeta}>
+                  {grammarPick.name} · {fa(grammarPick.cards)} کارت مرور
+                </p>
+                <p className={styles.featureHint}>{grammarPick.summary}</p>
 
-                <Link href="/App/progress" className={styles.quietLink}>
-                  دیدن واژه‌ها
+                <span className={styles.featureCta}>
+                  مرور گرامر
                   <Glyph name="arrow" size={14} />
-                </Link>
-              </div>
-            </section>
-          ) : (
-            <section className={styles.emptyCard} aria-labelledby="review-empty">
-              <p className={styles.emptyKicker}>امروز</p>
-              <h2 id="review-empty" className={styles.emptyTitle}>
-                برای امروز چیزی سررسید نیست.
-              </h2>
-              <p className={styles.emptyNote}>
-                {notebook > 0
-                  ? `دفترت ${fa(notebook)} واژه دارد و هیچ‌کدام برای امروز سررسید نیست.`
-                  : "دفتر واژه هنوز خالی است."}
-              </p>
+                </span>
+              </Link>
+            ) : null}
 
-              <div className={styles.emptyActions}>
-                <button
-                  type="button"
-                  className={ui.button}
-                  onClick={addStarterPack}
-                >
-                  {fa(STARTER_PACK.length)} واژهٔ پرکاربرد را اضافه کن
-                </button>
-                <Link
-                  href="/App/scenario/cafe-order/lesson"
-                  className={styles.quietLink}
-                >
-                  رفتن به درس کافه
+            {nextScenario ? (
+              <Link
+                href={`/App/scenario/${nextScenario.slug}`}
+                className={`${styles.feature} ${styles.featureBlue}`}
+              >
+                <span className={styles.featureTop}>
+                  <span className={styles.featureIcon} aria-hidden="true">
+                    <NavIcon name="pin" size={18} />
+                  </span>
+                  <span className={styles.featureKicker}>سناریوی بعدی</span>
+                  <span className={styles.featureLevel}>
+                    سطح {nextScenario.level}
+                  </span>
+                </span>
+
+                <h3 className={styles.featureTitle}>
+                  «{nextScenario.title}»
+                </h3>
+                <p className={styles.featureMeta}>
+                  {fa(nextScenario.minutes)} دقیقه · گفت‌وگوی تعاملی
+                </p>
+                <p className={styles.featureHint}>{nextScenario.summary}</p>
+
+                <span className={styles.featureCta}>
+                  شروع سناریو
                   <Glyph name="arrow" size={14} />
+                </span>
+              </Link>
+            ) : null}
+          </div>
+        </section>
+
+        {/* ---------- ابزارهای یادگیری: هر کارت یک CTA ---------- */}
+        <section className={styles.section} aria-labelledby="review-tools">
+          <header className={styles.sectionHead}>
+            <h2 id="review-tools" className={styles.sectionTitle}>
+              ابزارهای یادگیری
+            </h2>
+            <p className={styles.sectionLead}>
+              هر ابزار یک تمرین کوتاه است؛ یکی را باز کن و همان‌جا شروع کن.
+            </p>
+          </header>
+
+          <ul className={styles.toolGrid}>
+            {toolCards.map((tool) => (
+              <li key={tool.href} className={styles.toolItem}>
+                <Link href={tool.href} className={styles.toolCard}>
+                  <span className={styles.toolIcon} aria-hidden="true">
+                    <NavIcon name={tool.icon} size={19} />
+                  </span>
+                  <h3 className={styles.toolName}>{tool.name}</h3>
+                  <p className={styles.toolHint}>{tool.hint}</p>
+                  <span className={styles.toolCta}>
+                    {tool.cta}
+                    <Glyph name="arrow" size={13} />
+                  </span>
                 </Link>
-              </div>
-            </section>
-          )}
-        </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     );
   }
