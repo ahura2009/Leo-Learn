@@ -27,22 +27,24 @@
 
 /* تیتر «ابزارها» خودش به فهرست ابزارها می‌رود. */
 .sectionLink {
-  transition: color 0.16s ease, opacity 0.16s ease;
+  transition:
+    color 0.16s ease,
+    opacity 0.16s ease;
 }
 
 .sectionLink:hover {
-  color: var(--text);
+  color: var(--gold);
   opacity: 1;
 }
 
 /* وقتی خودِ صفحهٔ فهرست ابزارها باز است. */
 .sectionActive {
-  color: var(--text);
+  color: var(--gold);
   opacity: 1;
 }
 
 .sectionLink:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline: 2px solid rgba(244, 189, 13, 0.6);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -68,11 +70,15 @@
   font-family: var(--font-body);
   font-size: 14.5px;
   font-weight: 500;
-  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-out, ease);
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s var(--ease-out, ease);
 }
 
 /* هر گروه رنگ آیکون خودش را دارد تا منو یک‌دست خاکستری نباشد. */
-.item[data-tone="learn"] { --tone: #ffffff; }
+.item[data-tone="learn"] { --tone: #f4bd0d; }
 .item[data-tone="tools"] { --tone: #6b9bff; }
 .item[data-tone="account"] { --tone: #2fd6c3; }
 
@@ -87,7 +93,11 @@
   border-radius: 9px;
   background: color-mix(in srgb, var(--tone) 9%, transparent);
   color: var(--tone);
-  transition: background 0.22s ease, border-color 0.22s ease, transform 0.24s var(--ease-out, ease);
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.24s var(--ease-out, ease),
+    box-shadow 0.24s ease;
 }
 
 .item:hover {
@@ -103,7 +113,7 @@
 }
 
 .item:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline: 2px solid rgba(244, 189, 13, 0.6);
   outline-offset: 2px;
 }
 
@@ -118,6 +128,7 @@
 .active .iconTile {
   border-color: color-mix(in srgb, var(--tone) 62%, transparent);
   background: color-mix(in srgb, var(--tone) 24%, transparent);
+  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--tone) 55%, transparent);
 }
 
 .active::before {
@@ -128,6 +139,7 @@
   width: 3px;
   border-radius: 3px;
   background: var(--tone);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tone) 70%, transparent);
   animation: barGrow 0.34s var(--ease-out, ease) both;
 }
 

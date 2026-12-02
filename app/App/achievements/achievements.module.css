@@ -17,24 +17,15 @@
   gap: 20px;
   overflow: hidden;
   padding: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(244, 189, 13, 0.3);
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    155deg,
+    rgba(22, 31, 49, 0.94) 0%,
+    rgba(11, 18, 32, 0.97) 100%
+  );
   isolation: isolate;
-}
-
-.bandGlow {
-  display: none;
-  position: absolute;
-  z-index: -1;
-  top: -150px;
-  inset-inline-end: -70px;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  pointer-events: none;
-  animation: bandPulse 5s ease-in-out infinite;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .summaryTop {
@@ -50,7 +41,7 @@
   gap: 9px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #ffcc3d;
 }
 
 .kicker::before {
@@ -58,7 +49,7 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: var(--text);
+  background: var(--gold);
 }
 
 /* حلقهٔ نشان‌ها — درصد با conic-gradient و مرکز تیره */
@@ -77,6 +68,7 @@
   width: 62px;
   height: 62px;
   border-radius: 50%;
+  box-shadow: 0 0 24px -8px rgba(244, 189, 13, 0.6);
 }
 
 .ringInner {
@@ -146,16 +138,6 @@
   color: var(--text-muted);
 }
 
-@keyframes bandPulse {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 /* ---------- نشان‌ها ---------- */
 
 .badgesSection {
@@ -203,12 +185,18 @@
   border: 1px solid var(--hairline);
   border-radius: 18px;
   background: var(--surface);
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
 }
 
 .badge[data-earned="true"] {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: var(--surface);
+  border-color: rgba(244, 189, 13, 0.32);
+  background: linear-gradient(
+    155deg,
+    rgba(244, 189, 13, 0.09) 0%,
+    var(--surface) 58%
+  );
 }
 
 .badge[data-earned="false"]:hover {
@@ -221,10 +209,10 @@
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(244, 189, 13, 0.24);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text);
+  background: rgba(244, 189, 13, 0.1);
+  color: var(--gold);
 }
 
 .badge[data-earned="false"] .badgeIcon {
@@ -273,9 +261,9 @@
 }
 
 .badgeState[data-earned="true"] {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text);
+  border-color: rgba(244, 189, 13, 0.4);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
 }
 
 .badgeCondition {
@@ -305,12 +293,16 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(90deg, var(--gold), #ffd65a);
   transition: width 0.4s ease;
 }
 
 .badge[data-earned="false"] .badgeBarFill {
-  background: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    90deg,
+    rgba(244, 189, 13, 0.55),
+    rgba(244, 189, 13, 0.35)
+  );
 }
 
 .badgeCount {
@@ -331,12 +323,14 @@
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
   font-size: 14px;
-  transition: color 0.16s ease, border-color 0.16s ease;
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .back:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  color: var(--text);
+  border-color: rgba(244, 189, 13, 0.4);
+  color: var(--gold);
 }
 
 /* ---------- عرض‌های بزرگ‌تر ---------- */
@@ -383,10 +377,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bandGlow {
-    animation: none;
-  }
-
   .badgeBarFill,
   .badge,
   .back {

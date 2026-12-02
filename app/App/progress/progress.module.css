@@ -1,5 +1,5 @@
 /* صفحهٔ پیشرفت — نوار عددها، نقشهٔ فعالیت، ریزآمار و ردیف سناریوها.
-   همه‌چیز روی همان توکن‌های سرمه‌ای/مونوکروم اپ می‌نشیند. */
+   همه‌چیز روی همان توکن‌های سرمه‌ای/طلایی اپ می‌نشیند. */
 
 .page {
   display: flex;
@@ -17,24 +17,15 @@
   gap: 20px;
   overflow: hidden;
   padding: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(244, 189, 13, 0.3);
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    155deg,
+    rgba(22, 31, 49, 0.94) 0%,
+    rgba(11, 18, 32, 0.97) 100%
+  );
   isolation: isolate;
-}
-
-.bandGlow {
-  display: none;
-  position: absolute;
-  z-index: -1;
-  top: -150px;
-  inset-inline-end: -70px;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  pointer-events: none;
-  animation: bandPulse 5s ease-in-out infinite;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .bandTop {
@@ -51,7 +42,7 @@
   gap: 9px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: #ffcc3d;
 }
 
 .bandKicker::before {
@@ -59,7 +50,7 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: var(--text);
+  background: var(--gold);
 }
 
 .bandStats {
@@ -85,10 +76,10 @@
   width: 28px;
   height: 28px;
   margin-bottom: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(244, 189, 13, 0.24);
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text);
+  background: rgba(244, 189, 13, 0.1);
+  color: var(--gold);
 }
 
 .bigNum {
@@ -100,7 +91,8 @@
 }
 
 .bigNumGold {
-  color: var(--text);
+  color: var(--gold);
+  text-shadow: 0 0 26px rgba(244, 189, 13, 0.28);
 }
 
 .bigLabel {
@@ -157,16 +149,19 @@
   border: 1px solid var(--hairline-strong);
   border-radius: 50%;
   color: transparent;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .sparkOn {
-  border-color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.16);
-  color: var(--text);
+  border-color: rgba(244, 189, 13, 0.55);
+  background: rgba(244, 189, 13, 0.16);
+  color: var(--gold);
 }
 
 .sparkToday {
+  box-shadow: 0 0 0 2px rgba(244, 189, 13, 0.28);
 }
 
 .sparkName {
@@ -181,16 +176,6 @@
   white-space: nowrap;
 }
 
-@keyframes bandPulse {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 /* ---------- پل به دستاوردها ---------- */
 
 .bridge {
@@ -201,11 +186,14 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    transform 0.16s ease;
 }
 
 .bridge:hover {
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(244, 189, 13, 0.32);
   background: var(--surface-raised);
   transform: translateY(-1px);
 }
@@ -217,8 +205,8 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
 }
 
 .bridgeText {
@@ -249,7 +237,7 @@
 }
 
 .bridge:hover .bridgeArrow {
-  color: var(--text);
+  color: var(--gold);
 }
 
 /* ---------- دو پنل ---------- */
@@ -310,12 +298,19 @@
   border: 1px solid var(--hairline);
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.03);
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .heatCell[data-state="done"] {
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(244, 189, 13, 0.5);
+  background: linear-gradient(
+    160deg,
+    rgba(244, 189, 13, 0.95),
+    rgba(244, 189, 13, 0.6)
+  );
+  box-shadow: 0 0 10px -2px rgba(244, 189, 13, 0.45);
 }
 
 .heatCell[data-state="future"] {
@@ -324,6 +319,7 @@
 }
 
 .heatToday {
+  box-shadow: 0 0 0 2px rgba(244, 189, 13, 0.3);
 }
 
 .heatCaption {
@@ -357,8 +353,8 @@
 }
 
 .legendSwatch[data-tone="done"] {
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(244, 189, 13, 0.5);
+  background: rgba(244, 189, 13, 0.85);
 }
 
 .legendSwatch[data-tone="empty"] {
@@ -369,6 +365,7 @@
 .legendSwatch[data-tone="today"] {
   border: 1px solid var(--hairline-strong);
   background: transparent;
+  box-shadow: 0 0 0 2px rgba(244, 189, 13, 0.3);
 }
 
 /* ریزآمار جلسه‌ها */
@@ -447,7 +444,7 @@
 }
 
 .row:hover {
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(244, 189, 13, 0.24);
 }
 
 .rowTop {
@@ -492,7 +489,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(90deg, var(--gold), #ffd65a);
   transition: width 0.4s ease;
 }
 
@@ -521,7 +518,7 @@
 }
 
 .rowLink:hover {
-  color: var(--text);
+  color: var(--gold);
 }
 
 /* ---------- واژه‌ها ---------- */
@@ -603,10 +600,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bandGlow {
-    animation: none;
-  }
-
   .sparkDot,
   .heatCell,
   .rowBarFill,

@@ -230,7 +230,6 @@ export default function ReviewPage() {
 
         <div className={styles.introGrid}>
           <section className={styles.hero} aria-labelledby="review-overview">
-            <div className={styles.heroGlow} aria-hidden="true" />
 
             <div className={styles.heroTop}>
               <span id="review-overview" className={styles.heroKicker}>
@@ -575,7 +574,6 @@ export default function ReviewPage() {
   return (
     <div className={`${styles.page} ${styles.narrow}`}>
       <section className={styles.result} aria-labelledby="review-result">
-        <div className={styles.resultGlow} aria-hidden="true" />
         <p id="review-result" className={styles.resultKicker}>
           جلسهٔ امروز تمام شد
         </p>

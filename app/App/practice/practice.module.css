@@ -84,10 +84,10 @@
 /* ---------- رنگ هر دسته ---------- */
 
 .all {
-  --accent: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.13);
-  --accent-line: rgba(255, 255, 255, 0.42);
-  --accent-glow: rgba(255, 255, 255, 0.28);
+  --accent: #f4bd0d;
+  --accent-soft: rgba(244, 189, 13, 0.13);
+  --accent-line: rgba(244, 189, 13, 0.42);
+  --accent-glow: rgba(244, 189, 13, 0.28);
 }
 
 .daily {
@@ -134,7 +134,9 @@
   padding: 14px;
   border: 1px solid var(--hairline);
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.055);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
+  box-shadow: 0 20px 50px -42px #000;
 }
 
 .railRow {
@@ -155,7 +157,11 @@
   scroll-snap-type: x proximity;
   scrollbar-width: none;
   /* لبهٔ چپ نرم می‌شود تا معلوم باشد نوار ادامه دارد */
-  -webkit-mask-image: linear-gradient( to left, #000 calc(100% - 22px), transparent );
+  -webkit-mask-image: linear-gradient(
+    to left,
+    #000 calc(100% - 22px),
+    transparent
+  );
   mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent);
 }
 
@@ -171,7 +177,7 @@
 }
 
 .railHint svg {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(244, 189, 13, 0.6);
 }
 
 .rail::-webkit-scrollbar {
@@ -187,11 +193,20 @@
   padding: 0 8px 0 7px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.035);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.01)
+  );
   color: var(--text-secondary);
   scroll-snap-align: start;
   cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .tab:hover {
@@ -213,7 +228,10 @@
   border-radius: 11px;
   background: var(--accent-soft);
   color: var(--accent);
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .tabLabel {
@@ -235,18 +253,28 @@
   font-size: 11.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .tabActive {
   border-color: var(--accent-line);
-  background: rgba(255, 255, 255, 0.015);
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft),
+    rgba(255, 255, 255, 0.015) 72%
+  );
   color: var(--text);
+  box-shadow:
+    0 10px 22px -18px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .tabActive .tabIcon {
   background: var(--accent);
   color: #11151f;
+  box-shadow: 0 4px 12px -6px var(--accent-glow);
 }
 
 .tabActive .tabCount {
@@ -274,11 +302,14 @@
   border-radius: 12px;
   background: rgba(7, 12, 22, 0.4);
   color: var(--text-muted);
-  transition: border-color 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .search:focus-within {
-  border-color: rgba(255, 255, 255, 0.48);
+  border-color: rgba(244, 189, 13, 0.48);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.08);
 }
 
 .search input {
@@ -314,7 +345,9 @@
   font-size: 14px;
   outline: none;
   cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .select select:hover {
@@ -323,7 +356,8 @@
 }
 
 .select select:focus-visible {
-  border-color: rgba(255, 255, 255, 0.48);
+  border-color: rgba(244, 189, 13, 0.48);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.08);
 }
 
 .select svg {
@@ -351,7 +385,10 @@
   font-family: var(--font-body);
   font-size: 13.5px;
   cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background 0.16s ease;
 }
 
 .clear:hover {
@@ -435,7 +472,12 @@
   padding: 0 8px;
   border: 1px solid var(--accent-line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.11);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.01)),
+    var(--accent-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 12px -7px var(--accent-glow);
   color: var(--accent);
   font-size: 11.5px;
   font-weight: 700;
@@ -479,27 +521,35 @@
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: 20px;
-  background: var(--surface);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .card:hover {
   border-color: var(--accent-line);
+  box-shadow: 0 24px 40px -30px var(--accent-glow);
   transform: translateY(-3px);
 }
 
-/* کارتی که درس کامل دارد: حاشیهٔ روشن، لینک است و متن «باز کردن درس» دارد. */
+/* کارتی که درس کامل دارد: حاشیهٔ طلایی، لینک است و متن «باز کردن درس» دارد. */
 .cardReady {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: var(--surface);
+  border-color: rgba(244, 189, 13, 0.45);
+  background:
+    linear-gradient(180deg, rgba(244, 189, 13, 0.07), transparent 46%),
+    linear-gradient(180deg, var(--surface-raised), var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .cardReady:hover {
-  border-color: var(--text);
+  border-color: var(--gold);
+  box-shadow: 0 24px 44px -28px rgba(244, 189, 13, 0.5);
 }
 
 .cardReady:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -516,7 +566,12 @@
   position: absolute;
   inset: auto 0 0 0;
   height: 38%;
-  background: transparent;
+  background: linear-gradient(
+    to top,
+    rgba(8, 13, 24, 0.62) 0%,
+    rgba(8, 13, 24, 0.12) 52%,
+    transparent 100%
+  );
   pointer-events: none;
 }
 
@@ -552,6 +607,8 @@
   padding: 3px 9px;
   border-radius: var(--radius-pill);
   background: rgba(9, 14, 25, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: rgba(245, 247, 251, 0.94);
   font-size: 11.5px;
   font-weight: 500;
@@ -623,10 +680,10 @@
   align-items: center;
   gap: 5px;
   padding: 3px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(244, 189, 13, 0.45);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
   font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -642,13 +699,13 @@
   gap: 4px;
   align-self: flex-start;
   margin-top: 2px;
-  color: var(--text);
+  color: var(--gold);
   font-size: 12.5px;
   font-weight: 600;
 }
 
 .cardReady:hover .openLesson {
-  color: #ffffff;
+  color: #ffd23f;
 }
 
 @keyframes groupRise {
@@ -777,10 +834,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(244, 189, 13, 0.28);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text);
+  background: rgba(244, 189, 13, 0.08);
+  color: var(--gold);
 }
 
 .mediaIcon svg {

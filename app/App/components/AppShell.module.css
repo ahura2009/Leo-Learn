@@ -56,19 +56,16 @@
 }
 
 .brand:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
   border-radius: 10px;
 }
 
-/* قرصِ تیره زیر لوگو تا روی سرمه‌ای بدرخشد. */
+/* لوگو مستقیم روی بوم می‌نشیند؛ بدون قرص و قاب، مثل بقیهٔ ستون. */
 .brandMark {
   display: grid;
   place-items: center;
-  padding: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 13px;
-  background: rgba(0, 12, 38, 0.55);
+  padding: 0;
 }
 
 /* لوگوی اصلی؛ ارتفاعش را همین متغیر می‌دهد. */
@@ -97,36 +94,35 @@
   font-weight: 600;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--gold);
   opacity: 0.85;
 }
 
 /* ---------- کارت کاربر ---------- */
 
+/* کاربر روی همان بوم می‌نشیند؛ فقط در هاور یک لایهٔ محو می‌گیرد. */
 .who {
   position: relative;
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 10px 11px;
-  border: 1px solid var(--hairline);
-  border-radius: 16px;
+  padding: 8px 8px;
+  border: 0;
+  border-radius: 12px;
   background: transparent;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
+  transition: background 0.18s ease;
 }
 
 .who:hover {
-  border-color: rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.03);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .who:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline: 2px solid rgba(244, 189, 13, 0.6);
   outline-offset: 2px;
 }
 
-/* حلقهٔ روشن دور آواتار؛ همان زبانِ قاب عکسِ کارت درس. */
+/* حلقهٔ طلایی دور آواتار؛ همان زبانِ قاب عکسِ کارت درس. */
 .whoAvatar {
   flex: 0 0 auto;
   display: grid;
@@ -135,6 +131,9 @@
   height: 42px;
   border-radius: 50%;
   background: rgba(0, 12, 38, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(244, 189, 13, 0.38),
+    0 0 0 4px rgba(244, 189, 13, 0.08);
 }
 
 .whoText {
@@ -161,11 +160,13 @@
 .whoChevron {
   flex: 0 0 auto;
   color: var(--text-muted);
-  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+  transition:
+    transform 0.2s var(--ease-out),
+    color 0.2s ease;
 }
 
 .who:hover .whoChevron {
-  color: var(--text);
+  color: var(--gold);
   transform: translateX(-3px);
 }
 
@@ -303,16 +304,16 @@
   height: 46px;
   margin-bottom: 4px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
 }
 
 .statusSpinner {
   width: 30px;
   height: 30px;
   margin-bottom: 8px;
-  border: 2.5px solid rgba(255, 255, 255, 0.2);
-  border-top-color: var(--text);
+  border: 2.5px solid rgba(244, 189, 13, 0.2);
+  border-top-color: var(--gold);
   border-radius: 50%;
   animation: statusSpin 0.8s linear infinite;
 }
@@ -346,23 +347,23 @@
 .retry {
   height: 48px;
   padding: 0 24px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 0;
   border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--text);
+  background: var(--gold);
+  color: #241a00;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
 }
 
 .retry:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: #ffd23f;
 }
 
 .statusLink {
   font-size: 14px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

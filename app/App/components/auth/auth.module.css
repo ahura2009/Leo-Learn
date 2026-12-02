@@ -1,5 +1,5 @@
 /* صفحه‌های احراز هویت — همان زبان بصری لندینگ و اپ:
-   سرمه‌ای تیره، مونوکروم، فونت دانا برای تیتر و ایران‌یکان برای متن. */
+   سرمه‌ای تیره، طلایی، فونت دانا برای تیتر و ایران‌یکان برای متن. */
 
 .screen {
   position: relative;
@@ -10,25 +10,33 @@
   padding: 52px 20px;
   overflow: hidden;
   isolation: isolate;
-  background: 0a1120;
+  background:
+    radial-gradient(80% 60% at 50% -12%, rgba(0, 37, 111, 0.5), transparent 70%),
+    linear-gradient(180deg, #0a1120 0%, #080d18 100%);
 }
 
-/* هالهٔ پشت کارت — خاموش است تا صفحه تخت بماند. */
+/* هالهٔ آرام پشت کارت: آبی سمت چپ، طلایی سمت راست — بی‌صدا نفس می‌کشد. */
 .aura {
-  display: none;
   position: absolute;
   z-index: -2;
   inset: -25%;
-  background: rgba(255, 255, 255, 0.13);
+  background:
+    radial-gradient(closest-side, rgba(37, 99, 235, 0.26), transparent) 22% 74% /
+      58% 44% no-repeat,
+    radial-gradient(closest-side, rgba(244, 189, 13, 0.13), transparent) 78% 18% /
+      46% 36% no-repeat;
   animation: auraDrift 26s ease-in-out infinite alternate;
 }
 
 /* شبکهٔ نقطه‌ای محو؛ فقط پشت کارت پیدا است و به لبه‌ها آب می‌شود. */
 .dotField {
-  display: none;
   position: absolute;
   z-index: -1;
   inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.09) 1px,
+    transparent 1px
+  );
   background-size: 26px 26px;
   mask-image: radial-gradient(58% 52% at 50% 44%, #000, transparent 72%);
   -webkit-mask-image: radial-gradient(58% 52% at 50% 44%, #000, transparent 72%);
@@ -44,14 +52,36 @@
   width: 100%;
   padding: 34px 32px 30px;
   border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, rgba(23, 33, 54, 0.94) 0%, rgba(14, 21, 36, 0.97) 100%);
+  box-shadow:
+    0 40px 100px -30px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
   animation: cardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* کادر خط‌دار نازک جای لبهٔ گرادیانی. */
+/* لبهٔ گرادیانی نازک: سرد از بالا، گرم به پایین. */
 .card::before {
-  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05) 38%,
+    rgba(244, 189, 13, 0.28)
+  );
+  content: "";
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 @keyframes cardIn {
@@ -106,12 +136,12 @@
   gap: 8px;
   margin: 0;
   padding: 5px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(244, 189, 13, 0.22);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(244, 189, 13, 0.06);
   font-size: 12px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--gold);
 }
 
 .kickerDot {
@@ -119,7 +149,8 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.14);
 }
 
 .title {
@@ -165,7 +196,9 @@
   font-family: var(--font-body);
   font-size: 17.5px;
   outline: none;
-  transition: border-color 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .input[dir="ltr"] {
@@ -180,7 +213,8 @@
 }
 
 .input:focus {
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(244, 189, 13, 0.55);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.12);
 }
 
 .input:disabled {
@@ -193,6 +227,7 @@
 
 .invalid:focus {
   border-color: rgba(226, 118, 118, 0.7);
+  box-shadow: 0 0 0 3px rgba(226, 118, 118, 0.12);
 }
 
 .eyeButton {
@@ -208,7 +243,9 @@
   background: transparent;
   color: var(--text-muted);
   transform: translateY(-50%);
-  transition: color 0.16s ease, background 0.16s ease;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease;
 }
 
 .eyeButton:hover {
@@ -217,7 +254,7 @@
 }
 
 .eyeButton:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--gold);
   outline-offset: 1px;
 }
 
@@ -259,7 +296,9 @@
   color: var(--text);
   font-family: var(--font-body);
   font-size: 15.5px;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
 }
 
 .countrySelected {
@@ -275,6 +314,7 @@
   height: 15px;
   border-radius: 2px;
   object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
 .countryOptionName {
@@ -300,11 +340,12 @@
 
 .countryButton:focus-visible {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(244, 189, 13, 0.55);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.12);
 }
 
 .countryButton[aria-expanded="true"] {
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(244, 189, 13, 0.55);
 }
 
 .countryDial {
@@ -327,6 +368,7 @@
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-md);
   background: var(--surface-raised);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   direction: rtl;
 }
 
@@ -344,7 +386,7 @@
 }
 
 .countrySearch:focus {
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: rgba(244, 189, 13, 0.5);
 }
 
 .countryList {
@@ -373,7 +415,7 @@
 
 .countryOption:hover,
 .countryActive {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(244, 189, 13, 0.1);
   color: var(--text);
 }
 
@@ -419,7 +461,7 @@
 }
 
 .strengthSegOn {
-  background: var(--text);
+  background: var(--gold);
 }
 
 .strengthLabel {
@@ -474,14 +516,14 @@
   width: 18px;
   height: 18px;
   margin-top: 3px;
-  accent-color: var(--text);
+  accent-color: var(--gold);
 }
 
 .linkButton {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text);
+  color: var(--gold);
   font-family: var(--font-body);
   font-size: inherit;
   font-weight: 600;
@@ -490,7 +532,7 @@
 }
 
 .linkButton:hover {
-  color: #ffffff;
+  color: #ffd23f;
 }
 
 .termsLink {
@@ -505,18 +547,21 @@
   gap: 9px;
   width: 100%;
   height: 52px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 0;
   border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--text);
+  background: var(--gold);
+  color: #241a00;
   font-family: var(--font-body);
   font-size: 16.5px;
   font-weight: 700;
-  transition: background 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+  transition:
+    background 0.16s ease,
+    transform 0.16s ease,
+    opacity 0.16s ease;
 }
 
 .submit:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.10);
+  background: #ffd23f;
   transform: translateY(-1px);
 }
 
@@ -530,7 +575,7 @@
   width: 16px;
   height: 16px;
   border: 2px solid rgba(36, 26, 0, 0.3);
-  border-top-color: var(--text);
+  border-top-color: #241a00;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -551,12 +596,12 @@
 }
 
 .linkInline {
-  color: var(--text);
+  color: var(--gold);
   font-weight: 600;
 }
 
 .linkInline:hover {
-  color: #ffffff;
+  color: #ffd23f;
 }
 
 .footerText {
@@ -592,8 +637,8 @@
 }
 
 .bannerWarning {
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(244, 189, 13, 0.3);
+  background: rgba(244, 189, 13, 0.08);
   color: #f3d488;
 }
 
@@ -639,16 +684,20 @@
   font-weight: 700;
   text-align: center;
   outline: none;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
 }
 
 .otpCell:focus {
-  border-color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(244, 189, 13, 0.65);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.14);
 }
 
 .otpFilled {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(244, 189, 13, 0.45);
+  background: rgba(244, 189, 13, 0.06);
 }
 
 .otpInvalid {
@@ -656,6 +705,7 @@
 }
 
 .otpInvalid:focus {
+  box-shadow: 0 0 0 3px rgba(226, 118, 118, 0.12);
 }
 
 .resendRow {
@@ -671,7 +721,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text);
+  color: var(--gold);
   font-family: var(--font-body);
   font-size: 14.5px;
   font-weight: 700;
@@ -698,6 +748,7 @@
   place-items: center;
   padding: 20px;
   background: rgba(3, 7, 15, 0.72);
+  backdrop-filter: blur(4px);
 }
 
 .modal {
@@ -708,6 +759,7 @@
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
 
 .modalHead {
@@ -753,7 +805,7 @@
 }
 
 .modalList li::marker {
-  color: var(--text);
+  color: var(--gold);
 }
 
 /* ---------- واکنش‌گرا ---------- */

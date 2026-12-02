@@ -347,7 +347,6 @@ export default function AchievementsPage() {
 
       {/* ---------- خلاصهٔ کل اپ ---------- */}
       <section className={styles.summaryBand} aria-labelledby="app-summary">
-        <div className={styles.bandGlow} aria-hidden="true" />
 
         <div className={styles.summaryTop}>
           <span id="app-summary" className={styles.kicker}>

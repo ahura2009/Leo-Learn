@@ -77,17 +77,22 @@
   border: 1px solid var(--hairline);
   border-radius: 16px;
   background: transparent;
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .card:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(244, 189, 13, 0.34);
+  background: rgba(244, 189, 13, 0.045);
   transform: translateY(-1px);
+  box-shadow: 0 14px 30px -24px rgba(0, 0, 0, 0.9);
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
@@ -120,9 +125,9 @@
 /* ---------- سطح — هر سطح رنگ خودش را دارد ---------- */
 
 .levelChip {
-  --level-fg: var(--text);
-  --level-bg: rgba(255, 255, 255, 0.12);
-  --level-line: rgba(255, 255, 255, 0.32);
+  --level-fg: var(--gold);
+  --level-bg: rgba(244, 189, 13, 0.12);
+  --level-line: rgba(244, 189, 13, 0.32);
 
   flex: 0 0 auto;
   margin-inline-start: auto;
@@ -150,9 +155,9 @@
 }
 
 .levelB1 {
-  --level-fg: #ffffff;
-  --level-bg: rgba(255, 255, 255, 0.12);
-  --level-line: rgba(255, 255, 255, 0.34);
+  --level-fg: #f4bd0d;
+  --level-bg: rgba(244, 189, 13, 0.12);
+  --level-line: rgba(244, 189, 13, 0.34);
 }
 
 .levelB2 {

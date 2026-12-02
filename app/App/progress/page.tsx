@@ -260,7 +260,6 @@ export default function ProgressPage() {
 
       {/* ---------- نوار سرصفحه ---------- */}
       <section className={styles.band} aria-labelledby="overview">
-        <div className={styles.bandGlow} aria-hidden="true" />
 
         <div className={styles.bandTop}>
           <span id="overview" className={styles.bandKicker}>
