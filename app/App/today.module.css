@@ -327,6 +327,118 @@
   color: var(--gold);
 }
 
+/* ---------- ۳. باکس طلایی تمرین سناریو ---------- */
+
+/* تنها CTA برندِ صفحه: قاب طلایی نازک، فضای خالیِ زیاد، یک جمله و
+   یک دکمه. هیچ آمار و آیکون اضافه‌ای داخلش نیست. */
+.scenarioBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 24px;
+  border: 1px solid rgba(244, 189, 13, 0.5);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      120% 170% at 0% 0%,
+      rgba(244, 189, 13, 0.14),
+      transparent 62%
+    ),
+    rgba(244, 189, 13, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.scenarioText {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.scenarioKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.scenarioTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.scenarioMeta {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.scenarioButton {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: var(--gold);
+  box-shadow: 0 14px 30px -18px rgba(244, 189, 13, 0.75);
+  color: #241a00;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.scenarioButton:hover {
+  background: #ffd23f;
+  box-shadow: 0 18px 34px -18px rgba(244, 189, 13, 0.85);
+  transform: translateY(-2px);
+}
+
+.scenarioButton:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.scenarioButton svg {
+  transition: transform 0.16s ease;
+}
+
+.scenarioButton:hover svg {
+  transform: translateX(-2px);
+}
+
+@media (max-width: 560px) {
+  .scenarioBox {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .scenarioTitle {
+    font-size: 19px;
+  }
+
+  .scenarioButton {
+    width: 100%;
+  }
+}
+
 /* ---------- ۳. پیشنهادهای امروز ---------- */
 
 /* هر کارت یک درس واقعی است، نه لینک بخش: عنوان می‌گوید چه یاد
@@ -447,38 +559,51 @@
   color: var(--text-muted);
 }
 
+/* دکمهٔ واقعی ته کارت؛ خود کارت هم لینک است، این قرص فقط مقصد را
+   می‌گوید و با هاور کارت طلایی می‌شود. */
 .offerCta {
-  margin-top: 4px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgba(244, 189, 13, 0.38);
+  border-radius: var(--radius-pill);
+  background: rgba(244, 189, 13, 0.09);
+  color: var(--gold);
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--text);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
 }
 
-/* نوار پنج‌کارتی: هر امکان یادگیری یک خانه؛ پهن‌تر شد، ستون‌ها بیشتر. */
+.offer:hover .offerCta {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #241a00;
+}
+
+/* چهار پیشنهاد؛ تا عرض پهن دو‌تا‌دو‌تا می‌نشینند تا خانهٔ خالی نماند. */
 @media (min-width: 640px) {
   .offerList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1000px) {
-  .offerList {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+/* ---------- ۵. هاب بخش‌ها ---------- */
 
-/* ---------- ۴. دسترسی سریع ---------- */
-
-/* ---------- ۴. هاب بخش‌ها ---------- */
-
-/* هر بخش اپ یک در دارد: سه پنل «یادگیری، ابزارها، حساب» که در هر
-   اندازه‌ای مرتب می‌مانند، با آیکون هم‌رنگ ناوبری و یک شمارهٔ واقعی
-   از وضعیت خودِ همان بخش. */
+/* مثل صفحهٔ تمرین: سرصفحه، نوار آمار، و بعد گروه‌های دسته‌بندی با
+   آیکون و شمارنده. هر بخش یک کارت کامل است با دکمهٔ خودش — نه یک
+   ردیف تکراری از منوی کنار. */
 
 .hub {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 18px;
 }
 
 .hubHead {
@@ -501,7 +626,7 @@
 .hubTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.45;
   color: var(--text);
@@ -514,53 +639,131 @@
   color: var(--text-secondary);
 }
 
-.hubPanels {
+/* نوار آمار، هم‌شکل صفحهٔ تمرین: عدد بالا، برچسب پایین. */
+.hubStats {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--hairline);
 }
 
-.hubGroup {
+.hubStat {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  border: 1px solid var(--hairline);
-  border-radius: 20px;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--app-bg);
+}
+
+.hubStatLabel {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.hubStatValue {
+  /* عدد بالای برچسب می‌نشیند؛ در HTML اما dt پیش از dd است. */
+  order: -1;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* رنگ هر گروه، همان رنگ آیکون‌های منوی کنار. */
+.hubGroup {
+  --tone: var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hubGroup[data-tone="tools"] {
+  --tone: #6b9bff;
+}
+
+.hubGroup[data-tone="account"] {
+  --tone: #2fd6c3;
 }
 
 .hubGroupHead {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 2px 6px 4px;
+  gap: 11px;
+}
+
+.hubGroupIcon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--tone);
 }
 
 .hubGroupTitle {
+  flex: 0 0 auto;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
 }
 
 .hubCount {
-  display: grid;
+  flex: 0 0 auto;
+  display: inline-grid;
   place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-muted);
+  min-width: 23px;
+  height: 23px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--tone) 38%, transparent);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01)),
+    color-mix(in srgb, var(--tone) 12%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 12px -7px color-mix(in srgb, var(--tone) 55%, transparent);
+  color: var(--tone);
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.hubGroupHint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hubPanels {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
 
 .hubGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -571,87 +774,124 @@
   min-width: 0;
 }
 
+/* کارت کامل بخش: آیکون و نام بالا، توضیح وسط، دکمه ته کارت. */
 .hubCard {
-  --tone: var(--gold);
   display: flex;
-  align-items: center;
-  gap: 12px;
   flex: 1;
+  flex-direction: column;
+  gap: 6px;
   min-width: 0;
-  padding: 9px 10px;
-  border: 1px solid transparent;
-  border-radius: 13px;
-  background: transparent;
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0) 72%
+  );
   transition:
     border-color 0.16s ease,
-    background 0.16s ease;
-}
-
-/* رنگ هر گروه همان رنگ آیکون‌های ناوبری است. */
-.hubCard[data-tone="tools"] {
-  --tone: #6b9bff;
-}
-
-.hubCard[data-tone="account"] {
-  --tone: #2fd6c3;
+    background 0.16s ease,
+    transform 0.16s ease;
 }
 
 .hubCard:hover {
-  border-color: color-mix(in srgb, var(--tone) 26%, transparent);
-  background: color-mix(in srgb, var(--tone) 7%, transparent);
+  border-color: color-mix(in srgb, var(--tone) 46%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tone) 9%, transparent),
+    rgba(255, 255, 255, 0) 76%
+  );
+  transform: translateY(-2px);
 }
 
 .hubCard:focus-visible {
   outline: 2px solid var(--tone);
-  outline-offset: 1px;
+  outline-offset: 3px;
+}
+
+.hubTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .hubIcon {
+  flex: 0 0 auto;
   display: grid;
   place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border: 1px solid color-mix(in srgb, var(--tone) 26%, transparent);
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+  border-radius: 11px;
   background: color-mix(in srgb, var(--tone) 10%, transparent);
   color: var(--tone);
 }
 
-.hubText {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-  flex: 1;
-}
-
 .hubName {
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text);
 }
 
 .hubHint {
-  font-size: 11.5px;
-  line-height: 1.55;
+  font-size: 12.5px;
+  line-height: 1.75;
   color: var(--text-muted);
+}
+
+.hubCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--tone);
+  font-size: 12.5px;
+  font-weight: 700;
 }
 
 .hubGo {
   display: grid;
   place-items: center;
   flex: none;
-  color: var(--text-muted);
-  transition:
-    color 0.16s ease,
-    transform 0.16s ease;
+  color: currentColor;
+  transition: transform 0.16s ease;
 }
 
 .hubCard:hover .hubGo {
-  color: var(--tone);
   transform: translateX(-2px);
+}
+
+@media (min-width: 640px) {
+  .hubGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .hubGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .hubTitle {
+    font-size: 22px;
+  }
+
+  .hubGroupHint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hubStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- دسکتاپ ---------- */
@@ -699,17 +939,6 @@
   .lessonTitle {
     font-size: 31px;
   }
-
-  /* هاب در عرض پهن سه‌ستونی می‌شود. */
-  /* سه پنل کنار هم؛ ارتفاع هر پنل به تعداد آیتم‌هایش می‌ماند. */
-  .hubPanels {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-  }
-
-  .hubCard {
-    padding: 10px 12px;
-  }
 }
 
 /* ---------- دسکتاپ پهن: دو ستون ---------- */
@@ -722,6 +951,7 @@
     grid-template-columns: minmax(300px, 0.78fr) minmax(0, 2fr);
     grid-template-areas:
       "streak lesson"
+      "scenario scenario"
       "offers offers"
       "hub hub";
     align-items: start;
@@ -738,12 +968,17 @@
   }
 
   /* پیشنهادها نوارِ افقی زیر زنجیره و درس می‌شوند. */
+  .scenarioBox {
+    grid-area: scenario;
+  }
+
   .offers {
     grid-area: offers;
   }
 
+  /* هر چهار پیشنهاد در یک ردیف. */
   .offerList {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   /* در کارت پهن، متن از لبه شروع می‌شود و ستون تُخلی نمی‌ماند. */
@@ -772,19 +1007,8 @@
   }
 }
 
-/* از ۱۴۴۰ به بالا هر پنج امکان در یک ردیف می‌نشینند. */
-@media (min-width: 1440px) {
-  .offerList {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-/* روی گوشی‌های خیلی باریک، متن کارت‌ها یک پله کوچک‌تر می‌شود. */
+/* روی گوشی‌های خیلی باریک، توضیح کارت‌ها یک پله کوچک‌تر می‌شود. */
 @media (max-width: 380px) {
-  .hubGroup {
-    padding: 10px;
-  }
-
   .hubHint {
     font-size: 11px;
   }

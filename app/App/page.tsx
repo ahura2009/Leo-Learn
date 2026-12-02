@@ -166,16 +166,7 @@ export default function TodayPage() {
         },
   );
 
-  if (nextScenario) {
-    offers.push({
-      href: `/App/scenario/${nextScenario.slug}`,
-      kicker: "سناریو",
-      icon: "pin",
-      title: `سناریوی بعدی: «${nextScenario.title}»`,
-      meta: `سطح ${nextScenario.level} · ${nextScenario.minutes.toLocaleString("fa-IR")} دقیقه`,
-      cta: "شروع سناریو",
-    });
-  }
+  /* سناریو کارت جدا ندارد؛ باکس طلایی بالای همین فهرست خودش یک CTA است. */
 
   if (grammarPick) {
     offers.push({
@@ -230,11 +221,21 @@ export default function TodayPage() {
 
   const hubGroups: {
     title: string;
+    hint: string;
+    icon: string;
     tone: "learn" | "tools" | "account";
-    items: { href: string; label: string; hint: string; icon: string }[];
+    items: {
+      href: string;
+      label: string;
+      hint: string;
+      icon: string;
+      cta: string;
+    }[];
   }[] = [
     {
       title: "یادگیری",
+      hint: "پنج در برای تمرین هر روز",
+      icon: "repeat",
       tone: "learn",
       items: [
         {
@@ -245,18 +246,21 @@ export default function TodayPage() {
               ? `${due.total.toLocaleString("fa-IR")} کار سررسیده`
               : "مرور امروز انجام شده",
           icon: "repeat",
+          cta: "شروع مرور",
         },
         {
           href: "/App/practice",
           label: "سناریوها",
           hint: `${scenarioMeta.length.toLocaleString("fa-IR")} موقعیت · ${readyCount.toLocaleString("fa-IR")} درس آماده`,
           icon: "pin",
+          cta: "دیدن موقعیت‌ها",
         },
         {
           href: "/App/grammar",
           label: "گرامر",
           hint: `${grammarTopics.length.toLocaleString("fa-IR")} موضوع در پنج سطح`,
           icon: "grammar",
+          cta: "انتخاب موضوع",
         },
         {
           href: "/App/tools/cards",
@@ -268,17 +272,21 @@ export default function TodayPage() {
                 ? `${wordCount.toLocaleString("fa-IR")} واژه در دفتر`
                 : "دفترت خالی است",
           icon: "cards",
+          cta: "مرور کارت‌ها",
         },
         {
           href: "/App/tools/pronounce",
           label: "تلفظ",
           hint: "پخش آهسته، طبیعی و تند",
           icon: "speaker",
+          cta: "تمرین تلفظ",
         },
       ],
     },
     {
       title: "ابزارها",
+      hint: "واژه و متن را همین‌جا چک کن",
+      icon: "dictionary",
       tone: "tools",
       items: [
         {
@@ -286,17 +294,21 @@ export default function TodayPage() {
           label: "دیکشنری",
           hint: `${glossary.length.toLocaleString("fa-IR")} واژه + دفتر تو`,
           icon: "dictionary",
+          cta: "جست‌وجو کن",
         },
         {
           href: "/App/tools/text",
           label: "بررسی متن",
           hint: "نمرهٔ خوانایی و سطح تخمینی",
           icon: "text",
+          cta: "بررسی کن",
         },
       ],
     },
     {
       title: "حساب",
+      hint: "پیشرفت، نشان و تنظیمات تو",
+      icon: "user",
       tone: "account",
       items: [
         {
@@ -304,30 +316,35 @@ export default function TodayPage() {
           label: "پیشرفت",
           hint: `${completedCount.toLocaleString("fa-IR")} سناریو · ${practiceDays.toLocaleString("fa-IR")} روز تمرین`,
           icon: "chart",
+          cta: "دیدن پیشرفت",
         },
         {
           href: "/App/achievements",
           label: "دستاوردها",
           hint: "نشان‌ها و خلاصهٔ کل اپ",
           icon: "trophy",
+          cta: "دیدن نشان‌ها",
         },
         {
           href: "/App/subscription",
           label: "اشتراک",
           hint: "پنج پلن و قیمت‌ها",
           icon: "spark",
+          cta: "دیدن پلن‌ها",
         },
         {
           href: "/App/profile",
           label: "پروفایل",
           hint: `سطح ${profile.level} · ${profile.name}`,
           icon: "user",
+          cta: "پروفایل من",
         },
         {
           href: "/App/settings",
           label: "تنظیمات",
           hint: "یادآور، صدا و نمایش",
           icon: "settings",
+          cta: "تنظیم کن",
         },
       ],
     },
@@ -475,7 +492,43 @@ export default function TodayPage() {
         </div>
       </section>
 
-      {/* ---------- ۳. پیشنهادهای امروز ---------- */}
+      {/* ---------- ۳. باکس طلایی تمرین سناریو ---------- */}
+      {/* تنها CTA برندِ صفحه: یک قاب طلایی، یک جمله، یک دکمه. */}
+      <section className={styles.scenarioBox} aria-labelledby="scenario-cta">
+        <div className={styles.scenarioText}>
+          <span className={styles.scenarioKicker}>
+            <NavIcon name="pin" size={14} />
+            تمرین سناریو
+          </span>
+          <h2 id="scenario-cta" className={styles.scenarioTitle}>
+            در موقعیت واقعی، انگلیسی حرف بزن
+          </h2>
+          <p className={styles.scenarioMeta}>
+            {nextScenario
+              ? `بعدی: «${nextScenario.title}» · سطح ${nextScenario.level} · ${nextScenario.minutes.toLocaleString("fa-IR")} دقیقه`
+              : `${scenarioMeta.length.toLocaleString("fa-IR")} موقعیت برای تمرین`}
+          </p>
+        </div>
+
+        <Link href="/App/practice" className={styles.scenarioButton}>
+          شروع تمرین سناریو
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </Link>
+      </section>
+
+      {/* ---------- ۴. پیشنهادهای امروز ---------- */}
       <section className={styles.offers} aria-labelledby="offers">
         <div className={styles.offersHead}>
           <h2 id="offers" className={styles.offersTitle}>
@@ -520,51 +573,89 @@ export default function TodayPage() {
         </ul>
       </section>
 
-      {/* ---------- ۴. همهٔ بخش‌ها ---------- */}
+      {/* ---------- ۵. همهٔ بخش‌ها ---------- */}
       <section className={styles.hub} aria-labelledby="hub">
-        <div className={styles.hubHead}>
+        <header className={styles.hubHead}>
           <span className={styles.hubKicker}>همهٔ بخش‌ها</span>
           <h2 id="hub" className={styles.hubTitle}>
-            هر بخشی، از همین صفحه
+            هر بخشی، یک کارت و یک دکمه
           </h2>
           <p className={styles.hubLead}>
-            یادگیری، ابزارها و حسابت — هر کدام یک در دارد.
+            یادگیری، ابزارها و حسابت — هر کدام کارت خودش را دارد؛ دکمه را بزن و
+            مستقیم برو همان‌جا.
           </p>
-        </div>
+        </header>
+
+        <dl className={styles.hubStats}>
+          <div className={styles.hubStat}>
+            <dt className={styles.hubStatLabel}>درس آماده</dt>
+            <dd className={styles.hubStatValue}>
+              {readyCount.toLocaleString("fa-IR")}
+            </dd>
+          </div>
+          <div className={styles.hubStat}>
+            <dt className={styles.hubStatLabel}>موقعیت</dt>
+            <dd className={styles.hubStatValue}>
+              {scenarioMeta.length.toLocaleString("fa-IR")}
+            </dd>
+          </div>
+          <div className={styles.hubStat}>
+            <dt className={styles.hubStatLabel}>موضوع گرامر</dt>
+            <dd className={styles.hubStatValue}>
+              {grammarTopics.length.toLocaleString("fa-IR")}
+            </dd>
+          </div>
+          <div className={styles.hubStat}>
+            <dt className={styles.hubStatLabel}>واژه در دفتر</dt>
+            <dd className={styles.hubStatValue}>
+              {wordCount.toLocaleString("fa-IR")}
+            </dd>
+          </div>
+        </dl>
 
         <div className={styles.hubPanels}>
           {hubGroups.map((group) => (
-            <div key={group.title} className={styles.hubGroup}>
-              <div className={styles.hubGroupHead}>
-                <h3 className={styles.hubGroupTitle}>{group.title}</h3>
+            <section
+              key={group.title}
+              className={styles.hubGroup}
+              data-tone={group.tone}
+              aria-labelledby={`hub-${group.tone}`}
+            >
+              <header className={styles.hubGroupHead}>
+                <span className={styles.hubGroupIcon} aria-hidden="true">
+                  <NavIcon name={group.icon} size={17} />
+                </span>
+                <h3 id={`hub-${group.tone}`} className={styles.hubGroupTitle}>
+                  {group.title}
+                </h3>
                 <span className={styles.hubCount}>
                   {group.items.length.toLocaleString("fa-IR")}
                 </span>
-              </div>
+                <p className={styles.hubGroupHint}>{group.hint}</p>
+              </header>
 
               <ul className={styles.hubGrid}>
                 {group.items.map((item) => (
                   <li key={item.href} className={styles.hubItem}>
-                    <Link
-                      href={item.href}
-                      className={styles.hubCard}
-                      data-tone={group.tone}
-                    >
-                      <span className={styles.hubIcon} aria-hidden="true">
-                        <NavIcon name={item.icon} size={18} />
-                      </span>
-
-                      <span className={styles.hubText}>
+                    <Link href={item.href} className={styles.hubCard}>
+                      <span className={styles.hubTop}>
+                        <span className={styles.hubIcon} aria-hidden="true">
+                          <NavIcon name={item.icon} size={18} />
+                        </span>
                         <span className={styles.hubName}>{item.label}</span>
-                        <span className={styles.hubHint}>{item.hint}</span>
                       </span>
 
-                      <HubArrow />
+                      <span className={styles.hubHint}>{item.hint}</span>
+
+                      <span className={styles.hubCta}>
+                        {item.cta}
+                        <HubArrow />
+                      </span>
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           ))}
         </div>
       </section>
