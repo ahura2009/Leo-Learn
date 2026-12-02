@@ -75,9 +75,7 @@
   padding: 22px;
   border: 1px solid var(--hairline);
   border-radius: 20px;
-  background:
-    radial-gradient(110% 140% at 100% 0%, rgba(244, 189, 13, 0.12), transparent 62%),
-    var(--surface);
+  background: var(--surface);
 }
 
 .avatarWrap {
@@ -87,8 +85,8 @@
   place-items: center;
   padding: 3px;
   border-radius: 50%;
-  background: rgba(244, 189, 13, 0.1);
-  border: 1px solid rgba(244, 189, 13, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 /* نشان «امروز تمرین کردی» — همان نقطهٔ سبز، به زبان لئو */
@@ -153,10 +151,10 @@
 
 .chipGold {
   padding: 4px 11px;
-  border: 1px solid rgba(244, 189, 13, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: var(--radius-pill);
-  background: rgba(244, 189, 13, 0.12);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -175,37 +173,32 @@
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
   cursor: pointer;
-  transition:
-    border-color 0.16s ease,
-    color 0.16s ease,
-    background 0.16s ease;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
 .heroEdit:hover {
-  border-color: rgba(244, 189, 13, 0.4);
-  background: rgba(244, 189, 13, 0.1);
-  color: var(--gold);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
 }
 
 /* مداد در حالت باز به ضربدر تبدیل می‌شود و می‌درخشد. */
 .heroEditOpen,
 .heroEditOpen:hover {
-  border-color: rgba(244, 189, 13, 0.55);
-  background: rgba(244, 189, 13, 0.16);
-  color: var(--gold);
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text);
 }
 
-/* ویرایش از همین گوشه شروع شده — حلقهٔ طلایی دور آواتار یک بار می‌تپد. */
+/* ویرایش از همین گوشه شروع شده — حلقهٔ روشن دور آواتار یک بار می‌تپد. */
 .heroOpen .avatarWrap {
   animation: avatarTap 0.85s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 @keyframes avatarTap {
   from {
-    box-shadow: 0 0 0 0 rgba(244, 189, 13, 0.45);
   }
   to {
-    box-shadow: 0 0 0 16px rgba(244, 189, 13, 0);
   }
 }
 
@@ -227,13 +220,7 @@
   position: absolute;
   inset: 0;
   pointer-events: auto;
-  background: radial-gradient(
-    620px 460px at var(--lens-x, 80%) var(--lens-y, 30%),
-    rgba(3, 7, 22, 0.02),
-    rgba(3, 7, 22, 0.58) 78%
-  );
-  backdrop-filter: blur(1.5px);
-  -webkit-backdrop-filter: blur(1.5px);
+  background: transparent;
   animation: popScrimIn 0.26s ease-out both;
 }
 
@@ -310,16 +297,7 @@
   border: 1px solid var(--hairline-strong);
   border-radius: 18px;
   /* پرتال بیرون شل اپ است؛ پس رنگ را مستقیم می‌دهیم، نه با توکن شل. */
-  background:
-    radial-gradient(
-      130% 90% at 100% 0%,
-      rgba(244, 189, 13, 0.13),
-      transparent 62%
-    ),
-    linear-gradient(180deg, #0b1739 0%, #070f2a 100%);
-  box-shadow:
-    0 36px 72px -30px rgba(0, 0, 0, 0.92),
-    0 0 0 1px rgba(244, 189, 13, 0.04);
+  background: 0b1739;
   pointer-events: auto;
   /* کارت از گوشهٔ دکمه، نه از مرکز، باز می‌شود. */
   transform-origin: 100% 0;
@@ -340,11 +318,9 @@
   0% {
     opacity: 0;
     transform: translate3d(16px, -10px, 0) scale(0.72) rotate(-2.5deg);
-    filter: blur(8px);
   }
   55% {
     opacity: 1;
-    filter: blur(0);
   }
   74% {
     transform: translate3d(-2px, 3px, 0) scale(1.012);
@@ -360,11 +336,9 @@
   0% {
     opacity: 0;
     transform: translate3d(16px, 10px, 0) scale(0.72) rotate(2.5deg);
-    filter: blur(8px);
   }
   55% {
     opacity: 1;
-    filter: blur(0);
   }
   74% {
     transform: translate3d(-2px, -3px, 0) scale(1.012);
@@ -376,19 +350,14 @@
   }
 }
 
-/* برق طلایی که یک بار از لبهٔ بالای کارت می‌گذرد. */
+/* برق روشن که یک بار از لبهٔ بالای کارت می‌گذرد. */
 .popCard::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    transparent 34%,
-    rgba(244, 189, 13, 0.16) 46%,
-    transparent 58%
-  );
+  background: rgba(255, 255, 255, 0.16);
   background-size: 240% 100%;
   background-position: 120% 0;
   animation: popSheen 0.95s ease-out 0.08s both;
@@ -522,11 +491,9 @@
   0% {
     opacity: 0;
     transform: translateY(30px) scale(0.94);
-    filter: blur(6px);
   }
   60% {
     opacity: 1;
-    filter: blur(0);
   }
   100% {
     opacity: 1;
@@ -589,22 +556,19 @@
   gap: 8px;
   flex: 1;
   height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 14px;
-  background: var(--gold);
-  color: #241a00;
+  background: transparent;
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 800;
-  transition:
-    background 0.16s ease,
-    transform 0.16s ease,
-    box-shadow 0.16s ease;
+  transition: background 0.16s ease, transform 0.16s ease;
 }
 
 .redesign:hover {
-  background: #ffd23f;
+  background: rgba(255, 255, 255, 0.10);
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px -14px rgba(244, 189, 13, 0.7);
 }
 
 .discardBtn {
@@ -619,10 +583,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    border-color 0.16s ease,
-    color 0.16s ease,
-    background 0.16s ease;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
 .discardBtn:hover:not(:disabled) {
@@ -674,12 +635,11 @@
 /* ردیفی که کارتش باز است، هم‌زبان با مدادِ روشن می‌شود. */
 .rowOpen,
 .rowOpen:hover {
-  background: rgba(244, 189, 13, 0.07);
-  box-shadow: inset 0 0 0 1px rgba(244, 189, 13, 0.16);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .rowOpen .rowChevron {
-  color: var(--gold);
+  color: var(--text);
 }
 
 .rowMuted {
@@ -697,14 +657,14 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(244, 189, 13, 0.1);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
 }
 
 /* هر ردیف رنگ خودش را دارد تا فهرست یک‌دست و بی‌روح نشود. */
 .rowIcon.gold {
-  background: rgba(244, 189, 13, 0.11);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--text);
 }
 .rowIcon.blue {
   background: rgba(120, 160, 255, 0.13);
@@ -759,7 +719,7 @@
 }
 
 .row:hover .rowChevron {
-  color: var(--gold);
+  color: var(--text);
 }
 
 .soonChip {
@@ -829,22 +789,18 @@
 }
 
 .tile.gold {
-  background:
-    radial-gradient(120% 120% at 100% 0%, rgba(244, 189, 13, 0.12), transparent 70%),
-    var(--surface);
+  background: var(--surface);
 }
 .tile.gold .tileIcon {
-  background: rgba(244, 189, 13, 0.16);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text);
 }
 .tile.gold .tileBar {
-  background: var(--gold);
+  background: var(--text);
 }
 
 .tile.blue {
-  background:
-    radial-gradient(120% 120% at 100% 0%, rgba(120, 160, 255, 0.13), transparent 70%),
-    var(--surface);
+  background: var(--surface);
 }
 .tile.blue .tileIcon {
   background: rgba(120, 160, 255, 0.16);
@@ -855,9 +811,7 @@
 }
 
 .tile.violet {
-  background:
-    radial-gradient(120% 120% at 100% 0%, rgba(168, 140, 255, 0.13), transparent 70%),
-    var(--surface);
+  background: var(--surface);
 }
 .tile.violet .tileIcon {
   background: rgba(168, 140, 255, 0.16);
@@ -868,9 +822,7 @@
 }
 
 .tile.mint {
-  background:
-    radial-gradient(120% 120% at 100% 0%, rgba(70, 205, 150, 0.13), transparent 70%),
-    var(--surface);
+  background: var(--surface);
 }
 .tile.mint .tileIcon {
   background: rgba(70, 205, 150, 0.16);
@@ -920,8 +872,8 @@
 }
 
 .streakIcon.gold {
-  background: rgba(244, 189, 13, 0.14);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
 }
 
 .streakIcon.peach {
@@ -974,13 +926,12 @@
 }
 
 .dayOn {
-  border-color: rgba(244, 189, 13, 0.5);
-  background: rgba(244, 189, 13, 0.18);
-  color: var(--gold);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text);
 }
 
 .dayToday {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px rgba(244, 189, 13, 0.5);
 }
 
 .dayLabel {
@@ -990,7 +941,7 @@
 }
 
 .dayLabelToday {
-  color: var(--gold);
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -1001,11 +952,9 @@
   flex-direction: column;
   gap: 14px;
   padding: 22px;
-  border: 1px solid rgba(244, 189, 13, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 20px;
-  background:
-    radial-gradient(120% 100% at 100% 0%, rgba(244, 189, 13, 0.16), transparent 66%),
-    linear-gradient(160deg, rgba(244, 189, 13, 0.07), var(--surface) 62%);
+  background: var(--surface);
 }
 
 .promoTop {
@@ -1025,7 +974,7 @@
   margin: 0;
   font-size: 12px;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--text);
   letter-spacing: 0.02em;
 }
 
@@ -1068,7 +1017,7 @@
   font-family: var(--font-heading);
   font-size: 14.5px;
   font-weight: 800;
-  color: var(--gold);
+  color: var(--text);
 }
 
 .promoBtn {
@@ -1076,21 +1025,18 @@
   align-items: center;
   justify-content: center;
   height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 14px;
-  background: var(--gold);
-  color: #241a00;
+  background: transparent;
+  color: var(--text);
   font-size: 15.5px;
   font-weight: 800;
-  transition:
-    background 0.16s ease,
-    transform 0.16s ease,
-    box-shadow 0.16s ease;
+  transition: background 0.16s ease, transform 0.16s ease;
 }
 
 .promoBtn:hover {
-  background: #ffd23f;
+  background: rgba(255, 255, 255, 0.10);
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px -14px rgba(244, 189, 13, 0.7);
 }
 
 /* ---------- حساب ---------- */
@@ -1149,10 +1095,7 @@
   font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    border-color 0.16s ease,
-    color 0.16s ease,
-    background 0.16s ease;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
 .signOut:hover {
@@ -1170,9 +1113,7 @@
 
 .danger {
   border-color: rgba(255, 120, 120, 0.2);
-  background:
-    radial-gradient(120% 120% at 100% 0%, rgba(255, 120, 120, 0.07), transparent 70%),
-    var(--surface);
+  background: var(--surface);
 }
 
 .dangerText {
@@ -1234,12 +1175,9 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px 10px 14px;
-  border: 1px solid rgba(244, 189, 13, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 16px;
   background: rgba(19, 26, 41, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
 }
 
 .saveText {
@@ -1256,10 +1194,10 @@
 .saveButton {
   height: 42px;
   padding: 0 20px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 12px;
-  background: var(--gold);
-  color: #241a00;
+  background: transparent;
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 700;
@@ -1268,7 +1206,7 @@
 }
 
 .saveButton:hover {
-  background: #ffd23f;
+  background: rgba(255, 255, 255, 0.10);
 }
 
 .saveButton:disabled {
@@ -1279,7 +1217,7 @@
 .savedNote {
   margin: 0;
   font-size: 13.5px;
-  color: var(--gold);
+  color: var(--text);
   text-align: center;
 }
 
@@ -1352,7 +1290,7 @@
 
 .input:focus,
 .textarea:focus {
-  border-color: rgba(244, 189, 13, 0.5);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .avatarGrid {
@@ -1369,9 +1307,7 @@
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  transition:
-    border-color 0.16s ease,
-    background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .avatarPick:hover {
@@ -1379,8 +1315,8 @@
 }
 
 .avatarPicked {
-  border-color: rgba(244, 189, 13, 0.55);
-  background: rgba(244, 189, 13, 0.1);
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* ---------- قرص‌های انتخاب ---------- */
@@ -1400,10 +1336,7 @@
   font-family: var(--font-body);
   font-size: 12.5px;
   cursor: pointer;
-  transition:
-    border-color 0.16s ease,
-    background 0.16s ease,
-    color 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
 .pill:hover:not(:disabled) {
@@ -1417,9 +1350,9 @@
 }
 
 .active {
-  border-color: rgba(244, 189, 13, 0.5);
-  background: rgba(244, 189, 13, 0.12);
-  color: var(--gold);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
   font-weight: 600;
 }
 

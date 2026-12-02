@@ -3,12 +3,8 @@
 .shell {
   --side-width: 284px;
 
-  /* پس‌زمینهٔ رنگی: پایهٔ سرمه‌ای از app.css به‌علاوهٔ هاله‌های برند.
-     هاله‌ها روی viewport ثابت‌اند تا با اسکرول، رنگ صفحه تکان نخورد. */
+  /* یک رنگ تخت روی کل شل؛ بدون هاله و گرادیان. */
   background-color: var(--app-bg);
-  background-image: var(--app-bg-art);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
 
   /* کارت‌ها رنگ جدا نمی‌گیرند؛ فقط دورشان خط می‌افتد، پس سطح و صفحه
      یکی می‌مانند و کادر با Outline شناخته می‌شود. */
@@ -60,7 +56,7 @@
 }
 
 .brand:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--text);
   outline-offset: 4px;
   border-radius: 10px;
 }
@@ -70,7 +66,7 @@
   display: grid;
   place-items: center;
   padding: 6px;
-  border: 1px solid rgba(244, 189, 13, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 13px;
   background: rgba(0, 12, 38, 0.55);
 }
@@ -101,7 +97,7 @@
   font-weight: 600;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text);
   opacity: 0.85;
 }
 
@@ -116,24 +112,21 @@
   border: 1px solid var(--hairline);
   border-radius: 16px;
   background: transparent;
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s var(--ease-out);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
 }
 
 .who:hover {
-  border-color: rgba(244, 189, 13, 0.42);
+  border-color: rgba(255, 255, 255, 0.42);
   background: rgba(255, 255, 255, 0.03);
   transform: translateY(-1px);
 }
 
 .who:focus-visible {
-  outline: 2px solid rgba(244, 189, 13, 0.6);
+  outline: 2px solid rgba(255, 255, 255, 0.6);
   outline-offset: 2px;
 }
 
-/* حلقهٔ طلایی دور آواتار؛ همان زبانِ قاب عکسِ کارت درس. */
+/* حلقهٔ روشن دور آواتار؛ همان زبانِ قاب عکسِ کارت درس. */
 .whoAvatar {
   flex: 0 0 auto;
   display: grid;
@@ -142,9 +135,6 @@
   height: 42px;
   border-radius: 50%;
   background: rgba(0, 12, 38, 0.6);
-  box-shadow:
-    0 0 0 1px rgba(244, 189, 13, 0.38),
-    0 0 0 4px rgba(244, 189, 13, 0.08);
 }
 
 .whoText {
@@ -171,13 +161,11 @@
 .whoChevron {
   flex: 0 0 auto;
   color: var(--text-muted);
-  transition:
-    transform 0.2s var(--ease-out),
-    color 0.2s ease;
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
 }
 
 .who:hover .whoChevron {
-  color: var(--gold);
+  color: var(--text);
   transform: translateX(-3px);
 }
 
@@ -282,11 +270,8 @@
 .bare {
   min-height: 100vh;
   width: 100%;
-  /* همان پس‌زمینهٔ رنگی اپ، تا این صفحه‌ها هم‌رنگ بقیه باشند. */
+  /* همان رنگ تخت اپ، تا این صفحه‌ها هم‌رنگ بقیه باشند. */
   background-color: var(--app-bg);
-  background-image: var(--app-bg-art);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
 }
 
 /* وضعیت نشست — تا تصمیم نهایی، محتوای حساب‌دار پنهان است */
@@ -318,16 +303,16 @@
   height: 46px;
   margin-bottom: 4px;
   border-radius: 14px;
-  background: rgba(244, 189, 13, 0.12);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
 }
 
 .statusSpinner {
   width: 30px;
   height: 30px;
   margin-bottom: 8px;
-  border: 2.5px solid rgba(244, 189, 13, 0.2);
-  border-top-color: var(--gold);
+  border: 2.5px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--text);
   border-radius: 50%;
   animation: statusSpin 0.8s linear infinite;
 }
@@ -361,23 +346,23 @@
 .retry {
   height: 48px;
   padding: 0 24px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-md);
-  background: var(--gold);
-  color: #241a00;
+  background: transparent;
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
 }
 
 .retry:hover {
-  background: #ffd23f;
+  background: rgba(255, 255, 255, 0.10);
 }
 
 .statusLink {
   font-size: 14px;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

@@ -1,5 +1,5 @@
 /* جلسهٔ مرور روزانه — نوار وضعیت، کارت شروع و نتیجهٔ جلسه روی همان
-   زبان سرمه‌ای/طلایی اپ. عرض، گاتر و فاصله‌ها از شل اپ می‌آیند. */
+   زبان سرمه‌ای/مونوکروم اپ. عرض، گاتر و فاصله‌ها از شل اپ می‌آیند. */
 
 .page {
   display: flex;
@@ -41,19 +41,14 @@
   gap: 18px;
   overflow: hidden;
   padding: 24px;
-  border: 1px solid rgba(244, 189, 13, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 24px;
-  background: linear-gradient(
-    155deg,
-    rgba(244, 189, 13, 0.12) 0%,
-    rgba(22, 31, 49, 0.94) 50%,
-    rgba(11, 18, 32, 0.97) 100%
-  );
+  background: rgba(255, 255, 255, 0.12);
   isolation: isolate;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .heroGlow {
+  display: none;
   position: absolute;
   z-index: -1;
   top: -150px;
@@ -61,11 +56,7 @@
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(244, 189, 13, 0.22),
-    rgba(244, 189, 13, 0) 68%
-  );
+  background: rgba(255, 255, 255, 0.22);
   pointer-events: none;
   animation: glowPulse 5s ease-in-out infinite;
 }
@@ -84,7 +75,7 @@
   gap: 9px;
   font-size: 13px;
   font-weight: 600;
-  color: #ffcc3d;
+  color: var(--text-secondary);
 }
 
 .heroKicker::before {
@@ -92,7 +83,7 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: var(--gold);
+  background: var(--text);
 }
 
 .heroState {
@@ -116,8 +107,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 20px;
-  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.05s both;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.05s both;
 }
 
 .ringCol {
@@ -127,7 +117,7 @@
   gap: 8px;
 }
 
-/* حلقهٔ زنجیره — مخروط طلایی تا پلهٔ بعد و دیسک تیرهٔ داخلش. */
+/* حلقهٔ زنجیره — دیسک روشن و مرکز تیره. */
 .ring {
   --pct: 0%;
 
@@ -137,13 +127,8 @@
   width: 132px;
   height: 132px;
   border-radius: 50%;
-  background: conic-gradient(
-    var(--gold) 0 var(--pct),
-    rgba(255, 255, 255, 0.09) var(--pct) 100%
-  );
-  box-shadow: 0 0 32px -10px rgba(244, 189, 13, 0.55);
-  animation: ringIn 0.55s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.08s both;
+  background: rgba(255, 255, 255, 0.09);
+  animation: ringIn 0.55s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.08s both;
 }
 
 .ring::before {
@@ -151,14 +136,7 @@
   position: absolute;
   inset: 9px;
   border-radius: 50%;
-  background:
-    radial-gradient(
-      circle at 50% 32%,
-      rgba(244, 189, 13, 0.1),
-      rgba(244, 189, 13, 0) 70%
-    ),
-    var(--app-bg, #04122e);
-  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .ringInner {
@@ -175,8 +153,7 @@
   font-size: 40px;
   font-weight: 800;
   line-height: 1;
-  color: var(--gold);
-  text-shadow: 0 0 24px rgba(244, 189, 13, 0.35);
+  color: var(--text);
 }
 
 .ringUnit {
@@ -214,10 +191,10 @@
   width: 26px;
   height: 26px;
   margin-bottom: 6px;
-  border: 1px solid rgba(244, 189, 13, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 8px;
-  background: rgba(244, 189, 13, 0.1);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
 }
 
 .heroNum {
@@ -229,8 +206,7 @@
 }
 
 .heroNumGold {
-  color: var(--gold);
-  text-shadow: 0 0 26px rgba(244, 189, 13, 0.28);
+  color: var(--text);
 }
 
 .heroLabel {
@@ -251,8 +227,7 @@
   gap: 12px;
   padding-top: 14px;
   border-top: 1px solid var(--hairline);
-  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.14s both;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.14s both;
 }
 
 .goalBar {
@@ -262,14 +237,13 @@
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
 }
 
 .goalFill {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #c8940a, var(--gold));
+  background: rgba(255, 255, 255, 0.85);
   transition: width 0.6s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1));
 }
 
@@ -286,18 +260,9 @@
   display: flex;
   flex-direction: column;
   padding: 26px;
-  border: 1px solid rgba(244, 189, 13, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.48);
   border-radius: 24px;
-  background: linear-gradient(
-    160deg,
-    rgba(244, 189, 13, 0.2) 0%,
-    rgba(20, 30, 58, 0.96) 56%,
-    rgba(10, 18, 40, 0.98) 100%
-  );
-  box-shadow:
-    0 24px 50px -34px rgba(0, 0, 0, 0.9),
-    0 20px 60px -42px rgba(244, 189, 13, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .startBody {
@@ -305,8 +270,7 @@
   flex: 1;
   flex-direction: column;
   gap: 14px;
-  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.1s both;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.1s both;
 }
 
 .startKicker {
@@ -315,7 +279,7 @@
   gap: 7px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #ffcc3d;
+  color: var(--text-secondary);
 }
 
 .startTitle {
@@ -352,7 +316,7 @@
 }
 
 .mixDot[data-kind="word"] {
-  background: var(--gold);
+  background: var(--text);
 }
 
 .mixDot[data-kind="sentence"] {
@@ -366,7 +330,6 @@
   margin-top: auto;
   gap: 10px;
   font-size: 17px;
-  box-shadow: 0 14px 32px -16px rgba(244, 189, 13, 0.65);
 }
 
 .quietLink {
@@ -383,7 +346,7 @@
 }
 
 .quietLink:hover {
-  color: var(--gold);
+  color: var(--text);
 }
 
 /* حالت خالی — بدون دستور و نکته، فقط وضعیت و دو راه */
@@ -396,8 +359,7 @@
   border: 1px dashed var(--hairline-strong);
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.02);
-  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.1s both;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.1s both;
 }
 
 .emptyKicker {
@@ -454,7 +416,7 @@
 }
 
 .exit:hover {
-  color: var(--gold);
+  color: var(--text);
 }
 
 .counter {
@@ -468,7 +430,6 @@
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.34);
 }
 
 .progressFill {
@@ -476,8 +437,7 @@
   inset: 0 auto 0 0;
   overflow: hidden;
   border-radius: inherit;
-  background: linear-gradient(90deg, #c8940a, var(--gold), #ffd65a);
-  box-shadow: 0 0 16px rgba(244, 189, 13, 0.45);
+  background: rgba(255, 255, 255, 0.85);
   transition: width 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1));
 }
 
@@ -485,12 +445,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: rgba(255, 255, 255, 0.85);
   animation: sheen 3s ease-in-out infinite;
 }
 
@@ -531,13 +486,13 @@
 }
 
 .pillAgain {
-  border-color: rgba(244, 189, 13, 0.32);
-  background: rgba(244, 189, 13, 0.07);
-  color: #ffcc3d;
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
 }
 
 .pillAgain strong {
-  color: var(--gold);
+  color: var(--text);
 }
 
 .card {
@@ -554,8 +509,8 @@
   align-self: flex-start;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(244, 189, 13, 0.12);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -617,10 +572,7 @@
   font-family: var(--font-body);
   font-size: 18px;
   letter-spacing: 0.2px;
-  transition:
-    border-color 0.16s ease,
-    background 0.16s ease,
-    box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .input::placeholder {
@@ -631,13 +583,12 @@
 
 .input:focus {
   outline: none;
-  border-color: rgba(244, 189, 13, 0.5);
+  border-color: rgba(255, 255, 255, 0.5);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.16);
 }
 
 .input:focus-visible {
-  outline: 2px solid rgba(244, 189, 13, 0.65);
+  outline: 2px solid rgba(255, 255, 255, 0.65);
   outline-offset: 2px;
 }
 
@@ -661,8 +612,8 @@
 }
 
 .feedbackClose {
-  border-color: rgba(244, 189, 13, 0.42);
-  background: rgba(244, 189, 13, 0.07);
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .feedbackWrong {
@@ -716,19 +667,14 @@
   gap: 22px;
   overflow: hidden;
   padding: 30px;
-  border: 1px solid rgba(244, 189, 13, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 24px;
-  background: linear-gradient(
-    160deg,
-    rgba(244, 189, 13, 0.12) 0%,
-    rgba(22, 31, 49, 0.94) 48%,
-    rgba(11, 18, 32, 0.97) 100%
-  );
+  background: rgba(255, 255, 255, 0.12);
   isolation: isolate;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .resultGlow {
+  display: none;
   position: absolute;
   z-index: -1;
   top: -150px;
@@ -736,11 +682,7 @@
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(244, 189, 13, 0.2),
-    rgba(244, 189, 13, 0) 68%
-  );
+  background: rgba(255, 255, 255, 0.2);
   pointer-events: none;
   animation: glowPulse 5s ease-in-out infinite;
 }
@@ -752,7 +694,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #ffcc3d;
+  color: var(--text-secondary);
 }
 
 .resultKicker::before {
@@ -760,7 +702,7 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: var(--gold);
+  background: var(--text);
 }
 
 .resultMain {
@@ -781,13 +723,8 @@
   width: 184px;
   height: 184px;
   border-radius: 50%;
-  background: conic-gradient(
-    var(--gold) 0 var(--pct),
-    rgba(255, 255, 255, 0.09) var(--pct) 100%
-  );
-  box-shadow: 0 0 44px -12px rgba(244, 189, 13, 0.6);
-  animation: ringIn 0.6s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.06s both;
+  background: rgba(255, 255, 255, 0.09);
+  animation: ringIn 0.6s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.06s both;
 }
 
 .resultRing::before {
@@ -795,14 +732,7 @@
   position: absolute;
   inset: 12px;
   border-radius: 50%;
-  background:
-    radial-gradient(
-      circle at 50% 32%,
-      rgba(244, 189, 13, 0.12),
-      rgba(244, 189, 13, 0) 70%
-    ),
-    var(--app-bg, #04122e);
-  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .resultInner {
@@ -822,14 +752,13 @@
   font-size: 46px;
   font-weight: 800;
   line-height: 1;
-  color: var(--gold);
-  text-shadow: 0 0 28px rgba(244, 189, 13, 0.35);
+  color: var(--text);
 }
 
 .resultSign {
   font-size: 0.55em;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--text);
   opacity: 0.85;
 }
 
@@ -844,8 +773,7 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.14s both;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.14s both;
 }
 
 .resultPills {
@@ -866,8 +794,7 @@
   margin: 0;
   padding-top: 18px;
   border-top: 1px solid var(--hairline);
-  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
-    0.2s both;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1)) 0.2s both;
 }
 
 .outcome {
@@ -897,7 +824,7 @@
   font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
-  color: var(--gold);
+  color: var(--text);
 }
 
 .outcomeValue strong {
@@ -920,7 +847,7 @@
 /* ---------- تمرکز با کیبورد ---------- */
 
 .page :is(a, button):focus-visible {
-  outline: 2px solid rgba(244, 189, 13, 0.7);
+  outline: 2px solid rgba(255, 255, 255, 0.7);
   outline-offset: 3px;
 }
 

@@ -10,7 +10,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--text);
 }
 
 .title {
@@ -78,8 +78,8 @@
 
 .mine .bubble {
   border-top-right-radius: 5px;
-  border-color: rgba(244, 189, 13, 0.26);
-  background: rgba(244, 189, 13, 0.1);
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .bubbleEn {
@@ -115,9 +115,7 @@
   background: var(--surface-raised);
   color: var(--text);
   text-align: left;
-  transition:
-    border-color 0.16s ease,
-    background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .option:hover:not(:disabled) {
@@ -150,7 +148,7 @@
 .note {
   margin: 0;
   padding: 13px 16px;
-  border-left: 3px solid rgba(244, 189, 13, 0.6);
+  border-left: 3px solid rgba(255, 255, 255, 0.6);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
   font-size: 14.5px;
@@ -201,13 +199,11 @@
   font-family: var(--font-body);
   font-size: 15.5px;
   direction: ltr;
-  transition:
-    opacity 0.16s ease,
-    border-color 0.16s ease;
+  transition: opacity 0.16s ease, border-color 0.16s ease;
 }
 
 .tile:hover:not(:disabled) {
-  border-color: rgba(244, 189, 13, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .tile:disabled {
@@ -216,8 +212,8 @@
 }
 
 .tileUsed {
-  border-color: rgba(244, 189, 13, 0.4);
-  background: rgba(244, 189, 13, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* ---------- گفت‌وگو ---------- */
@@ -251,14 +247,12 @@
   color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: 13.5px;
-  transition:
-    color 0.16s ease,
-    border-color 0.16s ease;
+  transition: color 0.16s ease, border-color 0.16s ease;
 }
 
 .chipButton:hover {
-  border-color: rgba(244, 189, 13, 0.4);
-  color: var(--gold);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--text);
 }
 
 .inputRow {
@@ -279,22 +273,21 @@
 }
 
 .input:focus {
-  border-color: rgba(244, 189, 13, 0.55);
-  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.12);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .targetCard {
   padding: 18px;
-  border: 1px solid rgba(244, 189, 13, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: var(--radius-md);
-  background: rgba(244, 189, 13, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .targetLabel {
   margin: 0 0 6px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--text);
 }
 
 .targetText {
@@ -365,24 +358,20 @@
   flex-direction: column;
   gap: 3px;
   padding: 18px;
-  border: 1px solid rgba(244, 189, 13, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: var(--radius-md);
-  background: linear-gradient(
-    160deg,
-    rgba(244, 189, 13, 0.12),
-    rgba(22, 31, 49, 0.9)
-  );
+  background: rgba(255, 255, 255, 0.12);
   transition: border-color 0.16s ease;
 }
 
 .nextCard:hover {
-  border-color: rgba(244, 189, 13, 0.5);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .nextKicker {
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--text);
 }
 
 .nextTitle {
@@ -414,20 +403,18 @@
   height: 48px;
   min-width: 150px;
   padding: 0 26px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-md);
-  background: var(--gold);
-  color: #241a00;
+  background: transparent;
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 16.5px;
   font-weight: 700;
-  transition:
-    background 0.16s ease,
-    opacity 0.16s ease;
+  transition: background 0.16s ease, opacity 0.16s ease;
 }
 
 .primary:hover:not(:disabled) {
-  background: #ffd23f;
+  background: rgba(255, 255, 255, 0.10);
 }
 
 .primary:disabled {
@@ -450,10 +437,7 @@
   font-family: var(--font-body);
   font-size: 15.5px;
   font-weight: 600;
-  transition:
-    background 0.16s ease,
-    border-color 0.16s ease,
-    opacity 0.16s ease;
+  transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }
 
 .secondary:hover:not(:disabled) {

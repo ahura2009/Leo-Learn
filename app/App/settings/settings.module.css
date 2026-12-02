@@ -90,7 +90,7 @@
 }
 
 .sectionLink:hover {
-  color: var(--gold);
+  color: var(--text);
 }
 
 /* ---------- حساب ---------- */
@@ -208,10 +208,7 @@
   font-size: 13.5px;
   line-height: 1.4;
   white-space: nowrap;
-  transition:
-    border-color 0.16s ease,
-    background 0.16s ease,
-    color 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
 .chip:hover:not(:disabled) {
@@ -220,7 +217,7 @@
 }
 
 .chip:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -230,9 +227,9 @@
 }
 
 .chipActive {
-  border-color: rgba(244, 189, 13, 0.5);
-  background: rgba(244, 189, 13, 0.12);
-  color: #ffd23f;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -266,7 +263,7 @@
 }
 
 .select:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -318,20 +315,18 @@
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
-  transition:
-    background 0.16s ease,
-    border-color 0.16s ease;
+  transition: background 0.16s ease, border-color 0.16s ease;
 }
 
 .switch:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
 .switchOn {
   justify-content: flex-end;
-  border-color: rgba(244, 189, 13, 0.55);
-  background: rgba(244, 189, 13, 0.2);
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .knob {
@@ -339,13 +334,11 @@
   height: 18px;
   border-radius: 50%;
   background: #8b9ab0;
-  transition:
-    background 0.16s ease,
-    transform 0.16s ease;
+  transition: background 0.16s ease, transform 0.16s ease;
 }
 
 .switchOn .knob {
-  background: var(--gold);
+  background: var(--text);
 }
 
 .playButton {
@@ -362,16 +355,13 @@
   font-family: var(--font-body);
   font-size: 13.5px;
   font-weight: 600;
-  transition:
-    border-color 0.16s ease,
-    color 0.16s ease,
-    background 0.16s ease;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
 .playButton:hover:not(:disabled) {
-  border-color: rgba(244, 189, 13, 0.5);
-  background: rgba(244, 189, 13, 0.08);
-  color: var(--gold);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
 }
 
 .playButton:disabled {
@@ -441,19 +431,16 @@
   font-family: var(--font-body);
   font-size: 13.5px;
   font-weight: 600;
-  transition:
-    border-color 0.16s ease,
-    background 0.16s ease,
-    color 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
 }
 
 .actionButton:hover {
-  border-color: rgba(244, 189, 13, 0.42);
-  background: rgba(244, 189, 13, 0.07);
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .actionButton:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -485,8 +472,8 @@
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: rgba(244, 189, 13, 0.1);
-  color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
 }
 
 .navBody {
@@ -511,11 +498,11 @@
 }
 
 .navRow:hover .navChevron {
-  color: var(--gold);
+  color: var(--text);
 }
 
 .navRow:hover .fieldLabel {
-  color: var(--gold);
+  color: var(--text);
 }
 
 /* ---------- خروج ---------- */
@@ -534,9 +521,7 @@
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
-  transition:
-    border-color 0.16s ease,
-    background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .signOut:hover:not(:disabled) {
@@ -550,7 +535,7 @@
 }
 
 .signOut:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
@@ -568,7 +553,7 @@
 }
 
 .back:hover {
-  color: var(--gold);
+  color: var(--text);
 }
 
 .placeholder {
