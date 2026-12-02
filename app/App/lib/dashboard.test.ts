@@ -1,10 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  lessonState,
   pickLastLesson,
-  pickResumeTarget,
-  pickSuggestion,
   pickTodayState,
   type LessonMeta,
 } from "./dashboard-core.ts";
@@ -97,75 +94,6 @@ test("درس تمام‌شده کامل علامت می‌خورد", () => {
   const lesson = pickLastLesson(metas, progress, totalSteps);
   assert.equal(lesson.finished, true);
   assert.equal(lesson.progress, 1);
-});
-
-test("میان‌بر ادامه فقط درس نصفهٔ دیگر را برمی‌دارد", () => {
-  const progress = empty();
-  progress.scenarios["cafe-order"] = {
-    stepIndex: 4,
-    chooseAnswers: {},
-    buildAnswer: {},
-    turns: [],
-    startedAt: "2026-11-22T10:00:00.000Z",
-    completedAt: "2026-11-22T10:12:00.000Z",
-  };
-  progress.scenarios["supermarket"] = {
-    stepIndex: 2,
-    chooseAnswers: {},
-    buildAnswer: {},
-    turns: [],
-    startedAt: "2026-11-23T10:00:00.000Z",
-    updatedAt: "2026-11-23T10:06:00.000Z",
-  };
-
-  const current = lessonState(metas[0], progress, 5);
-  const resume = pickResumeTarget(
-    metas.map((meta) => lessonState(meta, progress, 5)),
-    current,
-  );
-  assert.equal(resume?.meta.slug, "supermarket");
-});
-
-test("پیشنهاد درس نصفه، «ادامه» است", () => {
-  const progress = empty();
-  progress.scenarios["cafe-order"] = {
-    stepIndex: 2,
-    chooseAnswers: {},
-    buildAnswer: {},
-    turns: [],
-    startedAt: "2026-11-23T10:00:00.000Z",
-    updatedAt: "2026-11-23T10:06:00.000Z",
-  };
-
-  const lesson = pickLastLesson(metas, progress, totalSteps);
-  const suggestion = pickSuggestion(progress, lesson, DAY);
-  assert.equal(suggestion.kind, "continue");
-  assert.match(suggestion.href, /cafe-order\/lesson$/);
-});
-
-test("پیشنهاد روز قطعی است", () => {
-  const lesson = pickLastLesson(metas, empty(), totalSteps);
-  const first = pickSuggestion(empty(), lesson, DAY);
-  const second = pickSuggestion(empty(), lesson, DAY);
-  assert.equal(first.kind, second.kind);
-  assert.equal(first.title, second.title);
-});
-
-test("مرور واژه در چرخهٔ پیشنهادها می‌آید", () => {
-  const progress = empty();
-  progress.words["please"] = {
-    fa: "لطفاً",
-    seen: 1,
-    lastSeenAt: "2026-11-23T10:00:00.000Z",
-  };
-
-  const lesson = pickLastLesson(metas, progress, totalSteps);
-  const kinds = new Set<string>();
-  for (let day = 0; day < 7; day += 1) {
-    const date = new Date(DAY.getTime() + day * 86_400_000);
-    kinds.add(pickSuggestion(progress, lesson, date).kind);
-  }
-  assert.ok(kinds.has("review"));
 });
 
 test("وضعیت امروز: تمرین امروز و زنجیرهٔ واقعی", () => {

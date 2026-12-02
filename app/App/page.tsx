@@ -9,7 +9,7 @@ import { NavIcon } from "./components/AppNav";
 import { grammarTopics, type GrammarTopic } from "./lib/grammar";
 import { readyLessonSlugs } from "./lib/grammar-lessons";
 import { dueWords, glossary } from "./lib/tools";
-import { lastLesson, resumeTarget, todayState } from "./lib/dashboard";
+import { lastLesson, todayState } from "./lib/dashboard";
 import { scenarioMeta } from "./lib/scenarios";
 import { dueReviewCount } from "./lib/review";
 import { todayKey } from "./lib/storage";
@@ -17,7 +17,7 @@ import { assetPath } from "@/lib/asset-path";
 import ui from "./components/Ui.module.css";
 import styles from "./today.module.css";
 
-/* اولویت صفحه: ۱) زنجیرهٔ تمرین ۲) آخرین درس ۳) پیشنهادهای امروز
+/* اولویت صفحه: ۱) زنجیرهٔ تمرین ۲) آخرین درس ۳) نوار تمرین
    ۴) هاب بخش‌ها. آمار اضافه نمایش داده نمی‌شود. */
 
 /* نام روزهای هفته؛ getDay() از یکشنبه صفر شروع می‌شود. */
@@ -103,7 +103,6 @@ export default function TodayPage() {
   }
 
   const lesson = lastLesson(progress);
-  const resume = resumeTarget(progress, lesson);
   const today = todayState(progress, lesson, profile.name);
   const wordCount = Object.keys(progress.words).length;
   const due = dueReviewCount(progress);
