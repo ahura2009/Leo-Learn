@@ -157,7 +157,7 @@
       rgba(244, 189, 13, 0.1),
       rgba(244, 189, 13, 0) 70%
     ),
-    var(--app-bg, #0a1730);
+    var(--app-bg, #04122e);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 
@@ -801,7 +801,7 @@
       rgba(244, 189, 13, 0.12),
       rgba(244, 189, 13, 0) 70%
     ),
-    var(--app-bg, #0a1730);
+    var(--app-bg, #04122e);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 

@@ -188,8 +188,8 @@
     scrollbar-width: none;
     border: 1px solid var(--hairline);
     border-radius: 18px;
-    /* نوار شناور؛ کمی آبی‌تر از قبل تا روی پس‌زمینهٔ رنگی هم‌خانواده بماند. */
-    background: rgba(8, 19, 40, 0.9);
+    /* نوار شناور؛ همان سرمه‌ای برند تا روی بوم هم‌خانواده بماند. */
+    background: rgba(3, 11, 28, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
