@@ -11,7 +11,7 @@ import { Pronunciation } from "./Pronunciation";
 import ui from "../../components/Ui.module.css";
 import styles from "./tools-ui.module.css";
 
-/* پوستهٔ صفحهٔ هر ابزار: بازگشت به فهرست، عنوان و بدنهٔ همان ابزار. */
+/* پوستهٔ صفحهٔ هر ابزار: بازگشت به «امروز»، عنوان و بدنهٔ همان ابزار. */
 export function ToolView({ tool }: { tool: ToolMeta }) {
   const { ready, profile } = useRequireProfile();
 
@@ -21,7 +21,7 @@ export function ToolView({ tool }: { tool: ToolMeta }) {
 
   return (
     <div className={styles.page}>
-      <Link href="/App/tools" className={styles.back}>
+      <Link href="/App" className={styles.back}>
         <svg
           width="15"
           height="15"
@@ -35,7 +35,7 @@ export function ToolView({ tool }: { tool: ToolMeta }) {
         >
           <path d="M9 6l6 6-6 6" />
         </svg>
-        ابزارها
+        امروز
       </Link>
 
       <header className={styles.head}>

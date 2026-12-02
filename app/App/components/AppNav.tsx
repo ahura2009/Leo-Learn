@@ -17,8 +17,6 @@ type NavItem = {
 type NavGroup = {
   /** تیتر گروه؛ گروه اول تیتر ندارد. */
   title?: string;
-  /** اگر تیتر به صفحه‌ای مثل فهرست ابزارها برود. */
-  href?: string;
   /** رنگ آیکون‌های همین گروه. */
   tone?: "learn" | "tools" | "account";
   items: NavItem[];
@@ -41,7 +39,6 @@ const groups: NavGroup[] = [
   },
   {
     title: "ابزارها",
-    href: "/App/tools",
     tone: "tools",
     items: [
       { href: "/App/tools/text", label: "بررسی متن", icon: "text" },
@@ -200,8 +197,6 @@ export function AppNav() {
 
   const isActive = (href: string) => {
     if (href === "/App") return /\/App\/?$/.test(pathname);
-    /* فهرست ابزارها فقط روی خودش روشن است، نه روی صفحهٔ هر ابزار. */
-    if (href === "/App/tools") return /\/App\/tools\/?$/.test(pathname);
     return pathname.includes(href);
   };
 
@@ -215,19 +210,7 @@ export function AppNav() {
           aria-label={group.title}
         >
           {group.title ? (
-            group.href ? (
-              <Link
-                href={group.href}
-                className={`${styles.sectionLink} ${
-                  isActive(group.href) ? styles.sectionActive : ""
-                }`}
-                aria-current={isActive(group.href) ? "page" : undefined}
-              >
-                {group.title}
-              </Link>
-            ) : (
-              <span className={styles.sectionLabel}>{group.title}</span>
-            )
+            <span className={styles.sectionLabel}>{group.title}</span>
           ) : null}
 
           <ul className={styles.list}>
