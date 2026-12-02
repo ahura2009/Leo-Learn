@@ -103,20 +103,6 @@ function Glyph({ name, size = 14 }: { name: GlyphName; size?: number }) {
   );
 }
 
-function hintFor(task: ReviewTask): string {
-  if (task.kind === "word") {
-    const letters = task.en.replace(/\s/g, "").length;
-    return `با «${task.en.trim()[0]}» شروع می‌شود و ${letters.toLocaleString(
-      "fa-IR",
-    )} حرف دارد.`;
-  }
-
-  if (task.noteFa) return task.noteFa;
-
-  const first = task.answer.split(" ").slice(0, 2).join(" ");
-  return `با «${first}» شروع می‌شود.`;
-}
-
 export default function ReviewPage() {
   const { ready, profile } = useRequireProfile();
   const {
@@ -132,7 +118,6 @@ export default function ReviewPage() {
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState("");
   const [verdict, setVerdict] = useState<TypedVerdict | null>(null);
-  const [showHint, setShowHint] = useState(false);
   const [score, setScore] = useState({ right: 0, again: 0 });
 
   if (!ready || !profile) return LOADING;
@@ -166,7 +151,6 @@ export default function ReviewPage() {
     setIndex(0);
     setInput("");
     setVerdict(null);
-    setShowHint(false);
     setScore({ right: 0, again: 0 });
     setPhase(next.length > 0 ? "session" : "intro");
   };
@@ -218,7 +202,6 @@ export default function ReviewPage() {
     setIndex(index + 1);
     setInput("");
     setVerdict(null);
-    setShowHint(false);
   };
 
   /* ---------- معرفی ---------- */
@@ -506,10 +489,6 @@ export default function ReviewPage() {
               aria-label={isWord ? "معادل انگلیسی" : "جملهٔ انگلیسی"}
             />
 
-            {showHint && !verdict ? (
-              <p className={styles.hint}>{hintFor(task)}</p>
-            ) : null}
-
             {verdict ? (
               <div
                 className={`${styles.feedback} ${
@@ -573,23 +552,13 @@ export default function ReviewPage() {
                   </button>
                 </>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    className={styles.hintButton}
-                    onClick={() => setShowHint(true)}
-                    disabled={showHint}
-                  >
-                    یک راهنما
-                  </button>
-                  <button
-                    type="submit"
-                    className={ui.button}
-                    disabled={input.trim().length === 0}
-                  >
-                    بررسی
-                  </button>
-                </>
+                <button
+                  type="submit"
+                  className={ui.button}
+                  disabled={input.trim().length === 0}
+                >
+                  بررسی
+                </button>
               )}
             </div>
           </form>
