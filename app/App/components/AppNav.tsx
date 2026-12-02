@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { useAuth } from "./AuthProvider";
 import styles from "./AppNav.module.css";
 
 /* منوی اپ، دسته‌بندی‌شده. روی دسکتاپ ستونِ کناری راست و روی باریک‌تر
@@ -52,10 +54,15 @@ const groups: NavGroup[] = [
       { href: "/App/progress", label: "پیشرفت", icon: "chart" },
       { href: "/App/achievements", label: "دستاوردها", icon: "trophy" },
       { href: "/App/profile", label: "پروفایل", icon: "user" },
-      { href: "/App/settings", label: "تنظیمات", icon: "settings" },
       { href: "/App/subscription", label: "اشتراک", icon: "spark" },
     ],
   },
+];
+
+/* پایین ستون — همان سه درِ همیشگی، جدا از مسیر یادگیری. */
+const footerItems: NavItem[] = [
+  { href: "/App/settings/support", label: "پشتیبانی", icon: "support" },
+  { href: "/App/settings", label: "تنظیمات", icon: "settings" },
 ];
 
 /* آیکون‌های منو — از صفحهٔ «امروز» هم استفاده می‌شوند تا همه‌جا
@@ -184,6 +191,24 @@ export function NavIcon({
       </svg>
     );
   }
+  if (name === "support") {
+    return (
+      <svg {...common}>
+        <path d="M4.2 5.4A2.2 2.2 0 0 1 6.4 3.2h11.2a2.2 2.2 0 0 1 2.2 2.2v8.2a2.2 2.2 0 0 1-2.2 2.2H9.6l-4.6 3.4V5.4z" />
+        <path d="M8.4 8.6h7.2" />
+        <path d="M8.4 11.8h4.4" />
+      </svg>
+    );
+  }
+  if (name === "logout") {
+    return (
+      <svg {...common}>
+        <path d="M14.6 4.2h3.2a1.8 1.8 0 0 1 1.8 1.8v12a1.8 1.8 0 0 1-1.8 1.8h-3.2" />
+        <path d="M9.8 8 5.8 12l4 4" />
+        <path d="M5.8 12h9.4" />
+      </svg>
+    );
+  }
   return (
     <svg {...common}>
       <circle cx="12" cy="8" r="3.6" />
@@ -194,46 +219,105 @@ export function NavIcon({
 
 export function AppNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { signOut } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
 
   const isActive = (href: string) => {
     if (href === "/App") return /\/App\/?$/.test(pathname);
+    /* «تنظیمات» نباید با «تنظیمات ← پشتیبانی» روشن شود. */
+    if (href === "/App/settings") return /\/App\/settings\/?$/.test(pathname);
     return pathname.includes(href);
   };
 
+  async function handleSignOut() {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await signOut();
+      router.replace("/App/sign-in");
+    } catch {
+      /* اگر سرور خروج را تأیید نکرد، همان‌جا می‌مانیم تا نشستِ زنده
+         پنهان نشود؛ کاربر می‌تواند دوباره تلاش کند. */
+      setSigningOut(false);
+    }
+  }
+
   return (
     <nav className={styles.nav} aria-label="منوی اپ">
-      {groups.map((group) => (
-        <div
-          key={group.title ?? "main"}
-          className={styles.group}
-          role={group.title ? "group" : undefined}
-          aria-label={group.title}
-        >
-          {group.title ? (
-            <span className={styles.sectionLabel}>{group.title}</span>
-          ) : null}
+      <div className={styles.groups}>
+        {groups.map((group) => (
+          <div
+            key={group.title ?? "main"}
+            className={styles.group}
+            role={group.title ? "group" : undefined}
+            aria-label={group.title}
+          >
+            {group.title ? (
+              <span className={styles.sectionLabel}>{group.title}</span>
+            ) : null}
 
-          <ul className={styles.list}>
-            {group.items.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={`${styles.item} ${
-                    isActive(item.href) ? styles.active : ""
-                  }`}
-                  data-tone={group.tone ?? "learn"}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  <span className={styles.iconTile} aria-hidden="true">
-                    <NavIcon name={item.icon} />
-                  </span>
-                  <span className={styles.label}>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+            <ul className={styles.list}>
+              {group.items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`${styles.item} ${
+                      isActive(item.href) ? styles.active : ""
+                    }`}
+                    data-tone={group.tone ?? "learn"}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    <span className={styles.iconTile} aria-hidden="true">
+                      <NavIcon name={item.icon} />
+                    </span>
+                    <span className={styles.label}>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {/* پایین ستون: پشتیبانی، تنظیمات و خروج — دور از مسیر یادگیری. */}
+      <div className={styles.footer} role="group" aria-label="پشتیبانی و حساب">
+        <ul className={styles.list}>
+          {footerItems.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className={`${styles.item} ${
+                  isActive(item.href) ? styles.active : ""
+                }`}
+                data-tone="account"
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                <span className={styles.iconTile} aria-hidden="true">
+                  <NavIcon name={item.icon} />
+                </span>
+                <span className={styles.label}>{item.label}</span>
+              </Link>
+            </li>
+          ))}
+
+          <li>
+            <button
+              type="button"
+              className={`${styles.item} ${styles.signOut}`}
+              onClick={() => void handleSignOut()}
+              disabled={signingOut}
+            >
+              <span className={styles.iconTile} aria-hidden="true">
+                <NavIcon name="logout" />
+              </span>
+              <span className={styles.label}>
+                {signingOut ? "در حال خروج…" : "خروج"}
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
     </nav>
   );
 }

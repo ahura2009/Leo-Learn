@@ -2,9 +2,22 @@
 
 .nav {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 18px;
-  margin-block-end: auto;
+  gap: 14px;
+  min-height: 0;
+}
+
+/* مسیر یادگیری اسکرول می‌شود تا سه درِ پایین همیشه دیده شوند. */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
 .group {
@@ -59,57 +72,48 @@
 }
 
 .item {
+  /* یک رنگ برای همهٔ آیکون‌های ستون — طلاییِ برند، نه رنگِ هر گروه. */
+  --tone: var(--gold);
+
   position: relative;
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 7px 10px 7px 8px;
-  border: 1px solid transparent;
-  border-radius: 13px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 14px;
+  line-height: 1.6;
   font-weight: 500;
+  text-align: start;
   transition:
-    background 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    transform 0.22s var(--ease-out, ease);
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
-/* هر گروه رنگ آیکون خودش را دارد تا منو یک‌دست خاکستری نباشد. */
-.item[data-tone="learn"] { --tone: #f4bd0d; }
-.item[data-tone="tools"] { --tone: #6b9bff; }
-.item[data-tone="account"] { --tone: #2fd6c3; }
-
-/* کاشی آیکون — قرصِ رنگیِ کوچک که به آیکون خطی عمق می‌دهد. */
+/* آیکون بدون کاشی و قاب؛ مثل خودِ بوم، فقط خطِ طلایی. */
 .iconTile {
   flex: none;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid color-mix(in srgb, var(--tone) 24%, transparent);
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--tone) 9%, transparent);
+  width: 20px;
+  height: 20px;
   color: var(--tone);
-  transition:
-    background 0.22s ease,
-    border-color 0.22s ease,
-    transform 0.24s var(--ease-out, ease),
-    box-shadow 0.24s ease;
+  opacity: 0.86;
+  transition: opacity 0.18s ease;
 }
 
 .item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   color: var(--text);
-  transform: translateX(-2px);
 }
 
 .item:hover .iconTile {
-  border-color: color-mix(in srgb, var(--tone) 48%, transparent);
-  background: color-mix(in srgb, var(--tone) 17%, transparent);
-  transform: scale(1.06);
+  opacity: 1;
 }
 
 .item:focus-visible {
@@ -117,30 +121,15 @@
   outline-offset: 2px;
 }
 
-/* مقصد فعلی: قابِ روشن + کاشی پررنگ + نوار باریک روی لبهٔ آغاز (راست در RTL). */
+/* مقصد فعلی: یک قابِ پرشدهٔ آرام روی همان بوم — بدون خط، بدون نوار. */
 .active {
-  border-color: color-mix(in srgb, var(--tone) 34%, transparent);
-  background: color-mix(in srgb, var(--tone) 8%, transparent);
+  background: rgba(255, 255, 255, 0.075);
   color: var(--text);
   animation: navPop 0.42s var(--ease-out, ease) both;
 }
 
 .active .iconTile {
-  border-color: color-mix(in srgb, var(--tone) 62%, transparent);
-  background: color-mix(in srgb, var(--tone) 24%, transparent);
-  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--tone) 55%, transparent);
-}
-
-.active::before {
-  content: "";
-  position: absolute;
-  inset-block: 8px;
-  inset-inline-start: 0;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--tone);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--tone) 70%, transparent);
-  animation: barGrow 0.34s var(--ease-out, ease) both;
+  opacity: 1;
 }
 
 @keyframes navPop {
@@ -154,25 +143,32 @@
   }
 }
 
-@keyframes barGrow {
-  from {
-    transform: scaleY(0.2);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
 .label {
   white-space: nowrap;
+}
+
+/* پایین ستون — پشتیبانی، تنظیمات و خروج؛ با یک خط مویی از مسیر
+   یادگیری جدا می‌شوند و به لبهٔ پایین ستون می‌چسبند. */
+.footer {
+  margin-block-start: auto;
+  padding-block-start: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.signOut {
+  cursor: pointer;
+}
+
+.signOut:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 @media (max-width: 900px) {
   /* نوار پایین: همهٔ گروه‌ها یک ردیفِ افقی که در صورت جا نشدن اسکرول می‌شود. */
   .nav {
     display: flex;
+    flex: none;
     flex-direction: row;
     align-items: stretch;
     gap: 4px;
@@ -181,7 +177,7 @@
     right: 12px;
     left: 12px;
     bottom: 12px;
-    margin-block-end: 0;
+    min-height: 0;
     padding: 6px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -196,8 +192,10 @@
     display: none;
   }
 
-  /* در نوار، تیتر گروه‌ها جا نمی‌شود؛ خانه‌ها کنار هم می‌نشینند. */
-  .group {
+  /* در نوار، تیتر گروه‌ها و خط جداکننده جا نمی‌شود؛ خانه‌ها کنار هم می‌نشینند. */
+  .groups,
+  .group,
+  .footer {
     display: contents;
   }
 
@@ -206,17 +204,8 @@
     display: none;
   }
 
-  /* در نوار پایین، نشانگرِ کنارِ قرص جا نمی‌شود. */
-  .active::before {
-    display: none;
-  }
-
   .active {
-    background: color-mix(in srgb, var(--tone) 13%, transparent);
-  }
-
-  .item {
-    border-color: transparent;
+    background: rgba(255, 255, 255, 0.09);
   }
 
   .item:hover {
@@ -237,20 +226,19 @@
   .item {
     flex-direction: column;
     gap: 4px;
-    min-width: 66px;
+    min-width: 62px;
     padding: 6px 8px;
     font-size: 10.5px;
     letter-spacing: -0.2px;
   }
 
   .iconTile {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 19px;
+    height: 19px;
   }
 
   .iconTile svg {
-    width: 17px;
-    height: 17px;
+    width: 19px;
+    height: 19px;
   }
 }

@@ -6,14 +6,10 @@ import { useRequireProfile } from "./hooks/useRequireProfile";
 import { useApp } from "./components/AppProvider";
 import { LevelBadge } from "./components/LevelBadge";
 import { NavIcon } from "./components/AppNav";
-import { grammarTopics } from "./lib/grammar";
+import { grammarTopics, type GrammarTopic } from "./lib/grammar";
+import { readyLessonSlugs } from "./lib/grammar-lessons";
 import { dueWords, glossary } from "./lib/tools";
-import {
-  dailySuggestion,
-  lastLesson,
-  resumeTarget,
-  todayState,
-} from "./lib/dashboard";
+import { lastLesson, resumeTarget, todayState } from "./lib/dashboard";
 import { scenarioMeta } from "./lib/scenarios";
 import { dueReviewCount } from "./lib/review";
 import { todayKey } from "./lib/storage";
@@ -21,8 +17,8 @@ import { assetPath } from "@/lib/asset-path";
 import ui from "./components/Ui.module.css";
 import styles from "./today.module.css";
 
-/* اولویت صفحه: ۱) زنجیرهٔ تمرین ۲) آخرین درس ۳) تمرین پیشنهادی
-   ۴) دسترسی سریع. آمار اضافه نمایش داده نمی‌شود. */
+/* اولویت صفحه: ۱) زنجیرهٔ تمرین ۲) آخرین درس ۳) پیشنهادهای امروز
+   ۴) هاب بخش‌ها. آمار اضافه نمایش داده نمی‌شود. */
 
 /* نام روزهای هفته؛ getDay() از یکشنبه صفر شروع می‌شود. */
 const WEEKDAY_FA = [
@@ -36,6 +32,21 @@ const WEEKDAY_FA = [
 ];
 
 const MILESTONES = [7, 14, 30, 60, 100, 180, 365];
+
+/* واژه‌هایی که تلفظشان برای فارسی‌زبان‌ها سخت است؛ کارت تلفظ هر روز
+   یکی از این‌ها را می‌پرسد تا تمرین یک کلمهٔ واقعی باشد، نه یک جملهٔ کلی. */
+const TRICKY_WORDS: { word: string; fa: string }[] = [
+  { word: "comfortable", fa: "راحت" },
+  { word: "vegetable", fa: "سبزی" },
+  { word: "receipt", fa: "رسید" },
+  { word: "clothes", fa: "لباس" },
+  { word: "island", fa: "جزیره" },
+  { word: "schedule", fa: "برنامه" },
+  { word: "journey", fa: "سفر" },
+  { word: "temperature", fa: "دما" },
+  { word: "through", fa: "از میان" },
+  { word: "queue", fa: "صف" },
+];
 
 function nextMilestone(streak: number): number {
   return (
@@ -93,11 +104,118 @@ export default function TodayPage() {
 
   const lesson = lastLesson(progress);
   const resume = resumeTarget(progress, lesson);
-  const suggestion = dailySuggestion(progress, lesson);
   const today = todayState(progress, lesson, profile.name);
   const wordCount = Object.keys(progress.words).length;
   const due = dueReviewCount(progress);
   const lessonHref = `/App/scenario/${lesson.meta.slug}`;
+
+  /* ---------- پیشنهادهای امروز ----------
+     برای هر امکان یادگیری یک کارت: مرور، سناریو، گرامر، فلش‌کارت و
+     تلفظ. هر کارت از دادهٔ واقعی خودِ کاربر ساخته می‌شود تا امروز
+     چیزی برای شروع داشته باشد. */
+
+  const dueCards = dueWords(progress.words).length;
+
+  const nextScenario =
+    scenarioMeta.find(
+      (meta) => meta.available && !progress.scenarios[meta.slug]?.completedAt,
+    ) ?? scenarioMeta.find((meta) => meta.slug === "cafe-order");
+
+  /* گرامر نزدیک به سطح آخرین درس؛ اگر هم‌سطحی نبود، اولین درس آماده. */
+  const readyGrammar = readyLessonSlugs()
+    .map((slug) => grammarTopics.find((topic) => topic.slug === slug))
+    .filter((topic): topic is GrammarTopic => Boolean(topic));
+
+  const grammarPick =
+    readyGrammar.find((topic) => topic.level === lesson.meta.level) ??
+    readyGrammar[0];
+
+  /* واژهٔ سختِ امروز برای کارت تلفظ — از کلیدِ همین روز ساخته می‌شود،
+     پس هر روز یکی است و با هر رندر عوض نمی‌شود. */
+  const dayIndex = Number(todayKey().replace(/-/g, ""));
+  const tricky = TRICKY_WORDS[dayIndex % TRICKY_WORDS.length];
+
+  const offers: {
+    href: string;
+    kicker: string;
+    icon: string;
+    title: string;
+    meta: string;
+    cta: string;
+  }[] = [];
+
+  offers.push(
+    due.total > 0
+      ? {
+          href: "/App/review",
+          kicker: "تمرین",
+          icon: "repeat",
+          title: `${due.total.toLocaleString("fa-IR")} کار امروز منتظرته — در ${Math.max(
+            2,
+            Math.round(due.total / 2),
+          ).toLocaleString("fa-IR")} دقیقه تمام`,
+          meta: `${due.words.toLocaleString("fa-IR")} واژه · ${due.sentences.toLocaleString("fa-IR")} جمله`,
+          cta: "شروع مرور",
+        }
+      : {
+          href: "/App/review",
+          kicker: "تمرین",
+          icon: "repeat",
+          title: "مرور امروز انجام شده؛ یک بار دیگر امتحان کن",
+          meta: "واژه‌ها و جمله‌های سررسیده",
+          cta: "باز کردن مرور",
+        },
+  );
+
+  if (nextScenario) {
+    offers.push({
+      href: `/App/scenario/${nextScenario.slug}`,
+      kicker: "سناریو",
+      icon: "pin",
+      title: `سناریوی بعدی: «${nextScenario.title}»`,
+      meta: `سطح ${nextScenario.level} · ${nextScenario.minutes.toLocaleString("fa-IR")} دقیقه`,
+      cta: "شروع سناریو",
+    });
+  }
+
+  if (grammarPick) {
+    offers.push({
+      href: `/App/grammar/${grammarPick.slug}`,
+      kicker: "گرامر",
+      icon: "grammar",
+      title: `گرامر درس آخر: ${grammarPick.fa}`,
+      meta: `${grammarPick.name} · ${grammarPick.cards.toLocaleString("fa-IR")} کارت`,
+      cta: "مرور گرامر",
+    });
+  }
+
+  offers.push({
+    href: "/App/tools/cards",
+    kicker: "فلش‌کارت",
+    icon: "cards",
+    title:
+      dueCards > 0
+        ? `${dueCards.toLocaleString("fa-IR")} واژهٔ امروزت منتظر مرورند`
+        : wordCount > 0
+          ? `دفترت ${wordCount.toLocaleString("fa-IR")} واژه دارد — یک دور مرورشان کن`
+          : "۲۰ واژهٔ درس کافه را به دفترت اضافه کن",
+    meta:
+      dueCards > 0
+        ? "۲ دقیقه · کارت به کارت"
+        : wordCount > 0
+          ? "مرور آزاد · کارت به کارت"
+          : "بستهٔ آماده · ۲۰ واژه",
+    cta: dueCards > 0 ? "مرور واژه‌ها" : "شروع",
+  });
+
+  offers.push({
+    href: `/App/tools/pronounce?word=${encodeURIComponent(tricky.word)}`,
+    kicker: "تلفظ",
+    icon: "speaker",
+    title: `تلفظ درست «${tricky.word}» را می‌دونی؟`,
+    meta: `${tricky.fa} · سه سرعت · واژه‌به‌واژه`,
+    cta: "شنیدن و تکرار",
+  });
 
   const week = lastWeek(progress.days);
   const goal = nextMilestone(today.streak);
@@ -220,8 +338,6 @@ export default function TodayPage() {
     <div className={styles.dashboard}>
       {/* ---------- ۱. زنجیرهٔ تمرین ---------- */}
       <section className={styles.streak} aria-label="زنجیرهٔ تمرین">
-        <div className={styles.streakGlow} aria-hidden="true" />
-
         <div className={styles.streakTop}>
           <span className={styles.flame} aria-hidden="true">
             <svg
@@ -360,34 +476,49 @@ export default function TodayPage() {
         </div>
       </section>
 
-      {/* ---------- ۳. تمرین پیشنهادی امروز ---------- */}
-      <section className={styles.suggestion} aria-labelledby="suggestion">
-        <div className={styles.suggestionHead}>
-          <span className={styles.suggestionLabel}>تمرین پیشنهادی امروز</span>
-          <span className={styles.suggestionMinutes}>
-            {suggestion.minutes} دقیقه
+      {/* ---------- ۳. پیشنهادهای امروز ---------- */}
+      <section className={styles.offers} aria-labelledby="offers">
+        <div className={styles.offersHead}>
+          <h2 id="offers" className={styles.offersTitle}>
+            امروز چه یاد بگیری؟
+          </h2>
+          <span className={styles.offersCount}>
+            {offers.length.toLocaleString("fa-IR")} پیشنهاد
           </span>
         </div>
-        <h2 id="suggestion" className={styles.suggestionTitle}>
-          {suggestion.title}
-        </h2>
-        <p className={styles.suggestionBody}>{suggestion.body}</p>
-        <Link href={suggestion.href} className={styles.suggestionCta}>
-          {suggestion.cta}
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </Link>
+
+        <ul className={styles.offerList}>
+          {offers.map((offer) => (
+            <li key={offer.href} className={styles.offerItem}>
+              <Link href={offer.href} className={styles.offer}>
+                <span className={styles.offerTop}>
+                  <span className={styles.offerIcon} aria-hidden="true">
+                    <NavIcon name={offer.icon} size={17} />
+                  </span>
+                  <span className={styles.offerKicker}>{offer.kicker}</span>
+                  <span className={styles.offerArrow} aria-hidden="true">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                  </span>
+                </span>
+
+                <span className={styles.offerTitle}>{offer.title}</span>
+                <span className={styles.offerMeta}>{offer.meta}</span>
+                <span className={styles.offerCta}>{offer.cta}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ---------- ۴. همهٔ بخش‌ها ---------- */}

@@ -408,10 +408,10 @@
   flex: none;
   width: 30px;
   height: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(244, 189, 13, 0.24);
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text);
+  background: rgba(244, 189, 13, 0.09);
+  color: var(--gold);
 }
 
 .offerKicker {
@@ -454,9 +454,16 @@
   color: var(--text);
 }
 
+/* نوار پنج‌کارتی: هر امکان یادگیری یک خانه؛ پهن‌تر شد، ستون‌ها بیشتر. */
 @media (min-width: 640px) {
   .offerList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .offerList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -715,7 +722,7 @@
     grid-template-columns: minmax(300px, 0.78fr) minmax(0, 2fr);
     grid-template-areas:
       "streak lesson"
-      "offers lesson"
+      "offers offers"
       "hub hub";
     align-items: start;
     gap: 18px 22px;
@@ -730,13 +737,13 @@
     align-self: stretch;
   }
 
-  /* پیشنهادها در ریل کنار، زیر زنجیره، یکی زیر دیگری می‌نشینند. */
+  /* پیشنهادها نوارِ افقی زیر زنجیره و درس می‌شوند. */
   .offers {
     grid-area: offers;
   }
 
   .offerList {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   /* در کارت پهن، متن از لبه شروع می‌شود و ستون تُخلی نمی‌ماند. */
@@ -762,6 +769,13 @@
 
   .hub {
     grid-area: hub;
+  }
+}
+
+/* از ۱۴۴۰ به بالا هر پنج امکان در یک ردیف می‌نشینند. */
+@media (min-width: 1440px) {
+  .offerList {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

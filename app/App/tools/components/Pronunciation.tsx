@@ -18,7 +18,15 @@ const DEFAULT_TEXT = "Could you pass me the water, please?";
 
 export function Pronunciation() {
   const supported = useTtsSupported();
-  const [text, setText] = useState(DEFAULT_TEXT);
+
+  /* از کارت «تلفظ» در صفحهٔ امروز با ?word=... می‌آییم؛ همان واژه
+     مستقیم در کادر می‌نشیند تا فقط دکمهٔ پخش بمانَد. مقدار اولیه
+     یک‌بار خوانده می‌شود و بعد کادر آزاد است. */
+  const [text, setText] = useState(() => {
+    if (typeof window === "undefined") return DEFAULT_TEXT;
+    const word = new URLSearchParams(window.location.search).get("word");
+    return word?.trim() || DEFAULT_TEXT;
+  });
   const [rate, setRate] = useState(0.92);
 
   const words = text
