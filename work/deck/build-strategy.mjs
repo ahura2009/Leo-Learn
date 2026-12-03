@@ -566,7 +566,96 @@ const MASCOT = "assets/leo-mascot.png";
   footer(s, 20);
 }
 
-/* ───────── 21 · close ───────── */
+/* ───────── 21 · course roadmap ───────── */
+{
+  const s = pptx.addSlide(); bg(s, C.cream);
+  head(s, "ضمیمه · تکالیف دوره", "دوازده گام تا MVP");
+  const phases = [
+    {
+      t: "فاز ۱ — سند و پروتوتایپ",
+      items: [
+        ["سند اولیهٔ SaaS", "متن word یا txt، هم‌راستا با موضوع فعالیت"],
+        ["پرامپت پروتوتایپ", "ساخت با چت‌بات هوش مصنوعی، زیر ۲۰۰۰ کاراکتر"],
+        ["نسخهٔ اول در Figma", "ساخت، Publish و گرفتن لینک"],
+        ["فیچرها و باگ‌های MVP", "لیست کن، به Figma بده و اصلاح کن"],
+      ],
+    },
+    {
+      t: "فاز ۲ — کد و دیپلوی",
+      items: [
+        ["ذخیرهٔ کد پروتوتایپ", "دانلود و نگه‌داری خروجی"],
+        ["مخزن گیت‌هاب", "ثبت‌نام و ساخت repo به نام پروژه"],
+        ["اتصال Code Agent", "ایمنت به مخزن وصل می‌شود"],
+        ["MVP روی GitHub Pages", "وب‌اپ Next.js و دیپلوی با Pages"],
+      ],
+    },
+    {
+      t: "فاز ۳ — سرور و محتوا",
+      items: [
+        ["لینک خروجی Pages", "آدرس زنده برای جلسهٔ بعد"],
+        ["سرور لیارا", "لینوکسی، متصل به ایجنت، اپ روی آن"],
+        ["مینی‌دورهٔ ویدیویی", "ویدیو، ترجیحاً با تصویر خودت"],
+        ["ورود و ثبت‌نام", "بی‌اشکال کار کند؛ بقیه لازم نیست"],
+      ],
+    },
+  ];
+  const w = 3.35, gap = 0.42;
+  phases.forEach(({ t, items }, ci) => {
+    const x = R - w - ci * (w + gap);
+    tx(s, t, { x, y: 2.08, w, h: 0.3, fontSize: 10.5, color: C.amber, fontFace: F.mid });
+    rule(s, x + w - 0.45, 2.44, 0.45, C.gold, 0.03);
+    items.forEach(([title, detail], i) => {
+      const n = ci * 4 + i + 1;
+      const y = 2.62 + i * 1.02;
+      tx(s, fa(String(n)), { x: x + w - 0.4, y, w: 0.4, h: 0.34, fontSize: 11, color: C.gold, fontFace: F.hero, align: "right" });
+      tx(s, title, { x, y: y + 0.01, w: w - 0.52, h: 0.34, fontSize: 12.5, color: C.ink, fontFace: F.head });
+      tx(s, detail, { x, y: y + 0.37, w: w - 0.2, h: 0.5, fontSize: 10, color: C.muted, fontFace: F.body, ls: 1.3 });
+    });
+  });
+  footer(s, 21);
+}
+
+/* ───────── 22 · roster status ───────── */
+{
+  const s = pptx.addSlide(); bg(s, C.deep);
+  head(s, "وضعیت · آذر ۱۴۰۵", "چه چیزی زنده است، چه چیزی مانده", true);
+  const rows = [
+    {
+      tag: "انجام شد", col: C.green, bgc: "133B2E",
+      t: "۱، ۶–۹ — از سند تا لینک زنده",
+      d: "مخزن گیت‌هاب، ایجنت متصل، وب‌اپ Next.js روی Pages: ahura2009.github.io/Leo-Learn",
+    },
+    {
+      tag: "در جریان", col: C.gold, bgc: "41340D",
+      t: "۱۰ — سرور لیارا",
+      d: "هر دو برنامهٔ leo-learn و leo-auth ساخته شده‌اند، ولی هنوز هیچ نسخه‌ای بالا نیست (۵۰۲)",
+    },
+    {
+      tag: "نیمه", col: "8FA1BE", bgc: "1E3459",
+      t: "۱۲ — ورود و ثبت‌نام",
+      d: "UI و API آماده است؛ روی دامنهٔ زنده به سرور auth وصل نیست",
+    },
+    {
+      tag: "مانده", col: "E08A7A", bgc: "3A2224",
+      t: "۲–۵ و ۱۱ — پرامپت، Figma، ذخیرهٔ کد، ویدیو",
+      d: "فیچر و باگ MVP، خروجی Figma و مینی‌دورهٔ ویدیویی هنوز آماده نیست",
+    },
+  ];
+  rows.forEach(({ tag, col, bgc, t, d }, i) => {
+    const y = 2.16 + i * 0.98;
+    card(s, L + 0.1, y, CW - 0.2, 0.86, { fill: C.deepSoft, line: "24406F" });
+    s.addShape("roundRect", { x: R - 1.55, y: y + 0.22, w: 1.25, h: 0.3, rectRadius: 0.15, fill: { color: bgc }, line: { color: bgc, width: 0 } });
+    tx(s, tag, { x: R - 1.55, y: y + 0.22, w: 1.25, h: 0.3, align: "center", fontSize: 8.5, color: col, fontFace: F.bodyM });
+    tx(s, t, { x: L + 0.34, y: y + 0.02, w: CW - 2.25, h: 0.44, fontSize: 12.5, color: C.white, fontFace: F.head });
+    tx(s, d, { x: L + 0.34, y: y + 0.44, w: CW - 2.25, h: 0.32, fontSize: 9.5, color: "A9B7CE", fontFace: F.body });
+  });
+  tx(s, "قدم بعدی: دیپلوی leo-auth، اتصال AUTH_API_URL به Pages، و ساخت ویدیوی مینی‌دوره.", {
+    x: L + 0.1, y: 6.28, w: CW - 0.2, h: 0.32, fontSize: 10.5, color: C.gold, fontFace: F.mid,
+  });
+  footer(s, 22, true);
+}
+
+/* ───────── 23 · close ───────── */
 {
   const s = pptx.addSlide(); bg(s, C.deep);
   s.addShape("ellipse", { x: -2.8, y: 3.3, w: 6.8, h: 6.8, fill: { color: C.deep }, line: { color: "1B3160", width: 1 } });
