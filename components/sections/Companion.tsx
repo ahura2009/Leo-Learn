@@ -166,10 +166,6 @@ export function Companion() {
               لئو، <span className={styles.titleAccent}>طرف مقابل</span> تو
             </h2>
 
-            <p className={styles.text}>
-              هر موقعیتی یه آدم می‌خواد. لئو همون آدم می‌شه — گارسون، مصاحبه‌گر، همکار یا پزشک — و انگلیسی جواب می‌ده تا تو با خیال راحت تمرین کنی.
-            </p>
-
             <ul className={styles.roles}>
               {roles.map((role, index) => (
                 <li key={role.name}>

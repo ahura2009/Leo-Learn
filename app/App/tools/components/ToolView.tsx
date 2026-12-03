@@ -26,7 +26,9 @@ export function ToolView({ tool }: { tool: ToolMeta }) {
         </span>
         <div className={styles.headText}>
           <h1 className={styles.title}>{tool.name}</h1>
-          <p className={styles.lead}>{tool.summary}</p>
+          {tool.summary ? (
+            <p className={styles.lead}>{tool.summary}</p>
+          ) : null}
         </div>
       </header>
 

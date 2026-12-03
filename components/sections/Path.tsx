@@ -332,23 +332,6 @@ export function Path() {
           کل راه از <bdi>A1</bdi> تا{" "}
           <span className={styles.accent}>C2</span>، روی یک نقشه
         </h2>
-
-        <p className={styles.hint} aria-hidden="true">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="6" y="3" width="12" height="18" rx="6" />
-            <path d="M12 7v4" />
-          </svg>
-          برای حرکت روی نقشه، اسکرول کن
-        </p>
       </div>
 
       <div className={styles.map} ref={mapRef}>

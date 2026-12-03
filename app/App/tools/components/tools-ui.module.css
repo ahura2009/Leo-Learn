@@ -139,12 +139,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.hint {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--text-secondary);
-}
-
 /* ---------- دکمه‌ها ---------- */
 
 .primary {
@@ -655,13 +649,6 @@
 .input:focus {
   outline: none;
   border-color: rgba(244, 189, 13, 0.5);
-}
-
-.note {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.85;
-  color: var(--text-muted);
 }
 
 /* ---------- فلش‌کارت ---------- */

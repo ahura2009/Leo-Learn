@@ -10,7 +10,7 @@ export type ToolMeta = {
   slug: ToolSlug;
   name: string;
   en: string;
-  summary: string;
+  summary?: string;
 };
 
 export const tools: ToolMeta[] = [
@@ -18,15 +18,11 @@ export const tools: ToolMeta[] = [
     slug: "text",
     name: "بررسی متن",
     en: "Text check",
-    summary:
-      "متن انگلیسی‌ات را بچسبان؛ شمار واژه‌ها، سختی جمله‌ها و سطح تقریبی‌اش را می‌بینی.",
   },
   {
     slug: "dictionary",
     name: "دیکشنری",
     en: "Dictionary",
-    summary:
-      "انگلیسی یا فارسی جست‌وجو کن، معنی و تلفظ را ببین و واژه را به فلش‌کارت‌ها اضافه کن.",
   },
   {
     slug: "cards",

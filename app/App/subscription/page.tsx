@@ -158,10 +158,6 @@ export default function SubscriptionPage() {
     <div className={ui.page}>
       <header className={ui.head}>
         <h1 className={ui.title}>پلن‌ها و قیمت‌ها</h1>
-        <p className={ui.lead}>
-          پنج گزینهٔ اشتراک داری: رایگان، ماهانه، سه ماهه، سالانه و
-          بنیان‌گذاران. هر کدام مشخص می‌کند در اپ به چه بخش‌هایی دسترسی داری.
-        </p>
       </header>
 
       {chosen ? (

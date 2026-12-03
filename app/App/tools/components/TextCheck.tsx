@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useApp } from "../../components/AppProvider";
-import { analyzeText, readingTimeLabel, SAMPLE_TEXT } from "../../lib/tools";
+import { analyzeText, readingTimeLabel } from "../../lib/tools";
 import { levelLabel } from "../../lib/types";
 import styles from "./tools-ui.module.css";
 
@@ -28,7 +28,6 @@ export function TextCheck() {
           className={styles.textarea}
           value={text}
           onChange={(event) => setText(event.target.value)}
-          placeholder="Paste or type your English text here…"
           rows={8}
           spellCheck
         />
@@ -36,13 +35,6 @@ export function TextCheck() {
 
       <div className={styles.rowBetween}>
         <div className={styles.row}>
-          <button
-            type="button"
-            className={styles.smallButton}
-            onClick={() => setText(SAMPLE_TEXT)}
-          >
-            یک نمونه
-          </button>
           <button
             type="button"
             className={styles.smallButton}
@@ -57,11 +49,7 @@ export function TextCheck() {
         </span>
       </div>
 
-      {!ready ? (
-        <p className={styles.hint}>
-          با تایپ اولین واژه، تحلیل همین پایین ساخته می‌شود.
-        </p>
-      ) : (
+      {ready ? (
         <>
           <div className={styles.metrics}>
             <Metric label="واژه" value={analysis.words.toLocaleString("fa-IR")} />
@@ -145,7 +133,7 @@ export function TextCheck() {
             </section>
           ) : null}
         </>
-      )}
+      ) : null}
     </div>
   );
 }

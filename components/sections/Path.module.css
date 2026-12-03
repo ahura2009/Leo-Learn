@@ -41,21 +41,6 @@
   color: var(--gold);
 }
 
-.hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-  color: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 14px;
-  opacity: 0.85;
-}
-
-.hint svg {
-  flex: none;
-}
-
 /* ============================================================
    قاب نقشه
    ============================================================ */
@@ -586,11 +571,6 @@
   .title {
     font-size: clamp(32px, 8.4vw, 44px);
     line-height: 1.5;
-  }
-
-  .hint {
-    margin-top: 16px;
-    font-size: 13px;
   }
 
   .map {

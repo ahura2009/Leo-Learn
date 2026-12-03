@@ -29,8 +29,6 @@ const levels = LEVELS.filter((level) =>
   scenarioMeta.some((item) => item.level === level),
 );
 
-const lessonCount = scenarioMeta.filter((item) => item.available).length;
-
 function CategoryIcon({ name }: { name: Category | "all" }) {
   const common = {
     width: 17,
@@ -265,32 +263,8 @@ export default function PracticePage() {
       <header className={styles.head}>
         <div className={styles.headText}>
           <h1 className={styles.title}>کدام موقعیت را تمرین کنیم؟</h1>
-          <p className={styles.lead}>
-            {scenarioMeta.length} موقعیت در {categories.length} دسته و{" "}
-            {levels.length} سطح فهرست شده‌اند. {lessonCount} موقعیت درس کامل
-            دارد؛ بقیه صفحهٔ معرفی موقعیت‌اند.
-          </p>
         </div>
       </header>
-
-      <dl className={styles.stats}>
-        <div className={styles.stat}>
-          <dt className={styles.statLabel}>درس آماده</dt>
-          <dd className={styles.statValue}>{lessonCount}</dd>
-        </div>
-        <div className={styles.stat}>
-          <dt className={styles.statLabel}>موقعیت</dt>
-          <dd className={styles.statValue}>{scenarioMeta.length}</dd>
-        </div>
-        <div className={styles.stat}>
-          <dt className={styles.statLabel}>دسته</dt>
-          <dd className={styles.statValue}>{categories.length}</dd>
-        </div>
-        <div className={styles.stat}>
-          <dt className={styles.statLabel}>سطح</dt>
-          <dd className={styles.statValue}>{levels.length}</dd>
-        </div>
-      </dl>
 
       {/* ---------- نوار دسته‌بندی و فیلتر ---------- */}
       <div className={styles.filters}>

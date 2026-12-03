@@ -556,37 +556,6 @@ export default function ProfilePage() {
           </ol>
         </section>
 
-        {/* ---------- روش لئو ---------- */}
-        <section className={styles.promo}>
-          <div className={styles.promoTop}>
-            <Avatar id="leo" name="لئو" size={56} />
-            <div className={styles.promoHead}>
-              <p className={styles.promoKicker}>روش لئو</p>
-              <p className={styles.promoTitle}>سه قدم تا حرف زدن</p>
-            </div>
-          </div>
-
-          <p className={styles.promoText}>
-            یادگیری از موقعیت شروع می‌شود، نه از فهرست لغت. هر درس همین سه قدم را
-            طی می‌کند.
-          </p>
-
-          <div className={styles.srcRow}>
-            <span className={styles.srcItem}>
-              <b>S</b> موقعیت
-            </span>
-            <span className={styles.srcItem}>
-              <b>R</b> واقعی
-            </span>
-            <span className={styles.srcItem}>
-              <b>C</b> زمینه
-            </span>
-          </div>
-
-          <Link href="/App" className={styles.promoBtn}>
-            تمرین امروز
-          </Link>
-        </section>
         </div>
       </div>
 

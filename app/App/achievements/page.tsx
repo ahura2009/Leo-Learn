@@ -5,7 +5,6 @@ import { useRequireProfile } from "../hooks/useRequireProfile";
 import { useApp } from "../components/AppProvider";
 import { LevelBadge } from "../components/LevelBadge";
 import { currentStreak } from "../lib/storage";
-import { dueReviewCount } from "../lib/review";
 import ui from "../components/Ui.module.css";
 import styles from "./achievements.module.css";
 
@@ -215,7 +214,6 @@ export default function AchievementsPage() {
   const practiceDays = new Set(progress.days).size;
   const streak = currentStreak(progress);
   const longest = longestRun(progress.days);
-  const due = dueReviewCount(progress);
 
   const badges: Badge[] = [
     {
@@ -330,13 +328,6 @@ export default function AchievementsPage() {
       value: practiceDays,
       unit: undefined,
     },
-    {
-      id: "due",
-      label: "مرور سررسیده",
-      value: due.total,
-      unit: undefined,
-      meta: `${fa(due.words)} واژه · ${fa(due.sentences)} جمله`,
-    },
   ];
 
   return (
@@ -385,9 +376,6 @@ export default function AchievementsPage() {
                   <span className={styles.summaryUnit}>{item.unit}</span>
                 ) : null}
               </span>
-              {item.meta ? (
-                <span className={styles.summaryMeta}>{item.meta}</span>
-              ) : null}
             </div>
           ))}
         </div>

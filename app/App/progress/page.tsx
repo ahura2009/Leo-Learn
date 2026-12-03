@@ -221,14 +221,6 @@ export default function ProgressPage() {
   const practiceDays = new Set(progress.days).size;
   const due = dueReviewCount(progress);
 
-  let openMistakes = 0;
-  let mistakesInScenarios = 0;
-  for (const scenario of Object.values(progress.scenarios)) {
-    const count = Object.keys(scenario.mistakes ?? {}).length;
-    openMistakes += count;
-    if (count > 0) mistakesInScenarios += 1;
-  }
-
   const week = recentWeek(progress.days);
   const heat = heatWeeks(progress.days);
 
@@ -237,19 +229,6 @@ export default function ProgressPage() {
     { label: "سناریوهای در جریان", value: inProgressCount },
     { label: "روزهای تمرین", value: practiceDays },
     { label: "بلندترین زنجیره", value: longest, unit: "روز" },
-    {
-      label: "کارهای مرور سررسیده",
-      value: due.total,
-      meta: `${fa(due.words)} واژه · ${fa(due.sentences)} جمله`,
-    },
-    {
-      label: "خطاهای باز",
-      value: openMistakes,
-      meta:
-        mistakesInScenarios > 0
-          ? `در ${fa(mistakesInScenarios)} سناریو`
-          : undefined,
-    },
   ];
 
   return (
@@ -423,9 +402,6 @@ export default function ProgressPage() {
                   ) : null}
                 </span>
                 <span className={styles.metricLabel}>{metric.label}</span>
-                {metric.meta ? (
-                  <span className={styles.metricMeta}>{metric.meta}</span>
-                ) : null}
               </div>
             ))}
           </div>
@@ -438,9 +414,6 @@ export default function ProgressPage() {
           <h2 id="scenario-list" className={styles.sectionTitle}>
             سناریوها
           </h2>
-          <span className={styles.panelMeta}>
-            {fa(scenarioRows.length)} از {fa(scenarioMeta.length)}
-          </span>
         </div>
 
         {scenarioRows.length === 0 ? (
@@ -459,13 +432,6 @@ export default function ProgressPage() {
                   {row.meta ? (
                     <LevelBadge level={row.meta.level} size="sm" />
                   ) : null}
-                  <span
-                    className={`${styles.rowStatus} ${
-                      row.finished ? styles.rowDone : ""
-                    }`}
-                  >
-                    {row.finished ? "تمام‌شده" : "در جریان"}
-                  </span>
                 </div>
 
                 <div
@@ -521,7 +487,6 @@ export default function ProgressPage() {
           <h2 id="word-list" className={styles.sectionTitle}>
             واژه‌ها
           </h2>
-          <span className={styles.panelMeta}>{fa(words.length)} واژه</span>
         </div>
 
         {words.length === 0 ? (

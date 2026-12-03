@@ -156,7 +156,6 @@ export function Dictionary() {
           className={styles.search}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="انگلیسی یا فارسی… مثلاً home یا خانه"
           aria-label="جست‌وجوی واژه"
         />
 
@@ -172,30 +171,7 @@ export function Dictionary() {
         ) : null}
       </div>
 
-      {!needle ? (
-        <div className={styles.sub}>
-          <h2 className={styles.subTitle}>چند واژه برای شروع</h2>
-          <p className={styles.subHint}>
-            واژه‌نامه، واژه‌های درس‌ها و واژه‌های دفترت را با هم می‌گردد.
-          </p>
-          <ul className={styles.chips}>
-            {glossary.slice(0, 12).map((entry) => (
-              <li key={entry.en}>
-                <button
-                  type="button"
-                  className={styles.chip}
-                  onClick={() => setQuery(entry.en)}
-                >
-                  <span className={styles.chipEn} dir="ltr">
-                    {entry.en}
-                  </span>
-                  <span className={styles.chipFa}>{entry.fa}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : results.length === 0 ? (
+      {!needle ? null : results.length === 0 ? (
         <div className={styles.emptyState}>
           <p className={styles.emptyTitle}>
             «{query.trim()}» در واژه‌نامه پیدا نشد.
