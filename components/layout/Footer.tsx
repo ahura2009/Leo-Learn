@@ -6,17 +6,17 @@ const columns = [
   {
     title: "محصول",
     links: [
-      { label: "فلش‌کارت‌ها", href: "/App/tools/cards" },
-      { label: "گرامر", href: "/App/grammar" },
-      { label: "سناریوها", href: "/App/practice" },
+      { label: "قابلیت‌ها", href: "#features" },
+      { label: "روش آموزشی", href: "#how" },
+      { label: "سناریوها", href: "#scenarios" },
     ],
   },
   {
     title: "یادگیری",
     links: [
-      { label: "تمرین", href: "/App/practice" },
-      { label: "دیکشنری", href: "/App/tools/dictionary" },
-      { label: "پیشرفت", href: "/App/progress" },
+      { label: "مسیر یادگیری", href: "#path" },
+      { label: "آشنایی با لئو", href: "#leo" },
+      { label: "سؤالات متداول", href: "#faq" },
     ],
   },
 ];
@@ -71,9 +71,9 @@ export function Footer() {
               <ul className={styles.list}>
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={styles.link}>
+                    <a href={link.href} className={styles.link}>
                       {link.label}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>

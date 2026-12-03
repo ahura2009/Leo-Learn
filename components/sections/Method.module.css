@@ -1,0 +1,126 @@
+/* ============================================================
+   Method — روش SRC
+   بَج وسط‌چین → تیتر → زیرتیتر → سه کارت بزرگ با نشانهٔ حرف
+   ============================================================ */
+
+.method {
+  padding: 96px 0 32px;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- سرِ بخش ---------- */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+
+.title {
+  max-width: 100%;
+  margin-top: 20px;
+  font-family: var(--font-heading);
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+/* «SRC» در تیتر */
+.title span {
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+/* ---------- سه کارت ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* قاب تصویر — عکس روش با همین نسبت بریده می‌شود */
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 3.35;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+}
+
+.frameImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardBody {
+  padding: 22px 8px 0;
+  text-align: center;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.cardQuestion {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* ---------- موبایل ---------- */
+
+/* زیر ۹۰۰px سه ستون به یک ستون می‌رسد؛ تیتر و متن هم یک پله کوچک‌تر
+   می‌شوند تا کارت‌ها در عرض موبایل جا شوند. */
+@media (max-width: 900px) {
+  .method {
+    padding: 72px 0 24px;
+  }
+
+  .inner {
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 1.5;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 36px;
+  }
+
+  .cardTitle {
+    font-size: 24px;
+  }
+
+  .cardQuestion {
+    font-size: 15.5px;
+  }
+}
