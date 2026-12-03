@@ -8,7 +8,7 @@ import type { AuthUser } from "./types";
    پیش از انتشار عمومی باید حذف شود. */
 
 export const DEMO_ACCOUNT = {
-  name: "Ahura",
+  name: "آرمیس",
   phone: "+989902155997",
   password: "ahura2009",
 } as const;
@@ -17,12 +17,12 @@ export const DEMO_USER: AuthUser = {
   id: "demo-ahura",
   phone: DEMO_ACCOUNT.phone,
   name: DEMO_ACCOUNT.name,
-  level: "A2",
+  level: "B2",
   goal: "travel",
   goals: ["travel", "work", "daily"],
   scheduleDays: [0, 2, 4],
   scheduleTime: "18:00",
-  avatar: "a1",
+  avatar: "a2",
   bio: "",
   dailyMinutes: 10,
   createdAt: "2026-01-01T00:00:00.000Z",
@@ -30,7 +30,9 @@ export const DEMO_USER: AuthUser = {
 };
 
 const DEMO_KEY = "leo-learn:demo-session";
-const DEMO_PROFILE_KEY = "leo-learn:demo-profile";
+/* نسخهٔ v2: مقدارهای پیش‌فرضِ جاافتادهٔ پروفایل تازه شدند، پس نسخهٔ
+   قدیمیِ ویرایش‌های محلی نباید روی آن‌ها را بپوشاند. */
+const DEMO_PROFILE_KEY = "leo-learn:demo-profile-v2";
 
 export function isDemoLogin(phoneE164: string, password: string): boolean {
   return (
