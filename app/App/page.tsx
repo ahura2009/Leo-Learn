@@ -292,13 +292,11 @@ export default function TodayPage() {
         </div>
 
         <div className={styles.lessonBody}>
-          <p className={styles.kicker}>
-            {lesson.finished
-              ? "آخرین درس — تمام‌شده"
-              : lesson.started
-                ? "آخرین درس — نیمه‌کاره"
-                : "اولین درس تو"}
-          </p>
+          {lesson.finished || lesson.started ? (
+            <p className={styles.kicker}>
+              {lesson.finished ? "آخرین درس — تمام‌شده" : "آخرین درس — نیمه‌کاره"}
+            </p>
+          ) : null}
 
           <h1 id="last-lesson" className={styles.lessonTitle}>
             {lesson.meta.title}
