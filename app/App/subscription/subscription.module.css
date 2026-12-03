@@ -1,5 +1,6 @@
-/* اشتراک — چهار کارت پلن، ستون سه‌ماهه و جدول مقایسه.
-   همان زبان اپ: سطح مات، خط مویی و طلایی فقط روی پلن پیشنهادی و انتخاب. */
+/* اشتراک — چهار کارت هم‌ساخت، پلن بنیان‌گذاران جدا با توضیح کنارش،
+   نوار پیشنهاد و جدول کامل مقایسه.
+   همان زبان اپ: سطح مات، خط مویی و طلایی فقط روی پلن‌های پیشنهادی و انتخاب. */
 
 .panel {
   display: flex;
@@ -34,6 +35,117 @@
   outline-offset: 3px;
 }
 
+/* ---------- نوار پیشنهاد ---------- */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.toolbarTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.option:hover {
+  border-color: rgba(244, 189, 13, 0.36);
+  color: var(--text);
+}
+
+.option[aria-pressed="true"] {
+  border-color: rgba(244, 189, 13, 0.62);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.optionHint {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.option[aria-pressed="true"] .optionHint {
+  color: rgba(244, 189, 13, 0.75);
+}
+
+.result {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.result strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+
 /* ---------- بخش پلن‌ها ---------- */
 
 .section {
@@ -65,6 +177,7 @@
   min-width: 0;
 }
 
+/* همهٔ کارت‌ها یک ساختار دارند: سر، قیمت، دوره، توضیح، امکانات، دکمه */
 .card {
   display: flex;
   flex-direction: column;
@@ -211,85 +324,107 @@
   flex: none;
 }
 
-.tag {
+.tag,
+.tagAlt {
   flex: none;
   padding: 3px 10px;
-  border: 1px solid rgba(244, 189, 13, 0.36);
   border-radius: var(--radius-pill);
-  background: rgba(244, 189, 13, 0.12);
-  color: var(--gold);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.6;
   white-space: nowrap;
 }
 
-/* پلن پیشنهادی — فقط یک لبهٔ طلایی و پردهٔ محو */
-.featured {
-  border-color: rgba(244, 189, 13, 0.4);
-  background: var(--surface);
+.tag {
+  border: 1px solid rgba(244, 189, 13, 0.42);
+  background: rgba(244, 189, 13, 0.14);
+  color: var(--gold);
+}
+
+.tagAlt {
+  border: 1px solid rgba(244, 189, 13, 0.24);
+  background: transparent;
+  color: rgba(244, 189, 13, 0.8);
+}
+
+/* ---------- پیشنهاد: دو پلن طلایی و پررنگ ---------- */
+
+.recommend {
+  border-color: rgba(244, 189, 13, 0.62);
+  background: rgba(244, 189, 13, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(244, 189, 13, 0.3);
+}
+
+.recommend .name,
+.recommendAlt .name {
+  color: var(--gold);
+}
+
+.recommend .name {
+  font-weight: 900;
+}
+
+.recommendAlt {
+  border-color: rgba(244, 189, 13, 0.34);
+  background: rgba(244, 189, 13, 0.025);
 }
 
 /* انتخاب — هم حاشیه، هم تیک متنی «انتخاب‌شده»؛ فقط رنگ نیست */
-.card[data-selected="true"],
-.quarterly[data-selected="true"] {
+.card[data-selected="true"] {
   border-color: rgba(244, 189, 13, 0.62);
   box-shadow: inset 0 0 0 1px rgba(244, 189, 13, 0.32);
 }
 
-/* ---------- ستون سه‌ماهه ---------- */
+/* ---------- بنیان‌گذاران ---------- */
 
-.quarterly {
+.founders {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 18px;
-  align-items: baseline;
-  padding: 18px 20px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding-top: 4px;
 }
 
-.quarterlyHead {
+.foundersCard {
+  background: rgba(244, 189, 13, 0.03);
+}
+
+.foundersInfo {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 12px;
   min-width: 0;
+  padding: 4px 2px;
 }
 
-.quarterlyName {
+.foundersTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.6;
   color: var(--text);
 }
 
-.quarterlyPrice {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  grid-column: 2;
-  grid-row: 1;
-  align-items: flex-end;
-  text-align: end;
+.foundersText {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 2;
+  color: var(--text-secondary);
 }
 
-.quarterly .priceNum {
-  font-size: 22px;
+.foundersText strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
-.quarterly .note {
-  grid-column: 1 / -1;
-}
-
-.quarterly > .cta {
-  grid-column: 1 / -1;
-  margin-top: 4px;
+.foundersNote {
+  margin: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid rgba(244, 189, 13, 0.4);
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text-muted);
 }
 
 /* ---------- جدول مقایسه ---------- */
@@ -304,17 +439,23 @@
   background: var(--surface);
 }
 
+.tableWrap {
+  overflow-x: auto;
+  margin-inline: -4px;
+  padding-inline: 4px;
+}
+
 .table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
-  table-layout: fixed;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.8;
 }
 
 .table th,
 .table td {
-  padding: 12px 10px;
+  padding: 11px 10px;
   text-align: start;
   vertical-align: top;
   border-bottom: 1px solid var(--hairline);
@@ -325,10 +466,15 @@
   font-size: 12.5px;
   font-weight: 700;
   color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.table thead th.colRecommend {
+  color: var(--gold);
 }
 
 .table tbody th {
-  width: 26%;
+  width: 22%;
   font-weight: 700;
   color: var(--text);
 }
@@ -337,9 +483,21 @@
   color: var(--text-secondary);
 }
 
+.table tbody td.colRecommend {
+  color: var(--text);
+  background: rgba(244, 189, 13, 0.06);
+}
+
 .table tr:last-child th,
 .table tr:last-child td {
   border-bottom: 0;
+}
+
+.footNote {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--text-muted);
 }
 
 .srOnly {
@@ -354,9 +512,13 @@
   border: 0;
 }
 
-/* ---------- دسکتاپ و تبلت ---------- */
+/* ---------- تبلت و دسکتاپ ---------- */
 
 @media (min-width: 680px) {
+  .toolbar {
+    padding: 24px;
+  }
+
   .plans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
@@ -367,45 +529,25 @@
   }
 }
 
+@media (min-width: 900px) {
+  .founders {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .foundersInfo {
+    gap: 14px;
+  }
+}
+
 @media (min-width: 1120px) {
   .sectionTitle {
     font-size: 22px;
   }
 
-  .quarterly {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    align-items: center;
-    gap: 8px 26px;
-    padding: 20px 24px;
-  }
-
-  .quarterlyHead {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .quarterlyPrice {
-    grid-column: 2;
-    grid-row: 1;
-    align-items: flex-start;
-    text-align: start;
-  }
-
-  .quarterly .priceNum {
-    font-size: 24px;
-  }
-
-  .quarterly .note {
-    grid-column: 3;
-    grid-row: 1;
-    margin: 0;
-  }
-
-  .quarterly > .cta {
-    grid-column: 4;
-    grid-row: 1;
-    width: auto;
-    margin-top: 0;
+  .foundersTitle {
+    font-size: 22px;
   }
 
   .compare {
@@ -414,7 +556,7 @@
 
   .table th,
   .table td {
-    padding: 14px 14px;
+    padding: 13px 14px;
   }
 }
 
