@@ -41,52 +41,6 @@
   color: var(--gold);
 }
 
-.subtitle {
-  max-width: 640px;
-  margin-top: 16px;
-  font-family: var(--font-body);
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 2;
-  color: var(--text-secondary);
-}
-
-/* ---------- راهنمای کوچک بالای نقشه ---------- */
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 30px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.legend li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 7px 16px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 14.5px;
-  line-height: 1.7;
-}
-
-.legend b {
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--gold);
-  direction: ltr;
-  unicode-bidi: plaintext;
-}
-
 .hint {
   display: inline-flex;
   align-items: center;
@@ -117,117 +71,6 @@
   --tone: var(--gold);
   --tone-line: rgba(244, 189, 13, 0.55);
   --tone-soft: rgba(244, 189, 13, 0.12);
-}
-
-/* ---------- HUD چسبیده: ایستگاه فعلی ---------- */
-
-.hud {
-  position: sticky;
-  top: calc(var(--header-height) + 16px);
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 20px;
-  padding: 11px 20px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 18px;
-  background: rgba(10, 16, 28, 0.78);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 18px 40px rgba(3, 8, 18, 0.55);
-}
-
-.hudIcon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--tone-line);
-  border-radius: 50%;
-  background: var(--tone-soft);
-  color: var(--tone);
-  transition:
-    color 0.4s ease,
-    border-color 0.4s ease,
-    background 0.4s ease;
-}
-
-.hudMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 88px;
-}
-
-.hudEyebrow {
-  color: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  line-height: 1.6;
-}
-
-.hudLevel {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.hudCode {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--tone);
-  direction: ltr;
-  unicode-bidi: plaintext;
-  transition: color 0.4s ease;
-}
-
-.hudName {
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  color: var(--text-secondary);
-}
-
-.hudTrack {
-  position: relative;
-  width: 190px;
-  height: 4px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.hudFill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  display: block;
-  width: 0;
-  border-radius: 4px;
-  background: var(--tone);
-  box-shadow: 0 0 10px var(--tone-line);
-  transition: background 0.4s ease;
-}
-
-/* تیک‌ها هم درصدِ y ایستگاه‌ها را می‌گیرند، پس با خطِ پیشرفت هم‌ترازند */
-.hudTick {
-  position: absolute;
-  top: -2px;
-  left: var(--y);
-  width: 1px;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.hudCount {
-  color: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  white-space: nowrap;
 }
 
 /* ============================================================
@@ -604,9 +447,8 @@
 
 .map[data-ready="true"] .card.isCurrent {
   border-color: var(--tone-line);
-  background:
-    radial-gradient(120% 150% at 100% 0%, var(--tone-soft) 0%, transparent 62%),
-    linear-gradient(160deg, #1b2741 0%, #0e1727 100%);
+  /* بدون هالهٔ رنگی در گوشهٔ کارت؛ فقط سطح تیره و خط ایستگاه. */
+  background: linear-gradient(160deg, #1b2741 0%, #0e1727 100%);
   box-shadow:
     0 26px 54px rgba(3, 8, 18, 0.45),
     0 0 0 1px var(--tone-soft),
@@ -697,53 +539,6 @@
   display: none;
 }
 
-/* ---------- پانوشت نقشه ---------- */
-
-.mapFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  margin-top: 30px;
-  padding: 20px 26px;
-  border: 1px solid var(--hairline);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.mapFoot p {
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.9;
-  color: var(--text-secondary);
-}
-
-.cta {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  height: 54px;
-  padding: 0 30px;
-  border-radius: var(--radius-md);
-  background: var(--gold);
-  color: #241a00;
-  font-family: var(--font-body);
-  font-size: 16.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition:
-    background 0.16s ease,
-    transform 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-.cta:hover {
-  background: #ffd23f;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(244, 189, 13, 0.28);
-}
-
 /* ============================================================
    ریسپانسیو
    ============================================================ */
@@ -775,10 +570,6 @@
   .cardText {
     font-size: 15px;
   }
-
-  .hudTrack {
-    width: 130px;
-  }
 }
 
 /* ---------- موبایل: نقشه تبدیل می‌شود به ریل عمودی ---------- */
@@ -797,21 +588,6 @@
     line-height: 1.5;
   }
 
-  .subtitle {
-    font-size: 17px;
-    line-height: 1.95;
-  }
-
-  .legend {
-    gap: 8px;
-    margin-top: 22px;
-  }
-
-  .legend li {
-    font-size: 13.5px;
-    padding: 5px 12px;
-  }
-
   .hint {
     margin-top: 16px;
     font-size: 13px;
@@ -820,36 +596,6 @@
   .map {
     margin-top: 32px;
     padding: 0 14px;
-  }
-
-  .hud {
-    top: calc(var(--header-height) + 10px);
-    width: 100%;
-    gap: 10px;
-    padding: 9px 14px;
-    border-radius: 16px;
-  }
-
-  .hudMeta {
-    min-width: 0;
-  }
-
-  .hudEyebrow {
-    display: none;
-  }
-
-  .hudTrack {
-    flex: 1;
-    width: auto;
-    min-width: 48px;
-  }
-
-  .hudTick {
-    display: none;
-  }
-
-  .hudCount {
-    font-size: 12px;
   }
 
   .stage {
@@ -976,22 +722,6 @@
   .cardText {
     font-size: 14.5px;
   }
-
-  .mapFoot {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-    padding: 18px;
-    text-align: center;
-  }
-
-  .mapFoot p {
-    font-size: 14.5px;
-  }
-
-  .cta {
-    width: 100%;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1027,9 +757,6 @@
 
   .card,
   .node,
-  .hudIcon,
-  .hudCode,
-  .hudFill,
   .railFill {
     transition: none;
   }

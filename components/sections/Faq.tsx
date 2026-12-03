@@ -58,10 +58,6 @@ export function Faq() {
           <h2 id="faq-title" className={styles.title}>
             قبل از شروع، این‌ها رو بدون
           </h2>
-
-          <p className={styles.subtitle}>
-            روی هر سؤال بزن تا جوابش باز شه. اگه جوابتو اینجا پیدا نکردی، از خود لئو بپرس.
-          </p>
         </Reveal>
 
         <div className={styles.list}>

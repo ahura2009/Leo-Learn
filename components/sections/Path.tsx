@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import Link from "next/link";
 import styles from "./Path.module.css";
 
 /* نقشه یک بوم ثابت دارد. درصد موقعیتِ کارت‌ها و گره‌ها از همین
@@ -158,10 +157,6 @@ export function Path() {
   const routeRef = useRef<SVGPathElement>(null);
   const glowRef = useRef<SVGPathElement>(null);
   const railFillRef = useRef<HTMLSpanElement>(null);
-  const hudFillRef = useRef<HTMLSpanElement>(null);
-  const hudCodeRef = useRef<HTMLSpanElement>(null);
-  const hudNameRef = useRef<HTMLSpanElement>(null);
-  const hudCountRef = useRef<HTMLSpanElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
@@ -197,21 +192,6 @@ export function Path() {
     let shown = -1;
     let activeIndex = -99;
 
-    const updateHud = (index: number) => {
-      const i = Math.min(Math.max(index, 0), stations.length - 1);
-      const station = stations[i];
-      if (hudCodeRef.current) hudCodeRef.current.textContent = station.code;
-      if (hudNameRef.current) hudNameRef.current.textContent = station.level;
-      if (hudCountRef.current) {
-        hudCountRef.current.textContent = `${faCount[i]} از ${
-          faCount[stations.length - 1]
-        }`;
-      }
-      mapEl.style.setProperty("--tone", station.color);
-      mapEl.style.setProperty("--tone-line", alpha(station.color, "8c"));
-      mapEl.style.setProperty("--tone-soft", alpha(station.color, "1f"));
-    };
-
     const measure = () => {
       const rect = stage.getBoundingClientRect();
       stageTop = rect.top + window.scrollY;
@@ -237,9 +217,6 @@ export function Path() {
 
       mapEl.classList.toggle(styles.isDone, ratio > 0.985);
 
-      if (hudFillRef.current) {
-        hudFillRef.current.style.width = `${ratio * 100}%`;
-      }
       if (railFillRef.current) {
         railFillRef.current.style.height = `${ratio * 100}%`;
       }
@@ -282,7 +259,6 @@ export function Path() {
           node?.classList.toggle(styles.isReached, reached);
           node?.classList.toggle(styles.isCurrent, current);
         });
-        updateHud(index);
       }
     };
 
@@ -357,23 +333,6 @@ export function Path() {
           <span className={styles.accent}>C2</span>، روی یک نقشه
         </h2>
 
-        <p className={styles.subtitle}>
-          اسکرول کن و قدم‌به‌قدم روی مسیر جلو برو. هر ایستگاه یک سطح است؛ از
-          اولین جمله تا حرف زدن مثل خودی.
-        </p>
-
-        <ul className={styles.legend}>
-          <li>
-            <b>۶</b> سطح
-          </li>
-          <li>
-            <b>+۱۰۰</b> درس
-          </li>
-          <li>
-            <b>+۵۰</b> سناریو
-          </li>
-        </ul>
-
         <p className={styles.hint} aria-hidden="true">
           <svg
             width="15"
@@ -393,51 +352,6 @@ export function Path() {
       </div>
 
       <div className={styles.map} ref={mapRef}>
-        <div className={styles.hud}>
-          <span className={styles.hudIcon} aria-hidden="true">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z" />
-            </svg>
-          </span>
-
-          <div className={styles.hudMeta}>
-            <span className={styles.hudEyebrow}>ایستگاه</span>
-            <span className={styles.hudLevel}>
-              <span className={styles.hudCode} ref={hudCodeRef}>
-                A1
-              </span>
-              <span className={styles.hudName} ref={hudNameRef}>
-                مقدماتی
-              </span>
-            </span>
-          </div>
-
-          <div className={styles.hudTrack} aria-hidden="true">
-            <span className={styles.hudFill} ref={hudFillRef} />
-            {stations.map((station) => (
-              <span
-                key={station.code}
-                className={styles.hudTick}
-                style={{ "--y": pctY(station.y) } as CSSProperties}
-              />
-            ))}
-          </div>
-
-          <span className={styles.hudCount} ref={hudCountRef}>
-            ۱ از ۶
-          </span>
-        </div>
-
         <div className={styles.stage} ref={stageRef}>
           <span className={styles.grid} aria-hidden="true" />
 
@@ -615,15 +529,6 @@ export function Path() {
             </svg>
             رسیدی به قله
           </div>
-        </div>
-
-        <div className={styles.mapFoot}>
-          <p>
-            از اولین «سلام» تا گفت‌وگوی بی‌ترجمه — همه‌اش همین شش ایستگاه است.
-          </p>
-          <Link href="/App/scenario/cafe-order" className={styles.cta}>
-            از سناریوی اول شروع کن
-          </Link>
         </div>
       </div>
     </section>

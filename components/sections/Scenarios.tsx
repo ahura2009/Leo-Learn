@@ -72,10 +72,6 @@ export function Scenarios() {
         <h2 id="scenarios-title" className={styles.title}>
           قبل از موقعیت، تمرینش کن!
         </h2>
-
-        <p className={styles.subtitle}>
-          بیست موقعیت از دل زندگی روزمره — از سفارش توی کافه تا مصاحبهٔ کاری. هر کدوم یه داستان تصویری دارن و با لئو تمرین می‌شن.
-        </p>
       </Reveal>
 
       <div className={styles.carousel}>
