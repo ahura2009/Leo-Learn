@@ -92,6 +92,9 @@ const ALL_PLANS = [...PLANS, FOUNDERS];
 
 /* ---------- نوار پیشنهاد ---------- */
 
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const fa = (n: number) => String(n).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
+
 type Option = { id: string; label: string; hint?: string; scores: Record<string, number> };
 
 const LEVELS: Option[] = [
@@ -148,6 +151,44 @@ const GOALS: Option[] = [
     id: "exam",
     label: "آزمون",
     scores: { monthly: 0, quarterly: 2, annual: 3, founders: 3 },
+  },
+];
+
+const SESSIONS: Option[] = [
+  {
+    id: "s2",
+    label: "۲ جلسه",
+    scores: { monthly: 3, quarterly: 2, annual: 0, founders: 0 },
+  },
+  {
+    id: "s4",
+    label: "۴ جلسه",
+    scores: { monthly: 1, quarterly: 3, annual: 2, founders: 1 },
+  },
+  {
+    id: "s7",
+    label: "هر روز",
+    scores: { monthly: 0, quarterly: 1, annual: 3, founders: 3 },
+  },
+];
+
+const BUDGETS: Option[] = [
+  {
+    id: "b200",
+    label: "زیر ۲۰۰ هزار",
+    hint: "در ماه",
+    scores: { monthly: 3, quarterly: 2, annual: 1, founders: 0 },
+  },
+  {
+    id: "b500",
+    label: "تا ۵۰۰ هزار",
+    hint: "در ماه",
+    scores: { monthly: 2, quarterly: 3, annual: 2, founders: 0 },
+  },
+  {
+    id: "bno",
+    label: "محدودیت ندارد",
+    scores: { monthly: 0, quarterly: 1, annual: 2, founders: 3 },
   },
 ];
 
@@ -305,9 +346,21 @@ export default function SubscriptionPage() {
   const [level, setLevel] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [goal, setGoal] = useState<string | null>(null);
+  const [sessions, setSessions] = useState<string | null>(null);
+  const [budget, setBudget] = useState<string | null>(null);
+  const [advised, setAdvised] = useState(false);
+
+  const answered = [level, time, goal, sessions, budget].filter(Boolean).length;
 
   const recommended = useMemo(() => {
-    const answers = [findOption(LEVELS, level), findOption(TIMES, time), findOption(GOALS, goal)];
+    if (!advised) return [];
+    const answers = [
+      findOption(LEVELS, level),
+      findOption(TIMES, time),
+      findOption(GOALS, goal),
+      findOption(SESSIONS, sessions),
+      findOption(BUDGETS, budget),
+    ];
     if (answers.some((answer) => !answer)) return [];
 
     const totals = SCORED_IDS.map((id) => ({
@@ -320,7 +373,16 @@ export default function SubscriptionPage() {
     );
 
     return totals.slice(0, 2).map((entry) => entry.id);
-  }, [level, time, goal]);
+  }, [advised, level, time, goal, sessions, budget]);
+
+  const resetAnswers = () => {
+    setLevel(null);
+    setTime(null);
+    setGoal(null);
+    setSessions(null);
+    setBudget(null);
+    setAdvised(false);
+  };
 
   if (!ready || !profile) {
     return <div className={ui.empty}>در حال آماده‌سازی…</div>;
@@ -340,10 +402,6 @@ export default function SubscriptionPage() {
     <div className={ui.page}>
       <header className={ui.head}>
         <h1 className={ui.title}>پلن‌ها و قیمت‌ها</h1>
-        <p className={ui.lead}>
-          سه پرسش کوتاه پاسخ بده تا پیشنهاد ما را ببینی؛ بعد آزادانه هر پلنی را که
-          خواستی انتخاب کن.
-        </p>
       </header>
 
       {/* ---------- نوار پیشنهاد ---------- */}
@@ -361,15 +419,46 @@ export default function SubscriptionPage() {
             onChange={setTime}
           />
           <ChoiceGroup legend="هدف" options={GOALS} value={goal} onChange={setGoal} />
+          <ChoiceGroup
+            legend="جلسه در هفته"
+            options={SESSIONS}
+            value={sessions}
+            onChange={setSessions}
+          />
+          <ChoiceGroup legend="بودجه" options={BUDGETS} value={budget} onChange={setBudget} />
         </div>
 
-        <p className={styles.result} aria-live="polite">
-          {recommendedNames.length > 0 ? (
+        <div className={styles.advise}>
+          <button
+            type="button"
+            className={ui.button}
+            disabled={answered < 5}
+            onClick={() => setAdvised(true)}
+          >
+            پیشنهاد پلن
+          </button>
+          <span className={styles.progress}>{fa(answered)} از ۵ پاسخ</span>
+          {advised ? (
+            <button type="button" className={ui.ghost} onClick={resetAnswers}>
+              شروع دوباره
+            </button>
+          ) : null}
+        </div>
+
+        <p
+          className={`${styles.result}${advised && recommendedNames.length > 0 ? ` ${styles.resultReady}` : ""}`}
+          aria-live="polite"
+        >
+          {advised && recommendedNames.length > 0 ? (
             <>
               پیشنهاد ما: <strong>{recommendedNames.join(" و ")}</strong>
             </>
+          ) : advised ? (
+            "برای دیدن پیشنهاد، هر پنج گزینه را انتخاب کن."
+          ) : answered < 5 ? (
+            "پاسخ‌ها را انتخاب کن و «پیشنهاد پلن» را بزن."
           ) : (
-            "برای دیدن پیشنهاد، هر سه گزینه را انتخاب کن."
+            "همهٔ پاسخ‌ها انتخاب شد؛ دکمهٔ «پیشنهاد پلن» را بزن."
           )}
         </p>
       </section>

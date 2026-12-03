@@ -90,10 +90,10 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 9px 16px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  background: transparent;
+  background: rgba(255, 255, 255, 0.02);
   color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: 13.5px;
@@ -103,18 +103,32 @@
   transition:
     border-color 0.15s ease,
     background 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .option:hover {
-  border-color: rgba(244, 189, 13, 0.36);
+  border-color: rgba(244, 189, 13, 0.45);
   color: var(--text);
+  transform: translateY(-1px);
 }
 
 .option[aria-pressed="true"] {
-  border-color: rgba(244, 189, 13, 0.62);
-  background: rgba(244, 189, 13, 0.12);
+  border-color: var(--gold);
+  background: rgba(244, 189, 13, 0.16);
   color: var(--gold);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(244, 189, 13, 0.25), 0 6px 18px -12px rgba(244, 189, 13, 0.8);
+}
+
+.option[aria-pressed="true"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translateY(-3px);
 }
 
 .option:focus-visible {
@@ -129,7 +143,30 @@
 }
 
 .option[aria-pressed="true"] .optionHint {
-  color: rgba(244, 189, 13, 0.75);
+  color: rgba(244, 189, 13, 0.8);
+}
+
+.advise {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.advise button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.progress {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.resultReady {
+  color: var(--text);
 }
 
 .result {
