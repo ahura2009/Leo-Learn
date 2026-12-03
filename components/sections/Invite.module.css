@@ -1,0 +1,175 @@
+/* تنها بخش صفحهٔ خانه. بدون تیتر و متن؛ فقط دو درِ بزرگ
+   به فلش‌کارت‌ها و گرامر که وسط قاب می‌نشینند. */
+
+.invite {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-height));
+  padding: 120px var(--gutter);
+  overflow: hidden;
+}
+
+/* هالهٔ محو پشت کارت‌ها — فقط عمق، بدون تصویر */
+.invite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      52% 46% at 30% 32%,
+      rgba(244, 189, 13, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      48% 42% at 72% 66%,
+      rgba(93, 143, 245, 0.1),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  width: 100%;
+  max-width: 920px;
+}
+
+.card {
+  --tone: var(--gold);
+  --tone-soft: rgba(244, 189, 13, 0.14);
+  --tone-line: rgba(244, 189, 13, 0.4);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 320px;
+  padding: 48px 32px;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 28px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.015) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card[data-tone="grammar"] {
+  --tone: #5d8ff5;
+  --tone-soft: rgba(93, 143, 245, 0.16);
+  --tone-line: rgba(93, 143, 245, 0.42);
+}
+
+.glow {
+  position: absolute;
+  top: -40%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--tone-soft), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--tone-line);
+  border-radius: 24px;
+  background: var(--tone-soft);
+  color: var(--tone);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--tone-line);
+  transform: translateY(-4px);
+  box-shadow: 0 28px 70px -40px var(--tone-line);
+  outline: none;
+}
+
+.card:hover .glow,
+.card:focus-visible .glow {
+  opacity: 1;
+}
+
+.card:hover .icon,
+.card:focus-visible .icon {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 8px var(--tone-soft);
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  border-color: var(--tone-line);
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+@media (max-width: 720px) {
+  .invite {
+    min-height: calc(100svh - var(--header-height));
+    padding: 88px 20px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .card {
+    min-height: 220px;
+    padding: 36px 24px;
+    border-radius: 24px;
+  }
+
+  .icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+  }
+}
