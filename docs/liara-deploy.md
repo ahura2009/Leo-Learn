@@ -4,16 +4,16 @@
 
 | برنامه | پلتفرم | کار | منابع پیشنهادی |
 |---|---|---|---|
-| `leo-learn` | NextJS | همان سایت و اپ (رندر سروری) | مریخ، بستهٔ پایه |
+| `leo-lern` | NextJS | همان سایت و اپ (رندر سروری) | مریخ، بستهٔ پایه |
 | `leo-auth` | NodeJS | API احراز هویت + SQLite | زمین، بستهٔ پایه + دیسک ۱GB |
 
 دلیل دو برنامه بودن: سایت باید `next build` بخورد و auth یک سرویس Node جدا با
 دیسک دائمی برای SQLite است. هر دو به هم وصل می‌شوند اما کاربر فقط یکی
-(`leo-learn`) را می‌بیند.
+(`leo-lern`) را می‌بیند.
 
 > **نکتهٔ کلیدی معماری.** زیردامنه‌های `*.liara.run` در فهرست Public Suffix
 > هستند؛ پس دو برنامه «cross-site» حساب می‌شوند و کوکی `SameSite=Lax` بینشان
-> ارسال نمی‌شود. به همین دلیل مرورگر فقط به `leo-learn` حرف می‌زند و Next
+> ارسال نمی‌شود. به همین دلیل مرورگر فقط به `leo-lern` حرف می‌زند و Next
 > درخواست‌های `/v1/*` را سمت سرور به `leo-auth` می‌فرستد (همان rewriteای که در
 > `next.config.ts` هست). نتیجه: کوکی هم‌سایت می‌ماند و CORS لازم نیست.
 > اگر بعداً دامنهٔ اختصاصی گرفتی، همین ساختار بدون تغییر کار می‌کند.
@@ -52,7 +52,7 @@ AUTH_DB_PATH=data/auth.sqlite
 AUTH_SMS_PROVIDER=mediana
 MEDIANA_API_KEY=<کلید مدیانا>
 MEDIANA_PATTERN_CODE=<کد الگوی OTP>
-AUTH_ALLOWED_ORIGINS=https://leo-learn.liara.run
+AUTH_ALLOWED_ORIGINS=https://leo-lern.liara.run
 AUTH_COOKIE_SECURE=true
 ```
 
@@ -80,7 +80,7 @@ curl https://leo-auth.liara.run/v1/health
 
 در کنسول:
 
-- شناسه: `leo-learn`
+- شناسه: `leo-lern`
 - پلتفرم: **NextJS**
 - نسخه Node: **۲۴**
 - منابع: **مریخ** — اگر build با کمبود حافظه شکست خورد، به **مشتری (۲GB)**
@@ -100,13 +100,13 @@ export استاتیک تبدیل می‌شود و auth از کار می‌افت
 استقرار:
 
 ```bash
-liara deploy --app leo-learn
+liara deploy --app leo-lern
 ```
 
 ## ۳) آزمون نهایی (۵ دقیقه)
 
-1. `https://leo-learn.liara.run/v1/health` → باید `{"ok":true}` بدهد.
-2. `https://leo-learn.liara.run/App/sign-up` → ثبت‌نام با شمارهٔ خودت.
+1. `https://leo-lern.liara.run/v1/health` → باید `{"ok":true}` بدهد.
+2. `https://leo-lern.liara.run/App/sign-up` → ثبت‌نام با شمارهٔ خودت.
 3. پیامک مدیانا باید برسد؛ کد را بزن.
 4. onboarding را تمام کن، به `/App` باید برگردی و روی رفرش هم نشست
    باید بماند (کوکی HttpOnly).
@@ -128,34 +128,45 @@ liara deploy --app leo-learn
 **Docker** تغییر بده؛ `Dockerfile` و `.dockerignore` ریشهٔ پروژه همین سناریو
 را پوشش می‌دهند و همان متغیرها بالا هستند.
 
-## دامنهٔ اختصاصی: `leolearn.ir`
+## دامنهٔ اختصاصی: `leolern.ir`
 
-وضعیت تأییدشده در ۱۴۰۵-۹-۱۵ (همه چیز DNS از صفر شروع شده):
+وضعیت تأییدشده در ۱۴۰۵-۹-۱۵، ساعت ۲۳ (از DNS زنده و CLI):
 
 | چیز | مقدار |
 |---|---|
-| زون در سرویس DNS لیارا | **وجود ندارد** — `liara zone list` خالی است |
-| NS موردنیاز لیارا | `ns1.liara.zone` (`185.208.182.251`) و `ns2.liara.zone` (`45.93.171.227`) |
-| NS اعلام‌شده در ایرنیک | `ns1..ns4.parspack.co` |
-| پاسخ پارس‌پک | `Query refused` → دامنه الان روی اینترنت زنده نیست |
-| `AUTH_ALLOWED_ORIGINS` | از قبل شامل `https://leolearn.ir` و `https://www.leolearn.ir` |
+| ناحیه در سرویس DNS لیارا | `leolern.ir` — وضعیت **ACTIVE** |
+| NS اعلام‌شده در ایرنیک | `ns1.liara.zone` و `ns2.liara.zone` ✅ |
+| رکورد ALIAS | `leolern.ir` → `dena.liara.cloud` (حل می‌شود به `185.208.181.167`) |
+| رکورد CNAME چالش | `_acme-challenge.leolern.ir` → `leolern-ir._acme-challenge.liara.cloud` ✅ |
+| رکورد TXT | در ناحیه نیست؛ اثبات مالکیت قبلاً انجام شده و در صفحهٔ برنامه سبز است |
+| برنامه‌ها | `leo-lern` (NextJS) و `leo-auth` (NodeJS) — هر دو ACTIVE |
+| استقرار | **هیچ نسخه‌ای منتشر نشده** → `http://leolern.ir` پاسخ ۵۰۲ با `NO_RELEASES` |
+| گواهی SSL | صادر نشده؛ `https` جواب نمی‌دهد تا اولین deploy انجام شود |
 
-مسیر از صفر دو قدم دارد و راهنمای گام‌به‌گامش جداست:
+> ⚠ نام دامنه `leolern.ir` است، نه `leolearn.ir`. دامنهٔ `leolearn.ir`
+> (با یک «a» بیشتر) هم در ایرنیک ثبت است ولی هنوز روی
+> `ns1..ns4.parspack.co` مانده و در این پروژه استفاده نمی‌شود.
 
-1. [`irnic-dns-to-liara.txt`](irnic-dns-to-liara.txt) — ساختن zone در لیارا
-   و عوض کردن NS در **nic.ir** (پنل دامنه → ویرایش ردیف‌های کارگزاری:
-   چهار NS پارس‌پک حذف، فقط `ns1.liara.zone` و `ns2.liara.zone` ثبت شود).
-   ثبت آنجا جواب «سؤال امنیتی» دامنه را می‌خواهد، پس فقط با حساب خود
-   صاحب دامنه ممکن است. پس از تأیید nic.ir، `liara zone check -z leolearn.ir`
-   باید `ACTIVE` بدهد.
+قدم بعدی فقط استقرار است:
+
+```bash
+cd server/auth && liara deploy --app leo-auth
+cd ../.. && liara deploy --app leo-lern
+```
+
+پس از بالا آمدن اولین نسخه، SSL خودکار صادر می‌شود. راهنمای گام‌به‌گام
+بخش‌های DNS در دو فایل جداست:
+
+1. [`irnic-dns-to-liara.txt`](irnic-dns-to-liara.txt) — ساختن ناحیه در لیارا
+   و عوض کردن NS در **nic.ir** (انجام شده).
 2. [`domain-to-liara.txt`](domain-to-liara.txt) — وصل کردن دامنه به برنامهٔ
-   `leo-learn`، سه رکورد (ALIAS/CNAME + TXT + CNAME چالش)، زیردامنهٔ `www`
-   و گواهی SSL.
-
-ترتیب مهم است: تا NS عوض نشود، رکوردهای لیارا به چشم کاربر نمی‌رسند.
+   `leo-lern`، سه رکورد، زیردامنهٔ `www` و گواهی SSL. زیردامنهٔ `www` هنوز
+   ساخته نشده است (`www.leolern.ir` هنوز NXDOMAIN است).
 
 برای `leo-auth` نیازی به دامنهٔ عمومی نیست؛ سایت در سمت سرور با آدرس
-`liara.run` به آن می‌رسد.
+`liara.run` به آن می‌رسد. تنها جای پیوند، متغیر `AUTH_ALLOWED_ORIGINS`
+در برنامهٔ `leo-auth` است که باید شامل `https://leolern.ir` و
+`https://www.leolern.ir` باشد.
 
 > نکتهٔ CLI: `liara zone ...` روی یکی از نودهای `dns-service.iran.liara.ir`
 > (‏`185.208.181.174`) به خطای ناسازگاری گواهی می‌خورد، چون آن نود گواهی

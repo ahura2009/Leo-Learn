@@ -1,6 +1,6 @@
 ======================================================================
 اتصال DNS دامنهٔ .ir به لیارا  —  راهنمای گام‌به‌گام ایرنیک
-دامنهٔ نمونه: leolearn.ir
+دامنهٔ نمونه: leolern.ir
 مبنا: مستندات رسمی لیارا (سرویس DNS) + پنل ایرنیک
 آخرین بازبینی: ۱۴۰۵-۹-۱۵
 ======================================================================
@@ -49,7 +49,7 @@ DNS لیارا دو NS ثابت دارد که برای همهٔ zoneها یکی 
   ۴. روی «افزودن دامنه» بزن.
   ۵. نام دامنه را دقیقاً این‌طور وارد کن:
 
-        leolearn.ir
+        leolern.ir
 
      ⚠ بدون www، بدون https:// و بدون اسلش آخر. همین اشتباه رایج‌ترین
        دلیل خطاست.
@@ -61,13 +61,13 @@ DNS لیارا دو NS ثابت دارد که برای همهٔ zoneها یکی 
 روش ب — CLI:
 
         liara login
-        liara zone create -z leolearn.ir
+        liara zone create -z leolern.ir
 
   بررسی وضعیت:
 
         liara zone list
-        liara zone get -z leolearn.ir
-        liara zone check -z leolearn.ir
+        liara zone get -z leolern.ir
+        liara zone check -z leolern.ir
 
   تا وقتی ایرنیک عوض نشده، وضعیت PENDING می‌ماند. این خطا نیست.
 
@@ -77,7 +77,7 @@ DNS لیارا دو NS ثابت دارد که برای همهٔ zoneها یکی 
   ۱. برو به https://www.nic.ir و وارد پنل کاربری شو
      (با شناسهٔ کاربری یا ایمیل ثبت‌شده در ایرنیک).
   ۲. از منو → «دامنه‌ها» → «دامنه‌های من».
-  ۳. ردیف leolearn.ir را پیدا کن و روی دکمهٔ «ویرایش» بزن
+  ۳. ردیف leolern.ir را پیدا کن و روی دکمهٔ «ویرایش» بزن
      (بخش «ردیف‌های کارگزاری» / Nameservers).
   ۴. چهار ردیف فعلی را خالی کن:
 
@@ -109,23 +109,23 @@ DNS لیارا دو NS ثابت دارد که برای همهٔ zoneها یکی 
 ----------------------------------------------------------------------
 الف) NS در سطح پسوند ir:
 
-        nslookup -type=NS leolearn.ir a.nic.ir
+        nslookup -type=NS leolern.ir a.nic.ir
 
   باید دقیقاً این دو را ببینی:
 
-        leolearn.ir  nameserver = ns1.liara.zone
-        leolearn.ir  nameserver = ns2.liara.zone
+        leolern.ir  nameserver = ns1.liara.zone
+        leolern.ir  nameserver = ns2.liara.zone
 
 ب) وضعیت zone در لیارا:
 
-        liara zone check -z leolearn.ir
+        liara zone check -z leolern.ir
 
   یا در کنسول: وضعیت باید ACTIVE باشد.
 
 ج) رکورد سایت:
 
-        nslookup leolearn.ir 8.8.8.8
-        nslookup www.leolearn.ir 8.8.8.8
+        nslookup leolern.ir 8.8.8.8
+        nslookup www.leolern.ir 8.8.8.8
 
   تا وقتی رکورد A/ALIAS نساخته باشی، این دو خالی می‌مانند —
   برو به فایل دوم: domain-to-liara.txt

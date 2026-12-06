@@ -1,6 +1,6 @@
 ======================================================================
 راهنمای اتصال دامنهٔ اختصاصی به برنامه در لیارا
-دامنهٔ نمونه: leolearn.ir      برنامه: leo-learn (پلتفرم NextJS)
+دامنهٔ نمونه: leolern.ir      برنامه: leo-lern (پلتفرم NextJS)
 مبنا: مستندات رسمی لیارا (بخش دامنه‌ها + سرویس DNS)
 آخرین بازبینی: ۱۴۰۵-۹-۱۵
 ======================================================================
@@ -9,10 +9,10 @@
 ----------------------------------------------------------------------
 لیارا برای هر برنامه به‌طور خودکار یک زیردامنهٔ رایگان با SSL می‌دهد:
 
-        https://leo-learn.liara.run
+        https://leo-lern.liara.run
 
 اگر همین برایت کافی است، هیچ کاری لازم نیست. این فایل برای وقتی است
-که می‌خواهی کاربر آدرس leolearn.ir را ببیند.
+که می‌خواهی کاربر آدرس leolern.ir را ببیند.
 
   ⚠ تفکیک مهم:
       • فایل irnic-dns-to-liara.txt  = «چه کسی مسؤول DNS است»
@@ -26,12 +26,12 @@
 
 ۱) اضافه کردن دامنه به برنامه
 ----------------------------------------------------------------------
-  ۱. وارد https://console.liara.ir شو و برنامهٔ leo-learn را باز کن.
+  ۱. وارد https://console.liara.ir شو و برنامهٔ leo-lern را باز کن.
   ۲. از منوی سمت راست → «دامنه‌ها».
   ۳. روی «افزودن دامنه» بزن.
   ۴. نام دامنه را وارد کن:
 
-        leolearn.ir
+        leolern.ir
 
      ⚠ بدون www و بدون https:// .
   ۵. «ایجاد دامنه» را بزن.
@@ -69,7 +69,7 @@
   در سرویس DNS لیارا باشد، رکوردها را خودش اضافه می‌کند. فقط صفحه را
   رفرش کن و ببین تیک‌ها سبز شده‌اند یا نه.
 
-اگر سبز نشد، دستی بساز (کنسول → DNS → leolearn.ir → افزودن رکورد):
+اگر سبز نشد، دستی بساز (کنسول → DNS → leolern.ir → افزودن رکورد):
 
         نام       نوع      مقدار
         @         ALIAS    dena.liara.cloud        (مقدار واقعی را از صفحهٔ دامنهٔ برنامه بردار)
@@ -78,18 +78,18 @@
 
 با CLI:
 
-        liara zone record create leolearn.ir \
+        liara zone record create leolern.ir \
             -n @ -t ALIAS -s dena.liara.cloud -l 3600
 
-        liara zone record create leolearn.ir \
+        liara zone record create leolern.ir \
             -n @ -t TXT -x "<مقدار TXT>"
 
-        liara zone record create leolearn.ir \
+        liara zone record create leolern.ir \
             -n <نام رکورد چالش> -t CNAME -s <مقدار چالش>
 
   دیدن رکوردهای فعلی:
 
-        liara zone record list leolearn.ir
+        liara zone record list leolern.ir
 
   ⚠ اگر رکورد A همزمان روی @ وجود داشته باشد، با ALIAS تعارض می‌کند.
     رکوردهای قبلی (مثل رکوردهای پارس‌پک) را اول حذف کن.
@@ -110,7 +110,7 @@ www را جداگانه باید وصل کنی:
   دامنه rewrite می‌شود، هیچ تنظیم دیگری در کد لازم نیست. فقط
   `AUTH_ALLOWED_ORIGINS` در برنامهٔ leo-auth باید شامل هر دو باشد:
 
-        https://leolearn.ir,https://www.leolearn.ir
+        https://leolern.ir,https://www.leolern.ir
 
 
 ۵) گواهی SSL
@@ -129,16 +129,16 @@ www را جداگانه باید وصل کنی:
 
   ۲. از خط فرمان:
 
-        nslookup leolearn.ir 8.8.8.8
-        nslookup www.leolearn.ir 8.8.8.8
-        curl -I https://leolearn.ir
-        curl -I https://www.leolearn.ir
+        nslookup leolern.ir 8.8.8.8
+        nslookup www.leolern.ir 8.8.8.8
+        curl -I https://leolern.ir
+        curl -I https://www.leolern.ir
 
      انتظار: پاسخ 200 یا 30x با گواهی معتبر.
 
   ۳. سلامت auth از روی دامنهٔ خودت (چون rewrite هم‌سایت است):
 
-        curl https://leolearn.ir/v1/health
+        curl https://leolern.ir/v1/health
         # باید {"ok":true} بدهد
 
   ۴. تست واقعی: ثبت‌نام با شمارهٔ خودت، رسیدن پیامک، و ماندن نشست
