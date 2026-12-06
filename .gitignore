@@ -47,3 +47,6 @@ next-env.d.ts
 
 # local auth database
 /server/auth/data/
+
+# scratch work (screenshots, one-off scripts, logs)
+/work/

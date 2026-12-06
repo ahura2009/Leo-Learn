@@ -1,0 +1,1130 @@
+/* جلسهٔ مرور روزانه — نوار وضعیت، کارت شروع و نتیجهٔ جلسه روی همان
+   زبان سرمه‌ای/طلایی اپ. عرض، گاتر و فاصله‌ها از شل اپ می‌آیند. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+/* جلسه و نتیجه در یک ستون خوانا وسط صفحه می‌نشینند. */
+.narrow {
+  max-width: 840px;
+  margin-inline: auto;
+}
+
+.introPage {
+  max-width: var(--page-width, 1180px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- معرفی ---------- */
+
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* نوار وضعیت — همان زبان کارت زنجیرهٔ «امروز» */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid rgba(244, 189, 13, 0.38);
+  border-radius: 24px;
+  background: linear-gradient(
+    155deg,
+    rgba(244, 189, 13, 0.12) 0%,
+    rgba(22, 31, 49, 0.94) 50%,
+    rgba(11, 18, 32, 0.97) 100%
+  );
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.heroGlow {
+  position: absolute;
+  z-index: -1;
+  top: -150px;
+  inset-inline-end: -70px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 189, 13, 0.22),
+    rgba(244, 189, 13, 0) 68%
+  );
+  pointer-events: none;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heroKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffcc3d;
+}
+
+.heroKicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.heroState {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.heroStateOn {
+  border-color: rgba(61, 220, 151, 0.45);
+  background: rgba(61, 220, 151, 0.1);
+  color: #3ddc97;
+}
+
+.heroMain {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.05s both;
+}
+
+.ringCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* حلقهٔ زنجیره — مخروط طلایی تا پلهٔ بعد و دیسک تیرهٔ داخلش. */
+.ring {
+  --pct: 0%;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--gold) 0 var(--pct),
+    rgba(255, 255, 255, 0.09) var(--pct) 100%
+  );
+  box-shadow: 0 0 32px -10px rgba(244, 189, 13, 0.55);
+  animation: ringIn 0.55s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.08s both;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 50% 32%,
+      rgba(244, 189, 13, 0.1),
+      rgba(244, 189, 13, 0) 70%
+    ),
+    var(--app-bg, #04122e);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.ringInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.ringNum {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(244, 189, 13, 0.35);
+}
+
+.ringUnit {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.ringCaption {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.heroStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.heroStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.heroStat + .heroStat {
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--hairline);
+}
+
+.heroIcon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(244, 189, 13, 0.24);
+  border-radius: 8px;
+  background: rgba(244, 189, 13, 0.1);
+  color: var(--gold);
+}
+
+.heroNum {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 4.6vw, 36px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.heroNumGold {
+  color: var(--gold);
+  text-shadow: 0 0 26px rgba(244, 189, 13, 0.28);
+}
+
+.heroLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.heroMeta {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.heroFoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.14s both;
+}
+
+.goalBar {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+}
+
+.goalFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c8940a, var(--gold));
+  transition: width 0.6s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1));
+}
+
+.goalText {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* کارت شروع — برجسته‌ترین نقطهٔ صفحه */
+
+.startCard {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid rgba(244, 189, 13, 0.48);
+  border-radius: 24px;
+  background: linear-gradient(
+    160deg,
+    rgba(244, 189, 13, 0.2) 0%,
+    rgba(20, 30, 58, 0.96) 56%,
+    rgba(10, 18, 40, 0.98) 100%
+  );
+  box-shadow:
+    0 24px 50px -34px rgba(0, 0, 0, 0.9),
+    0 20px 60px -42px rgba(244, 189, 13, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.startBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.1s both;
+}
+
+.startKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffcc3d;
+}
+
+.startTitle {
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.startMix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mixPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.mixDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.mixDot[data-kind="word"] {
+  background: var(--gold);
+}
+
+.mixDot[data-kind="sentence"] {
+  background: #a9bcff;
+}
+
+/* دکمهٔ اصلی با specificity بالاتر از .button مشترک، تا ارتفاع و عرض را ببرد. */
+.startCard .startButton {
+  width: 100%;
+  height: 58px;
+  margin-top: auto;
+  gap: 10px;
+  font-size: 17px;
+  box-shadow: 0 14px 32px -16px rgba(244, 189, 13, 0.65);
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  padding: 6px 4px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.16s ease;
+}
+
+.quietLink:hover {
+  color: var(--gold);
+}
+
+/* حالت خالی — بدون دستور و نکته، فقط وضعیت و دو راه */
+
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.1s both;
+}
+
+.emptyKicker {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.emptyTitle {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.emptyNote {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.emptyActions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.emptyActions .quietLink {
+  align-self: center;
+}
+
+/* ---------- جلسه ---------- */
+
+.sessionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exit {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.exit:hover {
+  color: var(--gold);
+}
+
+.counter {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.progress {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.34);
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c8940a, var(--gold), #ffd65a);
+  box-shadow: 0 0 16px rgba(244, 189, 13, 0.45);
+  transition: width 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1));
+}
+
+.progressFill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: sheen 3s ease-in-out infinite;
+}
+
+.liveScore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.pill strong {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.pillRight {
+  border-color: rgba(120, 200, 140, 0.36);
+  background: rgba(120, 200, 140, 0.08);
+  color: #9fdcb0;
+}
+
+.pillRight strong {
+  color: #d7f3df;
+}
+
+.pillAgain {
+  border-color: rgba(244, 189, 13, 0.32);
+  background: rgba(244, 189, 13, 0.07);
+  color: #ffcc3d;
+}
+
+.pillAgain strong {
+  color: var(--gold);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.kind {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.promptWord {
+  margin: 6px 0 0;
+  font-family: var(--font-heading);
+  font-size: 33px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--text);
+  text-align: center;
+}
+
+.promptSentence {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.peer {
+  align-self: flex-start;
+  max-width: 92%;
+  margin: 2px 0 0;
+  padding: 13px 17px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  border-top-right-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.promptNote {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.input {
+  width: 100%;
+  height: 58px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  letter-spacing: 0.2px;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(244, 189, 13, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.16);
+}
+
+.input:focus-visible {
+  outline: 2px solid rgba(244, 189, 13, 0.65);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: 0.72;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.feedbackRight {
+  border-color: rgba(120, 200, 140, 0.42);
+  background: rgba(120, 200, 140, 0.08);
+}
+
+.feedbackClose {
+  border-color: rgba(244, 189, 13, 0.42);
+  background: rgba(244, 189, 13, 0.07);
+}
+
+.feedbackWrong {
+  border-color: rgba(220, 120, 120, 0.34);
+  background: rgba(220, 120, 120, 0.06);
+}
+
+.feedbackTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.feedbackState {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.answerRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.answer {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+/* ---------- نتیجه ---------- */
+
+.result {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow: hidden;
+  padding: 30px;
+  border: 1px solid rgba(244, 189, 13, 0.32);
+  border-radius: 24px;
+  background: linear-gradient(
+    160deg,
+    rgba(244, 189, 13, 0.12) 0%,
+    rgba(22, 31, 49, 0.94) 48%,
+    rgba(11, 18, 32, 0.97) 100%
+  );
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.resultGlow {
+  position: absolute;
+  z-index: -1;
+  top: -150px;
+  inset-inline-end: -60px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 189, 13, 0.2),
+    rgba(244, 189, 13, 0) 68%
+  );
+  pointer-events: none;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+.resultKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffcc3d;
+}
+
+.resultKicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.resultMain {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+/* حلقهٔ نتیجه — سهم جواب‌های درست از کل جلسه. */
+.resultRing {
+  --pct: 0%;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--gold) 0 var(--pct),
+    rgba(255, 255, 255, 0.09) var(--pct) 100%
+  );
+  box-shadow: 0 0 44px -12px rgba(244, 189, 13, 0.6);
+  animation: ringIn 0.6s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.06s both;
+}
+
+.resultRing::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 50% 32%,
+      rgba(244, 189, 13, 0.12),
+      rgba(244, 189, 13, 0) 70%
+    ),
+    var(--app-bg, #04122e);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.resultInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.resultPct {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 28px rgba(244, 189, 13, 0.35);
+}
+
+.resultSign {
+  font-size: 0.55em;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.resultLabel {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.resultScore {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.14s both;
+}
+
+.resultPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resultTotal {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  animation: riseIn 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))
+    0.2s both;
+}
+
+.outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.outcome + .outcome {
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--hairline);
+}
+
+.outcomeTerm {
+  order: -1;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.outcomeValue {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.outcomeValue strong {
+  font-weight: 800;
+}
+
+.outcomeUnit {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.outcomeMeta {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------- تمرکز با کیبورد ---------- */
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid rgba(244, 189, 13, 0.7);
+  outline-offset: 3px;
+}
+
+/* ---------- انیمیشن ورود ---------- */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ringIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroGlow,
+  .resultGlow,
+  .progressFill::after {
+    animation: none;
+  }
+
+  .heroMain,
+  .ring,
+  .heroFoot,
+  .startBody,
+  .emptyCard,
+  .resultRing,
+  .resultScore,
+  .outcomes {
+    animation: none;
+  }
+
+  .goalFill,
+  .progressFill,
+  .quietLink,
+  .exit,
+  .input {
+    transition: none;
+  }
+}
+
+/* ---------- عرض‌های بزرگ ---------- */
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 28px;
+  }
+
+  .startCard {
+    padding: 28px;
+  }
+
+  .result {
+    padding: 34px;
+  }
+}
+
+/* دو ستون فقط وقتی جا هست؛ ستون کنار ۲۸۴px عرض دارد. */
+@media (min-width: 1180px) {
+  .introGrid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: stretch;
+  }
+}
+
+/* ---------- باریک ---------- */
+
+@media (max-width: 640px) {
+  .hero {
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .heroMain {
+    gap: 14px;
+  }
+
+  .ring {
+    width: 112px;
+    height: 112px;
+  }
+
+  .ring::before {
+    inset: 8px;
+  }
+
+  .ringNum {
+    font-size: 34px;
+  }
+
+  .heroStat + .heroStat {
+    padding-inline-start: 10px;
+  }
+
+  .startCard,
+  .emptyCard {
+    padding: 20px;
+  }
+
+  .startTitle {
+    font-size: 23px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .promptWord {
+    font-size: 28px;
+  }
+
+  .promptSentence {
+    font-size: 19px;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+
+  .result {
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .resultMain {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+  }
+
+  .resultPills {
+    justify-content: center;
+  }
+
+  .resultRing {
+    width: 148px;
+    height: 148px;
+  }
+
+  .resultRing::before {
+    inset: 10px;
+  }
+
+  .resultPct {
+    font-size: 38px;
+  }
+
+  .outcomes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 14px;
+  }
+
+  .outcome + .outcome {
+    padding-inline-start: 0;
+    padding-top: 12px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+@media (max-width: 380px) {
+  .heroStats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .heroStat + .heroStat {
+    padding-inline-start: 0;
+    padding-top: 12px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--hairline);
+  }
+}
