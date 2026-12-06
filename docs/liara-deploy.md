@@ -130,20 +130,29 @@ liara deploy --app leo-learn
 
 ## دامنهٔ اختصاصی: `leolearn.ir`
 
-وضعیت تأییدشده در ۱۴۰۵-۹-۱۳:
+وضعیت تأییدشده در ۱۴۰۵-۹-۱۵ (همه چیز DNS از صفر شروع شده):
 
 | چیز | مقدار |
 |---|---|
-| زون در سرویس DNS لیارا | `leolearn.ir` — ساخته شده، وضعیت **PENDING** |
-| NS موردنیاز لیارا | `ns1.liara.zone` و `ns2.liara.zone` |
-| NS فعلی (پارس‌پک) | `ns1..ns4.parspack.co` |
-| رکوردها | `ALIAS @` و `ALIAS www` → `dena.liara.cloud` + رکوردهای ACME و TXT چالش |
+| زون در سرویس DNS لیارا | **وجود ندارد** — `liara zone list` خالی است |
+| NS موردنیاز لیارا | `ns1.liara.zone` (`185.208.182.251`) و `ns2.liara.zone` (`45.93.171.227`) |
+| NS اعلام‌شده در ایرنیک | `ns1..ns4.parspack.co` |
+| پاسخ پارس‌پک | `Query refused` → دامنه الان روی اینترنت زنده نیست |
 | `AUTH_ALLOWED_ORIGINS` | از قبل شامل `https://leolearn.ir` و `https://www.leolearn.ir` |
 
-تنها قدم باقی‌مانده، تغییر NS در **nic.ir** است (پنل دامنه → تغییر
-Nameserver): چهار NS پارس‌پک حذف و دو NS لیارا جایگزین شود. ثبت آنجا جواب
-«سؤال امنیتی» دامنه را می‌خواهد، پس فقط با حساب خود صاحب دامنه ممکن است.
-پس از تأیید nic.ir، `liara zone get -z leolearn.ir` باید `ACTIVE` بدهد.
+مسیر از صفر دو قدم دارد و راهنمای گام‌به‌گامش جداست:
+
+1. [`irnic-dns-to-liara.txt`](irnic-dns-to-liara.txt) — ساختن zone در لیارا
+   و عوض کردن NS در **nic.ir** (پنل دامنه → ویرایش ردیف‌های کارگزاری:
+   چهار NS پارس‌پک حذف، فقط `ns1.liara.zone` و `ns2.liara.zone` ثبت شود).
+   ثبت آنجا جواب «سؤال امنیتی» دامنه را می‌خواهد، پس فقط با حساب خود
+   صاحب دامنه ممکن است. پس از تأیید nic.ir، `liara zone check -z leolearn.ir`
+   باید `ACTIVE` بدهد.
+2. [`domain-to-liara.txt`](domain-to-liara.txt) — وصل کردن دامنه به برنامهٔ
+   `leo-learn`، سه رکورد (ALIAS/CNAME + TXT + CNAME چالش)، زیردامنهٔ `www`
+   و گواهی SSL.
+
+ترتیب مهم است: تا NS عوض نشود، رکوردهای لیارا به چشم کاربر نمی‌رسند.
 
 برای `leo-auth` نیازی به دامنهٔ عمومی نیست؛ سایت در سمت سرور با آدرس
 `liara.run` به آن می‌رسد.
