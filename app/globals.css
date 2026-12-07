@@ -44,6 +44,18 @@
   --font-body: iranYekan, "iranYekan Fallback", system-ui, sans-serif;
 
   /* اندازه‌های پیمانه‌ای */
+  /* مقیاس تایپوگرافی — پیش‌نیاز بزرگ‌کردن سراسری فونت‌ها (و بعداً
+     دارک/لایت مود). هر اندازه فقط اینجا تعریف می‌شود تا تغییرِ یک
+     پله، همهٔ صفحه‌ها را با هم جابه‌جا کند. */
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-md: 15px;
+  --text-base: 16px;
+  --text-lg: 17.5px;
+  --text-xl: 22px;
+  --text-2xl: 30px;
+  --text-3xl: 40px;
+  --leading-base: 1.9;
   /* عرض محتوا. ۱۱۸۰px با گاتر ۴۸px یعنی ستون متن باریک‌تر از قاب صفحه
      می‌ماند و همه‌چیز درشت‌تر و «زوم‌شده» دیده می‌شود. */
   --page-width: 1180px;
@@ -118,8 +130,8 @@ body {
 
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.9;
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
 }
 

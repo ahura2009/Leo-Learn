@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { authServiceConfigured } from "../../lib/auth/client";
 import { messageFor } from "../../lib/auth/types";
@@ -59,6 +60,35 @@ export function SubmitButton({
       {pending ? <span className={styles.spinner} aria-hidden="true" /> : null}
       {children}
     </button>
+  );
+}
+
+/** دکمهٔ کوچک بازگشت بالای فرم‌های احراز هویت.
+    مقصد پیش‌فرض صفحهٔ اصلی است؛ در RTL فلش به راست اشاره می‌کند. */
+export function BackLink({
+  href = "/",
+  label = "بازگشت",
+}: {
+  href?: string;
+  label?: string;
+}) {
+  return (
+    <Link href={href} className={styles.backLink}>
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+      {label}
+    </Link>
   );
 }
 
