@@ -34,7 +34,7 @@
 
 .kicker {
   margin: 24px 0 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--gold);
 }
@@ -49,14 +49,14 @@
 
 .title {
   font-family: var(--font-heading);
-  font-size: 31px;
+  font-size: 34px;
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
 }
 
 .hint {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.9;
   color: var(--text-secondary);
 }
@@ -66,7 +66,7 @@
   flex-direction: column;
   gap: 8px;
   margin-top: 10px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: var(--text-secondary);
 }
 
@@ -78,7 +78,7 @@
   background: var(--surface-raised);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 17.5px;
+  font-size: 18.5px;
   outline: none;
 }
 
@@ -123,18 +123,18 @@
   align-items: center;
   gap: 10px;
   font-family: var(--font-heading);
-  font-size: 17.5px;
+  font-size: 18.5px;
   font-weight: 700;
 }
 
 .optionHint {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--text-secondary);
 }
 
 .summary {
   margin-top: 12px;
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: var(--text-muted);
 }
 

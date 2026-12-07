@@ -28,7 +28,7 @@
   max-width: 100%;
   margin-top: 20px;
   font-family: var(--font-heading);
-  font-size: 60px;
+  font-size: 66px;
   font-weight: 800;
   line-height: 1.55;
   letter-spacing: -0.3px;
@@ -78,7 +78,7 @@
 
 .cardTitle {
   font-family: var(--font-heading);
-  font-size: 30px;
+  font-size: 33px;
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
@@ -87,7 +87,7 @@
 .cardQuestion {
   margin-top: 4px;
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--gold);
 }
@@ -106,7 +106,7 @@
   }
 
   .title {
-    font-size: 34px;
+    font-size: 37.5px;
     line-height: 1.5;
   }
 
@@ -117,10 +117,10 @@
   }
 
   .cardTitle {
-    font-size: 24px;
+    font-size: 26.5px;
   }
 
   .cardQuestion {
-    font-size: 15.5px;
+    font-size: 16.5px;
   }
 }

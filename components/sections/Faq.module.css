@@ -28,7 +28,7 @@
   max-width: 100%;
   margin-top: 20px;
   font-family: var(--font-heading);
-  font-size: 60px;
+  font-size: 66px;
   font-weight: 800;
   line-height: 1.55;
   letter-spacing: -0.3px;
@@ -81,7 +81,7 @@
   background: none;
   color: var(--text);
   font-family: var(--font-heading);
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 500;
   line-height: 1.9;
   text-align: right;
@@ -168,7 +168,7 @@
   margin: 0;
   padding: 0 24px 24px;
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 400;
   line-height: 2.1;
   color: var(--text-secondary);
@@ -184,7 +184,7 @@
   }
 
   .title {
-    font-size: 32px;
+    font-size: 35px;
   }
 
   .list {
@@ -193,12 +193,12 @@
 
   .question {
     padding: 18px 18px;
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .answer {
     padding: 0 18px 20px;
-    font-size: 17px;
+    font-size: 18px;
   }
 }
 
@@ -208,6 +208,6 @@
   }
 
   .title {
-    font-size: 28px;
+    font-size: 31px;
   }
 }

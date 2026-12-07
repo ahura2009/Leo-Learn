@@ -50,7 +50,7 @@
 
 .wordmarkFa {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
   color: var(--text);
   white-space: nowrap;
@@ -58,7 +58,7 @@
 
 .wordmarkEn {
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -77,7 +77,7 @@
 
 .navLink {
   position: relative;
-  font-size: 16.5px;
+  font-size: 17.5px;
   font-weight: 400;
   color: var(--text-secondary);
   transition: color 0.18s ease;
@@ -144,7 +144,7 @@
   background: #ffd23f;
   color: #241a00;
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 17.5px;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 6px 18px -8px rgba(244, 189, 13, 0.55);
@@ -232,7 +232,7 @@
   .navLink {
     padding: 12px 14px;
     border-radius: 10px;
-    font-size: 15.5px;
+    font-size: 16.5px;
   }
 
   .navLink:hover {
@@ -261,7 +261,7 @@
   }
 
   .wordmarkFa {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .wordmarkEn {
@@ -271,6 +271,6 @@
   .cta {
     height: 38px;
     padding: 0 16px;
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
 }

@@ -37,7 +37,7 @@
 
 .title {
   font-family: var(--font-heading);
-  font-size: clamp(40px, 5.2vw, 78px);
+  font-size: clamp(44px, 5.2vw, 86px);
   font-weight: 800;
   line-height: 1.26;
   letter-spacing: -1.2px;
@@ -52,7 +52,7 @@
   max-width: 640px;
   margin-top: 22px;
   font-family: var(--font-body);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 400;
   line-height: 2;
   color: var(--text-secondary);
@@ -78,7 +78,7 @@
   padding: 0 38px;
   border-radius: var(--radius-md);
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -199,7 +199,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.7;
   color: var(--text);
@@ -409,11 +409,11 @@
   }
 
   .title {
-    font-size: clamp(36px, 9.8vw, 50px);
+    font-size: clamp(39.5px, 9.8vw, 55px);
   }
 
   .subtitle {
-    font-size: 18.5px;
+    font-size: 19.5px;
   }
 
   .actions {

@@ -20,7 +20,7 @@
   direction: ltr;
   text-align: left;
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 500;
   line-height: 1.6;
   color: var(--text);
@@ -28,6 +28,6 @@
 
 .fa {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
 }

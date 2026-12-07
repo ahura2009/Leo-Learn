@@ -25,7 +25,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 30px;
+  font-size: 33px;
   font-weight: 800;
   line-height: 1.35;
   color: var(--text);
@@ -37,7 +37,7 @@
   border-radius: var(--radius-pill);
   background: rgba(52, 211, 153, 0.1);
   color: #6ee7b7;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -48,7 +48,7 @@
   border-radius: 12px;
   background: rgba(251, 113, 133, 0.08);
   color: #fda4af;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.8;
 }
 
@@ -74,7 +74,7 @@
 .sectionTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--text);
 }
@@ -83,7 +83,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   transition: color 0.16s ease;
@@ -111,13 +111,13 @@
 
 .identityName {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text);
 }
 
 .identityPhone {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--text-muted);
   letter-spacing: 0.3px;
 }
@@ -139,13 +139,13 @@
 }
 
 .fact dt {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .fact dd {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15.5px;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -177,14 +177,14 @@
 }
 
 .fieldLabel {
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--text);
 }
 
 .fieldValue {
   flex: 0 0 auto;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -205,7 +205,7 @@
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.4;
   white-space: nowrap;
   transition:
@@ -241,7 +241,7 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.08);
   color: var(--text-muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
 }
 
@@ -255,7 +255,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 15.5px;
   color-scheme: dark;
   cursor: pointer;
   transition: border-color 0.16s ease;
@@ -302,7 +302,7 @@
 }
 
 .toggleSub {
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.7;
   color: var(--text-muted);
 }
@@ -360,7 +360,7 @@
   background: transparent;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   transition:
     border-color 0.16s ease,
@@ -400,7 +400,7 @@
 
 .statValue {
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   line-height: 1.3;
   color: var(--text);
@@ -408,7 +408,7 @@
 }
 
 .statLabel {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -439,7 +439,7 @@
   background: transparent;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   transition:
     border-color 0.16s ease,
@@ -498,7 +498,7 @@
 }
 
 .navSub {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -532,7 +532,7 @@
   background: transparent;
   color: #fda4af;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   transition:
     border-color 0.16s ease,
@@ -561,7 +561,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text-secondary);
   transition: color 0.16s ease;
@@ -584,14 +584,14 @@
 .placeholderTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text);
 }
 
 .placeholderText {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   color: var(--text-secondary);
 }
@@ -600,7 +600,7 @@
 
 @media (max-width: 760px) {
   .title {
-    font-size: 27px;
+    font-size: 29.5px;
   }
 
   .section {
@@ -620,7 +620,7 @@
   }
 
   .statValue {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .toggleRow {
