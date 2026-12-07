@@ -31,6 +31,19 @@
     align-items: start;
     gap: 18px;
   }
+
+  /* ستون آمار و زنجیره هنگام اسکرولِ ستون بلندِ اصلی می‌چسبد و
+     فضای خالیِ انتهای صفحه حس نمی‌شود. */
+  .sideStick {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.sideStick {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .head {

@@ -387,6 +387,40 @@ export default function ProfilePage() {
           </button>
         </section>
 
+        {/* ---------- حساب ---------- */}
+        <section className={styles.account} aria-labelledby="account">
+          <h2 id="account" className={styles.sectionTitle}>
+            حساب
+          </h2>
+
+          <div className={styles.accountRow}>
+            <span className={styles.accountLabel}>شمارهٔ موبایل</span>
+            <span className={styles.accountValue} dir="ltr">
+              {displayPhone(user.phone)}
+            </span>
+          </div>
+
+          <div className={styles.accountRow}>
+            <span className={styles.accountLabel}>درس‌های تمام‌شده</span>
+            <span className={styles.accountValue}>{lessons}</span>
+          </div>
+
+          <div className={styles.accountRow}>
+            <span className={styles.accountLabel}>پیشرفت ذخیره‌شده</span>
+            <span className={styles.accountValue}>{practiceDays} روز</span>
+          </div>
+
+          <button
+            type="button"
+            className={styles.signOut}
+            onClick={() => void handleSignOut()}
+            disabled={busy}
+          >
+            <Icon name="logout" size={16} />
+            خروج از حساب
+          </button>
+        </section>
+
         {/* ---------- برنامهٔ شخصی ---------- */}
         <section className={styles.plan} aria-labelledby="plan">
           <header className={styles.planHead}>
@@ -475,9 +509,51 @@ export default function ProfilePage() {
             soon
           />
         </section>
+
+        {/* ---------- خطر ---------- */}
+        <section className={`${styles.account} ${styles.danger}`}>
+          <h2 className={styles.sectionTitle}>پاک کردن پیشرفت</h2>
+          <p className={styles.dangerText}>
+            همهٔ درس‌ها، واژه‌ها و زنجیرهٔ روزهای پیوستهٔ این حساب پاک می‌شود،
+            ولی حساب و شمارهٔ موبایل سر جایشان می‌مانند. این کار برگشت‌پذیر
+            نیست.
+          </p>
+
+          {confirming ? (
+            <div className={styles.confirmRow}>
+              <button
+                type="button"
+                className={styles.dangerButton}
+                onClick={() => {
+                  resetAll();
+                  setConfirming(false);
+                }}
+              >
+                بله، پاک کن
+              </button>
+              <button
+                type="button"
+                className={ui.ghost}
+                onClick={() => setConfirming(false)}
+              >
+                انصراف
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={styles.dangerGhost}
+              onClick={() => setConfirming(true)}
+            >
+              <Icon name="trash" size={15} />
+              پاک کردن پیشرفت
+            </button>
+          )}
+        </section>
         </div>
 
         <div className={styles.colSide}>
+        <div className={styles.sideStick}>
         {/* ---------- آمار ---------- */}
         <section className={styles.stats} aria-label="آمار من">
           <StatTile
@@ -555,83 +631,9 @@ export default function ProfilePage() {
             ))}
           </ol>
         </section>
-
+        </div>
         </div>
       </div>
-
-      {/* ---------- حساب ---------- */}
-      <section className={styles.account} aria-labelledby="account">
-        <h2 id="account" className={styles.sectionTitle}>
-          حساب
-        </h2>
-
-        <div className={styles.accountRow}>
-          <span className={styles.accountLabel}>شمارهٔ موبایل</span>
-          <span className={styles.accountValue} dir="ltr">
-            {displayPhone(user.phone)}
-          </span>
-        </div>
-
-        <div className={styles.accountRow}>
-          <span className={styles.accountLabel}>درس‌های تمام‌شده</span>
-          <span className={styles.accountValue}>{lessons}</span>
-        </div>
-
-        <div className={styles.accountRow}>
-          <span className={styles.accountLabel}>پیشرفت ذخیره‌شده</span>
-          <span className={styles.accountValue}>{practiceDays} روز</span>
-        </div>
-
-        <button
-          type="button"
-          className={styles.signOut}
-          onClick={() => void handleSignOut()}
-          disabled={busy}
-        >
-          <Icon name="logout" size={16} />
-          خروج از حساب
-        </button>
-      </section>
-
-      {/* ---------- خطر ---------- */}
-      <section className={`${styles.account} ${styles.danger}`}>
-        <h2 className={styles.sectionTitle}>پاک کردن پیشرفت</h2>
-        <p className={styles.dangerText}>
-          همهٔ درس‌ها، واژه‌ها و زنجیرهٔ روزهای پیوستهٔ این حساب پاک می‌شود، ولی
-          حساب و شمارهٔ موبایل سر جایشان می‌مانند. این کار برگشت‌پذیر نیست.
-        </p>
-
-        {confirming ? (
-          <div className={styles.confirmRow}>
-            <button
-              type="button"
-              className={styles.dangerButton}
-              onClick={() => {
-                resetAll();
-                setConfirming(false);
-              }}
-            >
-              بله، پاک کن
-            </button>
-            <button
-              type="button"
-              className={ui.ghost}
-              onClick={() => setConfirming(false)}
-            >
-              انصراف
-            </button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            className={styles.dangerGhost}
-            onClick={() => setConfirming(true)}
-          >
-            <Icon name="trash" size={15} />
-            پاک کردن پیشرفت
-          </button>
-        )}
-      </section>
 
       {/* ---------- نوار ذخیره ---------- */}
       {changed ? (

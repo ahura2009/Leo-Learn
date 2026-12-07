@@ -265,7 +265,7 @@
 .main {
   min-width: 0;
   width: 100%;
-  padding: 34px 44px 64px;
+  padding: 30px 44px 36px;
   font-size: var(--app-text);
 }
 
