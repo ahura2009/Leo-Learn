@@ -140,14 +140,14 @@ liara deploy --app leo-lern
 | رکورد CNAME چالش | `_acme-challenge.leolern.ir` → `leolern-ir._acme-challenge.liara.cloud` ✅ |
 | رکورد TXT | در ناحیه نیست؛ اثبات مالکیت قبلاً انجام شده و در صفحهٔ برنامه سبز است |
 | برنامه‌ها | `leo-lern` (NextJS) و `leo-auth` (NodeJS) — هر دو ACTIVE |
-| استقرار | **هیچ نسخه‌ای منتشر نشده** → `http://leolern.ir` پاسخ ۵۰۲ با `NO_RELEASES` |
-| گواهی SSL | صادر نشده؛ `https` جواب نمی‌دهد تا اولین deploy انجام شود |
+| استقرار | `leo-lern` منتشر شد؛ `https://leolern.ir` پاسخ ۲۰۰ می‌دهد |
+| گواهی SSL | صادر شد — Let's Encrypt، معتبر تا ۲۰۲۷-۰۳-۰۴ |
 
 > ⚠ نام دامنه `leolern.ir` است، نه `leolearn.ir`. دامنهٔ `leolearn.ir`
 > (با یک «a» بیشتر) هم در ایرنیک ثبت است ولی هنوز روی
 > `ns1..ns4.parspack.co` مانده و در این پروژه استفاده نمی‌شود.
 
-قدم بعدی فقط استقرار است:
+سرویس ورود به‌خواست پروژه کنار گذاشته شد (بدون OTP). استقرار آن اختیاری است:
 
 ```bash
 cd server/auth && liara deploy --app leo-auth
