@@ -1,0 +1,847 @@
+/* صفحهٔ تمرین — فهرست بیست موقعیت، نوار دسته‌بندی رنگی و کارت‌های نمایشی */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+/* ---------- سرصفحه ---------- */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: 2px;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.4px;
+  color: var(--text);
+}
+
+.lead {
+  max-width: 760px;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 2;
+  color: var(--text-secondary);
+}
+
+/* ---------- نوار خلاصه ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--hairline);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--surface);
+}
+
+.statLabel {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.statValue {
+  /* عدد بالای برچسب می‌نشیند؛ در HTML اما dt پیش از dd است. */
+  order: -1;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- رنگ هر دسته ---------- */
+
+.all {
+  --accent: #f4bd0d;
+  --accent-soft: rgba(244, 189, 13, 0.13);
+  --accent-line: rgba(244, 189, 13, 0.42);
+  --accent-glow: rgba(244, 189, 13, 0.28);
+}
+
+.daily {
+  --accent: #ffb35c;
+  --accent-soft: rgba(255, 179, 92, 0.12);
+  --accent-line: rgba(255, 179, 92, 0.4);
+  --accent-glow: rgba(255, 179, 92, 0.26);
+}
+
+.travel {
+  --accent: #74b8ff;
+  --accent-soft: rgba(116, 184, 255, 0.12);
+  --accent-line: rgba(116, 184, 255, 0.4);
+  --accent-glow: rgba(116, 184, 255, 0.26);
+}
+
+.work {
+  --accent: #b795ff;
+  --accent-soft: rgba(183, 149, 255, 0.12);
+  --accent-line: rgba(183, 149, 255, 0.4);
+  --accent-glow: rgba(183, 149, 255, 0.26);
+}
+
+.services {
+  --accent: #5fd9a6;
+  --accent-soft: rgba(95, 217, 166, 0.12);
+  --accent-line: rgba(95, 217, 166, 0.4);
+  --accent-glow: rgba(95, 217, 166, 0.26);
+}
+
+.social {
+  --accent: #ff9eb9;
+  --accent-soft: rgba(255, 158, 185, 0.12);
+  --accent-line: rgba(255, 158, 185, 0.4);
+  --accent-glow: rgba(255, 158, 185, 0.26);
+}
+
+/* ---------- نوار دسته‌بندی و فیلتر ---------- */
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  background:
+    radial-gradient(100% 160% at 100% 0%, rgba(244, 189, 13, 0.055), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
+  box-shadow: 0 20px 50px -42px #000;
+}
+
+.railRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rail {
+  display: flex;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-block: 2px 4px;
+  padding-inline: 2px 22px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* لبهٔ چپ نرم می‌شود تا معلوم باشد نوار ادامه دارد */
+  -webkit-mask-image: linear-gradient(
+    to left,
+    #000 calc(100% - 22px),
+    transparent
+  );
+  mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent);
+}
+
+.railHint {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 4px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.railHint svg {
+  color: rgba(244, 189, 13, 0.6);
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  padding: 0 8px 0 7px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.01)
+  );
+  color: var(--text-secondary);
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.tab:hover {
+  border-color: var(--accent-line);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.tabLabel {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabCount {
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.tabActive {
+  border-color: var(--accent-line);
+  background: linear-gradient(
+    135deg,
+    var(--accent-soft),
+    rgba(255, 255, 255, 0.015) 72%
+  );
+  color: var(--text);
+  box-shadow:
+    0 10px 22px -18px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.tabActive .tabIcon {
+  background: var(--accent);
+  color: #11151f;
+  box-shadow: 0 4px 12px -6px var(--accent-glow);
+}
+
+.tabActive .tabCount {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--hairline);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: rgba(7, 12, 22, 0.4);
+  color: var(--text-muted);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.search:focus-within {
+  border-color: rgba(244, 189, 13, 0.48);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.08);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--text-muted);
+}
+
+.select {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.select select {
+  appearance: none;
+  height: 48px;
+  padding-inline: 16px 38px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: rgba(7, 12, 22, 0.4);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.select select:hover {
+  border-color: var(--hairline-strong);
+  color: var(--text);
+}
+
+.select select:focus-visible {
+  border-color: rgba(244, 189, 13, 0.48);
+  box-shadow: 0 0 0 3px rgba(244, 189, 13, 0.08);
+}
+
+.select svg {
+  position: absolute;
+  inset-inline-end: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.clear {
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background 0.16s ease;
+}
+
+.clear:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.resultRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -4px;
+  padding: 0 4px;
+}
+
+.resultCount {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.resultNote {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- گروه‌ها ---------- */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: groupRise 0.32s ease both;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.groupIcon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accent-line);
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.groupTitle {
+  flex: 0 0 auto;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* شمارنده کنار عنوان می‌نشیند، نه ته ردیف؛ قرص کوچک با هالهٔ رنگ دسته. */
+.groupCount {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 8px;
+  border: 1px solid var(--accent-line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.01)),
+    var(--accent-soft);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 12px -7px var(--accent-glow);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.groupHint {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- کارت‌ها ---------- */
+
+/* کارت عمودی: عکس پرتره و تمام‌قد، متن زیرش.
+   عکس‌ها ۳:۴ ذخیره شده‌اند؛ قاب هم ۳:۴ است تا هیچ لبه‌ای بریده نشود. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.card:hover {
+  border-color: var(--accent-line);
+  box-shadow: 0 24px 40px -30px var(--accent-glow);
+  transform: translateY(-3px);
+}
+
+/* کارتی که درس کامل دارد: حاشیهٔ طلایی، لینک است و متن «باز کردن درس» دارد. */
+.cardReady {
+  border-color: rgba(244, 189, 13, 0.45);
+  background:
+    linear-gradient(180deg, rgba(244, 189, 13, 0.07), transparent 46%),
+    linear-gradient(180deg, var(--surface-raised), var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.cardReady:hover {
+  border-color: var(--gold);
+  box-shadow: 0 24px 44px -28px rgba(244, 189, 13, 0.5);
+}
+
+.cardReady:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+
+/* سایهٔ کوتاه پایین عکس تا پلاک دقیقه خوانا بماند — بقیهٔ عکس دست‌نخورده می‌ماند. */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(
+    to top,
+    rgba(8, 13, 24, 0.62) 0%,
+    rgba(8, 13, 24, 0.12) 52%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.24s ease;
+}
+
+/* زوم روی عکس خودش برش می‌آورد؛ جای آن فقط روشن‌ترش می‌کنیم. */
+.card:hover .image {
+  filter: brightness(1.07) saturate(1.04);
+}
+
+.level {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+}
+
+.minutes {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 14, 25, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(245, 247, 251, 0.94);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  padding: 16px 17px 17px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.categoryTag {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.previewTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.previewTag svg {
+  opacity: 0.8;
+}
+
+.readyTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid rgba(244, 189, 13, 0.45);
+  border-radius: var(--radius-pill);
+  background: rgba(244, 189, 13, 0.12);
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.readyTag svg {
+  flex: none;
+}
+
+.openLesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-top: 2px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cardReady:hover .openLesson {
+  color: #ffd23f;
+}
+
+@keyframes groupRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* دسکتاپ پهن: پنج کارت در ردیف تا عرض صفحه پر شود. */
+@media (min-width: 1500px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .railHint {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .head {
+    align-items: flex-start;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .lead {
+    font-size: 14.5px;
+  }
+
+  .groupHint {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  /* در دو ستون باریک، نشان «بدون درس» جا نمی‌شود. */
+  .previewTag {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .tools {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    flex: 1 1 100%;
+  }
+
+  .select {
+    flex: 1 1 auto;
+  }
+
+  .select select {
+    width: 100%;
+  }
+
+  .resultNote {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group {
+    animation: none;
+  }
+
+  .card,
+  .card:hover,
+  .image,
+  .card:hover .image {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- کارت بدون عکس ---------- */
+
+/* قاب عکس خالی جایش را با یک نوار کوتاه و آیکون دسته می‌دهد تا
+   کارت‌های بی‌عکس کوتاه‌تر و مرتب بمانند. */
+.mediaBare {
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  height: 92px;
+}
+
+.mediaBare::after {
+  display: none;
+}
+
+.mediaIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(244, 189, 13, 0.28);
+  border-radius: 12px;
+  background: rgba(244, 189, 13, 0.08);
+  color: var(--gold);
+}
+
+.mediaIcon svg {
+  width: 22px;
+  height: 22px;
+}
