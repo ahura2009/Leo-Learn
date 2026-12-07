@@ -213,10 +213,22 @@ export function createAuthService({ db, config, sms, now = () => Date.now(), log
       const phone = normalizePhone(requireString(body?.phone, "phone"));
       if (!phone) throw errors.phoneInvalid();
 
-      const password = requireString(body?.password, "password");
-      const issues = passwordIssues(password, phone);
-      if (issues.length > 0) {
-        throw errors.passwordInvalid(issues.join(","));
+      const rawPassword =
+        typeof body?.password === "string" ? body.password.trim() : "";
+
+      /* ثبت‌نام فعلاً بدون رمز انجام می‌شود. اگر رمز فرستاده شود همان
+         مسیر قبلی است؛ اگر نه، هشِ یک مقدار تصادفی ذخیره می‌شود که
+         هیچ‌کس آن را نمی‌داند — حساب با رمز قابل ورود نیست تا مسیر
+         ورود بدون رمز مشخص شود. */
+      let passwordHash;
+      if (rawPassword) {
+        const issues = passwordIssues(rawPassword, phone);
+        if (issues.length > 0) {
+          throw errors.passwordInvalid(issues.join(","));
+        }
+        passwordHash = await hashPassword(rawPassword);
+      } else {
+        passwordHash = await hashPassword(newToken());
       }
 
       const existing = findUserByPhone(db, phone);
@@ -224,7 +236,6 @@ export function createAuthService({ db, config, sms, now = () => Date.now(), log
 
       const previous = challengeCooldown(phone, "signup");
 
-      const passwordHash = await hashPassword(password);
       const at = new Date(now()).toISOString();
 
       let userId = existing?.id;

@@ -129,7 +129,6 @@ export const authApi = {
   async startSignUp(input: {
     name: string;
     phone: string;
-    password: string;
   }): Promise<Challenge> {
     const result = await request<ChallengeResponse>("/auth/sign-up/start", {
       method: "POST",

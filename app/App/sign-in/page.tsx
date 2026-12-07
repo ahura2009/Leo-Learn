@@ -7,7 +7,7 @@ import { AuthScreen, AuthHeading } from "../components/auth/AuthScreen";
 import { AuthBanner } from "../components/auth/AuthBanner";
 import { PhoneField } from "../components/auth/PhoneField";
 import { PasswordField } from "../components/auth/PasswordField";
-import { SubmitButton } from "../components/auth/ui-kit";
+import { SubmitButton, BackLink } from "../components/auth/ui-kit";
 import { authApi } from "../lib/auth/client";
 import {
   getDemoUser,
@@ -76,6 +76,7 @@ export default function SignInPage() {
 
   return (
     <AuthScreen>
+      <BackLink />
       <AuthHeading
         title="ورود به لئو"
       />

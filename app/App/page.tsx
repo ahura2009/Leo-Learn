@@ -21,17 +21,6 @@ import invite from "./grammarInvite.module.css";
 /* اولویت صفحه: ۱) زنجیرهٔ تمرین ۲) آخرین درس ۳) نوار تمرین.
    هاب بخش‌ها حذف شد؛ ناوبری با منوی کنار است. */
 
-/* نام روزهای هفته؛ getDay() از یکشنبه صفر شروع می‌شود. */
-const WEEKDAY_FA = [
-  "یکشنبه",
-  "دوشنبه",
-  "سه‌شنبه",
-  "چهارشنبه",
-  "پنجشنبه",
-  "جمعه",
-  "شنبه",
-];
-
 const MILESTONES = [7, 14, 30, 60, 100, 180, 365];
 
 /* واژه‌هایی که تلفظشان برای فارسی‌زبان‌ها سخت است؛ کارت تلفظ هر روز
@@ -54,25 +43,6 @@ function nextMilestone(streak: number): number {
     MILESTONES.find((step) => step > streak) ??
     Math.ceil((streak + 1) / 365) * 365
   );
-}
-
-/* هفت روز اخیر، قدیمی‌تر در راست (شروع خواندن در RTL) و امروز در چپ. */
-function lastWeek(progressDays: string[]) {
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const date = new Date();
-    date.setDate(date.getDate() - (6 - i));
-    return date;
-  });
-
-  return days.map((date, i) => {
-    const key = todayKey(date);
-    return {
-      key,
-      label: WEEKDAY_FA[date.getDay()],
-      done: progressDays.includes(key),
-      today: i === 6,
-    };
-  });
 }
 
 export default function TodayPage() {
@@ -188,7 +158,6 @@ export default function TodayPage() {
     cta: "شنیدن و تکرار",
   });
 
-  const week = lastWeek(progress.days);
   const goal = nextMilestone(today.streak);
   const goalPct = Math.min(Math.round((today.streak / goal) * 100), 100);
 
@@ -197,7 +166,12 @@ export default function TodayPage() {
       {/* ---------- ۱. زنجیرهٔ تمرین ---------- */}
       <section className={styles.streak} aria-label="زنجیرهٔ تمرین">
         <div className={styles.streakTop}>
-          <span className={styles.flame} aria-hidden="true">
+          <span
+            className={`${styles.flame} ${
+              today.practiced ? styles.flameOn : styles.flameOff
+            }`}
+            aria-hidden="true"
+          >
             <svg
               width="26"
               height="26"
@@ -224,35 +198,6 @@ export default function TodayPage() {
             {today.practiced ? "امروز ثبت شد" : "امروز ثبت نشده"}
           </span>
         </div>
-
-        <ol className={styles.week} aria-label="هفت روز اخیر">
-          {week.map((day) => (
-            <li
-              key={day.key}
-              className={`${styles.day} ${day.done ? styles.dayDone : ""} ${
-                day.today ? styles.dayToday : ""
-              }`}
-            >
-              <span className={styles.dayDot} aria-hidden="true">
-                {day.done ? (
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m4 12.5 5 5L20 6.5" />
-                  </svg>
-                ) : null}
-              </span>
-              <span className={styles.dayLabel}>{day.label.slice(0, 1)}</span>
-            </li>
-          ))}
-        </ol>
 
         <div className={styles.streakFoot}>
           <div

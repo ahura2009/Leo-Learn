@@ -31,18 +31,34 @@
   gap: 12px;
 }
 
-/* شعلهٔ طلایی با تپش آرام. */
+/* شعلهٔ طلایی؛ فقط وقتی امروز تمرین شده روشن و زنده است. */
 .flame {
   display: grid;
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 1px solid rgba(244, 189, 13, 0.45);
+  border: 1px solid var(--hairline-strong);
   border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.flameOn {
+  border-color: rgba(244, 189, 13, 0.45);
   background: rgba(244, 189, 13, 0.12);
   color: var(--gold);
   box-shadow: 0 0 22px -6px rgba(244, 189, 13, 0.65);
   animation: flameBeat 2.4s ease-in-out infinite;
+}
+
+.flameOff {
+  color: var(--text-muted);
+  opacity: 0.55;
 }
 
 .streakCount {
@@ -54,7 +70,7 @@
 
 .streakNum {
   font-family: var(--font-heading);
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 800;
   line-height: 1;
   color: var(--gold);
@@ -63,7 +79,7 @@
 
 .streakUnit {
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
@@ -75,7 +91,7 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -83,55 +99,6 @@
   border-color: rgba(61, 220, 151, 0.45);
   background: rgba(61, 220, 151, 0.1);
   color: #3ddc97;
-}
-
-/* هفت روز اخیر — از قدیمی‌ترین (راست) تا امروز (چپ). */
-.week {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
-.dayDot {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--hairline);
-  border-radius: 50%;
-  color: transparent;
-  transition:
-    background 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.dayDone .dayDot {
-  border-color: rgba(244, 189, 13, 0.55);
-  background: rgba(244, 189, 13, 0.16);
-  color: var(--gold);
-}
-
-.dayToday .dayDot {
-  box-shadow: 0 0 0 2px rgba(244, 189, 13, 0.28);
-}
-
-.dayLabel {
-  font-size: 10.5px;
-  color: var(--text-muted);
-}
-
-.dayDone .dayLabel {
-  color: var(--gold);
 }
 
 .streakFoot {
@@ -159,7 +126,7 @@
 
 .streakGoal {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -265,7 +232,7 @@
 
 .kicker {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--gold);
 }
@@ -273,7 +240,7 @@
 .lessonTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 27px;
+  font-size: 29.5px;
   font-weight: 800;
   line-height: 1.4;
   color: var(--text);
@@ -281,7 +248,7 @@
 
 .lessonMeta {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-secondary);
 }
 
@@ -317,7 +284,7 @@
 .lessonLink {
   flex: 0 0 auto;
   padding: 0 8px;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text-secondary);
   white-space: nowrap;
   transition: color 0.16s ease;
@@ -361,14 +328,14 @@
   align-items: center;
   gap: 6px;
   color: var(--gold);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .scenarioTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
@@ -376,7 +343,7 @@
 
 .scenarioMeta {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.7;
   color: var(--text-secondary);
 }
@@ -394,7 +361,7 @@
   box-shadow: 0 14px 30px -18px rgba(244, 189, 13, 0.75);
   color: #241a00;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -431,7 +398,7 @@
   }
 
   .scenarioTitle {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .scenarioButton {
@@ -460,13 +427,13 @@
 .offersTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 17.5px;
+  font-size: 18.5px;
   font-weight: 700;
   color: var(--text);
 }
 
 .offersCount {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -528,7 +495,7 @@
 
 .offerKicker {
   flex: 1;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--text);
 }
@@ -547,14 +514,14 @@
 
 .offerTitle {
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.65;
   color: var(--text);
 }
 
 .offerMeta {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -573,7 +540,7 @@
   border-radius: var(--radius-pill);
   background: rgba(244, 189, 13, 0.09);
   color: var(--gold);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   transition:
     background 0.16s ease,
@@ -637,7 +604,7 @@
   }
 
   .lessonTitle {
-    font-size: 31px;
+    font-size: 34px;
   }
 }
 
@@ -693,11 +660,11 @@
   }
 
   .lessonTitle {
-    font-size: 34px;
+    font-size: 37.5px;
     line-height: 1.35;
   }
 
   .lessonMeta {
-    font-size: 15px;
+    font-size: 16px;
   }
 }

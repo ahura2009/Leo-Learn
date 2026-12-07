@@ -6,8 +6,8 @@ import { useState, type FormEvent } from "react";
 import { AuthScreen, AuthHeading } from "../components/auth/AuthScreen";
 import { AuthBanner } from "../components/auth/AuthBanner";
 import { PhoneField } from "../components/auth/PhoneField";
-import { PasswordField } from "../components/auth/PasswordField";
 import {
+  BackLink,
   SubmitButton,
   TermsModal,
 } from "../components/auth/ui-kit";
@@ -15,19 +15,13 @@ import { authApi } from "../lib/auth/client";
 import { savePending } from "../lib/auth/pending";
 import { AuthApiError, messageFor } from "../lib/auth/types";
 import { usePhoneField } from "../lib/auth/usePhoneField";
-import {
-  checkName,
-  isPasswordValid,
-  nameIssueLabel,
-} from "../lib/auth/validation";
+import { checkName, nameIssueLabel } from "../lib/auth/validation";
 import { useSignedInRedirect } from "../hooks/useRequireProfile";
 import styles from "../components/auth/auth.module.css";
 
 type FieldErrors = {
   name?: string;
   phone?: string;
-  password?: string;
-  confirm?: string;
   terms?: string;
 };
 
@@ -37,8 +31,6 @@ export default function SignUpPage() {
 
   const phone = usePhoneField();
   const [name, setName] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
   const [accepted, setAccepted] = useState(false);
   const [termsOpen, setTermsOpen] = useState(false);
 
@@ -60,15 +52,6 @@ export default function SignUpPage() {
       nextErrors.phone = "این شماره معتبر نیست. کد کشور و شماره را بررسی کن.";
     }
 
-    const phoneForPassword = phone.result.ok ? phone.result.e164 : undefined;
-    if (!password) nextErrors.password = "رمز عبور را انتخاب کن.";
-    else if (!isPasswordValid(password, phoneForPassword)) {
-      nextErrors.password = "رمز باید حداقل ۸ کاراکتر و شامل حرف و رقم باشد.";
-    }
-
-    if (!confirm) nextErrors.confirm = "رمز را دوباره وارد کن.";
-    else if (confirm !== password) nextErrors.confirm = "دو رمز یکسان نیستند.";
-
     if (!accepted) nextErrors.terms = "برای ادامه، قوانین را بپذیر.";
 
     setErrors(nextErrors);
@@ -80,7 +63,6 @@ export default function SignUpPage() {
       const challenge = await authApi.startSignUp({
         name: name.trim(),
         phone: phone.result.e164,
-        password,
       });
       savePending({
         challenge,
@@ -91,9 +73,6 @@ export default function SignUpPage() {
       if (caught instanceof AuthApiError && caught.code === "PHONE_TAKEN") {
         setErrors({ phone: "این شماره قبلاً ثبت‌نام کرده است." });
       }
-      if (caught instanceof AuthApiError && caught.code === "PASSWORD_INVALID") {
-        setErrors({ password: "رمز عبور از نظر سرور قابل‌قبول نیست." });
-      }
       setFormError(messageFor(caught));
       setSubmitting(false);
     }
@@ -101,6 +80,7 @@ export default function SignUpPage() {
 
   return (
     <AuthScreen>
+      <BackLink />
       <AuthHeading
         title="حسابت را بساز"
       />
@@ -153,37 +133,6 @@ export default function SignUpPage() {
           disabled={submitting}
         />
 
-        <PasswordField
-          value={password}
-          onChange={(value) => {
-            setPassword(value);
-            if (errors.password) {
-              setErrors((current) => ({ ...current, password: undefined }));
-            }
-          }}
-          label="رمز عبور"
-          autoComplete="new-password"
-          showRules
-          showStrength
-          phone={phone.result.ok ? phone.result.e164 : undefined}
-          error={errors.password}
-          disabled={submitting}
-        />
-
-        <PasswordField
-          value={confirm}
-          onChange={(value) => {
-            setConfirm(value);
-            if (errors.confirm) {
-              setErrors((current) => ({ ...current, confirm: undefined }));
-            }
-          }}
-          label="تکرار رمز عبور"
-          autoComplete="new-password"
-          error={errors.confirm}
-          disabled={submitting}
-        />
-
         <div className={styles.field}>
           <label className={styles.checkRow} htmlFor="signup-terms">
             <input
@@ -202,7 +151,7 @@ export default function SignUpPage() {
               aria-describedby={errors.terms ? "signup-terms-error" : undefined}
             />
             <span>
-              قوانین و شرایط و سیاست دادهٔ Leo Lern را خوانده‌ام و می‌پذیرم.
+              با ثبت‌نام، شرایط و قوانین را می‌پذیرم.
             </span>
           </label>
           <button
