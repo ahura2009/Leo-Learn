@@ -72,8 +72,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       event.preventDefault();
       event.stopPropagation();
 
+      /* مسیر پایه (روی GitHub Pages) در آدرس حل‌شده هست، ولی
+         router.push خودش دوباره اضافه‌اش می‌کند؛ پس برش می‌داریم. */
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      const path = url.pathname.startsWith(basePath)
+        ? url.pathname.slice(basePath.length) || "/"
+        : url.pathname;
+
       document.startViewTransition(async () => {
-        router.push(`${url.pathname}${url.search}${url.hash}`);
+        router.push(`${path}${url.search}${url.hash}`);
 
         await Promise.race([
           new Promise<void>((resolve) => {
