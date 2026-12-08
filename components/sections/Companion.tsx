@@ -160,15 +160,17 @@ export function Companion() {
             با <span className={styles.titleAccent}>Leo</span> آشنا شو!
           </h2>
 
-          {/* معرفی کوتاه — دو خط، در یک کادر */}
+          {/* معرفی کوتاه — حباب گفت‌وگو با دُمی رو به حلقهٔ پایین */}
           <div className={styles.intro}>
+            <p className={styles.introText}>
+              لئو همراهِ تمرین توست؛ توی هر موقعیت{" "}
+              <span className={styles.introKey}>نقش طرف مقابل</span> را بازی
+              می‌کند، جوابت را می‌شنود و{" "}
+              <span className={styles.introKey}>گفت‌وگو</span> را جلو می‌برد.
+            </p>
             <span className={styles.introIcon} aria-hidden="true">
               <ChatIcon />
             </span>
-            <p className={styles.introText}>
-              لئو همراهِ تمرین توست؛ توی هر موقعیت نقش طرف مقابل را بازی
-              می‌کند، جوابت را می‌شنود و گفت‌وگو را جلو می‌برد.
-            </p>
           </div>
         </Reveal>
 

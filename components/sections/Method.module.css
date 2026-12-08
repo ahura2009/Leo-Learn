@@ -43,16 +43,21 @@
 
 /* ---------- سه کارت ---------- */
 
+/* ترتیب کارت‌ها چپ‌به‌راست است، نه راست‌به‌چپ: حروف S، R، C هم
+   به همین ترتیب خوانده می‌شوند. برای همین شبکه جهت LTR می‌گیرد و
+   خودِ کارت دوباره RTL می‌شود تا متن فارسی‌اش سرِ جای خود بماند. */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 56px;
+  direction: ltr;
 }
 
 .card {
   display: flex;
   flex-direction: column;
+  direction: rtl;
 }
 
 /* قاب حرف — همان نسبت قبلی تا ریتم بخش حفظ شود */

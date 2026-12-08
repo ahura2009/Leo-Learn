@@ -40,52 +40,62 @@
 
 /* ---------- کادر معرفی ---------- */
 
+/* حبابِ گفت‌وگو: گوشه‌های نرم، دُمی رو به حلقهٔ لئوی پایین، و نشانِ
+   چت که روی لبهٔ بالا نشسته. سایهٔ طلایی داخل خودِ پس‌زمینه آمده،
+   نه در شبه‌عنصر — چون دُم باید از کادر بیرون بزند و overflow
+   نمی‌تواند پنهان باشد. */
 .intro {
   position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  max-width: 680px;
-  margin-top: 26px;
-  padding: 20px 26px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
-  border-radius: 18px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--gold) 7%, var(--surface)),
-    var(--surface)
-  );
+  align-items: center;
+  max-width: 640px;
+  margin-top: 30px;
+  padding: 24px 34px 24px 30px;
+  border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      72% 132% at 86% -34%,
+      color-mix(in srgb, var(--gold) 13%, transparent),
+      transparent 68%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--gold) 5%, var(--surface-raised)),
+      var(--surface) 78%
+    );
   text-align: right;
 }
 
+/* دُم حباب — مربعِ چرخیده که لبه‌های طلایی‌اش ادامهٔ قاب می‌شود */
 .intro::after {
   content: "";
   position: absolute;
-  top: -70px;
-  left: -50px;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--gold) 10%, transparent),
-    transparent 70%
-  );
-  pointer-events: none;
+  bottom: -8px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+  transform: rotate(45deg);
+  border-right: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+  background: var(--surface);
 }
 
+/* نشانِ چت — نیمه روی لبهٔ بالا، نیمه بیرون */
 .introIcon {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  top: -19px;
+  right: 28px;
+  z-index: 2;
   display: grid;
-  flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  margin-top: 2px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 6px var(--surface);
   color: var(--gold);
 }
 
@@ -94,10 +104,20 @@
   z-index: 1;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 2;
   color: var(--text);
+}
+
+/* دو عبارت کلیدی — با خط طلایی نقطه‌چین، نه هایلایت پر */
+.introKey {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
 }
 
 /* ---------- صحنهٔ چرخان ---------- */
@@ -328,7 +348,11 @@
   }
 
   .intro {
-    padding: 16px 18px;
+    padding: 18px 20px;
+  }
+
+  .introIcon {
+    right: 20px;
   }
 
   .introText {
