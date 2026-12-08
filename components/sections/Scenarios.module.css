@@ -35,11 +35,20 @@
   max-width: 100%;
   margin-top: 20px;
   font-family: var(--font-heading);
-  font-size: 66px;
+  font-size: 60px;
   font-weight: 800;
   line-height: 1.55;
   letter-spacing: -0.3px;
   color: var(--text);
+}
+
+/* یک خط توضیح زیر تیتر — تعداد واقعی و وضعیت انتشار */
+.lead {
+  max-width: 620px;
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--text-secondary);
 }
 
 /* ---------- ردیف چرخان ---------- */
@@ -110,7 +119,7 @@
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: 16px;
-  background: linear-gradient(165deg, #182238 0%, #0f1728 100%);
+  background: linear-gradient(165deg, var(--surface-raised) 0%, var(--surface) 100%);
   text-align: center;
 
   /* کارت‌های دو طرف، عقب‌تر و کوچک‌تر دیده می‌شوند — حس دورِ گرد */
@@ -155,7 +164,7 @@
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.8;
   white-space: nowrap;
@@ -168,19 +177,19 @@
 
 .easy {
   background: rgba(34, 197, 94, 0.16);
-  color: #7ddc9a;
+  color: var(--ok);
   border: 1px solid rgba(34, 197, 94, 0.28);
 }
 
 .medium {
   background: rgba(234, 179, 8, 0.16);
-  color: #ffd45e;
+  color: var(--gold-soft);
   border: 1px solid rgba(234, 179, 8, 0.3);
 }
 
 .hard {
   background: rgba(239, 68, 68, 0.16);
-  color: #ff9b9b;
+  color: var(--danger-soft);
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
@@ -215,19 +224,53 @@
 
 .thumbText {
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 400;
   line-height: 1.7;
   color: var(--text-muted);
 }
 
-/* عنوان سناریو — وسط کارت، روی پردهٔ محو */
+/* برچسب وضعیت — گوشهٔ بالا-راست */
+.ready,
+.soon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.ready {
+  background: rgba(244, 189, 13, 0.16);
+  color: var(--gold);
+}
+
+.soon {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+/* کارت منتشرنشده: کلیک‌پذیر نیست و تیره‌تر می‌ماند */
+.cardSoon {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.carousel:hover .cardSoon {
+  opacity: 0.55;
+  border-color: var(--hairline);
+}
+
 .cardTitle {
   position: relative;
   z-index: 2;
   width: 100%;
   font-family: var(--font-heading);
-  font-size: 17.5px;
+  font-size: 16.5px;
   font-weight: 700;
   line-height: 1.55;
   color: var(--text);

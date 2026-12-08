@@ -5,9 +5,10 @@ import styles from "./Header.module.css";
 
 const navItems = [
   { label: "قابلیت‌ها", href: "#features" },
-  { label: "روش آموزشی", href: "#how" },
+  { label: "روش کار", href: "#how" },
   { label: "لئو", href: "#leo" },
   { label: "سناریوها", href: "#scenarios" },
+  { label: "قیمت‌ها", href: "#pricing" },
   { label: "سؤالات متداول", href: "#faq" },
 ];
 

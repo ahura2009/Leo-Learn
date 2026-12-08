@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { SITE } from "@/lib/site";
+import { CtaLink } from "@/components/ui/CtaLink";
 import styles from "./Footer.module.css";
 
 const columns = [
@@ -7,8 +9,9 @@ const columns = [
     title: "محصول",
     links: [
       { label: "قابلیت‌ها", href: "#features" },
-      { label: "روش آموزشی", href: "#how" },
+      { label: "روش کار", href: "#how" },
       { label: "سناریوها", href: "#scenarios" },
+      { label: "قیمت‌ها", href: "#pricing" },
     ],
   },
   {
@@ -17,6 +20,15 @@ const columns = [
       { label: "مسیر یادگیری", href: "#path" },
       { label: "آشنایی با لئو", href: "#leo" },
       { label: "سؤالات متداول", href: "#faq" },
+    ],
+  },
+  {
+    title: "حساب و قوانین",
+    links: [
+      { label: "قوانین استفاده", href: "/rules" },
+      { label: "حریم خصوصی", href: "/privacy" },
+      { label: "بازگشت وجه", href: "/refund" },
+      { label: "پشتیبانی", href: "/support" },
     ],
   },
 ];
@@ -43,8 +55,8 @@ export function Footer() {
             مصاحبهٔ کاری — و از همان روز اول انگلیسی حرف بزن.
           </p>
 
-          <Link href="/App/sign-up" className={styles.cta}>
-            شروع رایگان
+          <Link href={SITE.demoHref} className={styles.cta}>
+            {SITE.cta}
             <svg
               width="16"
               height="16"
@@ -71,9 +83,15 @@ export function Footer() {
               <ul className={styles.list}>
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} className={styles.link}>
-                      {link.label}
-                    </a>
+                    {link.href.startsWith("#") ? (
+                      <a href={link.href} className={styles.link}>
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link href={link.href} className={styles.link}>
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

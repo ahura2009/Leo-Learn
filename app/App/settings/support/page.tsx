@@ -21,10 +21,14 @@ export default function SupportPage() {
       </header>
 
       <section className={styles.placeholder}>
-        <h2 className={styles.placeholderTitle}>هنوز راهی برای تماس نیست</h2>
+        <h2 className={styles.placeholderTitle}>راه تماس</h2>
         <p className={styles.placeholderText}>
-          کانال پشتیبانی به‌زودی همین‌جا باز می‌شود.
+          صفحهٔ پشتیبانی در سایت، وضعیت کانال تماس و کارهایی که خودت می‌توانی
+          انجام دهی را توضیح می‌دهد.
         </p>
+        <Link href="/support" className={ui.button}>
+          رفتن به صفحهٔ پشتیبانی
+        </Link>
       </section>
 
       <Link href="/App/settings" className={styles.back}>

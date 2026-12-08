@@ -36,3 +36,38 @@ export function todayState(
     name,
   );
 }
+
+/* هفت روز اخیر برای نوار زیر زنجیره — از امروز به عقب.
+   برچسب روز را کامل می‌دهیم؛ صفحه فقط حرف اولش را نشان می‌دهد. */
+const DAY_NAMES = [
+  "یکشنبه",
+  "دوشنبه",
+  "سه‌شنبه",
+  "چهارشنبه",
+  "پنجشنبه",
+  "جمعه",
+  "شنبه",
+];
+
+export type WeekDay = {
+  key: string;
+  label: string;
+  done: boolean;
+  today: boolean;
+};
+
+export function weekStrip(progress: Progress, date = new Date()): WeekDay[] {
+  return Array.from({ length: 7 }, (_, index) => {
+    const offset = 6 - index;
+    const day = new Date(date);
+    day.setDate(day.getDate() - offset);
+    const key = todayKey(day);
+
+    return {
+      key,
+      label: DAY_NAMES[day.getDay()],
+      done: progress.days.includes(key),
+      today: offset === 0,
+    };
+  });
+}

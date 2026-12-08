@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /App/
+Disallow: /demo
+
+Sitemap: https://leolern.ir/sitemap.xml

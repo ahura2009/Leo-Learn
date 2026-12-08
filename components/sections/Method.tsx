@@ -5,25 +5,22 @@ import styles from "./Method.module.css";
 
 const steps = [
   {
-    letter: "S",
-    title: "موقعیت",
-    question: "کجا هستم؟",
-    photo: "/images/SRC/situation.webp",
-    alt: "گارسون کافه در حال گرفتن سفارش",
+    title: 'موقعیت را انتخاب کن',
+    question: 'از سفارش در کافه شروع کن؛ موقعیت‌های بعدی یکی‌یکی اضافه می‌شوند.',
+    photo: '/images/SRC/situation.webp',
+    alt: 'گارسون کافه در حال گرفتن سفارش',
   },
   {
-    letter: "R",
-    title: "واقعی",
-    question: "در زندگی واقعی چه می‌شود؟",
-    photo: "/images/SRC/real.webp",
-    alt: "نمای نزدیک دو نفر در حال گفت‌وگوی طبیعی",
+    title: 'با لئو تمرین کن',
+    question: 'گوش کن، جمله را از تکه‌ها بساز و در گفت‌وگو جواب بده.',
+    photo: '/images/SRC/real.webp',
+    alt: 'نمای نزدیک دو نفر در حال گفت‌وگوی طبیعی',
   },
   {
-    letter: "C",
-    title: "زمینه",
-    question: "کِی و کجا به کارش می‌برم؟",
-    photo: "/images/SRC/context.webp",
-    alt: "سلام دوستانه در برابر احوال‌پرسی رسمی",
+    title: 'بازخورد بگیر و مرور کن',
+    question: 'نکتهٔ فارسی روی پاسخ، تکرار همان مرحله، و واژه‌ها در صف مرور.',
+    photo: '/images/SRC/context.webp',
+    alt: 'سلام دوستانه در برابر احوال‌پرسی رسمی',
   },
 ];
 
@@ -33,13 +30,13 @@ export function Method() {
       <div className={styles.inner}>
         <Reveal className={styles.head}>
           <h2 id="method-title" className={styles.title}>
-            روش سه‌قدمی <span>SRC</span> با لئو
+            یک درس، سه گام
           </h2>
         </Reveal>
 
         <div className={styles.cards}>
           {steps.map((step, index) => (
-            <Reveal key={step.letter} delay={index * 120}>
+            <Reveal key={step.title} delay={index * 120}>
               <article className={styles.card}>
                 <div className={styles.frame}>
                   <Image

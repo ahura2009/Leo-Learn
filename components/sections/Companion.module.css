@@ -40,7 +40,7 @@
 .title {
   margin-top: 20px;
   font-family: var(--font-heading);
-  font-size: 61.5px;
+  font-size: 56px;
   font-weight: 800;
   line-height: 1.6;
   letter-spacing: -0.3px;
@@ -95,7 +95,7 @@
 
 .roleActive .roleAvatar {
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
 }
 
 .roleAvatar {
@@ -107,7 +107,7 @@
   border-radius: 50%;
   background: rgba(244, 189, 13, 0.13);
   color: var(--gold);
-  font-size: 19px;
+  font-size: 18px;
   transition:
     background 0.25s ease,
     color 0.25s ease;
@@ -121,14 +121,14 @@
 
 .roleName {
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text);
 }
 
 .roleDesc {
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 400;
   color: var(--text-muted);
 }
@@ -293,7 +293,7 @@
   }
 
   .title {
-    font-size: 35px;
+    font-size: 32px;
   }
 }
 
@@ -312,7 +312,7 @@
   }
 
   .title {
-    font-size: 31px;
+    font-size: 28px;
   }
 }
 
@@ -325,4 +325,12 @@
   .floorGlow {
     animation: none;
   }
+}
+
+/* خط صداقت زیر فهرست نقش‌ها */
+.note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
 }

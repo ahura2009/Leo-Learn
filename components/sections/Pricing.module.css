@@ -1,0 +1,169 @@
+/* قیمت — دو کارت، بدون جدول پیچیده */
+
+.pricing {
+  padding: 104px 0 88px;
+}
+
+.head {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.lead {
+  max-width: 620px;
+  margin: 16px auto 0;
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  max-width: 860px;
+  margin: 46px auto 0;
+  padding: 0 var(--gutter);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 30px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.cardFree {
+  border-color: rgba(244, 189, 13, 0.35);
+  background: linear-gradient(
+    170deg,
+    rgba(244, 189, 13, 0.08) 0%,
+    rgba(17, 24, 39, 1) 46%
+  );
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.planName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.soon {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.priceNum {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.unit {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.period {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.feature svg {
+  flex-shrink: 0;
+  margin-top: 6px;
+  color: var(--gold);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.16s ease,
+    transform 0.16s ease;
+}
+
+.cta:hover {
+  background: var(--gold-soft);
+  transform: translateY(-1px);
+}
+
+.note {
+  margin: auto 0 0;
+  padding-top: 24px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}

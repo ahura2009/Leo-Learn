@@ -1,0 +1,134 @@
+/* دموی عمومی — همان چیدمان درس، بدون نوار اپ و بدون ذخیره */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exit {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.exit:hover {
+  border-color: rgba(244, 189, 13, 0.4);
+  color: var(--gold);
+}
+
+.counter {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.card {
+  padding: 34px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.note {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- نتیجهٔ دمو ---------- */
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.resultTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.resultText {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+.secondary {
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-secondary);
+}
+
+.fallback {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+}
+
+.fallback a {
+  color: var(--gold);
+}
