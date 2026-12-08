@@ -1,12 +1,17 @@
 /* ============================================================
    Path — نقشهٔ مسیر یادگیری
-   یک قاب پهن با مسیر مارپیچ SVG؛ با اسکرول، خط مسیر تا نقطهٔ
-   اسکرول پر می‌شود و رنگش با هر ایستگاه عوض می‌شود. ایستگاه‌ها
-   روی همان مسیر می‌نشینند و به‌ترتیب روشن می‌شوند.
+   مسیر مارپیچ تک‌رنگ روی پس‌زمینهٔ خودِ سایت؛ با اسکرول خط
+   تا نقطهٔ اسکرول پر می‌شود و ایستگاه‌ها به‌ترتیب روشن می‌شوند.
+   بدون قاب، بدون خطوط تراز و بدون گرادیانِ رنگی.
    ============================================================ */
 
 .path {
   padding: 116px 0 64px;
+
+  /* یک رنگ برای کل مسیر و ایستگاه‌ها */
+  --tone: var(--gold);
+  --tone-line: rgba(240, 180, 41, 0.55);
+  --tone-soft: rgba(240, 180, 41, 0.12);
 }
 
 /* ---------- سرِ بخش ---------- */
@@ -32,17 +37,12 @@
   color: var(--text);
 }
 
-.title bdi {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
 .accent {
   color: var(--gold);
 }
 
 /* ============================================================
-   قاب نقشه
+   بوم نقشه — فقط چیدمان؛ هیچ پس‌زمینه‌ای ندارد
    ============================================================ */
 
 .map {
@@ -51,131 +51,13 @@
   max-width: 1360px;
   margin: 50px auto 0;
   padding: 0 36px;
-
-  /* رنگ ایستگاه فعلی؛ جاوااسکریپت موقع اسکرول این را عوض می‌کند */
-  --tone: var(--gold);
-  --tone-line: rgba(244, 189, 13, 0.55);
-  --tone-soft: rgba(244, 189, 13, 0.12);
 }
-
-/* ============================================================
-   بوم نقشه
-   ============================================================ */
 
 .stage {
   position: relative;
-  height: 2850px;
-  border: 1px solid var(--hairline);
-  border-radius: 28px;
-  background:
-    radial-gradient(
-      70% 26% at 50% 0%,
-      rgba(30, 64, 175, 0.24) 0%,
-      rgba(30, 64, 175, 0) 70%
-    ),
-    radial-gradient(
-      46% 18% at 18% 78%,
-      rgba(244, 189, 13, 0.06) 0%,
-      rgba(244, 189, 13, 0) 70%
-    ),
-    radial-gradient(
-      46% 16% at 84% 94%,
-      rgba(63, 208, 176, 0.05) 0%,
-      rgba(63, 208, 176, 0) 70%
-    ),
-    linear-gradient(180deg, var(--surface) 0%, var(--surface-sunken) 55%, var(--surface) 100%);
+  height: 1600px;
   overflow: hidden;
   isolation: isolate;
-}
-
-/* شبکهٔ نقطه‌ای — حس کاغذ نقشه */
-.grid {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.075) 1px,
-    transparent 1.2px
-  );
-  background-size: 30px 30px;
-  -webkit-mask-image: radial-gradient(
-    120% 42% at 50% 12%,
-    #000 0%,
-    rgba(0, 0, 0, 0.35) 60%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    120% 42% at 50% 12%,
-    #000 0%,
-    rgba(0, 0, 0, 0.35) 60%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* تیک‌های حاشیهٔ نقشه */
-.stage::before,
-.stage::after {
-  content: "";
-  position: absolute;
-  top: 34px;
-  bottom: 34px;
-  z-index: 1;
-  width: 7px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.16) 0 1px,
-    transparent 1px 26px
-  );
-  opacity: 0.35;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
-}
-
-.stage::before {
-  left: 12px;
-}
-
-.stage::after {
-  right: 12px;
-}
-
-/* ---------- خطوط تراز ---------- */
-
-.contours {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.contourLine,
-.contourRing {
-  fill: none;
-  stroke: rgba(148, 176, 255, 0.1);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.contourRing {
-  stroke: rgba(148, 176, 255, 0.08);
 }
 
 /* ---------- جادهٔ مسیر ---------- */
@@ -190,45 +72,25 @@
   pointer-events: none;
 }
 
-.routeShadow,
 .routeBase,
-.routeDashes,
-.routeGlow,
 .routeProgress {
   fill: none;
   stroke-linecap: round;
 }
 
-.routeShadow {
-  stroke: rgba(0, 0, 0, 0.4);
-  stroke-width: 22;
-}
-
+/* ریلِ خاموش زیر مسیر */
 .routeBase {
-  stroke: var(--surface-raised);
-  stroke-width: 17;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 8;
 }
 
-.routeDashes {
-  stroke: rgba(154, 168, 191, 0.36);
-  stroke-width: 2;
-  stroke-dasharray: 2 14;
-}
-
-/* خطِ پیشرفت رنگش را از گرادیانِ ایستگاه‌ها می‌گیرد */
-.routeGlow {
-  stroke: url(#path-route-color);
-  stroke-width: 20;
-  opacity: 0;
-}
-
+/* خطِ پیشرفت — تک‌رنگ طلایی */
 .routeProgress {
-  stroke: url(#path-route-color);
-  stroke-width: 5;
+  stroke: var(--tone);
+  stroke-width: 3;
   opacity: 0;
 }
 
-.map[data-ready="true"] .routeGlow,
 .map[data-ready="true"] .routeProgress {
   opacity: 1;
 }
@@ -255,14 +117,11 @@
   position: absolute;
   top: 50%;
   left: -26px;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--gold);
   transform: translateY(-50%);
-  box-shadow:
-    0 0 0 5px rgba(244, 189, 13, 0.12),
-    0 0 20px rgba(244, 189, 13, 0.55);
 }
 
 /* ---------- گرهٔ ایستگاه ---------- */
@@ -274,58 +133,33 @@
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border: 1px solid var(--hairline-strong);
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--ink);
   color: var(--text-secondary);
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.3px;
   line-height: 1;
   direction: ltr;
   transform: translate(-50%, -50%);
-  box-shadow: 0 6px 18px rgba(3, 8, 18, 0.5);
   transition:
     background 0.3s ease,
     color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    border-color 0.3s ease;
 }
 
 .node.isReached {
   border-color: var(--tone);
   background: var(--tone);
   color: var(--ink);
-  box-shadow:
-    0 0 0 6px var(--tone-soft),
-    0 0 26px var(--tone-line);
 }
 
-.node.isCurrent::after {
-  content: "";
-  position: absolute;
-  inset: -11px;
-  border: 1px solid var(--tone-line);
-  border-radius: 50%;
-  animation: nodePulse 2.6s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes nodePulse {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.8;
-  }
-  70% {
-    transform: scale(1.25);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
+.node.isCurrent {
+  box-shadow: 0 0 0 5px var(--tone-soft);
 }
 
 /* ---------- کارت ایستگاه ---------- */
@@ -335,19 +169,15 @@
   top: var(--y);
   z-index: 4;
   width: 36%;
-  padding: 26px 30px 24px;
+  padding: 24px 28px 22px;
   border: 1px solid var(--hairline);
   border-radius: 22px;
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 45%),
-    linear-gradient(160deg, var(--surface-raised) 0%, var(--surface) 100%);
-  box-shadow: 0 24px 50px rgba(3, 8, 18, 0.32);
+  background: var(--surface);
   transform: translateY(-50%);
   transition:
     opacity 0.5s ease,
     transform 0.5s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+    border-color 0.4s ease;
 }
 
 .card[data-side="left"] {
@@ -358,15 +188,14 @@
   right: 22px;
 }
 
-/* خطِ راهنمای کارت تا گرهٔ مسیر — هم‌رنگ همان ایستگاه */
+/* خطِ راهنمای کارت تا گرهٔ مسیر */
 .card::after {
   content: "";
   position: absolute;
   top: 50%;
   width: 34px;
   border-top: 1px dashed var(--tone-line);
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  opacity: 0.7;
   pointer-events: none;
 }
 
@@ -378,10 +207,10 @@
   left: -34px;
 }
 
-/* تا وقتی به ایستگاه نرسیدی، کارت مه‌آلود است — تِرا اینکوگنیتا */
+/* تا وقتی به ایستگاه نرسیدی، کارت مه‌آلود است */
 .map[data-ready="true"] .card {
-  opacity: 0.46;
-  transform: translateY(calc(-50% + 14px));
+  opacity: 0.42;
+  transform: translateY(calc(-50% + 12px));
 }
 
 .map[data-ready="true"] .card.isReached {
@@ -389,32 +218,14 @@
   transform: translateY(-50%);
 }
 
-.map[data-ready="true"] .card::after {
-  opacity: 0.7;
-}
-
 .map[data-ready="true"] .card.isCurrent {
   border-color: var(--tone-line);
-  /* بدون هالهٔ رنگی در گوشهٔ کارت؛ فقط سطح تیره و خط ایستگاه. */
-  background: linear-gradient(160deg, var(--surface-raised) 0%, var(--surface) 100%);
-  box-shadow:
-    0 26px 54px rgba(3, 8, 18, 0.45),
-    0 0 0 1px var(--tone-soft),
-    0 24px 64px -34px var(--tone-line);
-}
-
-@media (hover: hover) {
-  .map[data-ready="true"] .card.isReached:hover {
-    border-color: var(--tone-line);
-    transform: translateY(calc(-50% - 3px));
-    box-shadow: 0 30px 60px rgba(3, 8, 18, 0.45);
-  }
 }
 
 .cardTop {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  gap: 14px;
 }
 
 .code {
@@ -426,14 +237,36 @@
   unicode-bidi: plaintext;
 }
 
+/* سطح، نه یک تگ: برچسبی کوچک با یک خطِ کوتاه کنارش که با رسیدن
+   به ایستگاه کشیده و روشن می‌شود. */
 .levelChip {
-  padding: 3px 11px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
-  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.4s ease;
+}
+
+.levelChip::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: var(--tone-line);
+  transition:
+    width 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.card.isReached .levelChip {
+  color: var(--text-secondary);
+}
+
+.card.isReached .levelChip::before {
+  width: 24px;
+  background: var(--tone);
 }
 
 .cardTitle {
@@ -463,12 +296,12 @@
 
 @media (max-width: 1080px) {
   .stage {
-    height: 2550px;
+    height: 1400px;
   }
 
   .card {
     width: 36%;
-    padding: 22px 24px 20px;
+    padding: 20px 22px 18px;
   }
 
   .code {
@@ -504,11 +337,9 @@
   .stage {
     height: auto;
     padding: 30px 0 40px;
-    border-radius: 22px;
+    overflow: visible;
   }
 
-  .stage::before,
-  .stage::after,
   .route,
   .node,
   .startFlag::before {
@@ -541,7 +372,6 @@
     width: 100%;
     height: 0;
     background: var(--tone);
-    box-shadow: 0 0 12px var(--tone-line);
     transition: background 0.4s ease;
   }
 
@@ -570,10 +400,6 @@
     transform: none;
   }
 
-  .map[data-ready="true"] .card.isCurrent {
-    border-color: var(--tone-line);
-  }
-
   .card::after {
     display: none;
   }
@@ -589,19 +415,15 @@
     height: 15px;
     border: 1px solid var(--hairline-strong);
     border-radius: 50%;
-    background: var(--surface);
+    background: var(--ink);
     transition:
       background 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease;
+      border-color 0.3s ease;
   }
 
   .card.isReached::before {
     border-color: var(--tone);
     background: var(--tone);
-    box-shadow:
-      0 0 0 4px var(--tone-soft),
-      0 0 16px var(--tone-line);
   }
 
   .cardTitle {
@@ -635,10 +457,6 @@
 /* ---------- حرکت کمتر ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .node.isCurrent::after {
-    animation: none;
-  }
-
   .card,
   .node,
   .railFill {

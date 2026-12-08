@@ -14,6 +14,23 @@ import styles from "./Header.module.css";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [onPath, setOnPath] = useState(false);
+
+  /* دکمهٔ «مسیر» تا وقتی کاربر داخل همان بخش است فعال می‌ماند.
+     IntersectionObserver فقط هنگام ورود/خروج صدا می‌زند، پس روی
+     هزینهٔ اسکرول اثری ندارد. */
+  useEffect(() => {
+    const section = document.getElementById("path");
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setOnPath(entry.isIntersecting),
+      { rootMargin: "-35% 0px -45% 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   /* با بزرگ‌شدن پنجره، حالت کشویی بسته می‌شود تا منوی دسکتاپ
      دوباره در جای خودش دیده شود. */
@@ -80,6 +97,17 @@ export function Header() {
               )}
             </svg>
           </button>
+
+          {/* دکمهٔ جدا برای نقشهٔ راه — از منوی بخش‌ها جداست */}
+          <a
+            href="#path"
+            className={`${styles.pathButton} ${
+              onPath ? styles.pathButtonActive : ""
+            }`}
+            aria-current={onPath ? "location" : undefined}
+          >
+            مسیر
+          </a>
 
           <Link href="/App/sign-in" className={styles.signIn}>
             ورود

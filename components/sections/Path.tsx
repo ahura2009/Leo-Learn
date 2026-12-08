@@ -6,26 +6,25 @@ import styles from "./Path.module.css";
 /* نقشه یک بوم ثابت دارد. درصد موقعیتِ کارت‌ها و گره‌ها از همین
    دو عدد در می‌آید تا HTML و SVG دقیقاً روی هم بیفتند. */
 const VIEW_W = 1000;
-const VIEW_H = 3050;
+const VIEW_H = 2000;
 
-/* مسیر از نقطهٔ شروع (۵۰۰،۸۰) مارپیچ می‌چرخد و روی هر ایستگاه
-   یک گره دارد؛ آخرِ مسیر دوباره به وسط برمی‌گردد. */
+/* مسیر از نقطهٔ شروع پایین می‌آید و بین دو لبه مارپیچ می‌شود؛
+   هر پیچ با دو نقطهٔ کنترلِ نزدیک به لبه‌ها تیزتر و پیچیده‌تر می‌شود. */
 const ROUTE_D = [
-  "M 500 80",
-  "C 520 220 580 330 580 500",
-  "C 580 640 420 810 420 950",
-  "C 420 1090 580 1260 580 1400",
-  "C 580 1540 420 1710 420 1850",
-  "C 420 1990 580 2160 580 2300",
-  "C 580 2440 420 2610 420 2750",
-  "C 420 2850 465 2930 500 3000",
+  "M 500 40",
+  "C 560 120 620 180 620 300",
+  "C 620 410 380 510 380 620",
+  "C 380 730 620 830 620 940",
+  "C 620 1050 380 1150 380 1260",
+  "C 380 1370 620 1470 620 1580",
+  "C 620 1690 380 1790 380 1900",
+  "C 380 1950 440 1975 500 1988",
 ].join(" ");
 
 type Station = {
   code: string;
   level: string;
   title: string;
-  color: string;
   x: number;
   y: number;
   side: "left" | "right";
@@ -36,103 +35,64 @@ const stations: Station[] = [
     code: "A1",
     level: "مقدماتی",
     title: "اولین جمله‌ها",
-    color: "var(--gold)",
-    x: 580,
-    y: 500,
+    x: 620,
+    y: 300,
     side: "right",
   },
   {
     code: "A2",
     level: "پایه",
     title: "راه افتادن",
-    color: "var(--gold-soft)",
-    x: 420,
-    y: 950,
+    x: 380,
+    y: 620,
     side: "left",
   },
   {
     code: "B1",
     level: "متوسط",
     title: "داستان گفتن",
-    color: "var(--steel)",
-    x: 580,
-    y: 1400,
+    x: 620,
+    y: 940,
     side: "right",
   },
   {
     code: "B2",
     level: "متوسط بالا",
     title: "روان و بی‌ترجمه",
-    color: "var(--info)",
-    x: 420,
-    y: 1850,
+    x: 380,
+    y: 1260,
     side: "left",
   },
   {
     code: "C1",
     level: "پیشرفته",
     title: "دقیق و ظریف",
-    color: "var(--ok)",
-    x: 580,
-    y: 2300,
+    x: 620,
+    y: 1580,
     side: "right",
   },
   {
     code: "C2",
     level: "تسلط",
     title: "مثل یک نیتیو",
-    color: "var(--ok-soft)",
-    x: 420,
-    y: 2750,
+    x: 380,
+    y: 1900,
     side: "left",
   },
 ];
 
-/* خطوط تراز نقشه — فقط بافت، هیچ معنای داده‌ای ندارند */
-const contours = [
-  "M -60 160 C 90 100 210 210 380 180 S 700 90 1060 170",
-  "M -60 430 C 160 370 300 480 460 440 S 780 350 1060 430",
-  "M -60 700 C 120 640 220 740 380 710 S 720 620 1060 690",
-  "M -60 980 C 150 920 300 1030 470 990 S 800 900 1060 970",
-  "M -60 1230 C 100 1170 240 1280 400 1240 S 730 1150 1060 1220",
-  "M -60 1520 C 170 1460 320 1570 480 1520 S 790 1430 1060 1500",
-  "M -60 1770 C 130 1710 260 1820 420 1780 S 750 1690 1060 1750",
-  "M -60 2060 C 160 2000 300 2110 460 2060 S 770 1970 1060 2040",
-  "M -60 2340 C 110 2280 250 2390 410 2350 S 740 2260 1060 2330",
-  "M -60 2610 C 150 2550 300 2660 470 2610 S 790 2530 1060 2600",
-  "M -60 2880 C 120 2820 270 2930 430 2890 S 760 2810 1060 2870",
-];
-
-const contourRings = [
-  { cx: 770, cy: 610, rotate: -18 },
-  { cx: 245, cy: 1280, rotate: 12 },
-  { cx: 705, cy: 1970, rotate: -8 },
-  { cx: 300, cy: 2620, rotate: 22 },
-];
+/* نمونه‌های ثابت از مسیر — یک بار موقع لود ساخته می‌شوند تا هر فریمِ
+   اسکرول به‌جای ده‌ها فراخوانیِ getPointAtLength فقط یک جست‌وجوی
+   دودویی روی آرایه انجام دهد. */
+const SAMPLE_COUNT = 200;
 
 const pctX = (x: number) => `${(x / VIEW_W) * 100}%`;
 const pctY = (y: number) => `${(y / VIEW_H) * 100}%`;
-
-/* خط همرنگ ایستگاهی است که از آن رد شده‌ای؛ رنگ فقط در یک فاصلهٔ
-   کوتاه پیش از رسیدن به ایستگاه بعدی عوض می‌شود. */
-const routeStops = stations.flatMap((station, i) => {
-  if (i === 0) return [{ at: 0, color: station.color }];
-
-  const previous = stations[i - 1];
-  return [
-    { at: station.y - 80, color: previous.color },
-    { at: station.y - 12, color: station.color },
-  ];
-});
-
-/* نسخهٔ نیم‌شفافِ رنگ ایستگاه برای خطوط راهنما و قاب‌ها */
-const alpha = (hex: string, value: string) => `${hex}${value}`;
 
 export function Path() {
   const mapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
-  const glowRef = useRef<SVGPathElement>(null);
   const railFillRef = useRef<HTMLSpanElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -148,17 +108,39 @@ export function Path() {
     ).matches;
     const mobileQuery = window.matchMedia("(max-width: 899px)");
 
-    /* طول مسیر یک بار حساب می‌شود؛ بعد با dashoffset همان مقدار
-       جلو می‌رویم تا خطِ مسیر دقیقاً تا نقطهٔ اسکرول برسد. */
+    /* طول مسیر و جدول نمونه‌ها یک بار حساب می‌شوند */
     const length = route.getTotalLength();
+    const sampleYs: number[] = [];
+    const sampleLens: number[] = [];
+
+    for (let i = 0; i <= SAMPLE_COUNT; i += 1) {
+      const len = (length * i) / SAMPLE_COUNT;
+      sampleLens.push(len);
+      sampleYs.push(route.getPointAtLength(len).y);
+    }
+
     route.style.strokeDasharray = `${length}`;
     route.style.strokeDashoffset = `${length}`;
 
-    const glow = glowRef.current;
-    if (glow) {
-      glow.style.strokeDasharray = `${length}`;
-      glow.style.strokeDashoffset = `${length}`;
-    }
+    /* ارتفاعِ y را به طولِ مسیر تبدیل می‌کند؛ y روی مسیر یکنوا زیاد می‌شود */
+    const lengthAtY = (y: number) => {
+      let lo = 0;
+      let hi = SAMPLE_COUNT;
+
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (sampleYs[mid] < y) lo = mid + 1;
+        else hi = mid;
+      }
+
+      const i = Math.max(1, Math.min(lo, SAMPLE_COUNT));
+      const y0 = sampleYs[i - 1];
+      const y1 = sampleYs[i];
+      const span = y1 - y0;
+      const t = span > 0 ? Math.min(Math.max((y - y0) / span, 0), 1) : 1;
+
+      return sampleLens[i - 1] + (sampleLens[i] - sampleLens[i - 1]) * t;
+    };
 
     let stageTop = 0;
     let stageH = 1;
@@ -168,6 +150,7 @@ export function Path() {
     let target = 0;
     let shown = -1;
     let activeIndex = -99;
+    let paintedOffset = -1;
 
     const measure = () => {
       const rect = stage.getBoundingClientRect();
@@ -197,21 +180,14 @@ export function Path() {
       }
 
       if (!mobileQuery.matches) {
-        /* ارتفاع دید کاربر را به طولِ مسیر تبدیل می‌کنیم: مسیر در y
-           یکنوا بالا می‌رود، پس جست‌وجوی دودویی روی طول کار می‌کند
-           و نوکِ خط زرد همیشه دقیقاً همان ارتفاعِ اسکرول است. */
-        const viewY = ratio * VIEW_H;
-        let lo = 0;
-        let hi = length;
+        const drawn = lengthAtY(ratio * VIEW_H);
+        const offset = length - drawn;
 
-        for (let i = 0; i < 22; i += 1) {
-          const mid = (lo + hi) / 2;
-          if (route.getPointAtLength(mid).y < viewY) lo = mid;
-          else hi = mid;
+        /* فقط وقتی تغییر محسوس است، استایل را بنویس */
+        if (Math.abs(offset - paintedOffset) > 0.5) {
+          paintedOffset = offset;
+          route.style.strokeDashoffset = `${offset}`;
         }
-
-        route.style.strokeDashoffset = `${length - lo}`;
-        if (glow) glow.style.strokeDashoffset = `${length - lo}`;
       }
 
       /* ایستگاه همان لحظه‌ای «فعلی» می‌شود که نوکِ خط به گره‌اش برسد؛
@@ -269,6 +245,7 @@ export function Path() {
         resizeFrame = 0;
         measure();
         shown = -1;
+        paintedOffset = -1;
         schedule();
       });
     };
@@ -304,87 +281,20 @@ export function Path() {
     <section id="path" className={styles.path} aria-labelledby="path-title">
       <div className={styles.head}>
         <h2 id="path-title" className={styles.title}>
-          کل راه از <bdi>A1</bdi> تا{" "}
-          <span className={styles.accent}>C2</span>، روی یک نقشه
+          نقشه راه <span className={styles.accent}>تو!</span>
         </h2>
       </div>
 
       <div className={styles.map} ref={mapRef}>
         <div className={styles.stage} ref={stageRef}>
-          <span className={styles.grid} aria-hidden="true" />
-
-          <svg
-            className={styles.contours}
-            viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {contours.map((d) => (
-              <path key={d} className={styles.contourLine} d={d} />
-            ))}
-            {contourRings.map((ring) => (
-              <g
-                key={`${ring.cx}-${ring.cy}`}
-                transform={`rotate(${ring.rotate} ${ring.cx} ${ring.cy})`}
-              >
-                {[1, 0.72, 0.46].map((scale) => (
-                  <ellipse
-                    key={scale}
-                    className={styles.contourRing}
-                    cx={ring.cx}
-                    cy={ring.cy}
-                    rx={170 * scale}
-                    ry={100 * scale}
-                  />
-                ))}
-              </g>
-            ))}
-          </svg>
-
           <svg
             className={styles.route}
             viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            {/* هر ایستگاه یک رنگ دارد و خطِ پیشرفت همان‌جا به رنگ آن درمی‌آید */}
-            <defs>
-              <linearGradient
-                id="path-route-color"
-                gradientUnits="userSpaceOnUse"
-                x1="0"
-                y1="0"
-                x2="0"
-                y2={VIEW_H}
-              >
-                {routeStops.map((stop) => (
-                  <stop
-                    key={`${stop.at}-${stop.color}`}
-                    offset={`${(stop.at / VIEW_H) * 100}%`}
-                    stopColor={stop.color}
-                  />
-                ))}
-              </linearGradient>
-            </defs>
-
-            <path
-              className={styles.routeShadow}
-              d={ROUTE_D}
-              vectorEffect="non-scaling-stroke"
-            />
             <path
               className={styles.routeBase}
-              d={ROUTE_D}
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              className={styles.routeDashes}
-              d={ROUTE_D}
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              className={styles.routeGlow}
-              ref={glowRef}
               d={ROUTE_D}
               vectorEffect="non-scaling-stroke"
             />
@@ -402,7 +312,7 @@ export function Path() {
 
           <div
             className={styles.startFlag}
-            style={{ "--y": pctY(80) } as CSSProperties}
+            style={{ "--y": pctY(40) } as CSSProperties}
             aria-hidden="true"
           >
             نقطهٔ شروع
@@ -419,9 +329,6 @@ export function Path() {
                 {
                   "--x": pctX(station.x),
                   "--y": pctY(station.y),
-                  "--tone": station.color,
-                  "--tone-line": alpha(station.color, "8c"),
-                  "--tone-soft": alpha(station.color, "1f"),
                 } as CSSProperties
               }
               aria-hidden="true"
@@ -438,14 +345,7 @@ export function Path() {
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              style={
-                {
-                  "--y": pctY(station.y),
-                  "--tone": station.color,
-                  "--tone-line": alpha(station.color, "66"),
-                  "--tone-soft": alpha(station.color, "14"),
-                } as CSSProperties
-              }
+              style={{ "--y": pctY(station.y) } as CSSProperties}
             >
               <div className={styles.cardTop}>
                 <span className={styles.code} dir="ltr">
