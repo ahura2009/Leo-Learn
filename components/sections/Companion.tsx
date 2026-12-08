@@ -188,10 +188,6 @@ export function Companion() {
                 </li>
               ))}
             </ul>
-
-            <p className={styles.note}>
-              الان نقش گارسون درس کامل دارد؛ سه نقش دیگر در راه‌اند.
-            </p>
           </div>
 
           {/* تصویر — چپ */}

@@ -4,8 +4,30 @@ import { assetPath } from "@/lib/asset-path";
 import { SITE } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaLink } from "@/components/ui/CtaLink";
-import { LessonFrame } from "./LessonFrame";
 import styles from "./Hero.module.css";
+
+/* چهار مرحلهٔ واقعی درس — همان ترتیبی که کاربر در درس کافه طی می‌کند.
+   متن هر مرحله فقط روی هاور/فوکوس باز می‌شود تا ستون لئو سبک بماند. */
+const steps = [
+  {
+    title: "گوش کن",
+    text: "جمله‌های انگلیسی را می‌شنوی؛ صدا از مرورگر خودت پخش می‌شود.",
+  },
+  {
+    title: "انتخاب کن",
+    text: "از بین جمله‌های پیشنهادی، درست‌ترین را انتخاب می‌کنی.",
+  },
+  {
+    title: "جمله بساز",
+    text: "کلمه‌ها را خودت سر جایشان می‌گذاری و جمله را کامل می‌کنی.",
+  },
+  {
+    title: "با لئو گفت‌وگو کن",
+    text: "لئو نقش گارسون را بازی می‌کند و جمله‌ات را با جواب درست می‌سنجد.",
+  },
+];
+
+const stepNums = ["۱", "۲", "۳", "۴"];
 
 export function Hero() {
   return (
@@ -14,42 +36,32 @@ export function Hero() {
         {/* متن — سمت راست */}
         <div className={styles.content}>
           <Reveal>
-            <p className={styles.kicker}>
-              برای فارسی‌زبان‌هایی که می‌خواهند حرف بزنند
-            </p>
-
             <h1 id="hero-title" className={styles.title}>
-              انگلیسی را برای
+              سناریوهای <span className={styles.accent}>واقعی</span>
               <br />
-              <span className={styles.accent}>موقعیت واقعی</span> تمرین کن
+              رو تمرین کن
             </h1>
           </Reveal>
 
           <Reveal delay={80}>
             <p className={styles.subtitle}>
-              از سفارش در کافه شروع کن: گوش کن، جمله بساز و با لئو گفت‌وگو کن.
-              راهنمایی فارسی، تمرین انگلیسی — و همان درس اول را بدون ثبت‌نام
-              امتحان می‌کنی.
+              نقش خودت رو انتخاب کن و با لئو صحبت کن!
             </p>
           </Reveal>
 
           <Reveal delay={160}>
             <div className={styles.actions}>
               <CtaLink href={SITE.demoHref} className={styles.primary} where="hero">
-                {SITE.cta}
+                شروع رایگان
               </CtaLink>
-              <Link href="#how" className={styles.secondary}>
-                روش کار
+              <Link href="#path" className={styles.secondary}>
+                نقشهٔ راه
               </Link>
             </div>
-
-            <p className={styles.reassure}>
-              بدون ثبت‌نام · حدود ۱۱ دقیقه · صدا در مرورگر
-            </p>
           </Reveal>
         </div>
 
-        {/* لئو + قاب واقعی درس — سمت چپ */}
+        {/* لئو + مراحل درس — سمت چپ */}
         <div className={styles.media}>
           <div className={styles.leoWrap}>
             <Image
@@ -63,9 +75,27 @@ export function Hero() {
             />
           </div>
 
-          <div className={styles.frameSlot}>
-            <LessonFrame />
-          </div>
+          <ul className={styles.steps} aria-label="مراحل درس سفارش در کافه">
+            <li className={styles.stepsHead} aria-hidden="true">
+              <span className={styles.stepsHeadTitle}>درس سفارش در کافه</span>
+              <span className={styles.stepsHeadHint}>مرحله‌ها</span>
+            </li>
+
+            {steps.map((step, index) => (
+              <li key={step.title} className={styles.step} tabIndex={0}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  {stepNums[index]}
+                </span>
+
+                <span className={styles.stepBody}>
+                  <span className={styles.stepTitle}>{step.title}</span>
+                  <span className={styles.stepTextWrap}>
+                    <span className={styles.stepText}>{step.text}</span>
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

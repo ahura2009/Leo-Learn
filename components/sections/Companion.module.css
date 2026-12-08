@@ -326,11 +326,3 @@
     animation: none;
   }
 }
-
-/* خط صداقت زیر فهرست نقش‌ها */
-.note {
-  margin: 16px 0 0;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--text-muted);
-}

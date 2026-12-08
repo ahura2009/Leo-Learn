@@ -22,14 +22,6 @@
   color: var(--text);
 }
 
-.lead {
-  max-width: 620px;
-  margin: 16px auto 0;
-  font-size: 18px;
-  line-height: 1.9;
-  color: var(--text-secondary);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -158,12 +150,4 @@
 .cta:hover {
   background: var(--gold-soft);
   transform: translateY(-1px);
-}
-
-.note {
-  margin: auto 0 0;
-  padding-top: 24px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--text-muted);
 }

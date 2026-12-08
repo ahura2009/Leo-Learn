@@ -4,7 +4,6 @@ import { assetPath } from "@/lib/asset-path";
 import { Reveal } from "@/components/ui/Reveal";
 import { scenarioMeta } from "@/app/App/lib/scenarios";
 import { SITE } from "@/lib/site";
-import { fa } from "@/lib/fa";
 import styles from "./Scenarios.module.css";
 
 /* کارت‌های سناریو از همان رجیستری اپ خوانده می‌شوند: عنوان، تصویر، سطح و
@@ -36,8 +35,6 @@ const scenarios = scenarioMeta.map((item) => ({
   available: item.available,
 }));
 
-const readyCount = scenarios.filter((item) => item.available).length;
-
 export function Scenarios() {
   return (
     <section
@@ -49,10 +46,6 @@ export function Scenarios() {
         <h2 id="scenarios-title" className={styles.title}>
           قبل از موقعیت، تمرینش کن!
         </h2>
-        <p className={styles.lead}>
-          {fa(scenarios.length)} موقعیت در فهرست است؛ {fa(readyCount)} درس همین حالا
-          آماده است و بقیه یکی‌یکی اضافه می‌شوند.
-        </p>
       </Reveal>
 
       <div className={styles.carousel}>

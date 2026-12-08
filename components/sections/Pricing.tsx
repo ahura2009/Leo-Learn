@@ -38,10 +38,6 @@ export function Pricing() {
         <h2 id="pricing-title" className={styles.title}>
           قیمت‌ها، بدون پیچیدگی
         </h2>
-        <p className={styles.lead}>
-          الان همهٔ چیزی که منتشر شده رایگان است. اشتراک وقتی پرداخت آنلاین
-          باز شود فعال می‌شود.
-        </p>
       </Reveal>
 
       <div className={styles.grid}>
@@ -93,11 +89,6 @@ export function Pricing() {
                 </li>
               ))}
             </ul>
-
-            <p className={styles.note}>
-              پرداخت آنلاین هنوز فعال نیست؛ همین‌که باز شود، از همین‌جا اعلام
-              می‌کنیم.
-            </p>
           </article>
         </Reveal>
       </div>

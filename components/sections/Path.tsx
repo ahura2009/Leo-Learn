@@ -25,9 +25,6 @@ type Station = {
   code: string;
   level: string;
   title: string;
-  text: string;
-  lessons: string;
-  scenarios: string;
   color: string;
   x: number;
   y: number;
@@ -39,9 +36,6 @@ const stations: Station[] = [
     code: "A1",
     level: "مقدماتی",
     title: "اولین جمله‌ها",
-    text: "از احوال‌پرسی و معرفی خودت تا سفارش ساده توی کافه. از همون روز اول حرفت رو می‌زنی.",
-    lessons: "۲۴",
-    scenarios: "۱۰",
     color: "var(--gold)",
     x: 580,
     y: 500,
@@ -51,9 +45,6 @@ const stations: Station[] = [
     code: "A2",
     level: "پایه",
     title: "راه افتادن",
-    text: "خرید، پرسیدن آدرس، قرار گذاشتن. جمله‌ها کوتاهن، ولی دیگه کارت راه می‌افته.",
-    lessons: "۲۲",
-    scenarios: "۱۲",
     color: "var(--gold-soft)",
     x: 420,
     y: 950,
@@ -63,9 +54,6 @@ const stations: Station[] = [
     code: "B1",
     level: "متوسط",
     title: "داستان گفتن",
-    text: "تجربه‌هات رو تعریف می‌کنی، نظر می‌دی و توی گفت‌وگوهای روزمره سرِ پا می‌مونی.",
-    lessons: "۲۰",
-    scenarios: "۱۴",
     color: "var(--steel)",
     x: 580,
     y: 1400,
@@ -75,9 +63,6 @@ const stations: Station[] = [
     code: "B2",
     level: "متوسط بالا",
     title: "روان و بی‌ترجمه",
-    text: "بدون اینکه تو ذهنت ترجمه کنی جواب می‌دی؛ بحث، توضیح دادن و کارهای اداری.",
-    lessons: "۱۸",
-    scenarios: "۱۴",
     color: "var(--info)",
     x: 420,
     y: 1850,
@@ -87,9 +72,6 @@ const stations: Station[] = [
     code: "C1",
     level: "پیشرفته",
     title: "دقیق و ظریف",
-    text: "اصطلاح‌ها، طعنه و لحن‌ها رو می‌گیری. متن‌های طولانی و رسمی هم رامت می‌شن.",
-    lessons: "۱۶",
-    scenarios: "۱۲",
     color: "var(--ok)",
     x: 580,
     y: 2300,
@@ -99,17 +81,12 @@ const stations: Station[] = [
     code: "C2",
     level: "تسلط",
     title: "مثل یک نیتیو",
-    text: "هر جا، هر لحن، هر سرعت. انگلیسی برات می‌شه زبان دومِ واقعی، نه یه درسِ مدرسه.",
-    lessons: "۱۴",
-    scenarios: "۱۰",
     color: "var(--ok-soft)",
     x: 420,
     y: 2750,
     side: "left",
   },
 ];
-
-const faCount = ["۱", "۲", "۳", "۴", "۵", "۶"];
 
 /* خطوط تراز نقشه — فقط بافت، هیچ معنای داده‌ای ندارند */
 const contours = [
@@ -214,8 +191,6 @@ export function Path() {
       if (mapEl.dataset.ready !== "true") mapEl.dataset.ready = "true";
 
       const ratio = Math.min(Math.max(y / stageH, 0), 1);
-
-      mapEl.classList.toggle(styles.isDone, ratio > 0.985);
 
       if (railFillRef.current) {
         railFillRef.current.style.height = `${ratio * 100}%`;
@@ -477,41 +452,11 @@ export function Path() {
                   {station.code}
                 </span>
                 <span className={styles.levelChip}>{station.level}</span>
-                <span className={styles.step}>ایستگاه {faCount[i]}</span>
               </div>
 
               <h3 className={styles.cardTitle}>{station.title}</h3>
-              <p className={styles.cardText}>{station.text}</p>
-
-              <div className={styles.meta}>
-                <span className={styles.metaItem}>{station.lessons} درس</span>
-                <span className={styles.metaItem}>
-                  {station.scenarios} سناریو
-                </span>
-              </div>
             </article>
           ))}
-
-          <div
-            className={styles.finish}
-            style={{ "--y": pctY(3000) } as CSSProperties}
-            aria-hidden="true"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 21V4" />
-              <path d="M5 4h11l-2 4 2 4H5" />
-            </svg>
-            رسیدی به قله
-          </div>
         </div>
       </div>
     </section>

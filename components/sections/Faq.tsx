@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
-import { SITE } from "@/lib/site";
 import styles from "./Faq.module.css";
 
 /* هر پاسخ فقط چیزی را می‌گوید که در کد اجرا شده — فهرست کامل در
@@ -107,13 +105,6 @@ export function Faq() {
             );
           })}
         </div>
-
-        <Reveal>
-          <p className={styles.more}>
-            جواب سوالت نبود؟ <Link href="/support">صفحهٔ پشتیبانی</Link> را
-            ببین، یا درس را <Link href={SITE.demoHref}>رایگان امتحان کن</Link>.
-          </p>
-        </Reveal>
       </div>
     </section>
   );
