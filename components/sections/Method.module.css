@@ -1,6 +1,6 @@
 /* ============================================================
-   Method — روش SRC
-   بَج وسط‌چین → تیتر → زیرتیتر → سه کارت بزرگ با نشانهٔ حرف
+   Method — متد SRC
+   تیتر → سه کارت با حرف بزرگ S/R/C (بدون تصویر)
    ============================================================ */
 
 .method {
@@ -55,20 +55,74 @@
   flex-direction: column;
 }
 
-/* قاب تصویر — عکس روش با همین نسبت بریده می‌شود */
+/* قاب حرف — همان نسبت قبلی تا ریتم بخش حفظ شود */
 .frame {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   aspect-ratio: 4 / 3.35;
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: 22px;
+  background:
+    radial-gradient(
+      58% 52% at 50% 46%,
+      color-mix(in srgb, var(--gold) 9%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      115% 80% at 50% 0%,
+      color-mix(in srgb, var(--navy-bright) 20%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(180deg, var(--surface-raised), var(--surface));
 }
 
-.frameImage {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* شمارهٔ گام — گوشهٔ شروعِ خط (راست در RTL) */
+.index {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+}
+
+/* حرف بزرگ گام */
+.letter {
+  font-family: var(--font-heading);
+  font-size: 164px;
+  font-weight: 800;
+  line-height: 0.8;
+  color: var(--gold);
+  direction: ltr;
+}
+
+/* واژهٔ انگلیسی زیر حرف، با خط طلایی کوتاه */
+.term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--steel);
+  direction: ltr;
+}
+
+.term::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--gold-deep);
 }
 
 .cardBody {
@@ -114,6 +168,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     margin-top: 36px;
+  }
+
+  .letter {
+    font-size: 120px;
   }
 
   .cardTitle {
