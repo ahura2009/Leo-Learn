@@ -72,9 +72,7 @@ export function Scenarios() {
 
                   {item.available ? (
                     <span className={styles.ready}>آماده</span>
-                  ) : (
-                    <span className={styles.soon}>به‌زودی</span>
-                  )}
+                  ) : null}
 
                   <h3 className={styles.cardTitle}>{item.title}</h3>
                 </>
