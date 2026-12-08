@@ -85,13 +85,6 @@
   color: var(--gold-soft);
 }
 
-/* واژهٔ لاتین داخل عنوان فارسی */
-.latin {
-  font-family: var(--font-body);
-  font-weight: 600;
-  unicode-bidi: isolate;
-}
-
 /* ---------- بلوک راه‌حل ---------- */
 
 .solution {

@@ -6,7 +6,7 @@ const concerns = [
   { num: "۰۱", title: "مسیر یادگیری" },
   { num: "۰۲", title: "فضای امن" },
   { num: "۰۳", title: "پارتنر زبان" },
-  { num: "۰۴", title: "استفاده از", latin: "English" },
+  { num: "۰۴", title: "استفاده از انگلیسی" },
 ];
 
 /* راه‌حل‌ها — کوتاه، و هر کدام با شماره به دغدغهٔ خودش وصل است. */
@@ -28,7 +28,7 @@ const solutions = [
   },
   {
     num: "۰۴",
-    concern: "استفاده از English",
+    concern: "استفاده از انگلیسی",
     text: "از دقیقهٔ اول انگلیسی می‌شنوی و با جملهٔ انگلیسی جواب می‌دهی.",
   },
 ];
@@ -51,17 +51,7 @@ export function Why() {
                 <span className={styles.concernNum} aria-hidden="true">
                   {item.num}
                 </span>
-                <h3 className={styles.concernTitle}>
-                  {item.title}
-                  {item.latin ? (
-                    <>
-                      {" "}
-                      <span className={styles.latin} dir="ltr" lang="en">
-                        {item.latin}
-                      </span>
-                    </>
-                  ) : null}
-                </h3>
+                <h3 className={styles.concernTitle}>{item.title}</h3>
               </Reveal>
             </li>
           ))}
