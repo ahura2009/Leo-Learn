@@ -12,7 +12,7 @@
    روی GitHub Pages سایت زیر /Leo-Learn/ سرو می‌شود، پس مسیرها
    باید همان پیشوند را داشته باشند. این متغیر در layout.tsx از
    NEXT_PUBLIC_BASE_PATH پر می‌شود. */
-/* استداد — برای تیترها (فونت متغیر، ۱۰۰ تا ۹۰۰) */
+/* دانا — برای تیترها (وزن‌های ۴۰۰، ۵۰۰، ۷۰۰، ۸۰۰) */
 /* وزیرمتن — برای متن‌ها */
 /* ---------- 2. توکن‌های رنگ ---------- */
 
@@ -66,10 +66,10 @@
 
   /* فونت.
      نام خانواده را مستقیم می‌نویسیم، نه با var() — next/font/local نام
-     خانواده را از نام فایل می‌سازد (Estedad.woff2 ← estedad). اگر در
+     خانواده را از نام فایل می‌سازد (Dana-Regular.woff2 ← dana). اگر در
      var() بپیچیم، بعضی مرورگرها تا لحظهٔ محاسبهٔ نهایی فونت پیش‌فرض
      نشان می‌دهند. */
-  --font-heading: estedad, "estedad Fallback", system-ui, sans-serif;
+  --font-heading: dana, "dana Fallback", system-ui, sans-serif;
   --font-body: vazirmatn, "vazirmatn Fallback", system-ui, sans-serif;
 
   /* اندازه‌های پیمانه‌ای */

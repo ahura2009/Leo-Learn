@@ -33,10 +33,10 @@ skills.
    `--warn #e8a33d`, `--info #7ba7e8`. App shell: `--app-bg #081528`,
    `--app-bg-deep #040d1a`. No new colours outside these tokens, and no raw
    hex in component CSS.
-4. **Fonts:** Estedad (headings, variable 100–900, `app/fonts/Estedad.woff2`),
+4. **Fonts:** Dana (headings, 400/500/700/800, `app/fonts/Dana-*.woff2`),
    Vazirmatn (body, 400/500/600/700), loaded via `next/font/local` from
-   `app/fonts`. Dana and IRANYekan are retired. Never put a font URL in raw
-   CSS — it breaks under the `/Leo-Learn/` base path.
+   `app/fonts`. Estedad and IRANYekan are no longer loaded. Never put a font
+   URL in raw CSS — it breaks under the `/Leo-Learn/` base path.
 5. **Desktop-only.** Landing and app are deliberately not responsive; do not
    design mobile layouts unless the user asks.
 6. **Claims match the code.** Source of truth: `docs/app-build-spec.md` §0.

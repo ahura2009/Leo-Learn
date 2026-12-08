@@ -11,14 +11,16 @@ import "./globals.css";
    (همان گلیف‌ها، حدود یک‌سوم حجم TTF). هر وزنِ اضافه یک درخواست
    preload به بار اول اضافه می‌کند. */
 
-/* استداد یک فونت متغیر است: یک فایل، وزن‌های ۱۰۰ تا ۹۰۰. کل
-   تیترها با همین یک فایل کار می‌کنند — ارزان‌تر از چهار فایل جدا
-   و بدون پله‌های گم‌شده (۶۰۰ و ۸۰۰ که در CSS زیاد به کار می‌روند). */
-const estedad = localFont({
-  src: "./fonts/Estedad.woff2",
-  weight: "100 900",
-  style: "normal",
-  variable: "--font-estedad",
+/* دانا — تیترها. چهار وزن woff2 همان وزن‌هایی است که CSS
+   می‌خواهد؛ ۶۰۰ از ۷۰۰ و ۹۰۰ از ۸۰۰ برداشته می‌شود. */
+const dana = localFont({
+  src: [
+    { path: "./fonts/Dana-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Dana-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Dana-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Dana-ExtraBold.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-dana",
   display: "swap",
 });
 
@@ -71,7 +73,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body className={`${estedad.variable} ${vazirmatn.variable}`}>
+      <body className={`${dana.variable} ${vazirmatn.variable}`}>
         {children}
       </body>
     </html>
