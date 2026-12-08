@@ -7,6 +7,7 @@ const navItems = [
   { label: "دغدغه‌ها", href: "#features" },
   { label: "روش کار", href: "#how" },
   { label: "لئو", href: "#leo" },
+  { label: "مسیر", href: "#path" },
   { label: "سناریوها", href: "#scenarios" },
   { label: "قیمت‌ها", href: "#pricing" },
   { label: "سؤالات متداول", href: "#faq" },
