@@ -1,11 +1,10 @@
 /* ============================================================
-   Companion — «لئو با تو تمرین می‌کند»
-   جای بخش آواتارِ تاکینو. آنجا گالری معلم انسانی بود؛ اینجا
-   یک همراه واحد که در موقعیت‌های مختلف نقش عوض می‌کند.
+   Companion — «با Leo آشنا شو!»
+   تیتر → کادر معرفی دوخطی → حلقهٔ چرخانِ چهار نقش → نام نقش‌ها.
    ============================================================ */
 
 .companion {
-  padding: 96px 0 32px;
+  padding: 96px 0 40px;
   /* حلقه چند پیکسل از ستون بیرون می‌زند؛ سرریزش نباید صفحه را بکشد. */
   overflow: hidden;
 }
@@ -17,33 +16,21 @@
   padding: 0 var(--gutter);
 }
 
-/* ---------- کادر اصلی ---------- */
+/* ---------- سرِ بخش ---------- */
 
-.panel {
-  position: relative;
-  display: grid;
-  grid-template-columns: 0.95fr 1.1fr;
-  align-items: center;
-  gap: 56px;
-  padding: 0;
-}
-
-/* ---------- ستون متن (راست) ---------- */
-
-.content {
+.head {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
 }
 
-
 .title {
-  margin-top: 20px;
+  margin: 0;
   font-family: var(--font-heading);
-  font-size: 56px;
+  font-size: clamp(36px, 4.4vw, 56px);
   font-weight: 800;
-  line-height: 1.6;
-  letter-spacing: -0.3px;
+  line-height: 1.5;
   color: var(--text);
 }
 
@@ -51,109 +38,94 @@
   color: var(--gold);
 }
 
-/* ---------- فهرست نقش‌ها ---------- */
+/* ---------- کادر معرفی ---------- */
 
-.roles {
+.intro {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.role {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--hairline);
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.025);
-  color: inherit;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 680px;
+  margin-top: 26px;
+  padding: 20px 26px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--gold) 7%, var(--surface)),
+    var(--surface)
+  );
   text-align: right;
-  cursor: pointer;
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease;
 }
 
-.role:hover,
-.role:focus-visible {
-  border-color: rgba(244, 189, 13, 0.24);
-  background: rgba(244, 189, 13, 0.04);
-  outline: none;
-}
-
-/* نقش فعال — کمی روشن‌تر و با حاشیهٔ طلایی */
-.roleActive {
-  border-color: rgba(244, 189, 13, 0.45);
-  background: rgba(244, 189, 13, 0.08);
-}
-
-.roleActive .roleAvatar {
-  background: var(--gold);
-  color: var(--on-gold);
-}
-
-.roleAvatar {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+.intro::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
-  background: rgba(244, 189, 13, 0.13);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--gold) 10%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.introIcon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
   color: var(--gold);
-  font-size: 18px;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease;
 }
 
-.roleBody {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.roleName {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 700;
+.introText {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 2;
   color: var(--text);
 }
 
-.roleDesc {
-  font-family: var(--font-body);
-  font-size: 15.5px;
-  font-weight: 400;
-  color: var(--text-muted);
-}
+/* ---------- صحنهٔ چرخان ---------- */
 
-/* ---------- ستون تصویر (چپ) ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
 
 .media {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .mediaGlow {
   position: absolute;
-  /* نسبی، نه ثابت — وگرنه در ستون باریک از کادر بیرون می‌زند و
-     صفحه را افقی اسکرول‌پذیر می‌کند. ۱۰۰٪ خودِ ستون، نه ۱۳۰٪، تا
-     حتی یک پیکسل هم از لبهٔ موبایل بیرون نزند. */
-  width: min(620px, 100%);
+  width: min(560px, 100%);
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(244, 189, 13, 0.14) 0%,
-    rgba(244, 189, 13, 0) 68%
+    color-mix(in srgb, var(--gold) 12%, transparent) 0%,
+    transparent 68%
   );
   pointer-events: none;
 }
@@ -169,8 +141,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  width: 116%;
-  max-width: 900px;
+  max-width: 600px;
   /* کمی بلندتر از عرض — فضای بالا برای لئوی پشتی که از پسِ لئوی جلو
      بیرون می‌زند و دیده می‌شود */
   aspect-ratio: 1 / 1.02;
@@ -188,11 +159,12 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(244, 189, 13, 0.1) 0%,
-    rgba(244, 189, 13, 0.04) 42%,
-    rgba(244, 189, 13, 0) 72%
+    color-mix(in srgb, var(--gold) 10%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 4%, transparent) 42%,
+    transparent 72%
   );
   pointer-events: none;
+  animation: pulseGlow 5.5s ease-in-out infinite;
 }
 
 .mediaRing {
@@ -217,8 +189,8 @@
   /* با هر چهار جهت صفر و margin:auto، کارت خودبه‌خود وسط صحنه
      می‌نشیند و مرکز چرخشش هم همان‌جاست. */
   margin: auto;
-  width: 82%;
-  height: 88%;
+  width: 78%;
+  height: 70%;
   object-fit: contain;
 
   /* ترتیب از بیرون به درون: بلندی، موقعیت روی حلقه، شعاع، پادچرخش،
@@ -256,13 +228,7 @@
   --blur: 0px;
 }
 
-/* درخشش کف آرام نفس می‌کشد تا صحنه زنده بماند.
-   روی تصویر فعال نمی‌گذاریمش، چون transform تصویر را
-   بازنویسی می‌کرد و ورود از عقب را می‌شکست. */
-.floorGlow {
-  animation: pulseGlow 5.5s ease-in-out infinite;
-}
-
+/* درخشش کف آرام نفس می‌کشد تا صحنه زنده بماند. */
 @keyframes pulseGlow {
   0%,
   100% {
@@ -275,44 +241,98 @@
   }
 }
 
-@media (max-width: 900px) {
-  .panel {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 40px 32px 46px;
-  }
+/* ---------- نام چهار نقش ---------- */
 
-  /* تصویر بالای متن می‌آید تا اول لئو دیده شود */
-  .media {
-    order: -1;
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.role:hover,
+.role:focus-visible {
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
+  background: color-mix(in srgb, var(--gold) 5%, transparent);
+  color: var(--text);
+  outline: none;
+}
+
+/* نقش فعال — نقطهٔ طلایی روشن می‌شود و کادرش کهربایی می‌شود */
+.roleActive {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  background: color-mix(in srgb, var(--gold) 9%, transparent);
+  color: var(--text);
+}
+
+.roleDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.roleActive .roleDot {
+  background: var(--gold);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 70%, transparent);
+}
+
+/* ---------- تبلت و موبایل ---------- */
+
+@media (max-width: 900px) {
+  .title {
+    font-size: 34px;
   }
 
   .mediaStage {
-    max-width: 420px;
-    margin: 0 auto;
-  }
-
-  .title {
-    font-size: 32px;
+    max-width: 440px;
   }
 }
 
 @media (max-width: 560px) {
   .companion {
-    padding: 84px 0 24px;
+    padding: 84px 0 28px;
   }
 
   .inner {
     padding: 0 16px;
   }
 
-  .panel {
-    padding: 32px 20px 38px;
-    border-radius: 22px;
-  }
-
   .title {
     font-size: 28px;
+  }
+
+  .intro {
+    padding: 16px 18px;
+  }
+
+  .introText {
+    font-size: 15.5px;
   }
 }
 

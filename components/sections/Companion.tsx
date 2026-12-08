@@ -11,7 +11,6 @@ import styles from "./Companion.module.css";
 const roles = [
   {
     name: "گارسون کافه",
-    desc: "غذا و نوشیدنی سفارش بده",
     image: "/images/Leo/leo-barista.webp",
     alt: "لئو با پیش‌بند گارسون کافه",
     width: 1235,
@@ -19,7 +18,6 @@ const roles = [
   },
   {
     name: "مصاحبه‌گر",
-    desc: "خودت رو معرفی کن",
     image: "/images/Leo/leo-interview.webp",
     alt: "لئو در نقش مصاحبه‌گر شغلی",
     width: 1254,
@@ -27,7 +25,6 @@ const roles = [
   },
   {
     name: "همکار جدید",
-    desc: "با همکارت گپ بزن",
     image: "/images/Leo/leo-colleague.webp",
     alt: "لئو در نقش همکار جدید",
     width: 1235,
@@ -35,7 +32,6 @@ const roles = [
   },
   {
     name: "پزشک",
-    desc: "علائمت رو بگو",
     image: "/images/Leo/leo-doctor.webp",
     alt: "لئو در نقش پزشک",
     width: 1235,
@@ -69,22 +65,22 @@ function prefersReducedMotion() {
   return window.matchMedia(REDUCED).matches;
 }
 
-/** آیکون سادهٔ آدم — هم‌اندازه برای همهٔ نقش‌ها */
-function PersonIcon() {
+/** حباب گفت‌وگو — نشانهٔ کوتاهِ معرفی لئو در کادر */
+function ChatIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.9"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2" />
+      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4.5 3v-5.2A8.5 8.5 0 1 1 21 11.5Z" />
+      <path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" />
     </svg>
   );
 }
@@ -159,38 +155,25 @@ export function Companion() {
       aria-labelledby="companion-title"
     >
       <div className={styles.inner}>
-        <Reveal className={styles.panel}>
-          {/* متن — راست */}
-          <div className={styles.content}>
-            <h2 id="companion-title" className={styles.title}>
-              لئو، <span className={styles.titleAccent}>طرف مقابل</span> تو
-            </h2>
+        <Reveal className={styles.head}>
+          <h2 id="companion-title" className={styles.title}>
+            با <span className={styles.titleAccent}>Leo</span> آشنا شو!
+          </h2>
 
-            <ul className={styles.roles}>
-              {roles.map((role, index) => (
-                <li key={role.name}>
-                  <button
-                    type="button"
-                    onClick={() => select(index)}
-                    aria-pressed={active === index}
-                    className={`${styles.role} ${
-                      active === index ? styles.roleActive : ""
-                    }`}
-                  >
-                    <span className={styles.roleAvatar}>
-                      <PersonIcon />
-                    </span>
-                    <span className={styles.roleBody}>
-                      <span className={styles.roleName}>{role.name}</span>
-                      <span className={styles.roleDesc}>{role.desc}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+          {/* معرفی کوتاه — دو خط، در یک کادر */}
+          <div className={styles.intro}>
+            <span className={styles.introIcon} aria-hidden="true">
+              <ChatIcon />
+            </span>
+            <p className={styles.introText}>
+              لئو همراهِ تمرین توست؛ توی هر موقعیت نقش طرف مقابل را بازی
+              می‌کند، جوابت را می‌شنود و گفت‌وگو را جلو می‌برد.
+            </p>
           </div>
+        </Reveal>
 
-          {/* تصویر — چپ */}
+        {/* چهار نقش، روی یک حلقهٔ چرخان */}
+        <Reveal className={styles.stage} delay={120}>
           <div className={styles.media}>
             <span className={styles.mediaGlow} aria-hidden="true" />
             <div className={styles.mediaStage}>
@@ -238,7 +221,7 @@ export function Companion() {
                       alt={index === active ? role.alt : ""}
                       width={role.width}
                       height={role.height}
-                      sizes="min(62vw, 400px)"
+                      sizes="min(80vw, 560px)"
                       aria-hidden={index !== active}
                       loading="eager"
                       preload={index === 0}
@@ -252,6 +235,25 @@ export function Companion() {
               </div>
             </div>
           </div>
+
+          {/* نام چهار نقش — فقط عنوان، بدون توضیح؛ هر کدام حلقه را می‌چرخاند */}
+          <ul className={styles.roles}>
+            {roles.map((role, index) => (
+              <li key={role.name}>
+                <button
+                  type="button"
+                  onClick={() => select(index)}
+                  aria-pressed={active === index}
+                  className={`${styles.role} ${
+                    active === index ? styles.roleActive : ""
+                  }`}
+                >
+                  <span className={styles.roleDot} aria-hidden="true" />
+                  {role.name}
+                </button>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>
