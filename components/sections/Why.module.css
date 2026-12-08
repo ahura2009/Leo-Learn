@@ -50,16 +50,9 @@
   list-style: none;
 }
 
-/* فقط یک خط بالای هر ستون — فهرست، نه کارت. */
+/* چهار دغدغه — فقط شماره و عنوان، بدون خط و قاب */
 .concern {
   height: 100%;
-  padding-top: 18px;
-  border-top: 1px solid var(--hairline-strong);
-  transition: border-color 0.25s ease;
-}
-
-.concern:hover {
-  border-top-color: var(--gold);
 }
 
 .concernNum {
@@ -100,62 +93,19 @@
   background: linear-gradient(180deg, var(--surface-raised), var(--surface));
 }
 
-/* یک هالهٔ محوِ کهربایی در گوشه؛ تنها تزئینِ بلوک. */
-.solution::after {
-  content: "";
-  position: absolute;
-  top: -120px;
-  right: -80px;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--gold) 14%, transparent),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
 .solutionHead {
   position: relative;
   z-index: 1;
   align-self: start;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--gold);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-}
-
 .solutionTitle {
-  margin: 14px 0 0;
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 34px;
   font-weight: 800;
   line-height: 1.55;
   color: var(--text);
-}
-
-.solutionLead {
-  margin: 14px 0 0;
-  max-width: 26ch;
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.9;
-  color: var(--text-secondary);
 }
 
 .solutionList {
@@ -173,8 +123,6 @@
 .solutionItem {
   display: flex;
   gap: 13px;
-  padding-top: 16px;
-  border-top: 1px solid var(--hairline);
 }
 
 /* شماره در یک حلقهٔ نازک کهربایی — پیوندِ بصری با دغدغهٔ بالای صفحه */

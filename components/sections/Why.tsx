@@ -60,15 +60,11 @@ export function Why() {
         {/* بلوک راه‌حل: تیتر در سمت راست، چهار جواب کوتاه در سمت چپ */}
         <Reveal className={styles.solution} delay={80}>
           <div className={styles.solutionHead}>
-            <span className={styles.eyebrow}>راه‌حل</span>
             <h3 className={styles.solutionTitle}>
-              راه‌حل Leo Lern
+              راه‌حل لئو لرن
               <br />
               چیست؟
             </h3>
-            <p className={styles.solutionLead}>
-              هر دغدغه، یک جواب ساده — نه وعدهٔ بزرگ.
-            </p>
           </div>
 
           <ul className={styles.solutionList}>
