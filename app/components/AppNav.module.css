@@ -78,9 +78,9 @@
 }
 
 /* هر گروه رنگ آیکون خودش را دارد تا منو یک‌دست خاکستری نباشد. */
-.item[data-tone="learn"] { --tone: #f4bd0d; }
-.item[data-tone="tools"] { --tone: #6b9bff; }
-.item[data-tone="account"] { --tone: #2fd6c3; }
+.item[data-tone="learn"] { --tone: var(--gold); }
+.item[data-tone="tools"] { --tone: var(--info); }
+.item[data-tone="account"] { --tone: var(--ok); }
 
 /* کاشی آیکون — قرصِ رنگیِ کوچک که به آیکون خطی عمق می‌دهد. */
 .iconTile {

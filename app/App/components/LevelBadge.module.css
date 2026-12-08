@@ -1,7 +1,7 @@
 /* نشان سطح — رنگ از دادهٔ data-level می‌آید تا هر سطح هویت خودش را داشته باشد. */
 
 .badge {
-  --lv: #34d399;
+  --lv: var(--ok);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -17,27 +17,31 @@
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--lv) 22%, transparent);
 }
 
-.badge[data-level="A1"] { --lv: #3ddc97; }
-.badge[data-level="A2"] { --lv: #38bdf8; }
-.badge[data-level="B1"] { --lv: #7c93ff; }
-.badge[data-level="B2"] { --lv: #b07cff; }
-.badge[data-level="C1"] { --lv: #f5c33b; }
-.badge[data-level="C2"] { --lv: #ff7a90; }
+/* شش سطح، یک مقیاس واحد — همان که نقشهٔ مسیر در Path.tsx هم استفاده
+   می‌کند، تا «B2» در همه‌جا یک رنگ باشد. سه پلهٔ سرد به گرم:
+   طلا (آغاز) ← فولاد/آبی (میانه) ← سبز (تسلط). قرمز از این مقیاس
+   بیرون ماند، چون در این پالت معنایش «خطا» است نه «سطح بالا». */
+.badge[data-level="A1"] { --lv: var(--gold); }
+.badge[data-level="A2"] { --lv: var(--gold-soft); }
+.badge[data-level="B1"] { --lv: var(--steel); }
+.badge[data-level="B2"] { --lv: var(--info); }
+.badge[data-level="C1"] { --lv: var(--ok); }
+.badge[data-level="C2"] { --lv: var(--ok-soft); }
 
 .sm {
   gap: 6px;
   padding: 3px 8px 3px 6px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .md {
-  font-size: 13.5px;
+  font-size: 12.5px;
 }
 
 .lg {
   gap: 10px;
   padding: 6px 14px 6px 12px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .code {

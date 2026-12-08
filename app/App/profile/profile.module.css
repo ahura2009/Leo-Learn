@@ -31,19 +31,6 @@
     align-items: start;
     gap: 18px;
   }
-
-  /* ستون آمار و زنجیره هنگام اسکرولِ ستون بلندِ اصلی می‌چسبد و
-     فضای خالیِ انتهای صفحه حس نمی‌شود. */
-  .sideStick {
-    position: sticky;
-    top: 24px;
-  }
-}
-
-.sideStick {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
 .head {
@@ -57,7 +44,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 33px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.3;
   color: var(--text);
@@ -65,7 +52,7 @@
 
 .headMeta {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -110,7 +97,7 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: #35c48a;
+  background: var(--ok);
   border: 2.5px solid var(--surface);
 }
 
@@ -125,7 +112,7 @@
 .heroName {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 26.5px;
+  font-size: 24px;
   font-weight: 800;
   line-height: 1.35;
   color: var(--text);
@@ -133,14 +120,14 @@
 
 .heroBio {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
 
 .heroBioEmpty {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.8;
   color: var(--text-muted);
 }
@@ -158,7 +145,7 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 
@@ -168,7 +155,7 @@
   border-radius: var(--radius-pill);
   background: rgba(244, 189, 13, 0.12);
   color: var(--gold);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -280,7 +267,7 @@
   border-top: 1px solid var(--hairline-strong);
   border-left: 1px solid var(--hairline-strong);
   border-top-left-radius: 4px;
-  background: #0b1739;
+  background: var(--surface-raised);
   transform: rotate(45deg);
   animation: popTailIn 0.3s ease-out 0.06s both;
 }
@@ -321,7 +308,7 @@
   border: 1px solid var(--hairline-strong);
   border-radius: 18px;
   /* پرتال بیرون شل اپ است؛ پس رنگ را مستقیم می‌دهیم، نه با توکن شل. */
-  background: linear-gradient(180deg, #0b1739 0%, #070f2a 100%);
+  background: linear-gradient(180deg, var(--surface-raised) 0%, var(--ink) 100%);
   box-shadow: 0 36px 72px -30px rgba(0, 0, 0, 0.92);
   pointer-events: auto;
   /* کارت از گوشهٔ دکمه، نه از مرکز، باز می‌شود. */
@@ -470,14 +457,14 @@
 .popKicker {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 800;
   color: var(--text);
 }
 
 .popNote {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 11.5px;
   line-height: 1.7;
   color: var(--text-muted);
 }
@@ -568,14 +555,14 @@
 .planTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--text-secondary);
 }
 
 .planNote {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.75;
   color: var(--text-muted);
 }
@@ -594,9 +581,9 @@
   height: 50px;
   border-radius: 14px;
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   transition:
     background 0.16s ease,
@@ -605,7 +592,7 @@
 }
 
 .redesign:hover {
-  background: #ffd23f;
+  background: var(--gold-soft);
   transform: translateY(-1px);
   box-shadow: 0 12px 26px -14px rgba(244, 189, 13, 0.7);
 }
@@ -619,7 +606,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -711,15 +698,15 @@
 }
 .rowIcon.blue {
   background: rgba(120, 160, 255, 0.13);
-  color: #93b4ff;
+  color: var(--info);
 }
 .rowIcon.violet {
   background: rgba(168, 140, 255, 0.13);
-  color: #b9a6ff;
+  color: var(--info);
 }
 .rowIcon.mint {
   background: rgba(70, 205, 150, 0.13);
-  color: #5fd6a6;
+  color: var(--ok);
 }
 
 .rowMuted .rowIcon {
@@ -736,7 +723,7 @@
 }
 
 .rowLabel {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
 }
@@ -747,7 +734,7 @@
 
 .rowValue {
   overflow: hidden;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -771,7 +758,7 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 
@@ -801,7 +788,7 @@
 }
 
 .tileLabel {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
@@ -816,7 +803,7 @@
 .tileValue {
   margin-top: 4px;
   font-family: var(--font-heading);
-  font-size: 35px;
+  font-size: 32px;
   font-weight: 800;
   line-height: 1.3;
   color: var(--text);
@@ -849,10 +836,10 @@
 }
 .tile.blue .tileIcon {
   background: rgba(120, 160, 255, 0.16);
-  color: #93b4ff;
+  color: var(--info);
 }
 .tile.blue .tileBar {
-  background: #93b4ff;
+  background: var(--info);
 }
 
 .tile.violet {
@@ -862,10 +849,10 @@
 }
 .tile.violet .tileIcon {
   background: rgba(168, 140, 255, 0.16);
-  color: #b9a6ff;
+  color: var(--info);
 }
 .tile.violet .tileBar {
-  background: #b9a6ff;
+  background: var(--info);
 }
 
 .tile.mint {
@@ -875,10 +862,10 @@
 }
 .tile.mint .tileIcon {
   background: rgba(70, 205, 150, 0.16);
-  color: #5fd6a6;
+  color: var(--ok);
 }
 .tile.mint .tileBar {
-  background: #5fd6a6;
+  background: var(--ok);
 }
 
 /* ---------- زنجیره ---------- */
@@ -927,19 +914,19 @@
 
 .streakIcon.peach {
   background: rgba(255, 150, 110, 0.14);
-  color: #ffa684;
+  color: var(--danger-soft);
 }
 
 .streakLabel {
   flex: 1;
   min-width: 0;
-  font-size: 15.5px;
+  font-size: 14.5px;
   color: var(--text);
 }
 
 .streakValue {
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -985,7 +972,7 @@
 }
 
 .dayLabel {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -1010,7 +997,7 @@
 .sectionTitle {
   margin: 0 0 10px;
   font-family: var(--font-heading);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--text-secondary);
 }
@@ -1025,12 +1012,12 @@
 }
 
 .accountLabel {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-muted);
 }
 
 .accountValue {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -1048,7 +1035,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -1060,7 +1047,7 @@
 .signOut:hover {
   border-color: rgba(255, 120, 120, 0.35);
   background: rgba(255, 120, 120, 0.08);
-  color: #ff9d9d;
+  color: var(--danger-soft);
 }
 
 .signOut:disabled {
@@ -1079,7 +1066,7 @@
 
 .dangerText {
   margin: 0 0 14px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.9;
   color: var(--text-secondary);
 }
@@ -1094,10 +1081,10 @@
   padding: 0 20px;
   border: 0;
   border-radius: 13px;
-  background: #e5484d;
-  color: #fff;
+  background: var(--danger);
+  color: var(--text);
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1113,9 +1100,9 @@
   border: 1px solid rgba(255, 120, 120, 0.3);
   border-radius: 13px;
   background: rgba(255, 120, 120, 0.06);
-  color: #ff9d9d;
+  color: var(--danger-soft);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.16s ease;
@@ -1145,7 +1132,7 @@
 }
 
 .saveText {
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--text-secondary);
 }
 
@@ -1161,16 +1148,16 @@
   border: 0;
   border-radius: 12px;
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.16s ease;
 }
 
 .saveButton:hover {
-  background: #ffd23f;
+  background: var(--gold-soft);
 }
 
 .saveButton:disabled {
@@ -1180,7 +1167,7 @@
 
 .savedNote {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--gold);
   text-align: center;
 }
@@ -1205,7 +1192,7 @@
 
 .modalHint {
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.8;
   color: var(--text-muted);
 }
@@ -1223,12 +1210,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
 .counter {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1242,7 +1229,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 13.5px;
   outline: none;
   transition: border-color 0.16s ease;
 }
@@ -1300,7 +1287,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 12.5px;
   cursor: pointer;
   transition:
     border-color 0.16s ease,
@@ -1329,7 +1316,7 @@
 
 @media (min-width: 1000px) {
   .title {
-    font-size: 33px;
+    font-size: 30px;
   }
 
   /* تا پیش از دوستونی‌شدن، چهار کاشی در یک ردیف جا می‌شوند. */
@@ -1338,7 +1325,7 @@
   }
 
   .tileValue {
-    font-size: 33px;
+    font-size: 30px;
   }
 }
 
@@ -1349,7 +1336,7 @@
   }
 
   .tileValue {
-    font-size: 37.5px;
+    font-size: 34px;
   }
 }
 

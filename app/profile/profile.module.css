@@ -99,7 +99,7 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: #35c48a;
+  background: var(--ok);
   border: 2.5px solid var(--surface);
 }
 
@@ -269,7 +269,7 @@
   border-top: 1px solid var(--hairline-strong);
   border-left: 1px solid var(--hairline-strong);
   border-top-left-radius: 4px;
-  background: #0b1739;
+  background: var(--surface-raised);
   transform: rotate(45deg);
   animation: popTailIn 0.3s ease-out 0.06s both;
 }
@@ -316,7 +316,7 @@
       rgba(244, 189, 13, 0.13),
       transparent 62%
     ),
-    linear-gradient(180deg, #0b1739 0%, #070f2a 100%);
+    linear-gradient(180deg, var(--surface-raised) 0%, var(--ink) 100%);
   box-shadow:
     0 36px 72px -30px rgba(0, 0, 0, 0.92),
     0 0 0 1px rgba(244, 189, 13, 0.04);
@@ -591,7 +591,7 @@
   height: 50px;
   border-radius: 14px;
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 800;
@@ -602,7 +602,7 @@
 }
 
 .redesign:hover {
-  background: #ffd23f;
+  background: var(--gold-soft);
   transform: translateY(-1px);
   box-shadow: 0 12px 26px -14px rgba(244, 189, 13, 0.7);
 }
@@ -708,15 +708,15 @@
 }
 .rowIcon.blue {
   background: rgba(120, 160, 255, 0.13);
-  color: #93b4ff;
+  color: var(--info);
 }
 .rowIcon.violet {
   background: rgba(168, 140, 255, 0.13);
-  color: #b9a6ff;
+  color: var(--info);
 }
 .rowIcon.mint {
   background: rgba(70, 205, 150, 0.13);
-  color: #5fd6a6;
+  color: var(--ok);
 }
 
 .rowMuted .rowIcon {
@@ -848,10 +848,10 @@
 }
 .tile.blue .tileIcon {
   background: rgba(120, 160, 255, 0.16);
-  color: #93b4ff;
+  color: var(--info);
 }
 .tile.blue .tileBar {
-  background: #93b4ff;
+  background: var(--info);
 }
 
 .tile.violet {
@@ -861,10 +861,10 @@
 }
 .tile.violet .tileIcon {
   background: rgba(168, 140, 255, 0.16);
-  color: #b9a6ff;
+  color: var(--info);
 }
 .tile.violet .tileBar {
-  background: #b9a6ff;
+  background: var(--info);
 }
 
 .tile.mint {
@@ -874,10 +874,10 @@
 }
 .tile.mint .tileIcon {
   background: rgba(70, 205, 150, 0.16);
-  color: #5fd6a6;
+  color: var(--ok);
 }
 .tile.mint .tileBar {
-  background: #5fd6a6;
+  background: var(--ok);
 }
 
 /* ---------- زنجیره ---------- */
@@ -926,7 +926,7 @@
 
 .streakIcon.peach {
   background: rgba(255, 150, 110, 0.14);
-  color: #ffa684;
+  color: var(--danger-soft);
 }
 
 .streakLabel {
@@ -1078,7 +1078,7 @@
   height: 50px;
   border-radius: 14px;
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
   font-size: 15.5px;
   font-weight: 800;
   transition:
@@ -1088,7 +1088,7 @@
 }
 
 .promoBtn:hover {
-  background: #ffd23f;
+  background: var(--gold-soft);
   transform: translateY(-1px);
   box-shadow: 0 12px 26px -14px rgba(244, 189, 13, 0.7);
 }
@@ -1158,7 +1158,7 @@
 .signOut:hover {
   border-color: rgba(255, 120, 120, 0.35);
   background: rgba(255, 120, 120, 0.08);
-  color: #ff9d9d;
+  color: var(--danger-soft);
 }
 
 .signOut:disabled {
@@ -1192,8 +1192,8 @@
   padding: 0 20px;
   border: 0;
   border-radius: 13px;
-  background: #e5484d;
-  color: #fff;
+  background: var(--danger);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 14.5px;
   font-weight: 700;
@@ -1211,7 +1211,7 @@
   border: 1px solid rgba(255, 120, 120, 0.3);
   border-radius: 13px;
   background: rgba(255, 120, 120, 0.06);
-  color: #ff9d9d;
+  color: var(--danger-soft);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
@@ -1259,7 +1259,7 @@
   border: 0;
   border-radius: 12px;
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 700;
@@ -1268,7 +1268,7 @@
 }
 
 .saveButton:hover {
-  background: #ffd23f;
+  background: var(--gold-soft);
 }
 
 .saveButton:disabled {

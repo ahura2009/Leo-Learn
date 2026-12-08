@@ -37,7 +37,7 @@
 }
 
 .counter {
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -54,7 +54,7 @@
   place-items: center;
   min-height: 100vh;
   color: var(--text-secondary);
-  font-size: 16.5px;
+  font-size: 15.5px;
 }
 
 @media (max-width: 560px) {

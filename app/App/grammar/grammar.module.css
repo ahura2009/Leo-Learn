@@ -18,7 +18,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 33px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.4;
   color: var(--text);
@@ -27,7 +27,7 @@
 .lead {
   max-width: 66ch;
   margin: 0;
-  font-size: 16.5px;
+  font-size: 15.5px;
   line-height: 1.95;
   color: var(--text-secondary);
 }
@@ -46,7 +46,7 @@
   gap: 8px;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-secondary);
 }
@@ -107,7 +107,7 @@
 .name {
   direction: ltr;
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
   line-height: 1.35;
   color: var(--text);
@@ -118,7 +118,7 @@
 }
 
 .nameFa {
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--text-secondary);
 }
 
@@ -136,44 +136,44 @@
   border-radius: var(--radius-pill);
   background: var(--level-bg);
   color: var(--level-fg);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3px;
   font-variant-numeric: tabular-nums;
 }
 
 .levelA1 {
-  --level-fg: #6ee7b7;
+  --level-fg: var(--ok-soft);
   --level-bg: rgba(52, 211, 153, 0.12);
   --level-line: rgba(52, 211, 153, 0.34);
 }
 
 .levelA2 {
-  --level-fg: #7dd3fc;
+  --level-fg: var(--info);
   --level-bg: rgba(56, 189, 248, 0.12);
   --level-line: rgba(56, 189, 248, 0.34);
 }
 
 .levelB1 {
-  --level-fg: #f4bd0d;
+  --level-fg: var(--gold);
   --level-bg: rgba(244, 189, 13, 0.12);
   --level-line: rgba(244, 189, 13, 0.34);
 }
 
 .levelB2 {
-  --level-fg: #c4b5fd;
+  --level-fg: var(--info);
   --level-bg: rgba(167, 139, 250, 0.13);
   --level-line: rgba(167, 139, 250, 0.36);
 }
 
 .levelC1 {
-  --level-fg: #fda4af;
+  --level-fg: var(--danger-soft);
   --level-bg: rgba(251, 113, 133, 0.12);
   --level-line: rgba(251, 113, 133, 0.34);
 }
 
 .levelC2 {
-  --level-fg: #f0abfc;
+  --level-fg: var(--info);
   --level-bg: rgba(232, 121, 249, 0.12);
   --level-line: rgba(232, 121, 249, 0.34);
 }
@@ -182,7 +182,7 @@
 
 @media (min-width: 1000px) {
   .title {
-    font-size: 37.5px;
+    font-size: 34px;
   }
 
   .list {
@@ -195,7 +195,7 @@
   }
 
   .name {
-    font-size: 20px;
+    font-size: 19px;
   }
 }
 

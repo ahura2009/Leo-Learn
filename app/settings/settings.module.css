@@ -36,7 +36,7 @@
   border: 1px solid rgba(52, 211, 153, 0.35);
   border-radius: var(--radius-pill);
   background: rgba(52, 211, 153, 0.1);
-  color: #6ee7b7;
+  color: var(--ok-soft);
   font-size: 12px;
   font-weight: 600;
 }
@@ -47,7 +47,7 @@
   border: 1px solid rgba(251, 113, 133, 0.35);
   border-radius: 12px;
   background: rgba(251, 113, 133, 0.08);
-  color: #fda4af;
+  color: var(--danger-soft);
   font-size: 13.5px;
   line-height: 1.8;
 }
@@ -232,7 +232,7 @@
 .chipActive {
   border-color: rgba(244, 189, 13, 0.5);
   background: rgba(244, 189, 13, 0.12);
-  color: #ffd23f;
+  color: var(--gold-soft);
   font-weight: 700;
 }
 
@@ -271,7 +271,7 @@
 }
 
 .select option {
-  background: #111827;
+  background: var(--surface);
   color: var(--text);
 }
 
@@ -338,7 +338,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #8b9ab0;
+  background: var(--steel);
   transition:
     background 0.16s ease,
     transform 0.16s ease;
@@ -459,7 +459,7 @@
 
 .danger {
   border-color: rgba(251, 113, 133, 0.32);
-  color: #fda4af;
+  color: var(--danger-soft);
 }
 
 .danger:hover {
@@ -530,7 +530,7 @@
   border: 1px solid rgba(251, 113, 133, 0.28);
   border-radius: 14px;
   background: transparent;
-  color: #fda4af;
+  color: var(--danger-soft);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;

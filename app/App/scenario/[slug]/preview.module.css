@@ -2,7 +2,7 @@
 
 .back {
   align-self: flex-start;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-secondary);
   transition: color 0.16s ease;
 }
@@ -38,7 +38,7 @@
 }
 
 .goalLabel {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--gold);
 }
@@ -46,7 +46,7 @@
 .goalText {
   margin: 6px 0 4px;
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.7;
   color: var(--text);
@@ -56,7 +56,7 @@
   margin: 0;
   direction: ltr;
   text-align: left;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text-secondary);
 }
 
@@ -100,7 +100,7 @@
 }
 
 .factLabel {
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
@@ -109,7 +109,7 @@
   order: -1;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 28.5px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.25;
   color: var(--text);
@@ -147,7 +147,7 @@
   background: rgba(244, 189, 13, 0.1);
   color: var(--gold);
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -168,7 +168,7 @@
 
 .stepLabel {
   font-family: var(--font-heading);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--text);
 }
@@ -178,12 +178,12 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.055);
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 11.5px;
   white-space: nowrap;
 }
 
 .stepText {
-  font-size: 14.5px;
+  font-size: 13.5px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
@@ -219,14 +219,14 @@
   text-align: left;
   overflow-wrap: anywhere;
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
 }
 
 .wordFa {
   grid-area: fa;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 

@@ -24,14 +24,19 @@ skills.
 2. **Persian RTL UI.** `<html lang="fa" dir="rtl">`. English appears only as
    practice content, wrapped `dir="ltr"` inside the Persian layout. Persian
    numerals (۱۲۳). Informal «تو» everywhere — never mix تو and شما.
-3. **Palette — navy ground, gold accent.** `--navy #00256f`,
-   `--dark-navy #001a4d`, `--gold #f4bd0d`, `--olive #536333`,
-   `--charcoal #0b1220`, `--surface #111827`, `--surface-raised #161f31`,
-   text `#f5f7fb` / `#9aa8bf` / `#6b7a92`. App shell: `--app-bg #04122e`,
-   `--app-bg-deep #020b1c`. No new colours outside these tokens.
-4. **Fonts:** Dana (headings, 400/500/700/800), IRANYekan (body,
-   400/500/700), loaded via `next/font/local` from `app/fonts`. Never put a
-   font URL in raw CSS — it breaks under the `/Leo-Learn/` base path.
+3. **Palette — deep navy ground, amber accent.** `--navy #0a2a66`,
+   `--dark-navy #05173d`, `--navy-bright #1e4fb8`, `--gold #f0b429`,
+   `--gold-soft #ffd45e`, `--gold-deep #c8940a`, `--on-gold #241a00`,
+   `--steel #6e8cb8`, `--ink #070c18`, `--surface #0f1626`,
+   `--surface-raised #151e32`, `--surface-sunken #05090f`, text `#f3f6fb` /
+   `#a3afc2` / `#77839a`. Semantic: `--ok #4fc08d`, `--danger #e5677e`,
+   `--warn #e8a33d`, `--info #7ba7e8`. App shell: `--app-bg #081528`,
+   `--app-bg-deep #040d1a`. No new colours outside these tokens, and no raw
+   hex in component CSS.
+4. **Fonts:** Estedad (headings, variable 100–900, `app/fonts/Estedad.woff2`),
+   Vazirmatn (body, 400/500/600/700), loaded via `next/font/local` from
+   `app/fonts`. Dana and IRANYekan are retired. Never put a font URL in raw
+   CSS — it breaks under the `/Leo-Learn/` base path.
 5. **Desktop-only.** Landing and app are deliberately not responsive; do not
    design mobile layouts unless the user asks.
 6. **Claims match the code.** Source of truth: `docs/app-build-spec.md` §0.

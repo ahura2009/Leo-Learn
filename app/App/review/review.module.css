@@ -37,8 +37,8 @@
   border: 1px solid rgba(244, 189, 13, 0.24);
   border-radius: var(--radius-pill);
   background: rgba(244, 189, 13, 0.08);
-  color: #ffcc3d;
-  font-size: 13.5px;
+  color: var(--gold-soft);
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -53,7 +53,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(31px, 3.2vw, 44px);
+  font-size: clamp(28px, 3.2vw, 40px);
   font-weight: 800;
   line-height: 1.4;
   letter-spacing: -0.3px;
@@ -62,7 +62,7 @@
 
 .lead {
   margin: 0;
-  font-size: 16.5px;
+  font-size: 15.5px;
   line-height: 1.95;
   color: var(--text-secondary);
 }
@@ -90,7 +90,7 @@
       rgba(116, 184, 255, 0.08),
       transparent 60%
     ),
-    linear-gradient(150deg, #17223a 0%, #0c1424 72%);
+    linear-gradient(150deg, var(--surface-raised) 0%, var(--surface) 72%);
   box-shadow:
     0 34px 80px -58px #000,
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
@@ -130,9 +130,9 @@
   align-items: center;
   gap: 9px;
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: #ffcc3d;
+  color: var(--gold-soft);
 }
 
 .todayKicker::before {
@@ -149,14 +149,14 @@
   gap: 10px;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(26.5px, 2.6vw, 35px);
+  font-size: clamp(24px, 2.6vw, 32px);
   font-weight: 800;
   line-height: 1.4;
   color: var(--text);
 }
 
 .todayNum {
-  font-size: clamp(44px, 5vw, 61.5px);
+  font-size: clamp(40px, 5vw, 56px);
   font-weight: 800;
   line-height: 1;
   color: var(--gold);
@@ -166,7 +166,7 @@
 .todayLead {
   max-width: 52ch;
   margin: 0;
-  font-size: 15.5px;
+  font-size: 14.5px;
   line-height: 1.95;
   color: var(--text-secondary);
 }
@@ -189,7 +189,7 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.035);
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 
@@ -208,7 +208,7 @@
 }
 
 .mixDot[data-kind="sentence"] {
-  background: #a9bcff;
+  background: var(--info);
 }
 
 .todayActions {
@@ -223,7 +223,7 @@
 .todayCta {
   min-width: 190px;
   height: 56px;
-  font-size: 17.5px;
+  font-size: 16.5px;
   box-shadow: 0 16px 34px -18px rgba(244, 189, 13, 0.7);
 }
 
@@ -233,7 +233,7 @@
   gap: 6px;
   padding: 6px 2px;
   color: var(--text-secondary);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   transition: color 0.16s ease;
 }
@@ -283,14 +283,14 @@
 
 .sideNum {
   font-family: var(--font-heading);
-  font-size: 33px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1;
   color: var(--text);
 }
 
 .sideUnit {
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--text-secondary);
 }
 
@@ -300,14 +300,14 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 11.5px;
   white-space: nowrap;
 }
 
 .stateOn {
   border-color: rgba(61, 220, 151, 0.45);
   background: rgba(61, 220, 151, 0.1);
-  color: #3ddc97;
+  color: var(--ok);
 }
 
 .week {
@@ -350,7 +350,7 @@
 }
 
 .dayLabel {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -379,13 +379,13 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #c8940a, var(--gold));
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
   transition: width 0.6s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1));
 }
 
 .goalText {
   flex: 0 0 auto;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -400,7 +400,7 @@
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   transition:
     border-color 0.16s ease,
@@ -433,14 +433,14 @@
 .sectionTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 800;
   color: var(--text);
 }
 
 .sectionLead {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -477,13 +477,13 @@
 }
 
 .featureGold {
-  --card-accent: #f4bd0d;
+  --card-accent: var(--gold);
   --card-soft: rgba(244, 189, 13, 0.11);
   --card-line: rgba(244, 189, 13, 0.4);
 }
 
 .featureBlue {
-  --card-accent: #74b8ff;
+  --card-accent: var(--info);
   --card-soft: rgba(116, 184, 255, 0.11);
   --card-line: rgba(116, 184, 255, 0.4);
 }
@@ -529,7 +529,7 @@
 }
 
 .featureKicker {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--card-accent);
 }
@@ -540,14 +540,14 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
 .featureTitle {
   margin: 2px 0 0;
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
@@ -555,7 +555,7 @@
 
 .featureMeta {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   line-height: 1.75;
   color: var(--text-muted);
 }
@@ -566,7 +566,7 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.85;
   color: var(--text-secondary);
 }
@@ -578,7 +578,7 @@
   margin-top: auto;
   padding-top: 12px;
   color: var(--card-accent);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -650,7 +650,7 @@
 .toolName {
   margin: 2px 0 0;
   font-family: var(--font-heading);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 800;
   color: var(--text);
 }
@@ -658,7 +658,7 @@
 .toolHint {
   flex: 1;
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
@@ -669,7 +669,7 @@
   gap: 4px;
   margin-top: 4px;
   color: var(--gold);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -696,7 +696,7 @@
   background: none;
   color: var(--text-muted);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.16s ease;
@@ -707,7 +707,7 @@
 }
 
 .counter {
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -725,7 +725,7 @@
   inset: 0 auto 0 0;
   overflow: hidden;
   border-radius: inherit;
-  background: linear-gradient(90deg, #c8940a, var(--gold), #ffd65a);
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft));
   box-shadow: 0 0 16px rgba(244, 189, 13, 0.45);
   transition: width 0.5s var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1));
 }
@@ -758,13 +758,13 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
-  font-size: 13.5px;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 
 .pill strong {
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--text);
 }
@@ -772,17 +772,17 @@
 .pillRight {
   border-color: rgba(120, 200, 140, 0.36);
   background: rgba(120, 200, 140, 0.08);
-  color: #9fdcb0;
+  color: var(--ok-soft);
 }
 
 .pillRight strong {
-  color: #d7f3df;
+  color: var(--ok-soft);
 }
 
 .pillAgain {
   border-color: rgba(244, 189, 13, 0.32);
   background: rgba(244, 189, 13, 0.07);
-  color: #ffcc3d;
+  color: var(--gold-soft);
 }
 
 .pillAgain strong {
@@ -805,14 +805,14 @@
   border-radius: var(--radius-pill);
   background: rgba(244, 189, 13, 0.12);
   color: var(--gold);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
 .promptWord {
   margin: 6px 0 0;
   font-family: var(--font-heading);
-  font-size: 36.5px;
+  font-size: 33px;
   font-weight: 800;
   line-height: 1.6;
   color: var(--text);
@@ -822,7 +822,7 @@
 .promptSentence {
   margin: 4px 0 0;
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   line-height: 1.75;
   color: var(--text);
@@ -838,13 +838,13 @@
   border-top-right-radius: 6px;
   background: var(--surface-raised);
   color: var(--text);
-  font-size: 17.5px;
+  font-size: 16.5px;
   line-height: 1.7;
 }
 
 .promptNote {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -864,7 +864,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 19px;
+  font-size: 18px;
   letter-spacing: 0.2px;
   transition:
     border-color 0.16s ease,
@@ -874,7 +874,7 @@
 
 .input::placeholder {
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: 0;
 }
 
@@ -921,14 +921,14 @@
 
 .feedbackTitle {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
 }
 
 .feedbackState {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
@@ -942,7 +942,7 @@
 
 .answer {
   color: var(--text);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.7;
 }
@@ -981,9 +981,9 @@
   align-items: center;
   gap: 9px;
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: #ffcc3d;
+  color: var(--gold-soft);
 }
 
 .resultKicker::before {
@@ -1032,7 +1032,7 @@
       rgba(244, 189, 13, 0.12),
       rgba(244, 189, 13, 0) 70%
     ),
-    var(--app-bg, #04122e);
+    var(--app-bg);
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 
@@ -1050,7 +1050,7 @@
   align-items: baseline;
   gap: 2px;
   font-family: var(--font-heading);
-  font-size: 50.5px;
+  font-size: 46px;
   font-weight: 800;
   line-height: 1;
   color: var(--gold);
@@ -1065,7 +1065,7 @@
 }
 
 .resultLabel {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
@@ -1086,7 +1086,7 @@
 }
 
 .resultTotal {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -1115,7 +1115,7 @@
 
 .outcomeTerm {
   order: -1;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -1125,7 +1125,7 @@
   gap: 5px;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 33px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
   color: var(--gold);
@@ -1137,13 +1137,13 @@
 
 .outcomeUnit {
   font-family: var(--font-heading);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .outcomeMeta {
-  font-size: 12.5px;
+  font-size: 11.5px;
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -1276,11 +1276,11 @@
   .todayTitle {
     flex-wrap: wrap;
     gap: 4px 8px;
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .todayNum {
-    font-size: 44px;
+    font-size: 40px;
   }
 
   .todayCta {
@@ -1300,11 +1300,11 @@
   }
 
   .promptWord {
-    font-size: 31px;
+    font-size: 28px;
   }
 
   .promptSentence {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .actions > * {
@@ -1337,7 +1337,7 @@
   }
 
   .resultPct {
-    font-size: 42px;
+    font-size: 38px;
   }
 
   .outcomes {

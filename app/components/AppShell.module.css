@@ -384,14 +384,14 @@
   border: 0;
   border-radius: var(--radius-md);
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
 }
 
 .retry:hover {
-  background: #ffd23f;
+  background: var(--gold-soft);
 }
 
 .statusLink {

@@ -84,42 +84,42 @@
 /* ---------- رنگ هر دسته ---------- */
 
 .all {
-  --accent: #f4bd0d;
+  --accent: var(--gold);
   --accent-soft: rgba(244, 189, 13, 0.13);
   --accent-line: rgba(244, 189, 13, 0.42);
   --accent-glow: rgba(244, 189, 13, 0.28);
 }
 
 .daily {
-  --accent: #ffb35c;
+  --accent: var(--warn);
   --accent-soft: rgba(255, 179, 92, 0.12);
   --accent-line: rgba(255, 179, 92, 0.4);
   --accent-glow: rgba(255, 179, 92, 0.26);
 }
 
 .travel {
-  --accent: #74b8ff;
+  --accent: var(--info);
   --accent-soft: rgba(116, 184, 255, 0.12);
   --accent-line: rgba(116, 184, 255, 0.4);
   --accent-glow: rgba(116, 184, 255, 0.26);
 }
 
 .work {
-  --accent: #b795ff;
+  --accent: var(--info);
   --accent-soft: rgba(183, 149, 255, 0.12);
   --accent-line: rgba(183, 149, 255, 0.4);
   --accent-glow: rgba(183, 149, 255, 0.26);
 }
 
 .services {
-  --accent: #5fd9a6;
+  --accent: var(--ok);
   --accent-soft: rgba(95, 217, 166, 0.12);
   --accent-line: rgba(95, 217, 166, 0.4);
   --accent-glow: rgba(95, 217, 166, 0.26);
 }
 
 .social {
-  --accent: #ff9eb9;
+  --accent: var(--danger);
   --accent-soft: rgba(255, 158, 185, 0.12);
   --accent-line: rgba(255, 158, 185, 0.4);
   --accent-glow: rgba(255, 158, 185, 0.26);
@@ -274,7 +274,7 @@
 
 .tabActive .tabIcon {
   background: var(--accent);
-  color: #11151f;
+  color: var(--on-gold);
   box-shadow: 0 4px 12px -6px var(--accent-glow);
 }
 
@@ -706,7 +706,7 @@
 }
 
 .cardReady:hover .openLesson {
-  color: #ffd23f;
+  color: var(--gold-soft);
 }
 
 @keyframes groupRise {

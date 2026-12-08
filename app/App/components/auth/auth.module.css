@@ -10,7 +10,7 @@
   padding: 52px 20px;
   overflow: hidden;
   isolation: isolate;
-  /* همان بوم مات اپ؛ صفحهٔ ورود هم روی #0B1220 تخت می‌نشیند. */
+  /* همان بوم مات اپ؛ صفحهٔ ورود هم روی var(--ink) تخت می‌نشیند. */
   background: var(--app-bg);
 }
 
@@ -134,7 +134,7 @@
   border: 1px solid rgba(244, 189, 13, 0.22);
   border-radius: var(--radius-pill);
   background: rgba(244, 189, 13, 0.06);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--gold);
 }
@@ -151,7 +151,7 @@
 .title {
   margin: 14px 0 0;
   font-family: var(--font-heading);
-  font-size: 33px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.45;
   color: var(--text);
@@ -171,7 +171,7 @@
 }
 
 .label {
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -189,7 +189,7 @@
   background: var(--surface-raised);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 18.5px;
+  font-size: 17.5px;
   outline: none;
   transition:
     border-color 0.16s ease,
@@ -254,7 +254,7 @@
 }
 
 .hint {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--text-muted);
 }
@@ -263,9 +263,9 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  font-size: 14.5px;
+  font-size: 13.5px;
   line-height: 1.8;
-  color: #f0a3a3;
+  color: var(--danger-soft);
 }
 
 /* ---------- شمارهٔ موبایل ---------- */
@@ -290,7 +290,7 @@
   background: var(--surface-raised);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 15.5px;
   transition:
     border-color 0.16s ease,
     background 0.16s ease;
@@ -376,7 +376,7 @@
   background: rgba(255, 255, 255, 0.04);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 15px;
   outline: none;
 }
 
@@ -404,7 +404,7 @@
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 15px;
   text-align: right;
 }
 
@@ -416,7 +416,7 @@
 
 .countryEmpty {
   padding: 16px 10px;
-  font-size: 15.5px;
+  font-size: 14.5px;
   color: var(--text-muted);
   text-align: center;
 }
@@ -460,7 +460,7 @@
 }
 
 .strengthLabel {
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--text-muted);
   text-align: left;
   direction: rtl;
@@ -479,12 +479,12 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13.5px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
 .ruleDone {
-  color: #9ccf9c;
+  color: var(--ok-soft);
 }
 
 .ruleDot {
@@ -501,7 +501,7 @@
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-size: 14.5px;
+  font-size: 13.5px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
@@ -527,12 +527,12 @@
 }
 
 .linkButton:hover {
-  color: #ffd23f;
+  color: var(--gold-soft);
 }
 
 .termsLink {
   align-self: flex-start;
-  font-size: 14.5px;
+  font-size: 13.5px;
 }
 
 .submit {
@@ -545,9 +545,9 @@
   border: 0;
   border-radius: var(--radius-md);
   background: var(--gold);
-  color: #241a00;
+  color: var(--on-gold);
   font-family: var(--font-body);
-  font-size: 17.5px;
+  font-size: 16.5px;
   font-weight: 700;
   transition:
     background 0.16s ease,
@@ -556,7 +556,7 @@
 }
 
 .submit:hover:not(:disabled) {
-  background: #ffd23f;
+  background: var(--gold-soft);
   transform: translateY(-1px);
 }
 
@@ -570,7 +570,7 @@
   width: 16px;
   height: 16px;
   border: 2px solid rgba(36, 26, 0, 0.3);
-  border-top-color: #241a00;
+  border-top-color: var(--on-gold);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -586,7 +586,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 15.5px;
+  font-size: 14.5px;
   color: var(--text-secondary);
 }
 
@@ -596,14 +596,14 @@
 }
 
 .linkInline:hover {
-  color: #ffd23f;
+  color: var(--gold-soft);
 }
 
 .footerText {
   margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--hairline);
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text-secondary);
   text-align: center;
 }
@@ -619,7 +619,7 @@
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
   transition:
     color 0.16s ease,
@@ -646,7 +646,7 @@
   gap: 10px;
   padding: 12px 14px;
   border-radius: var(--radius-md);
-  font-size: 15.5px;
+  font-size: 14.5px;
   line-height: 1.85;
 }
 
@@ -658,19 +658,19 @@
 .bannerError {
   border: 1px solid rgba(226, 118, 118, 0.35);
   background: rgba(200, 80, 80, 0.1);
-  color: #f3b4b4;
+  color: var(--danger-soft);
 }
 
 .bannerWarning {
   border: 1px solid rgba(244, 189, 13, 0.3);
   background: rgba(244, 189, 13, 0.08);
-  color: #f3d488;
+  color: var(--gold-soft);
 }
 
 .bannerSuccess {
   border: 1px solid rgba(150, 205, 150, 0.32);
   background: rgba(120, 190, 120, 0.1);
-  color: #b7dfb7;
+  color: var(--ok-soft);
 }
 
 .bannerRetry {
@@ -680,7 +680,7 @@
   background: none;
   color: inherit;
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -705,7 +705,7 @@
   background: var(--surface-raised);
   color: var(--text);
   font-family: var(--font-heading);
-  font-size: 30.5px;
+  font-size: 27.5px;
   font-weight: 700;
   text-align: center;
   outline: none;
@@ -738,7 +738,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 15.5px;
+  font-size: 14.5px;
   color: var(--text-secondary);
 }
 
@@ -748,7 +748,7 @@
   background: none;
   color: var(--gold);
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 
@@ -797,7 +797,7 @@
 
 .modalTitle {
   font-family: var(--font-heading);
-  font-size: 23.5px;
+  font-size: 21.5px;
   font-weight: 800;
   color: var(--text);
 }
@@ -824,7 +824,7 @@
   gap: 10px;
   margin: 0;
   padding-inline-start: 18px;
-  font-size: 15.5px;
+  font-size: 14.5px;
   line-height: 1.95;
   color: var(--text-secondary);
 }
@@ -846,7 +846,7 @@
   }
 
   .title {
-    font-size: 29.5px;
+    font-size: 27px;
   }
 }
 
@@ -871,6 +871,6 @@
     width: 100%;
     max-width: 48px;
     height: 56px;
-    font-size: 27px;
+    font-size: 24.5px;
   }
 }
