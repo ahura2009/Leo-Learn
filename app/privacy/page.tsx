@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PublicPage } from "@/components/layout/PublicPage";
 
 export const metadata: Metadata = {
@@ -72,7 +73,7 @@ export default function PrivacyPage() {
           پیشرفتت را از داخل اپ و از صفحهٔ پروفایل می‌توانی پاک کنی.
         </li>
         <li>
-          برای حذف کامل حساب، از صفحهٔ <a href="/support">پشتیبانی</a> پیام
+          برای حذف کامل حساب، از صفحهٔ <Link href="/support">پشتیبانی</Link> پیام
           بده؛ حساب و داده‌های سرور پاک می‌شود.
         </li>
       </ul>

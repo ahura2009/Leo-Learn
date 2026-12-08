@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PublicPage } from "@/components/layout/PublicPage";
 import { SITE, hasSupportChannel, telegramHref } from "@/lib/site";
 
@@ -69,8 +70,8 @@ export default function SupportPage() {
 
       <h2>داده و قوانین</h2>
       <p>
-        جزئیات در <a href="/privacy">حریم خصوصی</a> و{" "}
-        <a href="/rules">قوانین استفاده</a> آمده است.
+        جزئیات در <Link href="/privacy">حریم خصوصی</Link> و{" "}
+        <Link href="/rules">قوانین استفاده</Link> آمده است.
       </p>
     </PublicPage>
   );

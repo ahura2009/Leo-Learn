@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PublicPage } from "@/components/layout/PublicPage";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default function RulesPage() {
         </li>
         <li>
           اگر حسابت را می‌خواهی حذف کنی، از صفحهٔ{" "}
-          <a href="/support">پشتیبانی</a> پیام بده.
+          <Link href="/support">پشتیبانی</Link> پیام بده.
         </li>
       </ul>
 
@@ -57,13 +58,13 @@ export default function RulesPage() {
       <h2>پرداخت</h2>
       <p>
         پرداخت آنلاین هنوز فعال نیست و در حال حاضر هیچ مبلغی از کاربر گرفته
-        نمی‌شود. جزئیات را در صفحهٔ <a href="/refund">بازگشت وجه</a> ببین.
+        نمی‌شود. جزئیات را در صفحهٔ <Link href="/refund">بازگشت وجه</Link> ببین.
       </p>
 
       <h2>دادهٔ تو</h2>
       <p>
         اینکه چه داده‌ای نگه می‌داریم و چرا، در صفحهٔ{" "}
-        <a href="/privacy">حریم خصوصی</a> آمده است.
+        <Link href="/privacy">حریم خصوصی</Link> آمده است.
       </p>
     </PublicPage>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PublicPage } from "@/components/layout/PublicPage";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function RefundPage() {
         </li>
         <li>
           هر تراکنش باید رسید داشته باشد و درخواست بازگشت از صفحهٔ{" "}
-          <a href="/support">پشتیبانی</a> ثبت شود.
+          <Link href="/support">پشتیبانی</Link> ثبت شود.
         </li>
         <li>
           تا آن زمان، اگر جایی هزینه‌ای از تو گرفته شده باشد، آن را پیگیری
