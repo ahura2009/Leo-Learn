@@ -1,5 +1,5 @@
 [Unit]
-Description=Leo Learn Next.js production server
+Description=Leo Lern Next.js production server
 Wants=network-online.target
 After=network-online.target
 StartLimitIntervalSec=60

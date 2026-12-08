@@ -5,7 +5,7 @@ import { createAuthService } from "./service.mjs";
 import { createSmsSender } from "./sms.mjs";
 import { createAuthServer } from "./server.mjs";
 
-/* سرویس احراز هویت Leo Learn.
+/* سرویس احراز هویت Leo Lern.
    اجرا: npm run auth:server  (یا node --env-file-if-exists=.env.local server/auth/index.mjs) */
 
 const config = loadConfig();

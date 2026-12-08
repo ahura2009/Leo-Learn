@@ -1,7 +1,7 @@
-# Leo Learn
+# Leo Lern
 
 A polished English-learning prototype with a real phone-number authentication
-flow. Leo Learn demonstrates a mobile learning flow with a small course,
+flow. Leo Lern demonstrates a mobile learning flow with a small course,
 scripted practice, progress tracking, and a lightweight Leo chat experience.
 
 Accounts use **mobile number + password + SMS OTP** (no email). The auth UI is

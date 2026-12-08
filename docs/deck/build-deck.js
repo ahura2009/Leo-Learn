@@ -16,7 +16,7 @@ const BODY = "IRANYekan";
 const pptx = new pptxgen();
 pptx.layout = "LAYOUT_WIDE";
 pptx.rtlMode = true;
-pptx.author = "Leo Learn";
+pptx.author = "Leo Lern";
 pptx.title = "از صفر تا دامنه";
 
 const W = 13.333;
@@ -72,7 +72,7 @@ function divider(slide, num, label) {
 {
   const s = pptx.addSlide();
   base(s);
-  s.addText("Leo Learn", {
+  s.addText("Leo Lern", {
     x: M, y: 0.7, w: CW, h: 0.4,
     fontFace: BODY, fontSize: 14, color: GOLD, charSpacing: 2, align: "right", rtlMode: false,
   });

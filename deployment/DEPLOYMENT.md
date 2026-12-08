@@ -1,6 +1,6 @@
-# Leo Learn VPS Deployment
+# Leo Lern VPS Deployment
 
-These instructions prepare a single Ubuntu 24.04 LTS VPS for the existing Leo Learn demo. They are instructions for later use, not evidence that a server has been configured. Review them before running commands.
+These instructions prepare a single Ubuntu 24.04 LTS VPS for the existing Leo Lern demo. They are instructions for later use, not evidence that a server has been configured. Review them before running commands.
 
 ## Target and assumptions
 
@@ -218,13 +218,13 @@ sudo systemctl reload nginx
 
 Only reload after `nginx -t` succeeds. Do not include this site twice: the map variable must be defined only once. If IPv6 is disabled at the OS level and the `[::]:80` listener fails, remove that listener from the installed site after confirming the cause.
 
-The Ubuntu default site can remain for unmatched hosts while the real hostname selects Leo Learn. Do not remove another application's site. Test before DNS propagation using a Host header, replacing the hostname:
+The Ubuntu default site can remain for unmatched hosts while the real hostname selects Leo Lern. Do not remove another application's site. Test before DNS propagation using a Host header, replacing the hostname:
 
 ```bash
 curl -I -H 'Host: learn.yourdomain.com' http://127.0.0.1/
 ```
 
-From your computer, after DNS resolves, visit `http://YOUR_ACTUAL_HOSTNAME/`. Merely visiting the IP may display Ubuntu's default site, not Leo Learn.
+From your computer, after DNS resolves, visit `http://YOUR_ACTUAL_HOSTNAME/`. Merely visiting the IP may display Ubuntu's default site, not Leo Lern.
 
 ### Proxy behavior
 
