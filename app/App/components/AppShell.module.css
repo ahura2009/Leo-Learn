@@ -174,34 +174,36 @@
 
 /* ---------- ورود صفحه ---------- */
 
-/* کلیدِ این div خودِ مسیر است؛ پس با هر جابه‌جایی از نو سوار می‌شود و
-   این انیمیشن‌ها دوباره پخش می‌شوند. ورود صفحه نرم و کوتاه است تا محتوا
-   سریع دیده شود؛ بعد بخش‌ها و متن‌ها هرکدام با ریتم خودشان می‌آیند. */
-.route {
+/* کلیدِ این div خودِ مسیر است؛ ولی این انیمیشن‌ها فقط برای اولین
+   صفحه می‌آیند. جابه‌جایی‌های بعدی را انتقال View Transition پخش
+   می‌کند و صفحهٔ تازه دیگر لازم نیست از نو بالا بیاید. ورود صفحه نرم
+   و کوتاه است تا محتوا سریع دیده شود؛ بعد بخش‌ها و متن‌ها هرکدام با
+   ریتم خودشان می‌آیند. */
+.routeEnter {
   animation: routeIn 0.32s var(--ease-out) both;
 }
 
 /* هر بخش با یک پله تأخیر بیشتر از بخش قبلی بالا می‌آید. */
-.route :is(section, article) {
+.routeEnter :is(section, article) {
   animation: sectionIn 0.6s var(--ease-out) both;
 }
 
-.route :is(section, article):nth-child(1) { animation-delay: 0.03s; }
-.route :is(section, article):nth-child(2) { animation-delay: 0.09s; }
-.route :is(section, article):nth-child(3) { animation-delay: 0.15s; }
-.route :is(section, article):nth-child(4) { animation-delay: 0.21s; }
-.route :is(section, article):nth-child(5) { animation-delay: 0.27s; }
-.route :is(section, article):nth-child(6) { animation-delay: 0.33s; }
-.route :is(section, article):nth-child(7) { animation-delay: 0.38s; }
-.route :is(section, article):nth-child(n + 8) { animation-delay: 0.42s; }
+.routeEnter :is(section, article):nth-child(1) { animation-delay: 0.03s; }
+.routeEnter :is(section, article):nth-child(2) { animation-delay: 0.09s; }
+.routeEnter :is(section, article):nth-child(3) { animation-delay: 0.15s; }
+.routeEnter :is(section, article):nth-child(4) { animation-delay: 0.21s; }
+.routeEnter :is(section, article):nth-child(5) { animation-delay: 0.27s; }
+.routeEnter :is(section, article):nth-child(6) { animation-delay: 0.33s; }
+.routeEnter :is(section, article):nth-child(7) { animation-delay: 0.38s; }
+.routeEnter :is(section, article):nth-child(n + 8) { animation-delay: 0.42s; }
 
 /* تیترها کمی دیرتر و با فاصله‌گذاریِ حروفِ نرم می‌نشینند. */
-.route :is(h1, h2, h3) {
+.routeEnter :is(h1, h2, h3) {
   animation: titleIn 0.58s var(--ease-out) 0.08s both;
 }
 
 /* متن‌ها محو می‌شوند، بی‌آنکه صفحه را دوباره جابه‌جا کنند. */
-.route :is(p, li, dd, dt, figcaption) {
+.routeEnter :is(p, li, dd, dt, figcaption) {
   animation: textIn 0.5s var(--ease-out) 0.14s both;
 }
 
@@ -252,10 +254,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .route,
-  .route :is(section, article),
-  .route :is(h1, h2, h3),
-  .route :is(p, li, dd, dt, figcaption) {
+  .routeEnter,
+  .routeEnter :is(section, article),
+  .routeEnter :is(h1, h2, h3),
+  .routeEnter :is(p, li, dd, dt, figcaption) {
     animation: none;
   }
 }

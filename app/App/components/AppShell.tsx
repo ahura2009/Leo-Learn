@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { messageFor } from "../lib/auth/types";
 import { useAuth } from "./AuthProvider";
@@ -34,11 +34,67 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const bare = barePaths.some((path) => pathname.includes(path));
 
+  /* مسیرِ اول با انیمیشن ورود می‌آید؛ جابه‌جایی‌های بعدی را انتقال
+     مرورگر پخش می‌کند و انیمیشن ورود دوباره لازم نیست. */
+  const [firstPath] = useState(pathname);
+  const isFirstPath = firstPath === pathname;
+
+  /* انتظارِ انتقال؛ با نشستن مسیر تازه آزاد می‌شود. */
+  const releaseTransition = useRef<(() => void) | null>(null);
+
   /* چون تا روشن‌شدن نشست، صفحهٔ فرزند رندر نمی‌شود، خود شل باید
      مهمان را به ورود بفرستد. */
   useEffect(() => {
     if (!bare && status === "anonymous") router.replace("/App/sign-in");
   }, [bare, status, router]);
+
+  /* انتقال نرم بین صفحه‌ها: کلیک روی لینک‌های درون اپ داخل View
+     Transition مرورگر می‌رود، پس صفحهٔ قبلی محو می‌شود و صفحهٔ تازه
+     بالا می‌آید. اگر مرورگر پشتیبانی نکند، لینک مثل قبل کار می‌کند. */
+  useEffect(() => {
+    if (typeof document === "undefined" || !document.startViewTransition) return;
+    /* با «کم‌کردن حرکت» کاربر، صفحه بی‌انیمیشن عوض می‌شود. */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const anchor = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      if (anchor.hasAttribute("download")) return;
+
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      document.startViewTransition(async () => {
+        router.push(`${url.pathname}${url.search}${url.hash}`);
+
+        await Promise.race([
+          new Promise<void>((resolve) => {
+            releaseTransition.current = resolve;
+          }),
+          /* اگر مسیر به هر دلیلی ننشیند، انتقال معلق نمی‌ماند. */
+          new Promise<void>((resolve) => setTimeout(resolve, 600)),
+        ]);
+
+        releaseTransition.current = null;
+      });
+    };
+
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [router]);
+
+  /* مسیر که می‌نشیند، انتظارِ انتقال تمام است. */
+  useEffect(() => {
+    releaseTransition.current?.();
+  }, [pathname]);
 
   if (bare) {
     return <div className={styles.bare}>{children}</div>;
@@ -66,7 +122,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={styles.shell}>
-      <aside className={styles.side}>
+      <aside className={styles.side} style={{ viewTransitionName: "app-side" }}>
         <div className={styles.sideTop}>
           <Link href="/" className={styles.brand} aria-label="لئو لرن">
             <span className={styles.brandMark}>
@@ -111,9 +167,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <main className={styles.main}>
-        {/* کلید = مسیر: با هر جابه‌جایی، محتوای صفحه از نو سوار می‌شود و
-            انیمیشن ورود صفحه و تیتر دوباره پخش می‌شود. */}
-        <div key={pathname} className={styles.route}>
+        {/* کلید = مسیر: با هر جابه‌جایی، محتوای صفحه از نو سوار می‌شود. */}
+        <div
+          key={pathname}
+          className={`${styles.route} ${isFirstPath ? styles.routeEnter : ""}`}
+        >
           {children}
         </div>
       </main>
