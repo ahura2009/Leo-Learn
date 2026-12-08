@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./Header.module.css";
 
 const navItems = [
-  { label: "قابلیت‌ها", href: "#features" },
+  { label: "دغدغه‌ها", href: "#features" },
   { label: "روش کار", href: "#how" },
   { label: "لئو", href: "#leo" },
   { label: "سناریوها", href: "#scenarios" },

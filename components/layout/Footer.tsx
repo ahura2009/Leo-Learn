@@ -8,7 +8,7 @@ const columns = [
   {
     title: "محصول",
     links: [
-      { label: "قابلیت‌ها", href: "#features" },
+      { label: "دغدغه‌ها", href: "#features" },
       { label: "روش کار", href: "#how" },
       { label: "سناریوها", href: "#scenarios" },
       { label: "قیمت‌ها", href: "#pricing" },
