@@ -1,7 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Proof } from "@/components/sections/Proof";
 import { Why } from "@/components/sections/Why";
 import { Method } from "@/components/sections/Method";
 import { Companion } from "@/components/sections/Companion";
@@ -9,7 +8,6 @@ import { Path } from "@/components/sections/Path";
 import { Scenarios } from "@/components/sections/Scenarios";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { SITE } from "@/lib/site";
 
 /* داده‌ساختاریافته — فقط چیزهایی که در صفحه هست و درست است */
@@ -59,7 +57,6 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Proof />
         <Why />
         <Method />
         <Companion />
@@ -67,7 +64,6 @@ export default function Home() {
         <Scenarios />
         <Pricing />
         <Faq />
-        <FinalCta />
       </main>
       <Footer />
     </>
