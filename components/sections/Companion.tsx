@@ -65,26 +65,6 @@ function prefersReducedMotion() {
   return window.matchMedia(REDUCED).matches;
 }
 
-/** حباب گفت‌وگو — نشانهٔ کوتاهِ معرفی لئو در کادر */
-function ChatIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4.5 3v-5.2A8.5 8.5 0 1 1 21 11.5Z" />
-      <path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" />
-    </svg>
-  );
-}
-
 export function Companion() {
   const [active, setActive] = useState(0);
   /* شمارندهٔ گام‌ها. هیچ‌وقت به صفر برنمی‌گردد و فقط بالا می‌رود، تا
@@ -157,21 +137,46 @@ export function Companion() {
       <div className={styles.inner}>
         <Reveal className={styles.head}>
           <h2 id="companion-title" className={styles.title}>
-            با <span className={styles.titleAccent}>Leo</span> آشنا شو!
+            با <span className={styles.titleAccent}>لئو</span> آشنا شو!
           </h2>
 
-          {/* معرفی کوتاه — حباب گفت‌وگو با دُمی رو به حلقهٔ پایین */}
-          <div className={styles.intro}>
-            <p className={styles.introText}>
-              لئو همراهِ تمرین توست؛ توی هر موقعیت{" "}
-              <span className={styles.introKey}>نقش طرف مقابل</span> را بازی
-              می‌کند، جوابت را می‌شنود و{" "}
-              <span className={styles.introKey}>گفت‌وگو</span> را جلو می‌برد.
-            </p>
-            <span className={styles.introIcon} aria-hidden="true">
-              <ChatIcon />
-            </span>
+          {/* یک گفت‌وگوی واقعی از درس کافه — همان چیزی که در اپ رخ می‌دهد */}
+          <div className={styles.thread}>
+            <div className={styles.turn}>
+              <span className={styles.avatar} aria-hidden="true">
+                <Image
+                  src={assetPath("/images/Leo/leo-barista.webp")}
+                  alt=""
+                  width={1235}
+                  height={1274}
+                  sizes="64px"
+                  className={styles.avatarImage}
+                />
+              </span>
+
+              <div className={styles.bubbleLeo}>
+                <span className={styles.who}>لئو · گارسون کافه</span>
+                <p className={styles.line} dir="ltr">
+                  Hi! What can I get you?
+                </p>
+              </div>
+            </div>
+
+            <div className={`${styles.turn} ${styles.turnYou}`}>
+              <div className={styles.bubbleYou}>
+                <span className={styles.whoYou}>تو</span>
+                <p className={styles.line} dir="ltr">
+                  I&apos;d like a latte, please.
+                </p>
+              </div>
+            </div>
           </div>
+
+          <p className={styles.note}>
+            لئو در هر موقعیت <span className={styles.noteKey}>نقش طرف مقابل</span>{" "}
+            را بازی می‌کند، جوابت را می‌شنود و{" "}
+            <span className={styles.noteKey}>گفت‌وگو</span> را جلو می‌برد.
+          </p>
         </Reveal>
 
         {/* چهار نقش، روی یک حلقهٔ چرخان */}
