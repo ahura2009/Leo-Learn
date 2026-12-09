@@ -5,8 +5,7 @@ import { SITE } from "@/lib/site";
 import styles from "./Pricing.module.css";
 
 /* قیمت — پلن‌ها از همان منبع اپ (`lib/plans`) می‌آیند تا لندینگ و
-   صفحهٔ اشتراک یک قیمت و یک فهرست امکانات داشته باشند. پلن‌های
-   پرداختی تا فعال‌شدن پرداخت آنلاین «به‌زودی» می‌مانند. */
+   صفحهٔ اشتراک یک قیمت و یک فهرست امکانات داشته باشند. */
 
 function Check() {
   return (
@@ -26,6 +25,25 @@ function Check() {
   );
 }
 
+function CrownIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8Z" />
+      <path d="M5 21h14" />
+    </svg>
+  );
+}
+
 function FeatureList({ items }: { items: string[] }) {
   return (
     <ul className={styles.features}>
@@ -39,25 +57,8 @@ function FeatureList({ items }: { items: string[] }) {
   );
 }
 
-function Price({
-  value,
-  period,
-  gold,
-}: {
-  value: string;
-  period: string;
-  gold?: boolean;
-}) {
-  return (
-    <>
-      <p className={`${styles.price} ${gold ? styles.priceGold : ""}`}>
-        <span className={styles.priceNum}>{value}</span>
-        <span className={styles.unit}>تومان</span>
-      </p>
-      <p className={styles.period}>{period}</p>
-    </>
-  );
-}
+/* فقط یادداشت‌های صرفه‌جویی نمایش داده می‌شوند؛ بقیه متن‌های داخلی اپ‌اند. */
+const savingsOf = (note: string) => (note.includes("صرفه‌جویی") ? note : null);
 
 export function Pricing() {
   return (
@@ -70,91 +71,87 @@ export function Pricing() {
         <h2 id="pricing-title" className={styles.title}>
           اشتراک‌ها
         </h2>
-        <p className={styles.lead}>
-          برای شروع رایگان است؛ وقتی جدی شدی، ماهانه، سه‌ماهه یا سالانه.
-        </p>
       </Reveal>
 
       <div className={styles.grid}>
-        {PLANS.map((plan, index) => (
-          <Reveal key={plan.id} delay={index * 70}>
-            <article
-              className={`${styles.card} ${
-                plan.available ? styles.cardFree : ""
-              }`}
-            >
-              <header className={styles.cardHead}>
-                <div className={styles.nameRow}>
+        {PLANS.map((plan, index) => {
+          const savings = savingsOf(plan.note);
+          const isFree = plan.id === "free";
+
+          return (
+            <Reveal key={plan.id} delay={index * 70}>
+              <article
+                className={`${styles.card} ${isFree ? styles.cardFree : ""}`}
+              >
+                <header className={styles.cardHead}>
                   <h3 className={styles.planName}>{plan.name}</h3>
-                  {plan.available ? null : (
-                    <span className={styles.soon}>به‌زودی</span>
-                  )}
-                </div>
-                <Price
-                  value={plan.price}
-                  period={plan.period}
-                  gold={plan.available}
-                />
-                <p className={styles.note}>{plan.note}</p>
-              </header>
+                  <p className={styles.price}>
+                    <span className={styles.priceNum}>{plan.price}</span>
+                    <span className={styles.unit}>تومان</span>
+                  </p>
+                  {savings ? (
+                    <p className={styles.savings}>{savings}</p>
+                  ) : null}
+                </header>
 
-              <FeatureList items={plan.features} />
+                <FeatureList items={plan.features} />
 
-              {plan.available ? (
                 <CtaLink
-                  href={SITE.demoHref}
-                  className={styles.cta}
-                  where="pricing"
+                  href={isFree ? SITE.demoHref : "/App/subscription"}
+                  className={`${styles.cta} ${
+                    isFree ? "" : styles.ctaGhost
+                  }`}
+                  where={`pricing-${plan.id}`}
                 >
-                  {SITE.cta}
+                  {isFree ? SITE.cta : "انتخاب پلن"}
                 </CtaLink>
-              ) : (
-                <span className={styles.ctaOff}>به‌زودی فعال می‌شود</span>
-              )}
-            </article>
-          </Reveal>
-        ))}
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
 
-      {/* ---------- بنیان‌گذاران: پایین‌تر از پلن‌های معمول، با توضیح ---------- */}
+      {/* ---------- بنیان‌گذاران ---------- */}
       <Reveal className={styles.founders}>
         <div className={styles.foundersInfo}>
-          <span className={styles.eyebrow}>پلن ویژه</span>
+          <span className={styles.eyebrow}>پلن بنیان‌گذاران</span>
           <h3 className={styles.foundersTitle}>
-            پلن بنیان‌گذاران
+            یک‌بار بخر،
             <br />
-            چیست؟
+            همیشه داشته باش.
           </h3>
           <p className={styles.foundersText}>
-            یک پرداخت یک‌باره به‌جای اشتراک ماهانه: دسترسی دائمی به نسخهٔ ۱
-            لئولرن، بدون تمدید. این پلن فقط برای ۱۰۰ نفر اول باز است.
+            یک پرداخت یک‌باره، بدون تمدید: دسترسی مادام‌العمر به همهٔ نسخه‌های
+            لئولرن. این پلن فقط برای ۱۰۰ نفر اول باز است.
           </p>
 
           <ul className={styles.chips}>
-            <li className={styles.chip}>یک‌بار برای همیشه</li>
+            <li className={styles.chip}>مادام‌العمر</li>
+            <li className={styles.chip}>همهٔ نسخه‌ها</li>
             <li className={styles.chip}>۱۰۰ نفر اول</li>
-            <li className={styles.chip}>نشان بنیان‌گذار</li>
           </ul>
 
-          <p className={styles.foundersNote}>
-            دسترسی دائمی به نسخهٔ ۱ است؛ نسخه‌های بعدی جداگانه قیمت‌گذاری
-            می‌شوند.
-          </p>
+          <CtaLink
+            href="/App/subscription"
+            className={styles.foundersCta}
+            where="pricing-founders"
+          >
+            بنیان‌گذار شو
+          </CtaLink>
         </div>
 
-        <article className={`${styles.card} ${styles.foundersCard}`}>
-          <header className={styles.cardHead}>
-            <div className={styles.nameRow}>
-              <h3 className={styles.planName}>{FOUNDERS.name}</h3>
-              <span className={styles.soon}>به‌زودی</span>
-            </div>
-            <Price value={FOUNDERS.price} period={FOUNDERS.period} gold />
-            <p className={styles.note}>{FOUNDERS.note}</p>
-          </header>
+        <article className={styles.foundersCard}>
+          <div className={styles.medal} aria-hidden="true">
+            <CrownIcon />
+          </div>
+          <h4 className={styles.foundersName}>{FOUNDERS.name}</h4>
+          <p className={styles.foundersPrice}>
+            <span className={styles.foundersNum}>{FOUNDERS.price}</span>
+            <span className={styles.unit}>تومان</span>
+          </p>
+          <p className={styles.foundersLimit}>فقط ۱۰۰ نفر · یک‌بار برای همیشه</p>
 
           <FeatureList items={FOUNDERS.features} />
-
-          <span className={styles.ctaOff}>به‌زودی فعال می‌شود</span>
         </article>
       </Reveal>
     </section>
