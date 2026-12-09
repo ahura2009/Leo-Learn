@@ -47,9 +47,10 @@ const DRIFT_SPEED = 30; // پیکسل بر ثانیه
 export function Scenarios() {
   const trackRef = useRef<HTMLDivElement>(null);
   const posRef = useRef(0);
-  const pausedRef = useRef(false);
-  const manualRef = useRef(false);
+  const hoverRef = useRef(false);
+  const busyRef = useRef(false);
   const inViewRef = useRef(true);
+  const busyTimer = useRef<number | undefined>(undefined);
 
   /* جابه‌جایی ریل با ترنسفورم، نه اسکرول: در RTL هم سمتِ حرکت روشن است
      و هم حلقه بدون پرش می‌بندد. */
@@ -87,8 +88,8 @@ export function Scenarios() {
 
       if (
         width > 0 &&
-        !pausedRef.current &&
-        !manualRef.current &&
+        !hoverRef.current &&
+        !busyRef.current &&
         inViewRef.current
       ) {
         posRef.current += DRIFT_SPEED * dt;
@@ -116,7 +117,8 @@ export function Scenarios() {
   }, []);
 
   /* یک کارت جابه‌جا می‌کند. اگر نزدیک لبهٔ نسخه‌ها باشیم، اول بی‌صدا یک
-     نسخه عقب/جلو می‌رویم تا حرکت همیشه کوتاه و درست بماند. */
+     نسخه عقب/جلو می‌رویم تا حرکت همیشه کوتاه و درست بماند. بعد از پایان
+     حرکت، رانش آرام دوباره از سر گرفته می‌شود. */
   const nudge = (dir: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
@@ -124,8 +126,6 @@ export function Scenarios() {
     const width = el.offsetWidth / 3;
     const card = el.firstElementChild as HTMLElement | null;
     if (!width || !card) return;
-
-    manualRef.current = true;
 
     const gap = parseFloat(getComputedStyle(card).marginLeft) || 0;
     const step = card.offsetWidth + gap;
@@ -138,6 +138,13 @@ export function Scenarios() {
 
     posRef.current += dir * step;
     paint(true);
+
+    // تا حرکت تمام نشده رانش را نگه دار، بعد ادامه بده
+    busyRef.current = true;
+    window.clearTimeout(busyTimer.current);
+    busyTimer.current = window.setTimeout(() => {
+      busyRef.current = false;
+    }, 520);
   };
 
   return (
@@ -152,11 +159,12 @@ export function Scenarios() {
         </h2>
       </Reveal>
 
-      <div className={styles.nav}>
+      <div className={styles.stage}>
+        {/* «>» کارت‌ها را از راست وارد و از چپ خارج می‌کند */}
         <button
           type="button"
-          className={styles.navBtn}
-          onClick={() => nudge(1)}
+          className={`${styles.navBtn} ${styles.prev}`}
+          onClick={() => nudge(-1)}
           aria-label="سناریوهای قبلی"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -166,60 +174,60 @@ export function Scenarios() {
 
         <button
           type="button"
-          className={styles.navBtn}
-          onClick={() => nudge(-1)}
+          className={`${styles.navBtn} ${styles.next}`}
+          onClick={() => nudge(1)}
           aria-label="سناریوهای بعدی"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M14.5 6.5 9 12l5.5 5.5" />
           </svg>
         </button>
-      </div>
 
-      <div
-        className={styles.carousel}
-        onMouseEnter={() => {
-          pausedRef.current = true;
-        }}
-        onMouseLeave={() => {
-          if (!manualRef.current) pausedRef.current = false;
-        }}
-        onFocus={() => {
-          pausedRef.current = true;
-        }}
-        onBlur={() => {
-          if (!manualRef.current) pausedRef.current = false;
-        }}
-      >
-        <div ref={trackRef} className={styles.track}>
-          {copies.map((copy) =>
-            scenarios.map((item) => (
-              <Link
-                key={`${copy}-${item.slug}`}
-                href={SITE.demoHref}
-                className={styles.card}
-                aria-hidden={copy > 0}
-                tabIndex={copy > 0 ? -1 : undefined}
-                aria-label={`سناریوی ${item.title} — ${badgeLabel[item.level]}`}
-              >
-                {item.photo ? (
-                  <Image
-                    src={assetPath(item.photo)}
-                    alt={item.title}
-                    fill
-                    sizes="176px"
-                    className={styles.photo}
-                  />
-                ) : null}
+        <div
+          className={styles.carousel}
+          onMouseEnter={() => {
+            hoverRef.current = true;
+          }}
+          onMouseLeave={() => {
+            hoverRef.current = false;
+          }}
+          onFocus={() => {
+            hoverRef.current = true;
+          }}
+          onBlur={() => {
+            hoverRef.current = false;
+          }}
+        >
+          <div ref={trackRef} className={styles.track}>
+            {copies.map((copy) =>
+              scenarios.map((item) => (
+                <Link
+                  key={`${copy}-${item.slug}`}
+                  href={SITE.demoHref}
+                  className={styles.card}
+                  aria-hidden={copy > 0}
+                  tabIndex={copy > 0 ? -1 : undefined}
+                  aria-label={`سناریوی ${item.title} — ${badgeLabel[item.level]}`}
+                >
+                  {item.photo ? (
+                    <Image
+                      src={assetPath(item.photo)}
+                      alt={item.title}
+                      fill
+                      sizes="176px"
+                      className={styles.photo}
+                    />
+                  ) : null}
 
-                <span className={`${styles.level} ${styles[item.level]}`}>
-                  {badgeLabel[item.level]}
-                </span>
+                  <span className={`${styles.level} ${styles[item.level]}`}>
+                    {badgeLabel[item.level]}
+                  </span>
 
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-              </Link>
-            )),
-          )}
+                  <h3 className={styles.cardTitle}>{item.title}</h3>
+                </Link>
+              )),
+            )}
+          </div>
         </div>
       </div>
     </section>
