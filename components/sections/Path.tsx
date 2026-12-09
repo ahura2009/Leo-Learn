@@ -52,6 +52,7 @@ export function Path() {
   const stageRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
   const railFillRef = useRef<HTMLSpanElement>(null);
+  const maskRef = useRef<SVGEllipseElement[]>([]);
   const stationRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
@@ -65,19 +66,38 @@ export function Path() {
     ).matches;
     const mobileQuery = window.matchMedia("(max-width: 899px)");
 
-    /* طول مسیر و جدول نمونه‌ها یک بار حساب می‌شوند */
-    const length = route.getTotalLength();
-    const sampleYs: number[] = [];
-    const sampleLens: number[] = [];
-
+    /* جدول نمونه‌ها در فضای خودِ صفحه ساخته می‌شود، نه فضای SVG.
+       مسیر با preserveAspectRatio="none" در دو محور جدا کشیده می‌شود و
+       non-scaling-stroke هم dash را در پیکسلِ صفحه حساب می‌کند؛ پس طولی
+       که به dash می‌دهیم باید همین طولِ کشیده‌شده باشد. */
+    const points: { x: number; y: number }[] = [];
     for (let i = 0; i <= SAMPLE_COUNT; i += 1) {
-      const len = (length * i) / SAMPLE_COUNT;
-      sampleLens.push(len);
-      sampleYs.push(route.getPointAtLength(len).y);
+      const p = route.getPointAtLength((route.getTotalLength() * i) / SAMPLE_COUNT);
+      points.push({ x: p.x, y: p.y });
     }
 
-    route.style.strokeDasharray = `${length}`;
-    route.style.strokeDashoffset = `${length}`;
+    const sampleYs: number[] = points.map((p) => p.y);
+    let sampleLens: number[] = [];
+    let screenTotal = 0;
+
+    /* طولِ کشیده‌شده از یک y تا انتهای مسیر */
+    const buildScreenLengths = () => {
+      const sx = (stage.offsetWidth || 1) / VIEW_W;
+      const sy = (stage.offsetHeight || 1) / VIEW_H;
+
+      sampleLens = [0];
+      for (let i = 1; i <= SAMPLE_COUNT; i += 1) {
+        const dx = (points[i].x - points[i - 1].x) * sx;
+        const dy = (points[i].y - points[i - 1].y) * sy;
+        sampleLens.push(sampleLens[i - 1] + Math.hypot(dx, dy));
+      }
+      screenTotal = sampleLens[SAMPLE_COUNT];
+
+      route.style.strokeDasharray = `${screenTotal}`;
+      route.style.strokeDashoffset = `${screenTotal}`;
+    };
+
+    buildScreenLengths();
 
     /* ارتفاعِ y را به طولِ مسیر تبدیل می‌کند؛ y روی مسیر یکنوا زیاد می‌شود */
     const lengthAtY = (y: number) => {
@@ -108,6 +128,8 @@ export function Path() {
     let shown = -1;
     let activeIndex = -99;
     let paintedOffset = -1;
+    /* فاصلهٔ لبهٔ دایره از مرکزش؛ در measure از عرض واقعی دایره پر می‌شود */
+    let reachPad = 74;
 
     const measure = () => {
       const rect = stage.getBoundingClientRect();
@@ -116,8 +138,25 @@ export function Path() {
 
       const mobile = mobileQuery.matches;
 
-      /* ایستگاه خودش دایره است و وسطش روی مسیر می‌نشیند؛ پس مرکز جعبهٔ
-         خودش ارتفاع ایستگاه است — هم در چیدمان بوم، هم در موبایل. */
+      /* با تغییر اندازه، طولِ کشیده‌شدهٔ مسیر عوض می‌شود */
+      buildScreenLengths();
+      paintedOffset = -1;
+
+      /* سوراخِ ماسک باید روی صفحه دقیقاً دایره و هم‌اندازهٔ خود دایره
+         باشد. بوم در محور افقی و عمودی با دو ضریب جدا کشیده می‌شود،
+         پس rx و ry از همان ضریب‌ها حساب می‌شوند، وگرنه حفره بیضی
+         می‌شود و نوار پیش از رسیدن به دایره بریده می‌ماند. */
+      const sx = (stage.offsetWidth || 1) / VIEW_W;
+      const sy = stageH / VIEW_H;
+
+      maskRef.current?.forEach((el, i) => {
+        const r = (stationRefs.current[i]?.offsetWidth || 148) / 2 + 1;
+        el.setAttribute("rx", String(r / sx));
+        el.setAttribute("ry", String(r / sy));
+      });
+
+      reachPad = (stationRefs.current[0]?.offsetWidth || 148) / 2 + 2;
+
       /* روی بوم، جای هر ایستگاه از همان مختصات SVG می‌آید — نه از DOM.
          این‌طور نوکِ خط و روشن‌شدن دایره با یک عدد سنجیده می‌شوند و
          هیچ‌وقت از هم جدا نمی‌افتند. */
@@ -142,7 +181,7 @@ export function Path() {
 
       if (!mobileQuery.matches) {
         const drawn = lengthAtY(ratio * VIEW_H);
-        const offset = length - drawn;
+        const offset = screenTotal - drawn;
 
         /* فقط وقتی تغییر محسوس است، استایل را بنویس */
         if (Math.abs(offset - paintedOffset) > 0.5) {
@@ -154,7 +193,7 @@ export function Path() {
       /* ایستگاه همان لحظه‌ای «فعلی» می‌شود که نوکِ نوار به لبهٔ دایره
          برسد. داخل دایره خط با ماسک بریده شده، پس اگر تا مرکز صبر
          کنیم نوار زودتر از دایره می‌رسد و دو تا از هم جدا می‌افتند. */
-      const edge = mobileQuery.matches ? 26 : 72;
+      const edge = mobileQuery.matches ? 26 : reachPad;
       let index = -1;
       for (let i = 0; i < nodeYs.length; i += 1) {
         if (y >= nodeYs[i] - edge) index = i;
@@ -274,12 +313,16 @@ export function Path() {
                   height={VIEW_H}
                   fill="#fff"
                 />
-                {stations.map((station) => (
-                  <circle
+                {stations.map((station, i) => (
+                  <ellipse
                     key={station.code}
+                    ref={(el) => {
+                      if (el) maskRef.current[i] = el;
+                    }}
                     cx={station.x}
                     cy={station.y}
-                    r={84}
+                    rx={84}
+                    ry={84}
                     fill="#000"
                   />
                 ))}
