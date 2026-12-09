@@ -42,13 +42,73 @@
   color: var(--text);
 }
 
+/* ---------- دکمه‌های جهت — بالای ردیف، دو گوشهٔ ستون محتوا ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 34px auto 0;
+  padding: 0 var(--gutter);
+}
+
+.navBtn {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+  color: var(--gold);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.navBtn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navBtn:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
+  box-shadow: 0 14px 30px rgba(244, 189, 13, 0.3);
+  transform: translateY(-2px);
+}
+
+.navBtn:active {
+  transform: translateY(0);
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 /* ---------- ردیف چرخان ---------- */
 
 /* ماسک: کارت‌ها در دو انتها محو می‌شوند — انگار دور محیط می‌گردند */
 .carousel {
   position: relative;
   overflow: hidden;
-  margin-top: 52px;
+  margin-top: 20px;
   -webkit-mask-image: linear-gradient(
     to left,
     transparent 0%,
@@ -65,34 +125,13 @@
   );
 }
 
-/* ریل: عرض نامحدود، حرکت با انیمیشن بی‌پایان.
+/* ریل: عرض نامحدود؛ جابه‌جایی با ترنسفورم از سمت Scenarios.tsx می‌آید.
    فاصله با margin روی هر کارت داده می‌شود نه gap — چون gap بعد از
    آخرین کارت هم فاصله می‌گذارد و حلقه یک پرش کوچک پیدا می‌کند. */
 .track {
   display: flex;
   width: max-content;
-  animation: drift 60s linear infinite;
-}
-
-.carousel:hover .track {
-  animation-play-state: paused;
-}
-
-/* هر گام دقیقاً نیمی از عرض کل است (مجموعه تکرار شده)،
-   پس حلقه بدون پرش می‌بندد. */
-@keyframes drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-  }
+  will-change: transform;
 }
 
 /* ---------- کارت ---------- */
