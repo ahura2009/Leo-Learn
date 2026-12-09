@@ -6,9 +6,9 @@ import { scenarioMeta } from "@/app/App/lib/scenarios";
 import { SITE } from "@/lib/site";
 import styles from "./Scenarios.module.css";
 
-/* کارت‌های سناریو از همان رجیستری اپ خوانده می‌شوند: عنوان، تصویر، سطح و
-   وضعیت انتشار. فقط سناریوی آماده کلیک‌پذیر است و به درس نمایشی می‌رود؛
-   بقیه «به‌زودی» می‌مانند تا هیچ لینک مرده‌ای روی صفحه نباشد. */
+/* کارت‌های سناریو از همان رجیستری اپ خوانده می‌شوند: عنوان، تصویر و سطح.
+   همهٔ کارت‌ها مثل کافه کلیک‌پذیرند و به درس نمایشی می‌روند — بدون برچسب
+   «آماده» و بدون حالت قفل. */
 
 type Badge = "easy" | "medium" | "hard";
 
@@ -32,7 +32,6 @@ const scenarios = scenarioMeta.map((item) => ({
   title: item.title,
   photo: item.photo,
   level: levelBadge[item.level] ?? "medium",
-  available: item.available,
 }));
 
 export function Scenarios() {
@@ -70,25 +69,9 @@ export function Scenarios() {
                     {badgeLabel[item.level]}
                   </span>
 
-                  {item.available ? (
-                    <span className={styles.ready}>آماده</span>
-                  ) : null}
-
                   <h3 className={styles.cardTitle}>{item.title}</h3>
                 </>
               );
-
-              if (!item.available) {
-                return (
-                  <div
-                    key={`${copy}-${item.slug}`}
-                    className={`${styles.card} ${styles.cardSoon}`}
-                    aria-hidden={copy === 1}
-                  >
-                    {inner}
-                  </div>
-                );
-              }
 
               return (
                 <Link
@@ -97,9 +80,7 @@ export function Scenarios() {
                   className={styles.card}
                   aria-hidden={copy === 1}
                   tabIndex={copy === 1 ? -1 : undefined}
-                  aria-label={`سناریوی ${item.title} — ${
-                    badgeLabel[item.level]
-                  }، آمادهٔ تمرین`}
+                  aria-label={`سناریوی ${item.title} — ${badgeLabel[item.level]}`}
                 >
                   {inner}
                 </Link>

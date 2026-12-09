@@ -218,32 +218,6 @@
   color: var(--text-muted);
 }
 
-/* برچسب وضعیت — گوشهٔ بالا-راست */
-.ready {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 3;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(244, 189, 13, 0.16);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.7;
-}
-
-/* کارت منتشرنشده: کلیک‌پذیر نیست و تیره‌تر می‌ماند */
-.cardSoon {
-  cursor: default;
-  opacity: 0.55;
-}
-
-.carousel:hover .cardSoon {
-  opacity: 0.55;
-  border-color: var(--hairline);
-}
-
 .cardTitle {
   position: relative;
   z-index: 2;
