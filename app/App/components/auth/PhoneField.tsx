@@ -10,11 +10,11 @@ import {
   phoneExample,
   splitInternational,
 } from "../../lib/auth/phone";
-import { CountryFlag } from "./CountryFlag";
 import styles from "./auth.module.css";
 
-/* یک فیلد واحد: در انتهای چپ، پرچم و پیش‌شمارهٔ ثابت (بدون انتخابگر)
-   و بعد جداکننده و ورودی. شمارهٔ کاملِ چسبانده‌شده با + همچنان تجزیه می‌شود. */
+/* یک فیلد واحد: در انتهای چپ، پیش‌شمارهٔ ثابت (بدون انتخابگر و بدون
+   پرچم) و بعد جداکننده و ورودی. شمارهٔ کاملِ چسبانده‌شده با + همچنان
+   تجزیه می‌شود. */
 export function PhoneField({
   country = DEFAULT_COUNTRY,
   national,
@@ -84,7 +84,6 @@ export function PhoneField({
         />
         <span className={styles.phoneDivider} aria-hidden="true" />
         <span className={styles.phonePrefix}>
-          <CountryFlag code={country} />
           <span dir="ltr">{prefix.dial}</span>
         </span>
       </div>
