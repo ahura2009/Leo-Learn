@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { SITE } from "@/lib/site";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { HeaderNav } from "./HeaderNav";
 import styles from "./Header.module.css";
@@ -45,7 +44,7 @@ export function Header() {
         {/* منو — وسط روی دسکتاپ، کشویی روی موبایل */}
         <HeaderNav onNavigate={() => setMenuOpen(false)} />
 
-        {/* دکمه‌ها — سمت چپ */}
+        {/* دکمه‌ها — سمت چپ: ورود توخالی، ثبت‌نام پُر */}
         <div className={styles.actions}>
           <button
             type="button"
@@ -85,8 +84,8 @@ export function Header() {
             ورود
           </Link>
 
-          <CtaLink href={SITE.demoHref} className={styles.cta} where="header">
-            {SITE.ctaShort}
+          <CtaLink href="/App/sign-up" className={styles.cta} where="header">
+            ثبت‌نام
           </CtaLink>
         </div>
       </div>

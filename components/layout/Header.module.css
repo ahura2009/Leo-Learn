@@ -114,22 +114,28 @@
   flex-shrink: 0;
 }
 
-/* ورود — لینک ثانویه، نه دکمه؛ CTA اصلی فقط یکیست و به دمو می‌رود */
+/* ورود — دکمهٔ توخالی؛ دکمهٔ پُرِ کنارش ثبت‌نام است */
 .signIn {
   display: inline-flex;
   align-items: center;
-  height: 40px;
-  padding: 0 10px;
+  justify-content: center;
+  height: 42px;
+  padding: 0 22px;
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-pill);
-  color: var(--text-secondary);
-  font-size: 15.5px;
-  font-weight: 500;
+  color: var(--text);
+  font-size: 16.5px;
+  font-weight: 600;
   text-decoration: none;
-  transition: color 0.18s ease;
+  white-space: nowrap;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease;
 }
 
 .signIn:hover {
-  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .signIn:focus-visible {
