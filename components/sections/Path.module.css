@@ -2,7 +2,8 @@
    Path — نقشهٔ مسیر یادگیری
    مسیر مارپیچ تک‌رنگ روی پس‌زمینهٔ خودِ سایت؛ با اسکرول خط
    تا نقطهٔ اسکرول پر می‌شود و ایستگاه‌ها به‌ترتیب روشن می‌شوند.
-   بدون قاب، بدون خطوط تراز و بدون گرادیانِ رنگی.
+   هر ایستگاه یک دایرهٔ بدون قاب است که روی همان خط می‌نشیند؛
+   کد سطح و عبارت کوتاهش داخل دایره‌اند.
    ============================================================ */
 
 .path {
@@ -124,158 +125,78 @@
   transform: translateY(-50%);
 }
 
-/* ---------- گرهٔ ایستگاه ---------- */
+/* ---------- ایستگاه: یک دایره روی خط مسیر ---------- */
 
-.node {
+/* بدون قاب و بدون سطح: فقط یک حلقهٔ نازک روی پس‌زمینهٔ خود صفحه.
+   خطِ مسیر با ماسکِ SVG از زیر دایره رد نمی‌شود، پس اینجا هیچ
+   پس‌زمینه‌ای لازم نیست. */
+.station {
   position: absolute;
   top: var(--y);
   left: var(--x);
   z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 180px;
+  height: 180px;
+  padding: 0 22px;
   border: 1px solid var(--hairline-strong);
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--text-secondary);
-  font-family: var(--font-heading);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  line-height: 1;
-  direction: ltr;
+  background: transparent;
+  text-align: center;
   transform: translate(-50%, -50%);
   transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    opacity 0.5s ease;
 }
 
-.node.isReached {
+/* تا وقتی به ایستگاه نرسیدی، حلقه محو است */
+.map[data-ready="true"] .station {
+  opacity: 0.5;
+}
+
+.map[data-ready="true"] .station.isReached {
+  opacity: 1;
+}
+
+/* رسیدن به ایستگاه: دایره هم‌رنگِ همان خطی می‌شود که تا آنجا آمده */
+.station.isReached {
   border-color: var(--tone);
   background: var(--tone);
-  color: var(--ink);
 }
 
-.node.isCurrent {
-  box-shadow: 0 0 0 5px var(--tone-soft);
-}
-
-/* ---------- کارت ایستگاه ---------- */
-
-.card {
-  position: absolute;
-  top: var(--y);
-  z-index: 4;
-  width: 36%;
-  padding: 24px 28px 22px;
-  border: 1px solid var(--hairline);
-  border-radius: 22px;
-  background: var(--surface);
-  transform: translateY(-50%);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease,
-    border-color 0.4s ease;
-}
-
-.card[data-side="left"] {
-  left: 22px;
-}
-
-.card[data-side="right"] {
-  right: 22px;
-}
-
-/* خطِ راهنمای کارت تا گرهٔ مسیر */
-.card::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 34px;
-  border-top: 1px dashed var(--tone-line);
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-.card[data-side="left"]::after {
-  right: -34px;
-}
-
-.card[data-side="right"]::after {
-  left: -34px;
-}
-
-/* تا وقتی به ایستگاه نرسیدی، کارت مه‌آلود است */
-.map[data-ready="true"] .card {
-  opacity: 0.42;
-  transform: translateY(calc(-50% + 12px));
-}
-
-.map[data-ready="true"] .card.isReached {
-  opacity: 1;
-  transform: translateY(-50%);
-}
-
-.map[data-ready="true"] .card.isCurrent {
-  border-color: var(--tone-line);
-}
-
-.cardTop {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
+.station.isCurrent {
+  box-shadow: 0 0 0 6px var(--tone-soft);
 }
 
 .code {
   font-family: var(--font-heading);
-  font-size: 34px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
-  color: var(--tone);
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
   unicode-bidi: plaintext;
+  transition: color 0.4s ease;
 }
 
-/* سطح، نه یک تگ: برچسبی کوچک با یک خطِ کوتاه کنارش که با رسیدن
-   به ایستگاه کشیده و روشن می‌شود. */
-.levelChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.cardTitle {
+  max-width: 128px;
   font-family: var(--font-heading);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
   color: var(--text-secondary);
   transition: color 0.4s ease;
 }
 
-.levelChip::before {
-  content: "";
-  width: 16px;
-  height: 1px;
-  background: var(--tone-line);
-  transition:
-    width 0.4s ease,
-    background-color 0.4s ease;
-}
-
-.card.isReached .levelChip {
-  color: var(--text);
-}
-
-.card.isReached .levelChip::before {
-  width: 26px;
-  background: var(--tone);
-}
-
-.cardTitle {
-  margin-top: 14px;
-  font-family: var(--font-heading);
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--text);
+.station.isReached .code,
+.station.isReached .cardTitle {
+  color: var(--on-gold);
 }
 
 /* ---------- ریل موبایل ---------- */
@@ -299,17 +220,19 @@
     height: 1400px;
   }
 
-  .card {
-    width: 36%;
-    padding: 20px 22px 18px;
+  .station {
+    width: 158px;
+    height: 158px;
+    padding: 0 16px;
   }
 
   .code {
-    font-size: 30px;
+    font-size: 26px;
   }
 
   .cardTitle {
-    font-size: 23px;
+    max-width: 112px;
+    font-size: 15.5px;
   }
 }
 
@@ -341,7 +264,6 @@
   }
 
   .route,
-  .node,
   .startFlag::before {
     display: none;
   }
@@ -375,59 +297,22 @@
     transition: background 0.4s ease;
   }
 
-  .card {
+  .station {
     position: relative;
     top: auto;
-    width: auto;
-    margin: 0 48px 16px 14px;
-    padding: 20px 22px;
-    transform: none;
-  }
-
-  .card[data-side="left"],
-  .card[data-side="right"] {
-    right: auto;
     left: auto;
-  }
-
-  .map[data-ready="true"] .card {
-    opacity: 0.62;
+    width: 168px;
+    height: 168px;
+    margin: 0 56px 18px auto;
     transform: none;
   }
 
-  .map[data-ready="true"] .card.isReached {
+  .map[data-ready="true"] .station {
+    opacity: 0.6;
+  }
+
+  .map[data-ready="true"] .station.isReached {
     opacity: 1;
-    transform: none;
-  }
-
-  .card::after {
-    display: none;
-  }
-
-  /* گرهٔ ایستگاه روی ریل */
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 26px;
-    right: -31px;
-    z-index: 2;
-    width: 15px;
-    height: 15px;
-    border: 1px solid var(--hairline-strong);
-    border-radius: 50%;
-    background: var(--ink);
-    transition:
-      background 0.3s ease,
-      border-color 0.3s ease;
-  }
-
-  .card.isReached::before {
-    border-color: var(--tone);
-    background: var(--tone);
-  }
-
-  .cardTitle {
-    font-size: 22px;
   }
 }
 
@@ -436,13 +321,10 @@
     font-size: clamp(30px, 9vw, 36px);
   }
 
-  .card {
-    margin-right: 44px;
-    padding: 18px 18px 16px;
-  }
-
-  .card::before {
-    right: -27px;
+  .station {
+    width: 150px;
+    height: 150px;
+    margin-right: 48px;
   }
 
   .startFlag {
@@ -457,8 +339,7 @@
 /* ---------- حرکت کمتر ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .node,
+  .station,
   .railFill {
     transition: none;
   }

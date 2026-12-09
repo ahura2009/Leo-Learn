@@ -21,64 +21,22 @@ const ROUTE_D = [
   "C 380 1950 440 1975 500 1988",
 ].join(" ");
 
+/* هر ایستگاه یک دایره است که وسطش روی خط مسیر می‌نشیند؛ کد سطح و
+   عبارت کوتاهش داخل همان دایره‌اند. */
 type Station = {
   code: string;
-  level: string;
   title: string;
   x: number;
   y: number;
-  side: "left" | "right";
 };
 
 const stations: Station[] = [
-  {
-    code: "A1",
-    level: "مقدماتی",
-    title: "اولین جمله‌ها",
-    x: 620,
-    y: 300,
-    side: "right",
-  },
-  {
-    code: "A2",
-    level: "پایه",
-    title: "راه افتادن",
-    x: 380,
-    y: 620,
-    side: "left",
-  },
-  {
-    code: "B1",
-    level: "متوسط",
-    title: "داستان گفتن",
-    x: 620,
-    y: 940,
-    side: "right",
-  },
-  {
-    code: "B2",
-    level: "متوسط بالا",
-    title: "روان و بی‌ترجمه",
-    x: 380,
-    y: 1260,
-    side: "left",
-  },
-  {
-    code: "C1",
-    level: "پیشرفته",
-    title: "دقیق و ظریف",
-    x: 620,
-    y: 1580,
-    side: "right",
-  },
-  {
-    code: "C2",
-    level: "تسلط",
-    title: "مثل یک نیتیو",
-    x: 380,
-    y: 1900,
-    side: "left",
-  },
+  { code: "A1", title: "اولین جمله‌ها", x: 620, y: 300 },
+  { code: "A2", title: "راه افتادن", x: 380, y: 620 },
+  { code: "B1", title: "داستان گفتن", x: 620, y: 940 },
+  { code: "B2", title: "روان و بی‌ترجمه", x: 380, y: 1260 },
+  { code: "C1", title: "دقیق و ظریف", x: 620, y: 1580 },
+  { code: "C2", title: "مثل یک نیتیو", x: 380, y: 1900 },
 ];
 
 /* نمونه‌های ثابت از مسیر — یک بار موقع لود ساخته می‌شوند تا هر فریمِ
@@ -94,8 +52,7 @@ export function Path() {
   const stageRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<SVGPathElement>(null);
   const railFillRef = useRef<HTMLSpanElement>(null);
-  const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const stationRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     const mapEl = mapRef.current;
@@ -159,14 +116,13 @@ export function Path() {
 
       const mobile = mobileQuery.matches;
 
-      /* در موبایل چیدمان جریانی است و گره‌های SVG دیده نمی‌شوند؛
-         پس موقعیت هر ایستگاه را از خود کارت می‌گیریم. */
+      /* ایستگاه خودش دایره است و وسطش روی مسیر می‌نشیند؛ پس مرکز جعبهٔ
+         خودش ارتفاع ایستگاه است — هم در چیدمان بوم، هم در موبایل. */
       nodeYs = stations.map((_, i) => {
-        const el = mobile ? cardRefs.current[i] : nodeRefs.current[i];
+        const el = stationRefs.current[i];
         if (!el) return 0;
         const box = el.getBoundingClientRect();
-        const center = mobile ? box.top + 26 : box.top + box.height / 2;
-        return center + window.scrollY - stageTop;
+        return box.top + box.height / 2 + window.scrollY - stageTop;
       });
     };
 
@@ -202,13 +158,10 @@ export function Path() {
         stations.forEach((_, i) => {
           const reached = i <= index;
           const current = i === index;
-          const card = cardRefs.current[i];
-          const node = nodeRefs.current[i];
+          const station = stationRefs.current[i];
 
-          card?.classList.toggle(styles.isReached, reached);
-          card?.classList.toggle(styles.isCurrent, current);
-          node?.classList.toggle(styles.isReached, reached);
-          node?.classList.toggle(styles.isCurrent, current);
+          station?.classList.toggle(styles.isReached, reached);
+          station?.classList.toggle(styles.isCurrent, current);
         });
       }
     };
@@ -293,15 +246,48 @@ export function Path() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
+            {/* خط از زیر هر دایره رد نمی‌شود: دور هر ایستگاه یک سوراخ
+                در ماسک هست تا نوشتهٔ داخل دایره روی خط نیفتد و خودِ
+                دایره هم هیچ پس‌زمینه‌ای لازم نداشته باشد. */}
+            <defs>
+              <mask
+                id="path-route-mask"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={VIEW_W}
+                height={VIEW_H}
+              >
+                <rect
+                  x="0"
+                  y="0"
+                  width={VIEW_W}
+                  height={VIEW_H}
+                  fill="#fff"
+                />
+                {stations.map((station) => (
+                  <circle
+                    key={station.code}
+                    cx={station.x}
+                    cy={station.y}
+                    r={116}
+                    fill="#000"
+                  />
+                ))}
+              </mask>
+            </defs>
+
             <path
               className={styles.routeBase}
               d={ROUTE_D}
+              mask="url(#path-route-mask)"
               vectorEffect="non-scaling-stroke"
             />
             <path
               className={styles.routeProgress}
               ref={routeRef}
               d={ROUTE_D}
+              mask="url(#path-route-mask)"
               vectorEffect="non-scaling-stroke"
             />
           </svg>
@@ -319,11 +305,11 @@ export function Path() {
           </div>
 
           {stations.map((station, i) => (
-            <span
+            <article
               key={station.code}
-              className={styles.node}
+              className={styles.station}
               ref={(el) => {
-                nodeRefs.current[i] = el;
+                stationRefs.current[i] = el;
               }}
               style={
                 {
@@ -331,29 +317,10 @@ export function Path() {
                   "--y": pctY(station.y),
                 } as CSSProperties
               }
-              aria-hidden="true"
             >
-              {station.code}
-            </span>
-          ))}
-
-          {stations.map((station, i) => (
-            <article
-              key={station.code}
-              className={styles.card}
-              data-side={station.side}
-              ref={(el) => {
-                cardRefs.current[i] = el;
-              }}
-              style={{ "--y": pctY(station.y) } as CSSProperties}
-            >
-              <div className={styles.cardTop}>
-                <span className={styles.code} dir="ltr">
-                  {station.code}
-                </span>
-                <span className={styles.levelChip}>{station.level}</span>
-              </div>
-
+              <span className={styles.code} dir="ltr">
+                {station.code}
+              </span>
               <h3 className={styles.cardTitle}>{station.title}</h3>
             </article>
           ))}
