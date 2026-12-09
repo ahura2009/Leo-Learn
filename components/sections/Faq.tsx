@@ -38,6 +38,12 @@ const faqs = [
   },
 ];
 
+/* شمارهٔ فارسیِ دو رقمی برای ستون شماره‌ها */
+const faDigits = (n: number) =>
+  String(n)
+    .padStart(2, "0")
+    .replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+
 export function Faq() {
   // اولین سؤال از اول باز است؛ بقیه مستقل باز و بسته می‌شوند.
   const [open, setOpen] = useState<number | null>(0);
@@ -46,9 +52,14 @@ export function Faq() {
     <section id="faq" className={styles.faq} aria-labelledby="faq-title">
       <div className={styles.inner}>
         <Reveal className={styles.head}>
+          <span className={styles.eyebrow}>قبل از شروع</span>
           <h2 id="faq-title" className={styles.title}>
-            قبل از شروع، این‌ها را بدون
+            سؤالات متداول
           </h2>
+          <p className={styles.lead}>
+            هفت پرسشی که بیشتر از همه پرسیده می‌شود — بی‌پرده و مطابق آنچه
+            واقعاً در اپ هست.
+          </p>
         </Reveal>
 
         <div className={styles.list}>
@@ -69,6 +80,10 @@ export function Faq() {
                       id={`faq-question-${index}`}
                       onClick={() => setOpen(isOpen ? null : index)}
                     >
+                      <span className={styles.num} aria-hidden="true">
+                        {faDigits(index + 1)}
+                      </span>
+
                       <span className={styles.questionText}>{item.q}</span>
 
                       <span className={styles.icon} aria-hidden="true">

@@ -20,19 +20,48 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 14px;
   text-align: center;
 }
 
+/* برچسب کوچک بالای تیتر */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--gold-soft);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
 
 .title {
   max-width: 100%;
-  margin-top: 20px;
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 60px;
   font-weight: 800;
   line-height: 1.55;
   letter-spacing: -0.3px;
   color: var(--text);
+}
+
+.lead {
+  max-width: 560px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--text-secondary);
 }
 
 /* ---------- فهرست ---------- */
@@ -46,12 +75,30 @@
 }
 
 .item {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
   background: linear-gradient(165deg, var(--surface-raised) 0%, var(--surface) 100%);
   transition:
     border-color 0.3s ease,
     background 0.3s ease;
+}
+
+/* ریلِ کهربایی کنار کارتِ باز — نشانهٔ ساختار، بدون شلوغی */
+.item::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transform-origin: top;
+  transition:
+    opacity 0.3s ease,
+    transform 0.34s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .item:hover {
@@ -61,6 +108,11 @@
 .itemOpen {
   border-color: rgba(244, 189, 13, 0.32);
   background: linear-gradient(165deg, var(--surface-raised) 0%, var(--surface) 100%);
+}
+
+.itemOpen::before {
+  opacity: 1;
+  transform: scaleY(1);
 }
 
 /* عنوان سؤال — h3 فقط برای ساختار؛ ظاهرِ دکمه را خودش دارد */
@@ -100,6 +152,23 @@
 
 .questionText {
   flex: 1 1 auto;
+}
+
+/* ستون شماره — هم‌تراز در همهٔ ردیف‌ها */
+.num {
+  flex: 0 0 auto;
+  min-width: 34px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.itemOpen .num,
+.question:hover .num {
+  color: var(--gold);
 }
 
 /* دایرهٔ + / − */
@@ -166,7 +235,8 @@
 
 .answer {
   margin: 0;
-  padding: 0 24px 24px;
+  /* جواب دقیقاً زیرِ متنِ سؤال می‌نشیند، نه زیرِ شماره */
+  padding: 0 78px 26px 56px;
   font-family: var(--font-body);
   font-size: 18px;
   font-weight: 400;
@@ -197,7 +267,7 @@
   }
 
   .answer {
-    padding: 0 18px 20px;
+    padding: 0 72px 20px 40px;
     font-size: 17px;
   }
 }
