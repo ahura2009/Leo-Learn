@@ -305,6 +305,22 @@
   color: var(--gold);
 }
 
+.foundersTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--on-gold);
+  white-space: nowrap;
+}
+
 .foundersCard .features {
   width: 100%;
   margin-top: 20px;
