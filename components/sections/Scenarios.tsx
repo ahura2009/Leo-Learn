@@ -42,7 +42,7 @@ const scenarios = scenarioMeta.map((item) => ({
    دید screen reader پنهان‌اند. */
 const copies = [0, 1, 2];
 
-const DRIFT_SPEED = 30; // پیکسل بر ثانیه
+const DRIFT_SPEED = 60; // پیکسل بر ثانیه
 
 export function Scenarios() {
   const trackRef = useRef<HTMLDivElement>(null);
