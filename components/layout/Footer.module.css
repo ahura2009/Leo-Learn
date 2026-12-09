@@ -191,58 +191,48 @@
 .contactList {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 11px;
   margin: 16px 0 0;
-  padding: 6px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  padding: 0;
   list-style: none;
 }
 
-/* هر ردیف: آیکون، نام کانال، و مقدار در لبهٔ چپ. */
+/* هر ردیف: آیکون یا لوگو، بعد نشانی — بدون کادر، روی خودِ زمینهٔ فوتر. */
 .contactRow {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) auto;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 10px;
-  border-radius: var(--radius-sm);
-  transition: background 0.16s ease;
-}
-
-.contactRow:hover {
-  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text-secondary);
+  transition: color 0.16s ease;
 }
 
 .contactIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   color: var(--gold);
 }
 
-.contactName {
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  font-weight: 400;
-  color: var(--text-muted);
-  white-space: nowrap;
+/* لوگوی رسمی تلگرام و بله، در اندازهٔ آیکون. */
+.socialLogo {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 .contactValue {
   font-family: var(--font-body);
   font-size: 14.5px;
-  font-weight: 600;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--text-secondary);
   white-space: nowrap;
   transition: color 0.16s ease;
 }
 
+.contactRow:hover,
 .contactRow:hover .contactValue {
   color: var(--gold);
 }
@@ -300,15 +290,14 @@
     grid-column: 1 / -1;
   }
 
+  /* تماس در دو ستون ستونی می‌چیند: راه‌های مستقیم راست، شبکه‌های اجتماعی چپ. */
   .contactList {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-
-  /* در عرض دو ستونی، مقدار کنار نام می‌نشیند تا فاصلهٔ خالی نماند. */
-  .contactRow {
-    grid-template-columns: 26px auto minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 32px;
+    row-gap: 11px;
   }
 }
 
@@ -321,10 +310,8 @@
 
   .contactList {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contactRow {
-    grid-template-columns: 26px auto minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
   }
 
   .links {

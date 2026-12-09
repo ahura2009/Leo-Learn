@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Logo } from "@/components/brand/Logo";
+import { assetPath } from "@/lib/asset-path";
 import { SITE, baleHref, telegramHref } from "@/lib/site";
 import { fa } from "@/lib/fa";
 import styles from "./Footer.module.css";
@@ -35,68 +37,110 @@ const columns = [
 ];
 
 /* ستون تماس — فقط کانال‌هایی که در lib/site.ts پر شده‌اند.
-   ایمیل عمداً خالی است و در فوتر نمی‌آید. */
-const { phone, phoneDisplay, telegram, bale } = SITE.support;
+   هر ردیف فقط آیکون یا لوگو و نشانی است؛ نام کانال در aria-label می‌آید. */
+const { phone, phoneDisplay, telegram, bale, email } = SITE.support;
+
+const strokeIcon = (children: React.ReactNode) => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    {children}
+  </svg>
+);
 
 const contactItems = [
   phone
     ? {
         key: "phone",
-        name: "تلفن",
+        label: "تلفن",
         value: fa(phoneDisplay),
         href: `tel:${phone}`,
         ltr: true,
         external: false,
-        icon: (
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+        icon: strokeIcon(
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />,
+        ),
+      }
+    : null,
+  email
+    ? {
+        key: "email",
+        label: "ایمیل",
+        value: email,
+        href: `mailto:${email}`,
+        ltr: true,
+        external: false,
+        icon: strokeIcon(
+          <>
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m2 7 10 6 10-6" />
+          </>,
         ),
       }
     : null,
   {
     key: "ticket",
-    name: "پشتیبانی",
+    label: "پشتیبانی",
     value: "ارسال تیکت",
     href: "/support",
     ltr: false,
     external: false,
-    icon: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />,
+    icon: strokeIcon(
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />,
+    ),
   },
   telegram
     ? {
         key: "telegram",
-        name: "تلگرام",
+        label: "تلگرام",
         value: `@${telegram}`,
         href: telegramHref(telegram),
         ltr: true,
         external: true,
-        icon: (
-          <>
-            <path d="m22 2-7 20-4-9-9-4Z" />
-            <path d="M22 2 11 13" />
-          </>
-        ),
+        icon: <SocialLogo src="/images/brand/telegram.svg" />,
       }
     : null,
   bale
     ? {
         key: "bale",
-        name: "بله",
+        label: "بله",
         value: `@${bale}`,
         href: baleHref(bale),
         ltr: true,
         external: true,
-        icon: <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />,
+        icon: <SocialLogo src="/images/brand/bale.svg" />,
       }
     : null,
 ].filter(Boolean) as {
   key: string;
-  name: string;
+  label: string;
   value: string;
   href: string;
   ltr: boolean;
   external: boolean;
   icon: React.ReactNode;
 }[];
+
+/* لوگوی رسمی تلگرام و بله — نشان‌های اصلی، بدون تغییر رنگ. */
+function SocialLogo({ src }: { src: string }) {
+  return (
+    <Image
+      src={assetPath(src)}
+      alt=""
+      width={20}
+      height={20}
+      unoptimized
+      className={styles.socialLogo}
+    />
+  );
+}
 
 export function Footer() {
   return (
@@ -164,7 +208,7 @@ export function Footer() {
           ))}
         </nav>
 
-        {/* ستون ارتباط با ما — کارت جدا تا از لینک‌ها تفکیک شود */}
+        {/* ارتباط با ما — روی پس‌زمینهٔ خود فوتر */}
         <div className={styles.contact}>
           <h2 className={styles.columnTitle}>ارتباط با ما</h2>
 
@@ -173,20 +217,8 @@ export function Footer() {
               const body = (
                 <>
                   <span className={styles.contactIcon} aria-hidden="true">
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      {item.icon}
-                    </svg>
+                    {item.icon}
                   </span>
-                  <span className={styles.contactName}>{item.name}</span>
                   <span
                     className={styles.contactValue}
                     dir={item.ltr ? "ltr" : undefined}
@@ -199,13 +231,18 @@ export function Footer() {
               return (
                 <li key={item.key}>
                   {item.href.startsWith("/") ? (
-                    <Link href={item.href} className={styles.contactRow}>
+                    <Link
+                      href={item.href}
+                      className={styles.contactRow}
+                      aria-label={`${item.label}: ${item.value}`}
+                    >
                       {body}
                     </Link>
                   ) : (
                     <a
                       href={item.href}
                       className={styles.contactRow}
+                      aria-label={`${item.label}: ${item.value}`}
                       {...(item.external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}

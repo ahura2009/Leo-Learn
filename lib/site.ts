@@ -24,7 +24,7 @@ export const SITE = {
     phoneDisplay: "09902155997",
     telegram: "leolern",
     bale: "leolern",
-    email: "" as string,
+    email: "ahurahasani888@gmail.com",
   },
 } as const;
 
