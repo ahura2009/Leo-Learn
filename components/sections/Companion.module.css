@@ -4,12 +4,16 @@
    ============================================================ */
 
 .companion {
-  padding: 96px 0 40px;
+  padding: 56px 0 40px;
   /* حلقه چند پیکسل از ستون بیرون می‌زند؛ سرریزش نباید صفحه را بکشد. */
   overflow: hidden;
 }
 
 .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: 56px;
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
@@ -21,8 +25,8 @@
 .head {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: right;
 }
 
 .title {
@@ -46,8 +50,9 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  width: min(100%, 560px);
-  margin-top: 34px;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 26px;
   text-align: right;
 }
 
@@ -176,7 +181,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 20px;
 }
 
 .media {
@@ -211,7 +215,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 600px;
+  max-width: 520px;
   /* کمی بلندتر از عرض — فضای بالا برای لئوی پشتی که از پسِ لئوی جلو
      بیرون می‌زند و دیده می‌شود */
   aspect-ratio: 1 / 1.02;
@@ -373,6 +377,18 @@
 }
 
 /* ---------- تبلت و موبایل ---------- */
+
+@media (max-width: 1100px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .head {
+    align-items: center;
+    text-align: center;
+  }
+}
 
 @media (max-width: 900px) {
   .title {
