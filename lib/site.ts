@@ -15,20 +15,29 @@ export const SITE = {
   /** درس کافه بدون ثبت‌نام و بدون ذخیرهٔ پیشرفت */
   demoHref: "/demo",
 
-  /* کانال پشتیبانی. تا وقتی این دو خالی‌اند، صفحهٔ پشتیبانی و فوتر
-     هیچ نشانی ساختگی نشان نمی‌دهند و فقط وضعیت را توضیح می‌دهند.
-     برای فعال‌شدن، یکی را پر کن؛ بقیهٔ صفحه‌ها خودکار به‌روز می‌شوند. */
+  /* کانال‌های پشتیبانی. هر کدام خالی باشد، در فوتر و صفحهٔ پشتیبانی
+     نمایش داده نمی‌شود؛ هیچ نشانی ساختگی ساخته نمی‌شود. */
   support: {
-    telegram: "" as string,
+    /** شمارهٔ تماس به شکل بین‌المللی، فقط برای لینک tel: */
+    phone: "+989902155997",
+    /** همان شماره برای نمایش (اعدادش در UI فارسی می‌شود) */
+    phoneDisplay: "09902155997",
+    telegram: "leolern",
+    bale: "leolern",
     email: "" as string,
   },
 } as const;
 
 /** آیا حداقل یک کانال تماس تنظیم شده است؟ */
 export function hasSupportChannel(): boolean {
-  return Boolean(SITE.support.telegram || SITE.support.email);
+  const { phone, telegram, bale, email } = SITE.support;
+  return Boolean(phone || telegram || bale || email);
 }
 
 export function telegramHref(handle: string): string {
   return `https://t.me/${handle.replace(/^@/, "")}`;
+}
+
+export function baleHref(handle: string): string {
+  return `https://ble.ir/${handle.replace(/^@/, "")}`;
 }

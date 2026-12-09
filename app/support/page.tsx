@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicPage } from "@/components/layout/PublicPage";
-import { SITE, hasSupportChannel, telegramHref } from "@/lib/site";
+import { SITE, baleHref, hasSupportChannel, telegramHref } from "@/lib/site";
+import { fa } from "@/lib/fa";
 
 export const metadata: Metadata = {
   title: "پشتیبانی — Leo Lern",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function SupportPage() {
-  const { telegram, email } = SITE.support;
+  const { phone, phoneDisplay, telegram, bale, email } = SITE.support;
   const hasChannel = hasSupportChannel();
 
   return (
@@ -22,11 +23,27 @@ export default function SupportPage() {
 
       {hasChannel ? (
         <ul>
+          {phone ? (
+            <li>
+              تلفن:{" "}
+              <a href={`tel:${phone}`} dir="ltr">
+                {fa(phoneDisplay)}
+              </a>
+            </li>
+          ) : null}
           {telegram ? (
             <li>
               تلگرام:{" "}
               <a href={telegramHref(telegram)} dir="ltr">
-                {telegram}
+                @{telegram}
+              </a>
+            </li>
+          ) : null}
+          {bale ? (
+            <li>
+              بله:{" "}
+              <a href={baleHref(bale)} dir="ltr">
+                @{bale}
               </a>
             </li>
           ) : null}

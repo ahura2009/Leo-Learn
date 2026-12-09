@@ -1,6 +1,7 @@
 /* ============================================================
    Footer
-   دو ستون اصلی (برند + لینک‌ها) و یک نوار پایانی جدا با خط مویی.
+   سه ناحیه در یک ردیف: برند (راست)، سه گروه لینک (میانه)،
+   کارت «ارتباط با ما» (چپ) — و یک نوار پایانی جدا با خط مویی.
    ============================================================ */
 
 .footer {
@@ -11,12 +12,15 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 64px;
+  grid-template-columns:
+    minmax(0, 0.95fr) minmax(0, 1.3fr)
+    minmax(0, 0.8fr);
+  gap: 52px;
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 64px var(--gutter) 52px;
+  padding: 60px var(--gutter) 52px;
+  align-items: start;
 }
 
 /* ---------- برند ---------- */
@@ -25,7 +29,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: 420px;
 }
 
 .logo {
@@ -42,7 +45,7 @@
 }
 
 .logoImage {
-  --logo-height: 62px;
+  --logo-height: 58px;
 }
 
 /* نام برند کنار لوگو؛ همان ساختار ستون ناوبری اپ:
@@ -74,9 +77,9 @@
 }
 
 .about {
-  margin-top: 18px;
+  margin-top: 20px;
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 2.1;
   color: var(--text-secondary);
@@ -88,12 +91,12 @@
   gap: 8px;
   height: 44px;
   margin-top: 24px;
-  padding: 0 22px;
+  padding: 0 20px;
   border-radius: var(--radius-pill);
   background: var(--gold);
   color: var(--on-gold);
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -112,38 +115,58 @@
   transform: translateY(0);
 }
 
-/* ---------- ستون‌های لینک ---------- */
+/* ---------- گروه‌های لینک ---------- */
 
-.columns {
+.links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
 
+/* عنوان ستون‌ها — یک خط طلایی کوتاه بالای هر کدام،
+   تا چهار ستون با هم ریتم بگیرند. */
 .columnTitle {
+  position: relative;
+  margin: 0;
+  padding-top: 15px;
   font-family: var(--font-heading);
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.6;
   color: var(--text);
 }
 
+.columnTitle::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
 .list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .link {
+  display: inline-block;
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.9;
   color: var(--text-secondary);
-  transition: color 0.18s ease;
+  transition:
+    color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .link:hover {
@@ -152,10 +175,76 @@
 
 .link:focus-visible,
 .cta:focus-visible,
-.toTop:focus-visible {
+.toTop:focus-visible,
+.contactRow:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* ---------- ارتباط با ما ---------- */
+
+.contact {
+  min-width: 0;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 16px 0 0;
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  list-style: none;
+}
+
+/* هر ردیف: آیکون، نام کانال، و مقدار در لبهٔ چپ. */
+.contactRow {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  transition: background 0.16s ease;
+}
+
+.contactRow:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.contactIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  color: var(--gold);
+}
+
+.contactName {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.contactValue {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.contactRow:hover .contactValue {
+  color: var(--gold);
 }
 
 /* ---------- نوار پایانی ---------- */
@@ -198,17 +287,49 @@
   color: var(--gold);
 }
 
-/* ---------- موبایل ---------- */
+/* ---------- باریک‌تر از دسکتاپ ---------- */
+
+@media (max-width: 1100px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 40px;
+  }
+
+  /* کارت تماس زیر برند و لینک‌ها، در عرض کامل. */
+  .contact {
+    grid-column: 1 / -1;
+  }
+
+  .contactList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  /* در عرض دو ستونی، مقدار کنار نام می‌نشیند تا فاصلهٔ خالی نماند. */
+  .contactRow {
+    grid-template-columns: 26px auto minmax(0, 1fr);
+  }
+}
 
 @media (max-width: 900px) {
   .inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
+    gap: 40px;
     padding: 48px var(--gutter) 40px;
   }
 
-  .brand {
-    max-width: none;
+  .contactList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contactRow {
+    grid-template-columns: 26px auto minmax(0, 1fr);
+  }
+
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 
