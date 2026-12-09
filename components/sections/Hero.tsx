@@ -6,29 +6,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CtaLink } from "@/components/ui/CtaLink";
 import styles from "./Hero.module.css";
 
-/* چهار مرحلهٔ واقعی درس — همان ترتیبی که کاربر در درس کافه طی می‌کند.
-   متن هر مرحله فقط روی هاور/فوکوس باز می‌شود تا ستون لئو سبک بماند. */
-const steps = [
-  {
-    title: "گوش کن",
-    text: "جمله‌های انگلیسی را می‌شنوی؛ صدا از مرورگر خودت پخش می‌شود.",
-  },
-  {
-    title: "انتخاب کن",
-    text: "از بین جمله‌های پیشنهادی، درست‌ترین را انتخاب می‌کنی.",
-  },
-  {
-    title: "جمله بساز",
-    text: "کلمه‌ها را خودت سر جایشان می‌گذاری و جمله را کامل می‌کنی.",
-  },
-  {
-    title: "با لئو گفت‌وگو کن",
-    text: "لئو نقش گارسون را بازی می‌کند و جمله‌ات را با جواب درست می‌سنجد.",
-  },
-];
-
-const stepNums = ["۱", "۲", "۳", "۴"];
-
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
@@ -61,7 +38,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* لئو + مراحل درس — سمت چپ */}
+        {/* لئو — سمت چپ */}
         <div className={styles.media}>
           <div className={styles.leoWrap}>
             <Image
@@ -74,28 +51,6 @@ export function Hero() {
               className={styles.mediaImage}
             />
           </div>
-
-          <ul className={styles.steps} aria-label="مراحل درس سفارش در کافه">
-            <li className={styles.stepsHead} aria-hidden="true">
-              <span className={styles.stepsHeadTitle}>درس سفارش در کافه</span>
-              <span className={styles.stepsHeadHint}>مرحله‌ها</span>
-            </li>
-
-            {steps.map((step, index) => (
-              <li key={step.title} className={styles.step} tabIndex={0}>
-                <span className={styles.stepNum} aria-hidden="true">
-                  {stepNums[index]}
-                </span>
-
-                <span className={styles.stepBody}>
-                  <span className={styles.stepTitle}>{step.title}</span>
-                  <span className={styles.stepTextWrap}>
-                    <span className={styles.stepText}>{step.text}</span>
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
