@@ -114,7 +114,6 @@ export function Pricing() {
       {/* ---------- بنیان‌گذاران ---------- */}
       <Reveal className={styles.founders}>
         <div className={styles.foundersInfo}>
-          <span className={styles.eyebrow}>پلن بنیان‌گذاران</span>
           <h3 className={styles.foundersTitle}>
             یک‌بار بخر،
             <br />
@@ -124,12 +123,6 @@ export function Pricing() {
             یک پرداخت یک‌باره، بدون تمدید: دسترسی مادام‌العمر به همهٔ نسخه‌های
             لئولرن. این پلن فقط برای ۱۰۰ نفر اول باز است.
           </p>
-
-          <ul className={styles.chips}>
-            <li className={styles.chip}>مادام‌العمر</li>
-            <li className={styles.chip}>همهٔ نسخه‌ها</li>
-            <li className={styles.chip}>۱۰۰ نفر اول</li>
-          </ul>
 
           <CtaLink
             href="/App/subscription"
@@ -149,8 +142,6 @@ export function Pricing() {
             <span className={styles.foundersNum}>{FOUNDERS.price}</span>
             <span className={styles.unit}>تومان</span>
           </p>
-          <p className={styles.foundersLimit}>فقط ۱۰۰ نفر · یک‌بار برای همیشه</p>
-
           <FeatureList items={FOUNDERS.features} />
         </article>
       </Reveal>

@@ -207,25 +207,8 @@
   z-index: 1;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--gold);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-}
-
 .foundersTitle {
-  margin: 12px 0 0;
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 38px;
   font-weight: 800;
@@ -240,26 +223,6 @@
   font-size: 15.5px;
   line-height: 2;
   color: var(--text-secondary);
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chip {
-  padding: 6px 14px;
-  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--gold) 7%, transparent);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--gold-soft);
 }
 
 .foundersCta {
@@ -340,13 +303,6 @@
   font-weight: 800;
   line-height: 1.2;
   color: var(--gold);
-}
-
-.foundersLimit {
-  margin: 6px 0 0;
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  color: var(--text-muted);
 }
 
 .foundersCard .features {
