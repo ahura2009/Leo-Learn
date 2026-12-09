@@ -118,7 +118,12 @@ export function Path() {
 
       /* ایستگاه خودش دایره است و وسطش روی مسیر می‌نشیند؛ پس مرکز جعبهٔ
          خودش ارتفاع ایستگاه است — هم در چیدمان بوم، هم در موبایل. */
-      nodeYs = stations.map((_, i) => {
+      /* روی بوم، جای هر ایستگاه از همان مختصات SVG می‌آید — نه از DOM.
+         این‌طور نوکِ خط و روشن‌شدن دایره با یک عدد سنجیده می‌شوند و
+         هیچ‌وقت از هم جدا نمی‌افتند. */
+      nodeYs = stations.map((station, i) => {
+        if (!mobile) return (station.y / VIEW_H) * stageH;
+
         const el = stationRefs.current[i];
         if (!el) return 0;
         const box = el.getBoundingClientRect();
@@ -146,11 +151,13 @@ export function Path() {
         }
       }
 
-      /* ایستگاه همان لحظه‌ای «فعلی» می‌شود که نوکِ خط به گره‌اش برسد؛
-         نه یک قدم زودتر و نه یک قدم دیرتر. */
+      /* ایستگاه همان لحظه‌ای «فعلی» می‌شود که نوکِ نوار به لبهٔ دایره
+         برسد. داخل دایره خط با ماسک بریده شده، پس اگر تا مرکز صبر
+         کنیم نوار زودتر از دایره می‌رسد و دو تا از هم جدا می‌افتند. */
+      const edge = mobileQuery.matches ? 26 : 72;
       let index = -1;
       for (let i = 0; i < nodeYs.length; i += 1) {
-        if (y >= nodeYs[i] - 1) index = i;
+        if (y >= nodeYs[i] - edge) index = i;
       }
 
       if (index !== activeIndex) {
@@ -166,13 +173,11 @@ export function Path() {
       }
     };
 
-    /* خط باید تا ته پر شود؛ پس بردِ حرکت کمی کوتاه‌تر از ارتفاع بوم
-       گرفته می‌شود تا نوار پیش از رسیدن به کف بخش به آخر برسد. */
+    /* پیشرفت با اسکرول خطی است و هیچ ضریبی ندارد؛ نوکِ نوار دقیقاً
+       همان‌جایی است که خطِ دید کاربر روی بخش نشسته. */
     const updateTarget = () => {
       const focus = window.scrollY + window.innerHeight * 0.54;
-      const span = Math.max(stageH - window.innerHeight * 0.3, 1);
-      const done = Math.min(Math.max(focus - stageTop, 0) / span, 1);
-      target = done * stageH;
+      target = Math.min(Math.max(focus - stageTop, 0), stageH);
     };
 
     const tick = () => {
