@@ -11,7 +11,7 @@ const columns = [
       { label: "دغدغه‌ها", href: "#features" },
       { label: "روش کار", href: "#how" },
       { label: "سناریوها", href: "#scenarios" },
-      { label: "قیمت‌ها", href: "#pricing" },
+      { label: "اشتراک‌ها", href: "#pricing" },
     ],
   },
   {
