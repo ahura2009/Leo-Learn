@@ -22,7 +22,6 @@ import styles from "../components/auth/auth.module.css";
 type FieldErrors = {
   name?: string;
   phone?: string;
-  terms?: string;
 };
 
 export default function SignUpPage() {
@@ -31,7 +30,6 @@ export default function SignUpPage() {
 
   const phone = usePhoneField();
   const [name, setName] = useState("");
-  const [accepted, setAccepted] = useState(false);
   const [termsOpen, setTermsOpen] = useState(false);
 
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -51,8 +49,6 @@ export default function SignUpPage() {
     } else if (!phone.result.ok) {
       nextErrors.phone = "این شماره معتبر نیست. کد کشور و شماره را بررسی کن.";
     }
-
-    if (!accepted) nextErrors.terms = "برای ادامه، قوانین را بپذیر.";
 
     setErrors(nextErrors);
     setFormError(null);
@@ -82,7 +78,7 @@ export default function SignUpPage() {
     <AuthScreen>
       <BackLink />
       <AuthHeading
-        title="حسابت را بساز"
+        title="ثبت‌نام"
       />
       <form className={styles.form} onSubmit={submit} noValidate>
         <div className={styles.field}>
@@ -133,27 +129,8 @@ export default function SignUpPage() {
           disabled={submitting}
         />
 
-        <div className={styles.field}>
-          <label className={styles.checkRow} htmlFor="signup-terms">
-            <input
-              id="signup-terms"
-              type="checkbox"
-              className={styles.checkbox}
-              checked={accepted}
-              onChange={(event) => {
-                setAccepted(event.target.checked);
-                if (errors.terms) {
-                  setErrors((current) => ({ ...current, terms: undefined }));
-                }
-              }}
-              disabled={submitting}
-              aria-invalid={Boolean(errors.terms)}
-              aria-describedby={errors.terms ? "signup-terms-error" : undefined}
-            />
-            <span>
-              با ثبت‌نام، شرایط و قوانین را می‌پذیرم.
-            </span>
-          </label>
+        <p className={styles.termsRow}>
+          با ثبت‌نام، شرایط و قوانین را می‌پذیرم.{" "}
           <button
             type="button"
             className={`${styles.linkButton} ${styles.termsLink}`}
@@ -161,26 +138,17 @@ export default function SignUpPage() {
           >
             خواندن قوانین و شرایط
           </button>
-          {errors.terms ? (
-            <p id="signup-terms-error" className={styles.error} role="alert">
-              {errors.terms}
-            </p>
-          ) : null}
-        </div>
+        </p>
 
         {formError ? <AuthBanner variant="error">{formError}</AuthBanner> : null}
 
         <SubmitButton pending={submitting}>
-          {submitting ? "در حال ارسال کد…" : "ادامه و دریافت کد"}
+          {submitting ? "در حال ارسال کد…" : "دریافت کد"}
         </SubmitButton>
-
-        <p className={styles.hint}>
-          با انتخاب «ادامه»، یک کد ۶ رقمی به شماره‌ات پیامک می‌شود.
-        </p>
       </form>
 
       <p className={styles.footerText}>
-        قبلاً ثبت‌نام کرده‌ای؟{" "}
+        ثبت‌نام کردی؟{" "}
         <Link href="/App/sign-in" className={styles.linkInline}>
           وارد شو
         </Link>

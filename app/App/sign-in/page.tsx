@@ -78,7 +78,7 @@ export default function SignInPage() {
     <AuthScreen>
       <BackLink />
       <AuthHeading
-        title="ورود به لئو"
+        title="ورود"
       />
       <form className={styles.form} onSubmit={submit} noValidate>
         <PhoneField
@@ -127,7 +127,7 @@ export default function SignInPage() {
       </form>
 
       <p className={styles.footerText}>
-        هنوز حساب نداری؟{" "}
+        حساب نداری؟{" "}
         <Link href="/App/sign-up" className={styles.linkInline}>
           ثبت‌نام کن
         </Link>

@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Logo } from "@/components/brand/Logo";
 import styles from "./auth.module.css";
 
 /* قاب مشترک همهٔ صفحه‌های ورود/ثبت‌نام.
@@ -13,9 +12,6 @@ export function AuthScreen({ children }: { children: ReactNode }) {
       <div className={styles.aura} aria-hidden="true" />
       <div className={styles.dotField} aria-hidden="true" />
       <div className={styles.frame}>
-        <div className={styles.brandMark}>
-          <Logo className={styles.logoImage} priority />
-        </div>
         <div className={styles.card}>{children}</div>
       </div>
     </div>
