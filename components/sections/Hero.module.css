@@ -39,10 +39,10 @@
   font-family: var(--font-heading);
   /* دو خط: «سناریوهای واقعی» و «رو تمرین کن». بالاتر از این، خط اول
      می‌شکند و تیتر سه‌خطی می‌شود. */
-  font-size: clamp(36px, 3.9vw, 56px);
+  font-size: clamp(40px, 4.4vw, 66px);
   font-weight: 800;
-  line-height: 1.32;
-  letter-spacing: -0.6px;
+  line-height: 1.28;
+  letter-spacing: -0.8px;
   color: var(--text);
 }
 
@@ -52,11 +52,11 @@
 
 .subtitle {
   max-width: 640px;
-  margin-top: 22px;
+  margin-top: 24px;
   font-family: var(--font-body);
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 400;
-  line-height: 2;
+  line-height: 1.9;
   color: var(--text-secondary);
   /* هم‌تراز با تیتر و نشان بالای خود — نه وسط‌چین */
   text-align: right;
@@ -67,8 +67,8 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 38px;
+  gap: 16px;
+  margin-top: 42px;
 }
 
 .primary,
@@ -76,11 +76,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 62px;
-  padding: 0 38px;
+  height: 72px;
+  padding: 0 44px;
   border-radius: var(--radius-md);
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -122,7 +122,7 @@
 
 .media {
   position: relative;
-  min-height: 660px;
+  min-height: 720px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -132,8 +132,8 @@
 .media::before {
   content: "";
   position: absolute;
-  width: 640px;
-  height: 640px;
+  width: 720px;
+  height: 720px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -146,10 +146,10 @@
 /* لئو پشت قاب می‌نشیند؛ قاب محصول است و اول دیده می‌شود. */
 .leoWrap {
   position: absolute;
-  top: -26px;
-  right: -52px;
-  width: 106%;
-  max-width: 600px;
+  top: -34px;
+  right: -56px;
+  width: 120%;
+  max-width: 660px;
   z-index: 1;
   transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
   transform-origin: 50% 85%;
@@ -189,10 +189,10 @@
    ارتفاع پایین‌تر از خودش چیزی نمی‌گیرد. */
 .steps {
   position: absolute;
-  left: -10px;
+  left: -20px;
   bottom: 4px;
   z-index: 3;
-  width: 344px;
+  width: 280px;
   margin: 0;
   padding: 12px;
   list-style: none;

@@ -70,7 +70,7 @@ export function Hero() {
               width={1254}
               height={1254}
               priority
-              sizes="(max-width: 1100px) 90vw, 640px"
+              sizes="(max-width: 1100px) 90vw, 660px"
               className={styles.mediaImage}
             />
           </div>
