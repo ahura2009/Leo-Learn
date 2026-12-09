@@ -1,7 +1,7 @@
 /* ============================================================
    Footer
-   سه ناحیه در یک ردیف: برند (راست)، سه گروه لینک (میانه)،
-   کارت «ارتباط با ما» (چپ) — و یک نوار پایانی جدا با خط مویی.
+   سه ناحیه در یک ردیف: برند (راست)، دو گروه لینک (میانه)،
+   «ارتباط با ما» (چپ) — و یک نوار پایانی جدا با خط مویی.
    ============================================================ */
 
 .footer {
@@ -13,9 +13,9 @@
 .inner {
   display: grid;
   grid-template-columns:
-    minmax(0, 0.95fr) minmax(0, 1.3fr)
+    minmax(0, 1.05fr) minmax(0, 0.95fr)
     minmax(0, 0.8fr);
-  gap: 52px;
+  gap: 48px;
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
@@ -76,21 +76,12 @@
   white-space: nowrap;
 }
 
-.about {
-  margin-top: 20px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 2.1;
-  color: var(--text-secondary);
-}
-
 .cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 44px;
-  margin-top: 24px;
+  margin-top: 26px;
   padding: 0 20px;
   border-radius: var(--radius-pill);
   background: var(--gold);
@@ -119,12 +110,12 @@
 
 .links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
 }
 
 /* عنوان ستون‌ها — یک خط طلایی کوتاه بالای هر کدام،
-   تا چهار ستون با هم ریتم بگیرند. */
+   تا ستون‌ها با هم ریتم بگیرند. */
 .columnTitle {
   position: relative;
   margin: 0;
@@ -201,31 +192,33 @@
 .contactRow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   color: var(--text-secondary);
   transition: color 0.16s ease;
 }
 
+/* آیکون‌های خطی و لوگوهای شبکه‌های اجتماعی در یک قاب هم‌اندازه،
+   تا چشم همه را یک ردیف ببیند. */
 .contactIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   color: var(--gold);
 }
 
-/* لوگوی رسمی تلگرام و بله، در اندازهٔ آیکون. */
+/* لوگوی رسمی تلگرام و بله، هم‌اندازهٔ آیکون‌های خطی. */
 .socialLogo {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .contactValue {
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;

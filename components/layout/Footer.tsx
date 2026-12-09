@@ -6,8 +6,7 @@ import { SITE, baleHref, telegramHref } from "@/lib/site";
 import { fa } from "@/lib/fa";
 import styles from "./Footer.module.css";
 
-/* سه گروه لینک، هر کدام یک موضوع روشن:
-   خودِ محصول، راهِ شروع، و چیزهایی که باید بدانی. */
+/* دو گروه لینک، هر کدام یک موضوع روشن: خودِ محصول، و چیزهایی که باید بدانی. */
 const columns = [
   {
     title: "محصول",
@@ -16,14 +15,6 @@ const columns = [
       { label: "روش کار", href: "#how" },
       { label: "مسیر یادگیری", href: "#path" },
       { label: "اشتراک‌ها", href: "#pricing" },
-    ],
-  },
-  {
-    title: "شروع",
-    links: [
-      { label: "درس آزمایشی", href: SITE.demoHref },
-      { label: "آشنایی با لئو", href: "#leo" },
-      { label: "سؤالات متداول", href: "#faq" },
     ],
   },
   {
@@ -42,8 +33,8 @@ const { phone, phoneDisplay, telegram, bale, email } = SITE.support;
 
 const strokeIcon = (children: React.ReactNode) => (
   <svg
-    width="18"
-    height="18"
+    width="22"
+    height="22"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -134,8 +125,8 @@ function SocialLogo({ src }: { src: string }) {
     <Image
       src={assetPath(src)}
       alt=""
-      width={20}
-      height={20}
+      width={22}
+      height={22}
       unoptimized
       className={styles.socialLogo}
     />
@@ -158,11 +149,6 @@ export function Footer() {
               <span className={styles.wordmarkEn}>Leo Lern</span>
             </span>
           </div>
-
-          <p className={styles.about}>
-            با لئو موقعیت‌های واقعی زندگی را تمرین کن — از سفارش در کافه تا
-            مصاحبهٔ کاری — و از همان روز اول انگلیسی حرف بزن.
-          </p>
 
           <Link href={SITE.demoHref} className={styles.cta}>
             {SITE.cta}
