@@ -1,30 +1,29 @@
 /* ============================================================
-   Hero — خلوت
-   تیتر و یک دکمه در راست، و در چپ تنها یک عنصر: قاب درس.
-   هیچ برچسب، هیچ لینک فرعی، هیچ تصویر اضافه‌ای.
+   Hero — «ثانیهٔ اول درس»
+   راست: تیتر، یک جمله، یک دکمه. چپ: صحنهٔ کافه، لئو، و خطی که از
+   فارسی به انگلیسی می‌چرخد؛ زیرش سه گزینه با متن واقعی درس.
+   حرکت خط با CSS اجرا می‌شود تا بدون جاوااسکریپت هم کامل بماند.
    ============================================================ */
 
 .hero {
   position: relative;
-  padding: 132px 0 116px;
-  /* پس‌زمینه اینجا تعریف نمی‌شود — هاله‌ها در globals.css روی کل
-     صفحه پخش‌اند تا بافت یکپارچه بماند. */
+  padding: 76px 0 88px;
 }
 
 .inner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   align-items: center;
-  gap: 84px;
+  gap: 60px;
   width: 100%;
   max-width: var(--hero-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-/* ---------- ستون متن (راست) ---------- */
+/* ---------- ستون وعده (راست) ---------- */
 
 .content {
   display: flex;
@@ -47,8 +46,8 @@
 }
 
 .subtitle {
-  max-width: 520px;
-  margin: 24px 0 0;
+  max-width: 500px;
+  margin: 22px 0 0;
   font-family: var(--font-body);
   font-size: 21px;
   font-weight: 400;
@@ -57,14 +56,13 @@
   text-align: right;
 }
 
-/* یک دکمه، هم‌اندازهٔ متن — نه نوار تمام‌عرض */
 .primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 62px;
-  margin-top: 40px;
-  padding: 0 38px;
+  margin-top: 38px;
+  padding: 0 36px;
   border-radius: var(--radius-md);
   background: var(--gold);
   font-family: var(--font-body);
@@ -88,137 +86,249 @@
   transform: translateY(0);
 }
 
-/* ---------- ستون محصول (چپ) ---------- */
-
-.media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* وقتی جملهٔ درست انتخاب شد، دکمه یک بار نفس می‌کشد */
+.primarySolved {
+  animation: ctaGlow 1s ease;
 }
 
-.app {
+@keyframes ctaGlow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--gold) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent);
+  }
+}
+
+/* ---------- صحنه (چپ) ---------- */
+
+.sceneWrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.scene {
   display: grid;
-  gap: 13px;
+  grid-template-rows: minmax(0, 1fr) auto;
   width: 100%;
-  max-width: 540px;
-  margin: 0;
-  padding: 17px 17px 19px;
+  max-width: 600px;
+  min-height: 552px;
+  overflow: hidden;
   border: 1px solid var(--hairline-strong);
-  border-radius: 22px;
-  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  border-radius: 26px;
+  background: linear-gradient(
+    168deg,
+    color-mix(in srgb, var(--gold) 7%, var(--surface-raised)) 0%,
+    var(--surface) 46%,
+    var(--surface-sunken) 100%
+  );
   box-shadow:
-    0 40px 70px -44px rgba(0, 0, 0, 0.9),
+    0 50px 90px -60px rgba(0, 0, 0, 0.95),
     0 0 0 1px rgba(255, 255, 255, 0.03);
 }
 
-.appBar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.appTitle {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.appLevel {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 9px;
-  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.appMinutes {
-  margin-inline-start: auto;
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.appTrack {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.appStep {
-  flex: none;
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.appSegments {
-  display: flex;
-  flex: 1;
-  gap: 5px;
-}
-
-.appSegments > span {
-  flex: 1;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.11);
-}
-
-.appSegments > .segOn {
-  background: var(--gold);
-}
-
-/* ---------- جملهٔ لئو ---------- */
-
-.bubble {
+.stage {
   position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* نور گرم کافه از بالا-راست */
+.glow {
+  position: absolute;
+  inset: -28% 8% 26% -18%;
+  background: radial-gradient(
+    circle at 32% 36%,
+    color-mix(in srgb, var(--gold) 26%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 7%, transparent) 46%,
+    color-mix(in srgb, var(--gold) 0%, transparent) 74%
+  );
+  pointer-events: none;
+}
+
+/* ذرات نور بک‌گراند — فقط بافت، نه تصویر */
+.bokeh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(
+      circle at 74% 20%,
+      color-mix(in srgb, var(--gold-soft) 42%, transparent) 0 3px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 84% 34%,
+      color-mix(in srgb, var(--gold) 30%, transparent) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 18% 22%,
+      color-mix(in srgb, var(--gold) 22%, transparent) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 60% 12%,
+      color-mix(in srgb, var(--gold) 18%, transparent) 0 2px,
+      transparent 3px
+    );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.leoWrap {
+  position: absolute;
+  right: 5%;
+  bottom: 26px;
+  z-index: 2;
+  width: 39%;
+  max-width: 222px;
+}
+
+.leo {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55));
+  animation: float 7s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* پیشخوان کافه — خط کف صحنه */
+.counter {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 46px;
+  border-top: 1px solid color-mix(in srgb, var(--gold) 12%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold-deep) 16%, var(--ink)) 0%,
+    color-mix(in srgb, var(--ink) 86%, var(--surface-sunken)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 -22px 40px -26px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- خط گفت‌وگو ---------- */
+
+.lineBox {
+  position: absolute;
+  left: 26px;
+  bottom: 92px;
+  z-index: 5;
   display: grid;
-  gap: 5px;
-  padding: 12px 14px 13px;
-  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--gold) 7%, transparent);
+  gap: 7px;
+  max-width: 58%;
 }
 
-.bubbleName {
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--gold);
-}
-
-.bubbleLine {
+.lineFa {
+  margin: 0;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 500;
-  line-height: 1.6;
-  text-align: left;
+  color: var(--text-secondary);
+  animation: faDim 0.9s ease 0.15s forwards;
+}
+
+@keyframes faDim {
+  to {
+    color: var(--text-muted);
+    transform: translateY(-2px);
+  }
+}
+
+/* خط انگلیسی: واژه‌ها پله‌پله می‌آیند، مثل تایپ‌شدن */
+.lineEn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 0.3em;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
   color: var(--text);
-  padding-left: 22px;
 }
 
-.bubbleSpeaker {
-  position: absolute;
-  top: 13px;
-  left: 14px;
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px) rotate(1.5deg);
+  filter: blur(6px);
+  animation: wordIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes wordIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+    filter: blur(0);
+  }
+}
+
+.speaker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-top: 2px;
+  border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
   color: var(--gold);
-  opacity: 0.85;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
-/* ---------- پرسش و گزینه‌ها ---------- */
+.speaker:hover {
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  transform: scale(1.06);
+}
+
+.speaker:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- گزینه‌ها ---------- */
+
+.deck {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  padding: 17px 18px 15px;
+  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+}
 
 .prompt {
   margin: 0;
   font-family: var(--font-body);
   font-size: 13.5px;
-  line-height: 1.85;
+  line-height: 1.8;
   color: var(--text-secondary);
 }
 
@@ -233,11 +343,29 @@
 .option {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+  width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--hairline);
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
+}
+
+.option:hover {
+  border-color: var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(-2px);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .optionMark {
@@ -246,25 +374,25 @@
   height: 13px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 
 .optionText {
   flex: 1;
-  font-family: var(--font-body);
   font-size: 13.5px;
   text-align: left;
   color: var(--text-secondary);
 }
 
 .optionChosen {
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-  background: color-mix(in srgb, var(--gold) 9%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 48%, transparent);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .optionChosen .optionMark {
   border-color: var(--gold);
   background: var(--gold);
-  box-shadow: inset 0 0 0 3px var(--surface-raised);
+  box-shadow: inset 0 0 0 3px var(--surface);
 }
 
 .optionChosen .optionText {
@@ -277,19 +405,105 @@
   color: var(--gold);
 }
 
-/* ---------- زیر ۱۱۰۰px: یک ستون، قاب بالای متن ---------- */
+/* گزینهٔ نادرست: یک لرزش کوتاه، بی سرزنش */
+.optionWrong {
+  border-color: color-mix(in srgb, var(--danger) 60%, transparent);
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- جواب لئو ---------- */
+
+.reply {
+  display: grid;
+  gap: 2px;
+  min-height: 34px;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.replyIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.replyEn {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.replyFa {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ---------- زیر ۱۱۰۰px ---------- */
 
 @media (max-width: 1100px) {
   .hero {
-    padding: 72px 0 72px;
+    padding: 56px 0 64px;
   }
 
   .inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+    gap: 44px;
+    justify-items: center;
   }
 
-  .media {
-    order: -1;
+  .content {
+    width: 100%;
+    max-width: 620px;
+    align-items: flex-start;
+  }
+
+  .sceneWrap {
+    width: 100%;
+    max-width: 620px;
+    justify-content: center;
+  }
+
+  .scene {
+    min-height: 0;
+  }
+
+  .stage {
+    min-height: 300px;
+  }
+}
+
+/* ---------- حرکت کم ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .leo,
+  .word,
+  .lineFa,
+  .optionWrong,
+  .primarySolved {
+    animation: none !important;
+  }
+
+  .word {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }
