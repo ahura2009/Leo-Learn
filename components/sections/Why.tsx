@@ -1,35 +1,26 @@
+import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Why.module.css";
 
-/* دغدغه‌ها — فقط عنوان، بدون توضیح. راه‌حلشان در بلوک پایین می‌آید. */
-const concerns = [
-  { num: "۰۱", title: "مسیر یادگیری" },
-  { num: "۰۲", title: "فضای امن" },
-  { num: "۰۳", title: "پارتنر زبان" },
-  { num: "۰۴", title: "استفاده از انگلیسی" },
-];
+/* دردها — هر کدام یک جملهٔ آشنا، و همان‌جا راه‌حلش با لینک به بخشی که
+   واقعاً دربارهٔ آن حرف می‌زند. جای فهرست بی‌توضیحِ قبلی را گرفته تا
+   خواننده به‌جای شمردن قابلیت‌ها، خودش را در جمله‌ها ببیند. */
 
-/* راه‌حل‌ها — کوتاه، و هر کدام با شماره به دغدغهٔ خودش وصل است. */
-const solutions = [
+const pains = [
   {
-    num: "۰۱",
-    concern: "مسیر یادگیری",
-    text: "یک موقعیت واقعی، قدم‌به‌قدم؛ می‌دانی امروز چه تمرین کنی.",
+    pain: "کلمه بلدم، ولی وقتِ حرف زدن قفل می‌کنم",
+    answer: "یک موقعیت واقعی، قدم‌به‌قدم",
+    href: "#path",
   },
   {
-    num: "۰۲",
-    concern: "فضای امن",
-    text: "هیچ‌کس قضاوتت نمی‌کند؛ راحت غلط بگو و ادامه بده.",
+    pain: "از غلط گفتن می‌ترسم",
+    answer: "فضای امن، بدون قضاوت",
+    href: "#how",
   },
   {
-    num: "۰۳",
-    concern: "پارتنر زبان",
-    text: "توی هر درس، لئو طرف مقابلِ گفت‌وگوست و جوابت را می‌گیرد.",
-  },
-  {
-    num: "۰۴",
-    concern: "استفاده از انگلیسی",
-    text: "از دقیقهٔ اول انگلیسی می‌شنوی و با جملهٔ انگلیسی جواب می‌دهی.",
+    pain: "کسی نیست که باهام انگلیسی حرف بزنه",
+    answer: "لئو طرفِ گفت‌وگوست",
+    href: "#leo",
   },
 ];
 
@@ -39,48 +30,38 @@ export function Why() {
       <div className={styles.inner}>
         <Reveal className={styles.head}>
           <h2 id="why-title" className={styles.title}>
-            دغدغه‌های هر <span className={styles.mark}>زبان‌آموز</span>
+            سه دردی که هر زبان‌آموز می‌شناسد
           </h2>
         </Reveal>
 
-        {/* چهار دغدغه، فقط عنوان — مثل یک فهرست، نه کارت‌های توضیح‌دار */}
-        <ol className={styles.concerns}>
-          {concerns.map((item, index) => (
-            <li key={item.title}>
-              <Reveal className={styles.concern} delay={index * 90}>
-                <span className={styles.concernNum} aria-hidden="true">
-                  {item.num}
-                </span>
-                <h3 className={styles.concernTitle}>{item.title}</h3>
+        <ul className={styles.cards}>
+          {pains.map((item, index) => (
+            <li key={item.pain}>
+              <Reveal className={styles.card} delay={index * 90}>
+                <h3 className={styles.pain}>{item.pain}</h3>
+                <span className={styles.rule} aria-hidden="true" />
+                <Link href={item.href} className={styles.answer}>
+                  <span className={styles.answerLabel}>راه‌حل</span>
+                  <span className={styles.answerLink}>{item.answer}</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 12H5" />
+                    <path d="m12 19-7-7 7-7" />
+                  </svg>
+                </Link>
               </Reveal>
             </li>
           ))}
-        </ol>
-
-        {/* بلوک راه‌حل: تیتر در سمت راست، چهار جواب کوتاه در سمت چپ */}
-        <Reveal className={styles.solution} delay={80}>
-          <div className={styles.solutionHead}>
-            <h3 className={styles.solutionTitle}>
-              راه‌حل لئو لرن
-              <br />
-              چیست؟
-            </h3>
-          </div>
-
-          <ul className={styles.solutionList}>
-            {solutions.map((item) => (
-              <li key={item.num} className={styles.solutionItem}>
-                <span className={styles.solutionNum} aria-hidden="true">
-                  {item.num}
-                </span>
-                <div>
-                  <p className={styles.solutionLabel}>{item.concern}</p>
-                  <p className={styles.solutionText}>{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        </ul>
       </div>
     </section>
   );

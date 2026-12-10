@@ -1,12 +1,14 @@
 /* ============================================================
    Hero
-   متن سمت راست، ستون چپ برای موبایل رزرو شده (خالی).
+   وعده در راست، و در چپ خودِ محصول: قاب مرحلهٔ «انتخاب جمله» از درس
+   «سفارش در کافه»، با لئو که کنارش ایستاده. هدف این است که آدم در یک
+   نگاه بفهمد این‌جا با یک اپ دیگر روبه‌روست.
    ============================================================ */
 
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 96px 0 72px;
+  padding: 72px 0 56px;
   /* پس‌زمینه اینجا تعریف نمی‌شود — هاله‌ها در globals.css روی کل
      صفحه پخش‌اند تا بافت یکپارچه بماند. */
 }
@@ -15,19 +17,16 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
-  gap: 64px;
+  gap: 48px;
   width: 100%;
-  /* هیرو عمداً از عرض بقیهٔ بخش‌ها بزرگ‌تر است تا صحنه پرمایه‌تر
-     دیده شود؛ ۱۴۴۰px یعنی روی نمایشگرهای ۱۵۲۰ به بالا هم بازو
-     دارد و هم‌ترازی با هدر فقط از گاتر حفظ می‌شود. */
   max-width: var(--hero-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-/* ---------- ستون متن (راست) ---------- */
+/* ---------- ستون وعده (راست) ---------- */
 
 .content {
   display: flex;
@@ -35,13 +34,35 @@
   align-items: flex-start;
 }
 
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
 .title {
+  margin: 0;
   font-family: var(--font-heading);
-  /* دو خط: «سناریوهای واقعی» و «رو تمرین کن». بالاتر از این، خط اول
-     می‌شکند و تیتر سه‌خطی می‌شود. */
-  font-size: clamp(40px, 4.4vw, 66px);
+  font-size: clamp(38px, 4vw, 62px);
   font-weight: 800;
-  line-height: 1.28;
+  line-height: 1.26;
   letter-spacing: -0.8px;
   color: var(--text);
 }
@@ -51,48 +72,44 @@
 }
 
 .subtitle {
-  max-width: 640px;
-  margin-top: 24px;
+  max-width: 560px;
+  margin: 22px 0 0;
   font-family: var(--font-body);
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 400;
-  line-height: 1.9;
+  line-height: 1.95;
   color: var(--text-secondary);
-  /* هم‌تراز با تیتر و نشان بالای خود — نه وسط‌چین */
   text-align: right;
 }
 
-/* ---------- دکمه‌ها ---------- */
+/* ---------- دکمهٔ اصلی ---------- */
 
 .actions {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 42px;
-}
-
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 72px;
-  padding: 0 44px;
-  border-radius: var(--radius-md);
-  font-family: var(--font-body);
-  font-size: 20px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition:
-    transform 0.16s ease,
-    box-shadow 0.16s ease,
-    background 0.16s ease,
-    border-color 0.16s ease;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 34px;
 }
 
 .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 66px;
+  padding: 0 28px;
+  border-radius: var(--radius-md);
   background: var(--gold);
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 700;
   color: var(--on-gold);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
 }
 
 .primary:hover {
@@ -101,71 +118,267 @@
   transform: translateY(-2px);
 }
 
-.secondary {
-  border: 1px solid var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text);
-}
-
-.secondary:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.07);
-  transform: translateY(-2px);
-}
-
-.primary:active,
-.secondary:active {
+.primary:active {
   transform: translateY(0);
 }
 
-/* ---------- ستون چپ — لئو ---------- */
+.note {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.16s ease, gap 0.16s ease;
+}
+
+.secondary:hover {
+  color: var(--gold-soft);
+  gap: 12px;
+}
+
+/* ---------- ستون محصول (چپ) ---------- */
 
 .media {
   position: relative;
-  min-height: 620px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 520px;
 }
 
-/* هالهٔ نرم پشت لئو تا از پس‌زمینه جدا شود */
-.media::before {
-  content: "";
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  /* فیزیکی، نه منطقی: سمت چپ جا برای لئو باز می‌شود و قاب درس
+     به سمت راست می‌نشیند. */
+  padding-left: 172px;
+}
+
+/* هالهٔ نرم پشت صحنه تا قاب از پس‌زمینه جدا شود */
+.aura {
   position: absolute;
-  width: 720px;
-  height: 720px;
+  inset: -14% -6%;
   border-radius: 50%;
   background: radial-gradient(
-    circle,
-    rgba(244, 189, 13, 0.13) 0%,
-    rgba(244, 189, 13, 0) 68%
+    circle at 46% 48%,
+    color-mix(in srgb, var(--gold) 10%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 4%, transparent) 44%,
+    color-mix(in srgb, var(--gold) 0%, transparent) 82%
   );
   pointer-events: none;
 }
 
-/* لئو وسط ستون می‌ایستد؛ کمی از ستون بیرون می‌زند تا تنهای
-   وسط صفحه معلق نماند. */
-.leoWrap {
+/* ---------- قاب درس ---------- */
+
+.app {
   position: relative;
-  flex: 0 0 auto;
-  width: 120%;
-  max-width: 660px;
-  z-index: 1;
-  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
-  transform-origin: 50% 85%;
-}
-
-.leoWrap:has(.mediaImage:hover) {
-  transform: scale(1.03);
-}
-
-.mediaImage {
+  z-index: 2;
+  display: grid;
+  gap: 13px;
   width: 100%;
+  margin: 0;
+  padding: 17px 17px 19px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  box-shadow:
+    0 40px 70px -40px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.appBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.appTitle {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.appLevel {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.appMinutes {
+  margin-inline-start: auto;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.appTrack {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.appStep {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.appSegments {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+}
+
+.appSegments > span {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.appSegments > .segOn {
+  background: var(--gold);
+}
+
+/* ---------- جملهٔ لئو ---------- */
+
+.bubble {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px 13px;
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
+}
+
+.bubbleName {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.bubbleLine {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--text);
+  /* فضای آیکن صدا سمت چپ */
+  padding-left: 22px;
+}
+
+.bubbleSpeaker {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* ---------- پرسش و گزینه‌ها ---------- */
+
+.prompt {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+.options {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.optionMark {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+}
+
+.optionText {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.optionChosen {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  background: color-mix(in srgb, var(--gold) 9%, transparent);
+}
+
+.optionChosen .optionMark {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: inset 0 0 0 3px var(--surface-raised);
+}
+
+.optionChosen .optionText {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.optionCheck {
+  flex: none;
+  color: var(--gold);
+}
+
+/* ---------- لئو کنار قاب ---------- */
+
+.leo {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: -10px;
+  width: 196px;
   height: auto;
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.55));
   animation: float 6.5s ease-in-out infinite;
   transform-origin: 50% 88%;
-  transition: filter 0.5s ease;
   will-change: transform;
 }
 
@@ -175,83 +388,38 @@
     transform: translateY(0) rotate(-0.6deg);
   }
   50% {
-    transform: translateY(-14px) rotate(0.6deg);
+    transform: translateY(-12px) rotate(0.6deg);
   }
 }
 
-.mediaImage:hover {
-  filter: drop-shadow(0 34px 68px rgba(0, 0, 0, 0.52)) brightness(1.05);
-}
+/* ---------- زیر ۱۱۰۰px: یک ستون، محصول بالای متن ---------- */
 
-
-/* ---------- واکنش به اندازهٔ صفحه ---------- */
-
-/* زیر ۱۱۰۰px دو ستون تنگ می‌شود؛ متن بالا می‌آید و لئو زیرش
-   می‌نشیند تا تیتر بزرگ هم شکسته نشود. */
 @media (max-width: 1100px) {
   .hero {
-    padding: 64px 0 80px;
+    padding: 56px 0 64px;
   }
 
   .inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
-    max-width: var(--page-width);
-  }
-
-  .content {
-    max-width: 680px;
   }
 
   .media {
     min-height: 0;
-    flex-direction: column;
   }
 
-  .media::before {
-    width: 460px;
-    height: 460px;
-  }
-
-  .leoWrap {
-    width: 100%;
-    max-width: 520px;
+  .stage {
     margin: 0 auto;
+    padding-left: 0;
+  }
+
+  .leo {
+    display: none;
   }
 }
 
-@media (max-width: 560px) {
-  .hero {
-    padding: 52px 0 64px;
-  }
-
-  .title {
-    font-size: clamp(36px, 9.8vw, 50px);
-  }
-
-  .subtitle {
-    font-size: 18.5px;
-  }
-
-  .actions {
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 30px;
-  }
-
-  .media::before {
-    width: 340px;
-    height: 340px;
-  }
-
-  .leoWrap {
-    max-width: 380px;
-  }
-}
-
-/* اگر کاربر حرکت را کم کرده باشد */
 @media (prefers-reduced-motion: reduce) {
-  .mediaImage {
+  .leo {
     animation: none;
   }
 }
