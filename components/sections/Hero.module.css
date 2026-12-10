@@ -1,14 +1,12 @@
 /* ============================================================
-   Hero
-   وعده در راست، و در چپ خودِ محصول: قاب مرحلهٔ «انتخاب جمله» از درس
-   «سفارش در کافه»، با لئو که کنارش ایستاده. هدف این است که آدم در یک
-   نگاه بفهمد این‌جا با یک اپ دیگر روبه‌روست.
+   Hero — خلوت
+   تیتر و یک دکمه در راست، و در چپ تنها یک عنصر: قاب درس.
+   هیچ برچسب، هیچ لینک فرعی، هیچ تصویر اضافه‌ای.
    ============================================================ */
 
 .hero {
   position: relative;
-  overflow: hidden;
-  padding: 72px 0 56px;
+  padding: 132px 0 116px;
   /* پس‌زمینه اینجا تعریف نمی‌شود — هاله‌ها در globals.css روی کل
      صفحه پخش‌اند تا بافت یکپارچه بماند. */
 }
@@ -17,16 +15,16 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 48px;
+  gap: 84px;
   width: 100%;
   max-width: var(--hero-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
-/* ---------- ستون وعده (راست) ---------- */
+/* ---------- ستون متن (راست) ---------- */
 
 .content {
   display: flex;
@@ -34,33 +32,10 @@
   align-items: flex-start;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 22px;
-  padding: 7px 14px 7px 12px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent);
-}
-
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(38px, 4vw, 62px);
+  font-size: clamp(40px, 4.1vw, 62px);
   font-weight: 800;
   line-height: 1.26;
   letter-spacing: -0.8px;
@@ -72,40 +47,31 @@
 }
 
 .subtitle {
-  max-width: 560px;
-  margin: 22px 0 0;
+  max-width: 520px;
+  margin: 24px 0 0;
   font-family: var(--font-body);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 400;
-  line-height: 1.95;
+  line-height: 1.9;
   color: var(--text-secondary);
   text-align: right;
 }
 
-/* ---------- دکمهٔ اصلی ---------- */
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-  width: 100%;
-  max-width: 360px;
-  margin-top: 34px;
-}
-
+/* یک دکمه، هم‌اندازهٔ متن — نه نوار تمام‌عرض */
 .primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 66px;
-  padding: 0 28px;
+  height: 62px;
+  margin-top: 40px;
+  padding: 0 38px;
   border-radius: var(--radius-md);
   background: var(--gold);
   font-family: var(--font-body);
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 700;
   color: var(--on-gold);
+  white-space: nowrap;
   transition:
     transform 0.16s ease,
     box-shadow 0.16s ease,
@@ -114,7 +80,7 @@
 
 .primary:hover {
   background: var(--gold-soft);
-  box-shadow: 0 10px 28px rgba(244, 189, 13, 0.3);
+  box-shadow: 0 10px 28px rgba(244, 189, 13, 0.28);
   transform: translateY(-2px);
 }
 
@@ -122,81 +88,26 @@
   transform: translateY(0);
 }
 
-.note {
-  margin: 0;
-  text-align: center;
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  color: var(--text-muted);
-}
-
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 2px;
-  font-family: var(--font-body);
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--gold);
-  text-decoration: none;
-  transition: color 0.16s ease, gap 0.16s ease;
-}
-
-.secondary:hover {
-  color: var(--gold-soft);
-  gap: 12px;
-}
-
 /* ---------- ستون محصول (چپ) ---------- */
 
 .media {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 520px;
 }
-
-.stage {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  /* فیزیکی، نه منطقی: سمت چپ جا برای لئو باز می‌شود و قاب درس
-     به سمت راست می‌نشیند. */
-  padding-left: 172px;
-}
-
-/* هالهٔ نرم پشت صحنه تا قاب از پس‌زمینه جدا شود */
-.aura {
-  position: absolute;
-  inset: -14% -6%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 46% 48%,
-    color-mix(in srgb, var(--gold) 10%, transparent) 0%,
-    color-mix(in srgb, var(--gold) 4%, transparent) 44%,
-    color-mix(in srgb, var(--gold) 0%, transparent) 82%
-  );
-  pointer-events: none;
-}
-
-/* ---------- قاب درس ---------- */
 
 .app {
-  position: relative;
-  z-index: 2;
   display: grid;
   gap: 13px;
   width: 100%;
+  max-width: 540px;
   margin: 0;
   padding: 17px 17px 19px;
   border: 1px solid var(--hairline-strong);
   border-radius: 22px;
   background: linear-gradient(180deg, var(--surface-raised), var(--surface));
   box-shadow:
-    0 40px 70px -40px rgba(0, 0, 0, 0.9),
+    0 40px 70px -44px rgba(0, 0, 0, 0.9),
     0 0 0 1px rgba(255, 255, 255, 0.03);
 }
 
@@ -290,7 +201,6 @@
   line-height: 1.6;
   text-align: left;
   color: var(--text);
-  /* فضای آیکن صدا سمت چپ */
   padding-left: 22px;
 }
 
@@ -367,59 +277,19 @@
   color: var(--gold);
 }
 
-/* ---------- لئو کنار قاب ---------- */
-
-.leo {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  bottom: -10px;
-  width: 196px;
-  height: auto;
-  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.55));
-  animation: float 6.5s ease-in-out infinite;
-  transform-origin: 50% 88%;
-  will-change: transform;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-0.6deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(0.6deg);
-  }
-}
-
-/* ---------- زیر ۱۱۰۰px: یک ستون، محصول بالای متن ---------- */
+/* ---------- زیر ۱۱۰۰px: یک ستون، قاب بالای متن ---------- */
 
 @media (max-width: 1100px) {
   .hero {
-    padding: 56px 0 64px;
+    padding: 72px 0 72px;
   }
 
   .inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 48px;
   }
 
   .media {
-    min-height: 0;
-  }
-
-  .stage {
-    margin: 0 auto;
-    padding-left: 0;
-  }
-
-  .leo {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .leo {
-    animation: none;
+    order: -1;
   }
 }
