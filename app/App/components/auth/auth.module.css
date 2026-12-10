@@ -203,9 +203,10 @@
 }
 
 /* پرکردن خودکار مرورگر (ذخیرهٔ شماره و رمز) پس‌زمینهٔ سفید/زرد خودش را
-   روی فیلد می‌کشد و فیلد تیره را سفید می‌کند. با سایهٔ درونی هم‌رنگ
-   سطح و رنگ متن صریح، فیلد پر‌شده همان قاب تیرهٔ بقیهٔ حالت‌ها را
-   نگه می‌دارد. */
+   به شکل رنگِ پس‌زمینهٔ فیلد می‌کشد و فیلد تیره را روشن می‌کند. آن رنگ
+   زیرِ تصویر پس‌زمینه می‌نشیند، پس همان گرادیان همیشگیِ فیلد را — با یک
+   لایهٔ مات هم‌رنگ سطح زیرش — دوباره رویش می‌کشیم: فیلدِ پر‌شده دقیقاً
+   مثل بقیهٔ حالت‌ها می‌ماند و هیچ لایهٔ اضافه‌ای هم رویش نمی‌افتد. */
 .input:-webkit-autofill,
 .input:-webkit-autofill:hover,
 .input:-webkit-autofill:focus,
@@ -214,21 +215,15 @@
 .phoneInput:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--text);
   caret-color: var(--text);
-  -webkit-box-shadow: inset 0 0 0 1000px var(--surface-sunken);
-  box-shadow:
-    inset 0 0 0 1000px var(--surface-sunken),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 1px 2px rgba(0, 0, 0, 0.25);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.055) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    ),
+    linear-gradient(var(--surface-sunken), var(--surface-sunken));
   /* تغییر پس‌زمینهٔ خودِ مرورگر را آن‌قدر عقب می‌اندازیم که دیده نشود. */
   transition: background-color 600000s ease-out 0s, color 600000s ease-out 0s;
-}
-
-/* ردیف شماره خودش قاب دارد؛ سایهٔ اتوفیل نباید گوشهٔ گرد داخلش بسازد. */
-.phoneInput:-webkit-autofill,
-.phoneInput:-webkit-autofill:hover,
-.phoneInput:-webkit-autofill:focus {
-  border-radius: 0;
-  box-shadow: inset 0 0 0 1000px var(--surface-sunken);
 }
 
 .input::placeholder {
@@ -318,6 +313,9 @@
   height: 54px;
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: var(--radius-md);
+  /* پس‌زمینهٔ ماتِ ورودی (وقتی مرورگر پرش می‌کند) نباید گوشهٔ تیز
+     داخل قابِ گرد بسازد. */
+  overflow: hidden;
   background:
     linear-gradient(
       180deg,
