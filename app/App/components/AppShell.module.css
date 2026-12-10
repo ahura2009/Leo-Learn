@@ -1,7 +1,7 @@
 /* شل اپ — بدون هدر بالا؛ ستون ناوبری چسبیده به لبهٔ راست، محتوا در بقیهٔ صفحه. */
 
 .shell {
-  --side-width: 284px;
+  --side-width: 320px;
 
   /* یک رنگ تخت روی کل شل؛ بدون هاله و گرادیان. */
   background-color: var(--app-bg);
@@ -29,7 +29,7 @@
   flex-direction: column;
   gap: 22px;
   height: 100vh;
-  padding: 22px 16px 18px;
+  padding: 22px 18px 18px;
   /* خودِ ستون اسکرول نمی‌شود؛ فهرست میانی اسکرول می‌کند و سه درِ
      پایین همیشه سر جایشان می‌مانند. */
   overflow: hidden;
@@ -72,7 +72,7 @@
 
 /* لوگوی اصلی؛ ارتفاعش را همین متغیر می‌دهد. */
 .brandLogo {
-  --logo-height: 34px;
+  --logo-height: 38px;
 }
 
 /* نام برند کنار لوگو — لوگو تنها نام را نمی‌رساند. */
@@ -85,14 +85,14 @@
 
 .brandFa {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 17.5px;
   font-weight: 800;
   color: var(--text);
 }
 
 .brandEn {
   font-family: var(--font-body);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 1.6px;
   text-transform: uppercase;
@@ -107,8 +107,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 8px 8px;
+  gap: 12px;
+  padding: 9px 10px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -129,8 +129,8 @@
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: rgba(0, 12, 38, 0.6);
   box-shadow:
@@ -151,7 +151,7 @@
   overflow: hidden;
   max-width: 100%;
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 800;
   line-height: 1.3;
   color: var(--text);
