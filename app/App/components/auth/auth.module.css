@@ -23,8 +23,10 @@
   background: none;
 }
 
-/* شبکهٔ نقطه‌ای محو؛ فقط پشت کارت پیدا است و به لبه‌ها آب می‌شود. */
+/* شبکهٔ نقطه‌ای محو — با برداشتن کارت خاموش شد تا صفحه تخت و هم‌زبان
+   بقیهٔ صفحه‌های اپ بماند. */
 .dotField {
+  display: none;
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -42,41 +44,13 @@
   max-width: 432px;
 }
 
+/* کارت برداشته شده: فرم مستقیم روی بوم اصلیِ اپ می‌نشیند، بدون قاب و
+   بدون سایه. ستون باریک و فاصله‌ها می‌مانند تا فرم خوانا بماند. */
 .card {
   position: relative;
   width: 100%;
   padding: 34px 32px 30px;
-  border-radius: 26px;
-  background: linear-gradient(180deg, rgba(23, 33, 54, 0.94) 0%, rgba(14, 21, 36, 0.97) 100%);
-  box-shadow:
-    0 40px 100px -30px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px);
   animation: cardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-/* لبهٔ گرادیانی نازک: سرد از بالا، گرم به پایین. */
-.card::before {
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.2),
-    rgba(255, 255, 255, 0.05) 38%,
-    rgba(244, 189, 13, 0.28)
-  );
-  content: "";
-  pointer-events: none;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
 }
 
 @keyframes cardIn {
