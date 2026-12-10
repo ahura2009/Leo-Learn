@@ -27,9 +27,9 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 18px;
   height: 100vh;
-  padding: 22px 18px 18px;
+  padding: 14px 18px 12px;
   /* خودِ ستون اسکرول نمی‌شود؛ فهرست میانی اسکرول می‌کند و سه درِ
      پایین همیشه سر جایشان می‌مانند. */
   overflow: hidden;
@@ -40,7 +40,7 @@
 .sideTop {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   padding: 2px 2px 0;
 }
 
@@ -72,7 +72,7 @@
 
 /* لوگوی اصلی؛ ارتفاعش را همین متغیر می‌دهد. */
 .brandLogo {
-  --logo-height: 38px;
+  --logo-height: 36px;
 }
 
 /* نام برند کنار لوگو — لوگو تنها نام را نمی‌رساند. */
@@ -108,7 +108,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 9px 10px;
+  padding: 6px 10px;
   border: 0;
   border-radius: 12px;
   background: transparent;
