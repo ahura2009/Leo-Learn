@@ -20,21 +20,19 @@ type Station = {
 };
 
 const stations: Station[] = [
-  { code: "A1", title: "اولین جمله‌ها", x: 740, y: 250 },
-  { code: "A2", title: "راه افتادن", x: 260, y: 570 },
-  { code: "B1", title: "داستان گفتن", x: 740, y: 890 },
-  { code: "B2", title: "روان و بی‌ترجمه", x: 260, y: 1210 },
-  { code: "C1", title: "دقیق و ظریف", x: 740, y: 1530 },
-  { code: "C2", title: "مثل یک نیتیو", x: 260, y: 1850 },
+  { code: "A1", title: "اولین جمله‌ها", x: 800, y: 250 },
+  { code: "A2", title: "راه افتادن", x: 200, y: 570 },
+  { code: "B1", title: "داستان گفتن", x: 800, y: 890 },
+  { code: "B2", title: "روان و بی‌ترجمه", x: 200, y: 1210 },
+  { code: "C1", title: "دقیق و ظریف", x: 800, y: 1530 },
+  { code: "C2", title: "مثل یک نیتیو", x: 200, y: 1850 },
 ];
 
 /* مسیر از خودِ ایستگاه‌ها ساخته می‌شود تا هیچ‌وقت از دایره‌ها جدا
-   نیفتد. هر پای بین دو ایستگاه یک Sِ عمیق است که وسطِ راه تا بیرونِ
-   ستون ایستگاه‌ها باز می‌شود؛ همین باز شدن، خمِ نوار را از یک S ساده
-   تندتر و موجی‌تر می‌کند. روی خودِ ایستگاه مماس عمودی است، پس خط
-   از کنار عنوانِ بیرونِ دایره رد نمی‌شود. */
-const KNEE_OUT = 120; // باز شدنِ اضافهٔ وسطِ هر پای، بیرون از ستون ایستگاه
-const TANGENT = 110; // کنترل عمودی؛ مماسِ عمودی روی ایستگاه
+   نیفتد. هر پای بین دو ایستگاه یک منحنیِ نرم است: روی ایستگاه
+   مماس عمودی دارد و وسطِ راه با یک چرخشِ پیوسته از یک ستون به ستون
+   دیگر می‌رود. هیچ شکستگی و هیچ نقطهٔ تیزی در کار نیست، فقط خم. */
+const TANGENT = 140; // کنترل عمودی؛ مماسِ عمودی روی ایستگاه
 
 const buildRoute = () => {
   const d: string[] = [`M ${START.x} ${START.y}`];
@@ -47,14 +45,9 @@ const buildRoute = () => {
   for (let i = 1; i < stations.length; i += 1) {
     const prev = stations[i - 1];
     const cur = stations[i];
-    const midY = (prev.y + cur.y) / 2;
-    const knee = prev.x + (prev.x > VIEW_W / 2 ? KNEE_OUT : -KNEE_OUT);
 
     d.push(
-      `C ${prev.x} ${prev.y + TANGENT} ${knee} ${prev.y + TANGENT} ${knee} ${midY}`,
-    );
-    d.push(
-      `C ${knee} ${cur.y - TANGENT} ${cur.x} ${cur.y - TANGENT} ${cur.x} ${cur.y}`,
+      `C ${prev.x} ${prev.y + TANGENT} ${cur.x} ${cur.y - TANGENT} ${cur.x} ${cur.y}`,
     );
   }
 
