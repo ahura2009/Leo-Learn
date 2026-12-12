@@ -8,21 +8,10 @@ import styles from "./Path.module.css";
 const VIEW_W = 1000;
 const VIEW_H = 2000;
 
-/* مسیر از نقطهٔ شروع پایین می‌آید و بین دو لبه مارپیچ می‌شود؛
-   هر پیچ با دو نقطهٔ کنترلِ نزدیک به لبه‌ها تیزتر و پیچیده‌تر می‌شود.
-   مسیر دقیقاً روی مرکز آخرین ایستگاه تمام می‌شود تا خط تا ته برسد. */
-const ROUTE_D = [
-  "M 500 40",
-  "C 640 110 750 190 750 300",
-  "C 750 420 250 500 250 620",
-  "C 250 740 750 820 750 940",
-  "C 750 1060 250 1140 250 1260",
-  "C 250 1380 750 1460 750 1580",
-  "C 750 1700 250 1780 250 1900",
-].join(" ");
+const START = { x: 500, y: 60 };
 
-/* هر ایستگاه یک دایره است که وسطش روی خط مسیر می‌نشیند؛ کد سطح و
-   عبارت کوتاهش داخل همان دایره‌اند. */
+/* هر ایستگاه یک دایرهٔ کوچک است که وسطش روی خط مسیر می‌نشیند؛
+   فقط کد سطح داخل دایره است و عنوانش بیرون، کنار دایره. */
 type Station = {
   code: string;
   title: string;
@@ -31,13 +20,48 @@ type Station = {
 };
 
 const stations: Station[] = [
-  { code: "A1", title: "اولین جمله‌ها", x: 750, y: 300 },
-  { code: "A2", title: "راه افتادن", x: 250, y: 620 },
-  { code: "B1", title: "داستان گفتن", x: 750, y: 940 },
-  { code: "B2", title: "روان و بی‌ترجمه", x: 250, y: 1260 },
-  { code: "C1", title: "دقیق و ظریف", x: 750, y: 1580 },
-  { code: "C2", title: "مثل یک نیتیو", x: 250, y: 1900 },
+  { code: "A1", title: "اولین جمله‌ها", x: 740, y: 250 },
+  { code: "A2", title: "راه افتادن", x: 260, y: 570 },
+  { code: "B1", title: "داستان گفتن", x: 740, y: 890 },
+  { code: "B2", title: "روان و بی‌ترجمه", x: 260, y: 1210 },
+  { code: "C1", title: "دقیق و ظریف", x: 740, y: 1530 },
+  { code: "C2", title: "مثل یک نیتیو", x: 260, y: 1850 },
 ];
+
+/* مسیر از خودِ ایستگاه‌ها ساخته می‌شود تا هیچ‌وقت از دایره‌ها جدا
+   نیفتد. هر پای بین دو ایستگاه یک Sِ عمیق است که وسطِ راه تا بیرونِ
+   ستون ایستگاه‌ها باز می‌شود؛ همین باز شدن، خمِ نوار را از یک S ساده
+   تندتر و موجی‌تر می‌کند. روی خودِ ایستگاه مماس عمودی است، پس خط
+   از کنار عنوانِ بیرونِ دایره رد نمی‌شود. */
+const KNEE_OUT = 120; // باز شدنِ اضافهٔ وسطِ هر پای، بیرون از ستون ایستگاه
+const TANGENT = 110; // کنترل عمودی؛ مماسِ عمودی روی ایستگاه
+
+const buildRoute = () => {
+  const d: string[] = [`M ${START.x} ${START.y}`];
+  const first = stations[0];
+
+  d.push(
+    `C ${START.x} ${START.y + 90} ${first.x} ${first.y - TANGENT} ${first.x} ${first.y}`,
+  );
+
+  for (let i = 1; i < stations.length; i += 1) {
+    const prev = stations[i - 1];
+    const cur = stations[i];
+    const midY = (prev.y + cur.y) / 2;
+    const knee = prev.x + (prev.x > VIEW_W / 2 ? KNEE_OUT : -KNEE_OUT);
+
+    d.push(
+      `C ${prev.x} ${prev.y + TANGENT} ${knee} ${prev.y + TANGENT} ${knee} ${midY}`,
+    );
+    d.push(
+      `C ${knee} ${cur.y - TANGENT} ${cur.x} ${cur.y - TANGENT} ${cur.x} ${cur.y}`,
+    );
+  }
+
+  return d.join(" ");
+};
+
+const ROUTE_D = buildRoute();
 
 /* نمونه‌های ثابت از مسیر — یک بار موقع لود ساخته می‌شوند تا هر فریمِ
    اسکرول به‌جای ده‌ها فراخوانیِ getPointAtLength فقط یک جست‌وجوی
@@ -150,12 +174,12 @@ export function Path() {
       const sy = stageH / VIEW_H;
 
       maskRef.current?.forEach((el, i) => {
-        const r = (stationRefs.current[i]?.offsetWidth || 148) / 2 + 1;
+        const r = (stationRefs.current[i]?.offsetWidth || 72) / 2 + 1;
         el.setAttribute("rx", String(r / sx));
         el.setAttribute("ry", String(r / sy));
       });
 
-      reachPad = (stationRefs.current[0]?.offsetWidth || 148) / 2 + 2;
+      reachPad = (stationRefs.current[0]?.offsetWidth || 72) / 2 + 2;
 
       /* روی بوم، جای هر ایستگاه از همان مختصات SVG می‌آید — نه از DOM.
          این‌طور نوکِ خط و روشن‌شدن دایره با یک عدد سنجیده می‌شوند و
@@ -360,6 +384,7 @@ export function Path() {
             <article
               key={station.code}
               className={styles.station}
+              data-side={station.x > VIEW_W / 2 ? "right" : "left"}
               ref={(el) => {
                 stationRefs.current[i] = el;
               }}

@@ -56,7 +56,7 @@
 
 .stage {
   position: relative;
-  height: 1660px;
+  height: 2000px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -125,28 +125,24 @@
   transform: translateY(-50%);
 }
 
-/* ---------- ایستگاه: یک دایره روی خط مسیر ---------- */
+/* ---------- ایستگاه: یک دایرهٔ کوچک روی خط مسیر ---------- */
 
 /* بدون قاب و بدون سطح: فقط یک حلقهٔ نازک روی پس‌زمینهٔ خود صفحه.
    خطِ مسیر با ماسکِ SVG از زیر دایره رد نمی‌شود، پس اینجا هیچ
-   پس‌زمینه‌ای لازم نیست. */
+   پس‌زمینه‌ای لازم نیست. تنها کد سطح داخل دایره است؛ عنوان بیرونِ
+   آن و سمتِ داخلِ بوم می‌نشیند. */
 .station {
   position: absolute;
   top: var(--y);
   left: var(--x);
   z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 148px;
-  height: 148px;
-  padding: 0 16px;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
   border: 1px solid var(--hairline-strong);
   border-radius: 50%;
   background: transparent;
-  text-align: center;
   transform: translate(-50%, -50%);
   transition:
     background-color 0.45s ease,
@@ -175,28 +171,47 @@
 
 .code {
   font-family: var(--font-heading);
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: 0.5px;
   color: var(--text-secondary);
   unicode-bidi: plaintext;
   transition: color 0.4s ease;
 }
 
+/* عنوان بیرونِ دایره، رو به مرکزِ بوم تا از لبه بیرون نزند */
 .cardTitle {
-  max-width: 106px;
+  position: absolute;
+  top: 50%;
+  width: max-content;
+  max-width: 240px;
   font-family: var(--font-heading);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--text-secondary);
+  white-space: nowrap;
+  transform: translateY(-50%);
   transition: color 0.4s ease;
 }
 
-.station.isReached .code,
-.station.isReached .cardTitle {
+.station[data-side="right"] .cardTitle {
+  right: calc(100% + 18px);
+  text-align: right;
+}
+
+.station[data-side="left"] .cardTitle {
+  left: calc(100% + 18px);
+  text-align: left;
+}
+
+.station.isReached .code {
   color: var(--on-gold);
+}
+
+.station.isReached .cardTitle {
+  color: var(--text);
 }
 
 /* ---------- ریل موبایل ---------- */
@@ -217,22 +232,21 @@
 
 @media (max-width: 1080px) {
   .stage {
-    height: 1500px;
+    height: 1800px;
   }
 
   .station {
-    width: 128px;
-    height: 128px;
-    padding: 0 12px;
+    width: 64px;
+    height: 64px;
   }
 
   .code {
-    font-size: 21px;
+    font-size: 18px;
   }
 
   .cardTitle {
-    max-width: 92px;
-    font-size: 13.5px;
+    max-width: 200px;
+    font-size: 14px;
   }
 }
 
@@ -301,10 +315,18 @@
     position: relative;
     top: auto;
     left: auto;
-    width: 168px;
-    height: 168px;
-    margin: 0 56px 18px auto;
+    width: 64px;
+    height: 64px;
+    margin: 0 56px 22px auto;
     transform: none;
+  }
+
+  /* روی ریل عمودی هم عنوان سمت چپِ دایره می‌ماند */
+  .station .cardTitle,
+  .station[data-side="left"] .cardTitle {
+    right: calc(100% + 14px);
+    left: auto;
+    text-align: right;
   }
 
   .map[data-ready="true"] .station {
@@ -322,8 +344,8 @@
   }
 
   .station {
-    width: 150px;
-    height: 150px;
+    width: 58px;
+    height: 58px;
     margin-right: 48px;
   }
 
