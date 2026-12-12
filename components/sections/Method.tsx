@@ -1,29 +1,12 @@
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Method.module.css";
 
-/* متد SRC — هر گام یک حرف، بدون تصویر */
+/* متد SRC — هر گام یک حرف، بدون تصویر. زیر تیتر هر کارت توضیحی نیست؛
+   تیتر خودش گام را می‌گوید. */
 const steps = [
-  {
-    letter: "S",
-    term: "Situation",
-    index: "۰۱",
-    title: "موقعیت را انتخاب کن",
-    question: "از سفارش در کافه شروع کن؛ موقعیت‌های بعدی یکی‌یکی اضافه می‌شوند.",
-  },
-  {
-    letter: "R",
-    term: "Real",
-    index: "۰۲",
-    title: "با لئو تمرین کن",
-    question: "گوش کن، جمله را از تکه‌ها بساز و در گفت‌وگو جواب بده.",
-  },
-  {
-    letter: "C",
-    term: "Context",
-    index: "۰۳",
-    title: "بازخورد بگیر و مرور کن",
-    question: "نکتهٔ فارسی روی پاسخ، تکرار همان مرحله، و واژه‌ها در صف مرور.",
-  },
+  { letter: "S", term: "Situation", index: "۰۱", title: "موقعیت را انتخاب کن" },
+  { letter: "R", term: "Real", index: "۰۲", title: "با لئو تمرین کن" },
+  { letter: "C", term: "Context", index: "۰۳", title: "بازخورد بگیر و مرور کن" },
 ];
 
 export function Method() {
@@ -48,7 +31,6 @@ export function Method() {
 
                 <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>{step.title}</h3>
-                  <p className={styles.cardQuestion}>{step.question}</p>
                 </div>
               </article>
             </Reveal>
