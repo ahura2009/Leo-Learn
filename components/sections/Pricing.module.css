@@ -45,14 +45,9 @@
   background: var(--surface);
 }
 
-/* پلن رایگان — کارت روشن‌تر با حاشیهٔ کهربایی */
+/* پلن رایگان — همان کارت، فقط با موی‌خطی طلایی */
 .cardFree {
-  border-color: color-mix(in srgb, var(--gold) 34%, transparent);
-  background: linear-gradient(
-    170deg,
-    color-mix(in srgb, var(--gold) 8%, var(--surface)) 0%,
-    var(--surface) 52%
-  );
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .cardHead {
@@ -99,7 +94,7 @@
   font-family: var(--font-body);
   font-size: 12.5px;
   line-height: 1.8;
-  color: var(--gold-soft);
+  color: var(--text-secondary);
 }
 
 .features {
@@ -125,7 +120,7 @@
 .feature svg {
   flex-shrink: 0;
   margin-top: 5px;
-  color: var(--gold);
+  color: var(--text-muted);
 }
 
 .cta {
@@ -153,18 +148,22 @@
 
 /* دکمهٔ پلن‌های پرداختی — آرام‌تر از دکمهٔ رایگان */
 .ctaGhost {
-  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+  border: 1px solid var(--hairline-strong);
   background: transparent;
-  color: var(--gold-soft);
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
 .ctaGhost:hover {
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
+  background: transparent;
+  color: var(--text);
 }
 
 /* ---------- بنیان‌گذاران ---------- */
 
+/* کادر بنیان‌گذاران — سطح آرامِ سایت با یک موی‌خط؛ تنها کارتِ
+   داخلش مشکی می‌ماند تا همان عمق قبلی را نگه دارد. */
 .founders {
   position: relative;
   display: grid;
@@ -174,32 +173,11 @@
   width: 100%;
   max-width: var(--page-width);
   margin: 64px auto 0;
-  padding: 44px 48px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
-  border-radius: 26px;
-  background:
-    radial-gradient(
-      60% 120% at 100% 0%,
-      color-mix(in srgb, var(--gold) 12%, transparent),
-      transparent 62%
-    ),
-    linear-gradient(180deg, var(--surface-raised), var(--surface));
+  padding: 40px 44px;
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  background: var(--surface);
   box-sizing: border-box;
-}
-
-/* خط طلایی نازک بالای بلوک */
-.founders::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(
-    to left,
-    transparent,
-    color-mix(in srgb, var(--gold) 55%, transparent),
-    transparent
-  );
 }
 
 .foundersInfo {
@@ -248,36 +226,22 @@
   transform: translateY(-1px);
 }
 
-/* کارت قیمت بنیان‌گذاران — تیره‌تر، با مدال طلایی */
+/* کارت قیمت بنیان‌گذاران — تنها بلوکِ مشکیِ صفحه، بدون هاله */
 .foundersCard {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 28px 28px;
-  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
-  border-radius: 22px;
-  background:
-    radial-gradient(
-      90% 70% at 50% 0%,
-      color-mix(in srgb, var(--gold) 12%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(180deg, var(--surface), var(--surface-sunken));
+  padding: 28px 28px 26px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 18px;
+  background: var(--surface-sunken);
   text-align: center;
-  box-shadow: 0 24px 60px color-mix(in srgb, var(--ink) 55%, transparent);
 }
 
 .medal {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 14px;
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  margin-bottom: 12px;
   color: var(--gold);
 }
 
@@ -309,15 +273,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 12px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--gold);
+  margin-top: 10px;
   font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 500;
   line-height: 1.4;
-  color: var(--on-gold);
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
