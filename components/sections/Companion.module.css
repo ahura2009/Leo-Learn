@@ -347,10 +347,10 @@
      مسیر رو به دوربین بماند. z-index خطی میان‌یابی می‌شود: با منحنی
      S، لایه‌ها وسط حرکت زودتر از عمق واقعی جابه‌جا می‌شدند. */
   transition:
-    transform 1.25s cubic-bezier(0.65, 0, 0.35, 1),
-    filter 1.25s cubic-bezier(0.65, 0, 0.35, 1),
-    opacity 1.25s cubic-bezier(0.65, 0, 0.35, 1),
-    z-index 1.25s linear;
+    transform 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+    filter 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.85s cubic-bezier(0.65, 0, 0.35, 1),
+    z-index 0.85s linear;
 
   pointer-events: none;
   will-change: transform, filter, opacity;
