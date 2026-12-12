@@ -7,9 +7,7 @@ import styles from "./Path.module.css";
 /* نقشه یک بوم ثابت دارد. درصد موقعیتِ کارت‌ها و گره‌ها از همین
    دو عدد در می‌آید تا HTML و SVG دقیقاً روی هم بیفتند. */
 const VIEW_W = 1000;
-const VIEW_H = 2000;
-
-const START = { x: 500, y: 60 };
+const VIEW_H = 1500;
 
 /* هر ایستگاه یک دایرهٔ کوچک است که وسطش روی خط مسیر می‌نشیند؛
    فقط کد سطح داخل دایره است و عنوانش بیرون، کنار دایره. */
@@ -21,27 +19,23 @@ type Station = {
 };
 
 const stations: Station[] = [
-  { code: "A1", title: "اولین جمله‌ها", x: 800, y: 250 },
-  { code: "A2", title: "راه افتادن", x: 200, y: 570 },
-  { code: "B1", title: "داستان گفتن", x: 800, y: 890 },
-  { code: "B2", title: "روان و بی‌ترجمه", x: 200, y: 1210 },
-  { code: "C1", title: "دقیق و ظریف", x: 800, y: 1530 },
-  { code: "C2", title: "مثل یک نیتیو", x: 200, y: 1850 },
+  { code: "A1", title: "اولین جمله‌ها", x: 800, y: 130 },
+  { code: "A2", title: "راه افتادن", x: 200, y: 370 },
+  { code: "B1", title: "داستان گفتن", x: 800, y: 610 },
+  { code: "B2", title: "روان و بی‌ترجمه", x: 200, y: 850 },
+  { code: "C1", title: "دقیق و ظریف", x: 800, y: 1090 },
+  { code: "C2", title: "مثل یک نیتیو", x: 200, y: 1330 },
 ];
 
 /* مسیر از خودِ ایستگاه‌ها ساخته می‌شود تا هیچ‌وقت از دایره‌ها جدا
    نیفتد. هر پای بین دو ایستگاه یک منحنیِ نرم است: روی ایستگاه
    مماس عمودی دارد و وسطِ راه با یک چرخشِ پیوسته از یک ستون به ستون
-   دیگر می‌رود. هیچ شکستگی و هیچ نقطهٔ تیزی در کار نیست، فقط خم. */
-const TANGENT = 140; // کنترل عمودی؛ مماسِ عمودی روی ایستگاه
+   دیگر می‌رود. هیچ شکستگی و هیچ نقطهٔ تیزی در کار نیست، فقط خم.
+   جاده از خودِ ایستگاه اول شروع می‌شود؛ نقطهٔ شروع جدا نداریم. */
+const TANGENT = 105; // کنترل عمودی؛ مماسِ عمودی روی ایستگاه
 
 const buildRoute = () => {
-  const d: string[] = [`M ${START.x} ${START.y}`];
-  const first = stations[0];
-
-  d.push(
-    `C ${START.x} ${START.y + 90} ${first.x} ${first.y - TANGENT} ${first.x} ${first.y}`,
-  );
+  const d: string[] = [`M ${stations[0].x} ${stations[0].y}`];
 
   for (let i = 1; i < stations.length; i += 1) {
     const prev = stations[i - 1];
@@ -341,8 +335,8 @@ export function Path() {
                     }}
                     cx={station.x}
                     cy={station.y}
-                    rx={84}
-                    ry={84}
+                    rx={72}
+                    ry={72}
                     fill="#000"
                   />
                 ))}
@@ -366,14 +360,6 @@ export function Path() {
 
           <div className={styles.rail} aria-hidden="true">
             <span className={styles.railFill} ref={railFillRef} />
-          </div>
-
-          <div
-            className={styles.startFlag}
-            style={{ "--y": pctY(40) } as CSSProperties}
-            aria-hidden="true"
-          >
-            نقطهٔ شروع
           </div>
 
           {stations.map((station, i) => (
