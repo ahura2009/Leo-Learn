@@ -4,6 +4,15 @@
    ============================================================ */
 
 .companion {
+  /* لئو تنها بخشی است که باید کل صفحه را بگیرد: وقتی کامل در آن هستی،
+     عنوان و متن بخش قبلی/بعدی از بالا و پایین بیرون نمی‌زند. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+  /* svh روی نوار آدرس موبایل هم ارتفاعِ واقعی را می‌دهد؛ مرورگر قدیمی
+     خط بالا را نگه می‌دارد. */
+  min-height: calc(100svh - var(--header-height));
   padding: 56px 0 40px;
   /* حلقه چند پیکسل از ستون بیرون می‌زند؛ سرریزش نباید صفحه را بکشد. */
   overflow: hidden;
@@ -66,6 +75,70 @@
    در RTL، flex-end یعنی سمت چپ. */
 .turnYou {
   justify-content: flex-end;
+}
+
+/* ---------- عوض شدن گفت‌وگو با نقش ---------- */
+
+/* حباب‌ها یکی‌یکی می‌آیند؛ --i ترتیبِ ورودشان است. لئو از سمت
+   آواتار (راست) و تو از چپ وارد می‌شود تا دوطرفه بودن گفت‌وگو دیده شود.
+   مدت ورود و فاصله‌ها با انیمیشن خروج هم‌اندازه‌اند تا بین دو نقش
+   معطل نماند. */
+.turn {
+  animation: turnIn 0.5s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+  will-change: opacity, transform;
+}
+
+.turnYou {
+  animation-name: turnInYou;
+}
+
+@keyframes turnIn {
+  from {
+    opacity: 0;
+    transform: translate(14px, 10px) scale(0.97);
+    filter: blur(2px);
+  }
+}
+
+@keyframes turnInYou {
+  from {
+    opacity: 0;
+    transform: translate(-14px, 10px) scale(0.97);
+    filter: blur(2px);
+  }
+}
+
+/* رفتنِ حباب‌های نقش قبلی — کوتاه و یک‌دست. مدت با EXIT_MS در
+   Companion.tsx یکی است. */
+.threadLeaving .turn {
+  animation: turnOut 0.15s ease-in both;
+  animation-delay: 0ms;
+}
+
+@keyframes turnOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    filter: blur(2px);
+  }
+}
+
+/* واکنش دوم لئو آواتار ندارد؛ همان‌قدر از لبه فاصله می‌گیرد تا حبابش
+   زیر حباب اول بنشیند. */
+.turnFollow {
+  padding-inline-start: calc(64px + 12px);
+}
+
+.avatar {
+  animation: avatarIn 0.45s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+}
+
+@keyframes avatarIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
 }
 
 /* چهرهٔ لئو — دایره‌ای با حلقهٔ طلایی نازک */
@@ -417,6 +490,10 @@
     padding-inline-start: 0;
   }
 
+  .turnFollow {
+    padding-inline-start: calc(52px + 12px);
+  }
+
   .avatar {
     width: 52px;
     height: 52px;
@@ -434,6 +511,11 @@
       filter 0.3s ease;
   }
   .floorGlow {
+    animation: none;
+  }
+  /* متن مستقیم عوض می‌شود؛ حبابی نمی‌آید و نمی‌رود. */
+  .turn,
+  .avatar {
     animation: none;
   }
 }

@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./Reveal.module.css";
 
+/* نسبتِ لازم از سطحِ عنصر که از آن به بعد «در دید» حساب می‌شود. پایین‌تر
+   از این، عنصر دارد از قاب بیرون می‌رود (یا هنوز کامل نیامده) و محو است. */
+const VISIBLE_RATIO = 0.22;
+
 type RevealProps = {
   children: ReactNode;
   /** تأخیر به میلی‌ثانیه — برای پلکانی کردن فرزندان یک ردیف */
@@ -27,11 +31,17 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // هر بار که وارد دید شد روشن، و وقتی کامل بیرون رفت خاموش می‌شود
-        // تا با اسکرول به بالا هم دوباره ظاهر شود.
-        setVisible(entry.isIntersecting);
+        /* «در دید» یعنی به‌اندازهٔ کافی در قاب، نه فقط یک نوک.
+           با isIntersecting تنها، محتوای بخشِ قبلی تا وقتی کامل از صفحه
+           بیرون نرود روشن می‌ماند و از پشت هدرِ نیمه‌شفاف بیرون می‌زد. */
+        setVisible(entry.intersectionRatio >= VISIBLE_RATIO);
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      {
+        /* نوار هدر از دید کم می‌شود: محتوایی که زیرش می‌رود همان‌جا
+           محو می‌شود و با اسکرول به بالا از همان‌جا ظاهر می‌شود. */
+        rootMargin: "-76px 0px -10% 0px",
+        threshold: [0, VISIBLE_RATIO, 0.5, 1],
+      },
     );
 
     observer.observe(node);

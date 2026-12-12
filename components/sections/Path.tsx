@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Path.module.css";
 
 /* نقشه یک بوم ثابت دارد. درصد موقعیتِ کارت‌ها و گره‌ها از همین
@@ -297,11 +298,13 @@ export function Path() {
 
   return (
     <section id="path" className={styles.path} aria-labelledby="path-title">
-      <div className={styles.head}>
+      {/* عنوان مثل بقیه بخش‌ها با اسکرول محو و ظاهر می‌شود؛ خودِ نقشه
+          بلندتر از صفحه است و باید پیوسته دیده شود. */}
+      <Reveal className={styles.head}>
         <h2 id="path-title" className={styles.title}>
           نقشه راه <span className={styles.accent}>تو!</span>
         </h2>
-      </div>
+      </Reveal>
 
       <div className={styles.map} ref={mapRef}>
         <div className={styles.stage} ref={stageRef}>
