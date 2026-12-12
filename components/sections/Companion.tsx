@@ -223,14 +223,12 @@ export function Companion() {
 
                 {bubble.who === "leo" ? (
                   <div className={styles.bubbleLeo}>
-                    <span className={styles.who}>لئو · {shownRole.name}</span>
                     <p className={styles.line} dir="ltr">
                       {bubble.en}
                     </p>
                   </div>
                 ) : (
                   <div className={styles.bubbleYou}>
-                    <span className={styles.whoYou}>تو</span>
                     <p className={styles.line} dir="ltr">
                       {bubble.en}
                     </p>

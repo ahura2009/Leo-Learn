@@ -204,23 +204,6 @@
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
 }
 
-.who,
-.whoYou {
-  display: block;
-  margin-bottom: 4px;
-  /* برچسب بالای همان لبه‌ای می‌نشیند که متن انگلیسی از آن شروع می‌شود. */
-  text-align: left;
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.who {
-  color: color-mix(in srgb, var(--gold) 78%, var(--text));
-}
-
 /* متن انگلیسی تمرین — چپ‌به‌راست داخل چیدمان فارسی */
 .line {
   margin: 0;
