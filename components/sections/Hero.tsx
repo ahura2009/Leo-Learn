@@ -1,71 +1,82 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { assetPath } from "@/lib/asset-path";
 import { SITE } from "@/lib/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaLink } from "@/components/ui/CtaLink";
 import styles from "./Hero.module.css";
 
-/* هیرو، خودِ پنج ثانیهٔ اول درس است، نه تصویری از آن:
-   صحنهٔ کافه، لئو، و خطی که از فارسی به انگلیسی می‌چرخد. زیرش سه گزینه
-   با همان متن درس؛ انتخاب درست، جواب لئو را می‌آورد. متن فارسی و انگلیسی
-   هر دو در DOM هست، پس بدون جاوااسکریپت هم هیرو کامل خوانده می‌شود و
-   فقط حرکت از دست می‌رود. */
+/* لئو و چهار کارت مهارت از تصویر اصلی جدا شده‌اند و دو لایهٔ مستقل‌اند.
+   جای هر لایه درصدی از قاب اصلی (۱۲۶۶×۱۲۴۲) است؛ پس ترکیب همان تصویر
+   می‌ماند ولی هر لایه حرکت خودش را دارد. حرکت با CSS اجرا می‌شود و
+   پارالاکس با موس فقط دو متغیر CSS را عوض می‌کند — بدون کتابخانهٔ اضافه. */
 
-const LINE_FA = "چی سفارش می‌دی؟";
-const LINE_EN = "What can I get for you?";
-const LEO_REPLY_EN = "Sure. Small, medium or large?";
-const LEO_REPLY_FA = "حتماً. کوچیک، متوسط یا بزرگ؟";
+const LEO = { left: 23.697, top: 0, width: 58.847, w: 745, h: 1229 };
 
-const OPTIONS = ["I want latte.", "Can I get a latte, please?", "Give me a latte."];
-const CORRECT = 1;
-
-function speak(text: string) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-US";
-    utterance.rate = 0.92;
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    /* بدون صدا هم درس کار می‌کند */
-  }
-}
+/* depth: میزان واکنش به موس (کارت‌ها بیشتر از لئو)
+   period/delay: تا هر کارت ریتم خودش را داشته باشد و هم‌زمان نلرزند */
+const CARDS = [
+  { name: "speak", left: 9.479, top: 19.485, width: 17.773, w: 225, h: 225, depth: 13, period: 6.8, delay: -1.2, amp: 0.8, tilt: 1 },
+  { name: "listen", left: 78.91, top: 22.142, width: 18.404, w: 233, h: 229, depth: 16, period: 7.6, delay: -3.4, amp: 1.1, tilt: 0.85 },
+  { name: "vocabulary", left: 6.24, top: 44.042, width: 20.616, w: 261, h: 205, depth: 12, period: 8.4, delay: -0.6, amp: 0.9, tilt: 1.15 },
+  { name: "grammar", left: 76.066, top: 50.886, width: 20.774, w: 263, h: 208, depth: 18, period: 7.1, delay: -2.2, amp: 1.2, tilt: 0.9 },
+];
 
 export function Hero() {
-  const [picked, setPicked] = useState<number | null>(null);
-  const [wrong, setWrong] = useState<number | null>(null);
-  /* شمارهٔ پخش: با هر بار پخش، کلید واژه‌ها عوض می‌شود و حرکت خط
-     از نو اجرا می‌شود — تبدیل اولیه هم با CSS انجام می‌شود، نه با React،
-     تا بدون جاوااسکریپت هم خط کامل و خوانا بماند. */
-  const [run, setRun] = useState(0);
-  const timers = useRef<number[]>([]);
+  const heroRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    const hero = heroRef.current;
+    const stage = stageRef.current;
+    if (!hero || !stage) return;
 
-  function replay() {
-    speak(LINE_EN);
-    setRun((current) => current + 1);
-  }
+    /* حرکت کم یا اشاره‌گر لمسی: پارالاکس خاموش می‌ماند */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
-  function choose(index: number) {
-    if (index === CORRECT) {
-      setPicked(index);
-      setWrong(null);
-      speak(LEO_REPLY_EN);
-      return;
-    }
-    setWrong(index);
-    const id = window.setTimeout(() => setWrong(null), 700);
-    timers.current.push(id);
-  }
+    let frame = 0;
+    let px = 0;
+    let py = 0;
 
-  const solved = picked === CORRECT;
+    const write = () => {
+      frame = 0;
+      stage.style.setProperty("--px", px.toFixed(3));
+      stage.style.setProperty("--py", py.toFixed(3));
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(write);
+    };
+
+    const clamp = (value: number) => Math.max(-1, Math.min(1, value));
+
+    const move = (event: PointerEvent) => {
+      const box = stage.getBoundingClientRect();
+      px = clamp(((event.clientX - box.left) / box.width - 0.5) * 2);
+      py = clamp(((event.clientY - box.top) / box.height - 0.5) * 2);
+      schedule();
+    };
+
+    const rest = () => {
+      px = 0;
+      py = 0;
+      schedule();
+    };
+
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", rest);
+
+    return () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", rest);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section ref={heroRef} className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.inner}>
         {/* وعده — سمت راست */}
         <div className={styles.content}>
@@ -86,7 +97,7 @@ export function Hero() {
           <Reveal delay={160}>
             <CtaLink
               href={SITE.demoHref}
-              className={`${styles.primary} ${solved ? styles.primarySolved : ""}`}
+              className={styles.primary}
               where="hero"
             >
               {SITE.cta}
@@ -94,128 +105,65 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* همان ثانیهٔ اول درس — سمت چپ */}
+        {/* ترکیب لئو و کارت‌ها — سمت چپ */}
         <div className={styles.sceneWrap}>
-          <Reveal delay={120} className={styles.scene}>
-            <div className={styles.stage}>
-              <span className={styles.glow} aria-hidden="true" />
-              <span className={styles.bokeh} aria-hidden="true" />
-
-              <div className={styles.leoWrap}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- صحنه تزئینی هیرو، بدون بهینه‌سازی Next */}
+          <div className={styles.stage} ref={stageRef} aria-hidden="true">
+            <div
+              className={styles.leoLayer}
+              style={{
+                left: `${LEO.left}%`,
+                top: `${LEO.top}%`,
+                width: `${LEO.width}%`,
+              }}
+            >
+              <div className={styles.leoFloat}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- لایهٔ تزئینی هیرو، بدون بهینه‌سازی Next */}
                 <img
-                  src={assetPath("/images/leo-hero.webp")}
+                  src={assetPath("/images/hero/leo-character.png")}
                   alt=""
-                  width={1254}
-                  height={1254}
+                  width={LEO.w}
+                  height={LEO.h}
                   className={styles.leo}
                   loading="eager"
                   decoding="async"
                 />
               </div>
-              <span className={styles.counter} aria-hidden="true" />
+            </div>
 
-              <div className={styles.lineBox} key={run}>
-                <p className={styles.lineFa}>{LINE_FA}</p>
-
-                <p className={styles.lineEn} dir="ltr">
-                  {LINE_EN.split(" ").map((word, index) => (
-                    <span
-                      key={`${run}-${word}-${index}`}
-                      className={styles.word}
-                      style={{ animationDelay: `${520 + index * 65}ms` }}
-                    >
-                      {word}
-                    </span>
-                  ))}
-                </p>
-
-                <button
-                  type="button"
-                  className={styles.speaker}
-                  onClick={replay}
-                  aria-label="پخش جملهٔ انگلیسی"
+            <div className={styles.cards}>
+              {CARDS.map((card) => (
+                <div
+                  key={card.name}
+                  className={styles.cardLayer}
+                  style={
+                    {
+                      left: `${card.left}%`,
+                      top: `${card.top}%`,
+                      width: `${card.width}%`,
+                      "--depth": card.depth,
+                      "--period": `${card.period}s`,
+                      "--delay": `${card.delay}s`,
+                      "--amp": card.amp,
+                      "--tilt": card.tilt,
+                    } as CSSProperties
+                  }
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M11 5 6.5 9H3v6h3.5L11 19z" />
-                    <path d="M15.2 9.2a4 4 0 0 1 0 5.6" />
-                    <path d="M18 6.5a8 8 0 0 1 0 11" />
-                  </svg>
-                </button>
-              </div>
+                  <div className={styles.cardFloat}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- لایهٔ تزئینی هیرو، بدون بهینه‌سازی Next */}
+                    <img
+                      src={assetPath(`/images/hero/cards/${card.name}.png`)}
+                      alt=""
+                      width={card.w}
+                      height={card.h}
+                      className={styles.cardImg}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
-
-            <div className={styles.deck}>
-              <p className={styles.prompt}>
-                برای سفارش مؤدبانه در کافه کدام جمله درست‌تر است؟
-              </p>
-
-              <ul className={styles.options}>
-                {OPTIONS.map((option, index) => {
-                  const chosen = picked === index;
-                  const missed = wrong === index;
-                  return (
-                    <li key={option}>
-                      <button
-                        type="button"
-                        className={`${styles.option} ${
-                          chosen ? styles.optionChosen : ""
-                        } ${missed ? styles.optionWrong : ""}`}
-                        onClick={() => choose(index)}
-                        aria-pressed={chosen}
-                      >
-                        <span className={styles.optionMark} aria-hidden="true" />
-                        <span className={styles.optionText} dir="ltr">
-                          {option}
-                        </span>
-                        {chosen ? (
-                          <svg
-                            className={styles.optionCheck}
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="m4 12.5 5 5L20 6.5" />
-                          </svg>
-                        ) : null}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <p
-                className={`${styles.reply} ${solved ? styles.replyIn : ""}`}
-                role="status"
-                aria-live="polite"
-              >
-                {solved ? (
-                  <>
-                    <span className={styles.replyEn} dir="ltr">
-                      {LEO_REPLY_EN}
-                    </span>
-                    <span className={styles.replyFa}>{LEO_REPLY_FA}</span>
-                  </>
-                ) : null}
-              </p>
-            </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

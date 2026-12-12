@@ -1,8 +1,8 @@
 /* ============================================================
-   Hero — «ثانیهٔ اول درس»
-   راست: تیتر، یک جمله، یک دکمه. چپ: صحنهٔ کافه، لئو، و خطی که از
-   فارسی به انگلیسی می‌چرخد؛ زیرش سه گزینه با متن واقعی درس.
-   حرکت خط با CSS اجرا می‌شود تا بدون جاوااسکریپت هم کامل بماند.
+   Hero — «لئو و چهار کارت مهارت»
+   راست: تیتر، یک جمله، یک دکمه. چپ: ترکیب لئو و کارت‌ها، در دو لایهٔ
+   مستقل. هر لایه حرکت آرام خودش را دارد و موس فقط دو متغیر CSS را
+   عوض می‌کند؛ پس حرکت با CSS اجرا می‌شود، نه با یک کتابخانهٔ انیمیشن.
    ============================================================ */
 
 .hero {
@@ -86,374 +86,143 @@
   transform: translateY(0);
 }
 
-/* وقتی جملهٔ درست انتخاب شد، دکمه یک بار نفس می‌کشد */
-.primarySolved {
-  animation: ctaGlow 1s ease;
-}
-
-@keyframes ctaGlow {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent);
-  }
-  60% {
-    box-shadow: 0 0 0 14px color-mix(in srgb, var(--gold) 0%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent);
-  }
-}
-
-/* ---------- صحنه (چپ) ---------- */
+/* ---------- ترکیب لئو و کارت‌ها (چپ) ---------- */
 
 .sceneWrap {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
-.scene {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  width: 100%;
-  max-width: 600px;
-  min-height: 552px;
-  overflow: hidden;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 26px;
-  background: linear-gradient(
-    168deg,
-    color-mix(in srgb, var(--gold) 7%, var(--surface-raised)) 0%,
-    var(--surface) 46%,
-    var(--surface-sunken) 100%
-  );
-  box-shadow:
-    0 50px 90px -60px rgba(0, 0, 0, 0.95),
-    0 0 0 1px rgba(255, 255, 255, 0.03);
-}
-
+/* قاب ترکیب هم‌نسبت تصویر اصلی است، تا درصدهای هر لایه دقیقاً
+   روی همان جای تصویر اصلی بنشینند. پرسپکتیو برای چرخش سه‌بعدیِ
+   ظریف لایه‌هاست، نه برای صحنه‌سازی. */
 .stage {
+  --px: 0;
+  --py: 0;
   position: relative;
-  min-height: 0;
-  overflow: hidden;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1266 / 1242;
+  perspective: 1200px;
+  animation: stageIn 1.05s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-/* نور گرم کافه از بالا-راست */
-.glow {
+@keyframes stageIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- لایهٔ لئو ---------- */
+
+/* پارالاکس: کم، با تأخیر نرم */
+.leoLayer {
   position: absolute;
-  inset: -28% 8% 26% -18%;
-  background: radial-gradient(
-    circle at 32% 36%,
-    color-mix(in srgb, var(--gold) 26%, transparent) 0%,
-    color-mix(in srgb, var(--gold) 7%, transparent) 46%,
-    color-mix(in srgb, var(--gold) 0%, transparent) 74%
+  transform: translate3d(
+    calc(var(--px) * -7px),
+    calc(var(--py) * -6px),
+    0
   );
-  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* چرخش ظریف فرزند در همان پرسپکتیو صحنه دیده شود، نه تخت */
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-/* ذرات نور بک‌گراند — فقط بافت، نه تصویر */
-.bokeh {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(
-      circle at 74% 20%,
-      color-mix(in srgb, var(--gold-soft) 42%, transparent) 0 3px,
-      transparent 4px
-    ),
-    radial-gradient(
-      circle at 84% 34%,
-      color-mix(in srgb, var(--gold) 30%, transparent) 0 2px,
-      transparent 3px
-    ),
-    radial-gradient(
-      circle at 18% 22%,
-      color-mix(in srgb, var(--gold) 22%, transparent) 0 2px,
-      transparent 3px
-    ),
-    radial-gradient(
-      circle at 60% 12%,
-      color-mix(in srgb, var(--gold) 18%, transparent) 0 2px,
-      transparent 3px
-    );
-  opacity: 0.55;
-  pointer-events: none;
+/* شناوری آرام، با چرخش جزئی که حس سه‌بعدی می‌دهد */
+.leoFloat {
+  animation: leoFloat 9s ease-in-out infinite;
+  transform-origin: 50% 96%;
+  transform-style: preserve-3d;
 }
 
-.leoWrap {
-  position: absolute;
-  right: 5%;
-  bottom: 26px;
-  z-index: 2;
-  width: 39%;
-  max-width: 222px;
+@keyframes leoFloat {
+  0% {
+    transform: translateY(0) rotateY(-1.1deg) rotateZ(0.25deg);
+  }
+  38% {
+    transform: translateY(-11px) rotateY(1.2deg) rotateZ(-0.3deg);
+  }
+  72% {
+    transform: translateY(-4px) rotateY(0.35deg) rotateZ(0.1deg);
+  }
+  100% {
+    transform: translateY(0) rotateY(-1.1deg) rotateZ(0.25deg);
+  }
 }
 
 .leo {
+  display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55));
-  animation: float 7s ease-in-out infinite;
-  transform-origin: 50% 92%;
+  object-fit: contain;
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
+/* ---------- لایهٔ کارت‌ها ---------- */
 
-/* پیشخوان کافه — خط کف صحنه */
-.counter {
+.cards {
   position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 46px;
-  border-top: 1px solid color-mix(in srgb, var(--gold) 12%, transparent);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--gold-deep) 16%, var(--ink)) 0%,
-    color-mix(in srgb, var(--ink) 86%, var(--surface-sunken)) 100%
+  inset: 0;
+}
+
+/* کارت‌ها بیشتر از لئو به موس واکنش می‌دهند (depth)، و با تأخیر
+   کمی طولانی‌تر تا حرکتشان از لئو جدا باشد */
+.cardLayer {
+  position: absolute;
+  transform: translate3d(
+    calc(var(--px) * var(--depth) * -1px),
+    calc(var(--py) * var(--depth) * -0.7px),
+    0
   );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 -22px 40px -26px rgba(0, 0, 0, 0.8);
+  transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-/* ---------- خط گفت‌وگو ---------- */
-
-.lineBox {
-  position: absolute;
-  left: 26px;
-  bottom: 92px;
-  z-index: 5;
-  display: grid;
-  gap: 7px;
-  max-width: 58%;
+/* هر کارت دورهٔ خودش را دارد؛ تأخیر منفی یعنی از میان دوره شروع
+   می‌شود، پس هیچ‌وقت با هم هماهنگ نمی‌مانند. */
+.cardFloat {
+  animation: cardFloat var(--period, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
 }
 
-.lineFa {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  animation: faDim 0.9s ease 0.15s forwards;
-}
-
-@keyframes faDim {
-  to {
-    color: var(--text-muted);
-    transform: translateY(-2px);
+@keyframes cardFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate3d(1, 1, 0, 0deg);
   }
-}
-
-/* خط انگلیسی: واژه‌ها پله‌پله می‌آیند، مثل تایپ‌شدن */
-.lineEn {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0 0.3em;
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(21px, 2vw, 27px);
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: -0.2px;
-  color: var(--text);
-}
-
-.word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(10px) rotate(1.5deg);
-  filter: blur(6px);
-  animation: wordIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-}
-
-@keyframes wordIn {
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0);
-    filter: blur(0);
+  30% {
+    transform: translate3d(
+        calc(2px * var(--amp, 1)),
+        calc(-6px * var(--amp, 1)),
+        0
+      )
+      rotate3d(1, 0.4, 0, calc(2deg * var(--tilt, 1)));
   }
-}
-
-.speaker {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  margin-top: 2px;
-  border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  color: var(--gold);
-  cursor: pointer;
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    transform 0.18s ease;
-}
-
-.speaker:hover {
-  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
-  background: color-mix(in srgb, var(--gold) 18%, transparent);
-  transform: scale(1.06);
-}
-
-.speaker:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-/* ---------- گزینه‌ها ---------- */
-
-.deck {
-  position: relative;
-  z-index: 5;
-  display: grid;
-  gap: 10px;
-  padding: 17px 18px 15px;
-  border-top: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--ink) 62%, transparent);
-}
-
-.prompt {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  line-height: 1.8;
-  color: var(--text-secondary);
-}
-
-.options {
-  display: grid;
-  gap: 7px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.option {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--hairline);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.025);
-  font-family: var(--font-body);
-  cursor: pointer;
-  transition:
-    border-color 0.18s ease,
-    background 0.18s ease,
-    transform 0.18s ease;
-}
-
-.option:hover {
-  border-color: var(--hairline-strong);
-  background: rgba(255, 255, 255, 0.05);
-  transform: translateX(-2px);
-}
-
-.option:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.optionMark {
-  flex: none;
-  width: 13px;
-  height: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  transition: border-color 0.18s ease, background 0.18s ease;
-}
-
-.optionText {
-  flex: 1;
-  font-size: 13.5px;
-  text-align: left;
-  color: var(--text-secondary);
-}
-
-.optionChosen {
-  border-color: color-mix(in srgb, var(--gold) 48%, transparent);
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-}
-
-.optionChosen .optionMark {
-  border-color: var(--gold);
-  background: var(--gold);
-  box-shadow: inset 0 0 0 3px var(--surface);
-}
-
-.optionChosen .optionText {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.optionCheck {
-  flex: none;
-  color: var(--gold);
-}
-
-/* گزینهٔ نادرست: یک لرزش کوتاه، بی سرزنش */
-.optionWrong {
-  border-color: color-mix(in srgb, var(--danger) 60%, transparent);
-  animation: shake 0.4s ease;
-}
-
-@keyframes shake {
-  0%,
+  65% {
+    transform: translate3d(
+        calc(-2px * var(--amp, 1)),
+        calc(-2px * var(--amp, 1)),
+        0
+      )
+      rotate3d(0.4, 1, 0, calc(-1.6deg * var(--tilt, 1)));
+  }
   100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
+    transform: translate3d(0, 0, 0) rotate3d(1, 1, 0, 0deg);
   }
 }
 
-/* ---------- جواب لئو ---------- */
-
-.reply {
-  display: grid;
-  gap: 2px;
-  min-height: 34px;
-  margin: 0;
-  opacity: 0;
-  transform: translateY(5px);
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s ease;
-}
-
-.replyIn {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.replyEn {
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--gold);
-}
-
-.replyFa {
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  color: var(--text-muted);
+.cardImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 /* ---------- زیر ۱۱۰۰px ---------- */
@@ -477,33 +246,21 @@
 
   .sceneWrap {
     width: 100%;
-    max-width: 620px;
-    justify-content: center;
-  }
-
-  .scene {
-    min-height: 0;
-  }
-
-  .stage {
-    min-height: 300px;
+    max-width: 560px;
   }
 }
 
 /* ---------- حرکت کم ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .leo,
-  .word,
-  .lineFa,
-  .optionWrong,
-  .primarySolved {
+  .stage,
+  .leoFloat,
+  .cardFloat {
     animation: none !important;
   }
 
-  .word {
-    opacity: 1;
-    transform: none;
-    filter: none;
+  .leoLayer,
+  .cardLayer {
+    transition: none;
   }
 }

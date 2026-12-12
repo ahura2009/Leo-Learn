@@ -131,7 +131,13 @@ Leo Lern یک اپ یادگیری زبان انگلیسی برای فارسی‌
 
 - لوگو: `public/images/leo-logo.png` (۴۶۲×۳۵۷، پس‌زمینهٔ شفاف) — از راه
   `components/brand/Logo.tsx` استفاده کن، `alt="Leo Lern"`.
-- شخصیت لئو: `public/images/leo-hero.webp` (۱۲۵۴×۱۲۵۴) — `alt` توصیفی فارسی.
+- شخصیت لئو در هیرو: دو لایهٔ جدا از تصویر اصلی
+  (`Files/Images/Leo/Leo - landing page - hero.png`، ۱۲۶۶×۱۲۴۲):
+  `public/images/hero/leo-character.png` (۷۴۵×۱۲۲۹) و چهار کارت مهارت در
+  `public/images/hero/cards/`. هر لایه جای خودش را با درصدی از همان قاب
+  نگه می‌دارد؛ جای لایه‌ها را دستی جابه‌جا نکن.
+- نسخهٔ تخت شخصیت (بدون کارت‌ها): `public/images/leo-hero.webp`
+  (۱۲۵۴×۱۲۵۴) — فعلاً در لندینگ استفاده نمی‌شود.
 - آیکون: `app/icon.png`
 - فونت‌ها: `app/fonts/`
 

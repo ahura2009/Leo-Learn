@@ -43,8 +43,9 @@ skills.
    Never invent numbers, testimonials, ratings or unbuilt features.
 7. **Don't touch the logo** (`public/images/leo-logo.png` via
    `components/brand/Logo.tsx`) or the Leo character
-   (`public/images/leo-hero.webp`) — no recolour, redraw or "improvement"
-   without an explicit request.
+   (`public/images/hero/leo-character.png` and its four card layers in
+   `public/images/hero/cards/`, split from the same artwork) — no recolour,
+   redraw or "improvement" without an explicit request.
 
 ## When another skill disagrees
 
