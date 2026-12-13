@@ -132,19 +132,15 @@ const COLUMNS = [
 const COMPARISON: { label: string; values: string[] }[] = [
   {
     label: 'قیمت ماهانه (تومان)',
-    values: ['۰', '۵۲۰٬۰۰۰', '۱٬۰۸۰٬۰۰۰'],
+    values: ['۰', '۴۹۹٬۰۰۰', '۸۸۹٬۰۰۰'],
   },
   {
-    label: 'درس‌ها',
-    values: [
-      'سفارش در کافه',
-      'همهٔ سناریوها، به‌محض انتشار',
-      'همهٔ سناریوها + دسترسی زودتر',
-    ],
+    label: 'سناریوها',
+    values: ['درس کافه', 'بیشتر', 'تازه، زودتر'],
   },
   {
-    label: 'چهار ابزار',
-    values: ['دارد', 'دارد', 'دارد'],
+    label: 'ابزارها',
+    values: ['سقف ماهانه', 'بدون سقف', 'بدون سقف'],
   },
   {
     label: 'مرور فاصله‌دار واژه',
@@ -192,8 +188,7 @@ function FeatureList({ items }: { items: string[] }) {
     <ul className={styles.features}>
       {items.map((item) => (
         <li key={item} className={styles.feature}>
-          <Check />
-          <span>{item}</span>
+          {item}
         </li>
       ))}
     </ul>
@@ -211,13 +206,13 @@ function SelectButton({
   selected: boolean;
   onSelect: (id: string) => void;
 }) {
-  const base = selected || tone === "plus" ? ui.button : ui.ghost;
-  const extra = tone === "max" && !selected ? styles.ctaMax : "";
+  const extra =
+    tone === "plus" ? styles.ctaPlus : tone === "max" ? styles.ctaMax : "";
 
   return (
     <button
       type="button"
-      className={`${base} ${styles.cta} ${extra}`}
+      className={`${ui.ghost} ${styles.cta} ${extra}`}
       aria-pressed={selected}
       onClick={() => onSelect(id)}
     >
@@ -426,11 +421,9 @@ export default function SubscriptionPage() {
                       <p className={styles.tagline}>{plan.tagline}</p>
                     </div>
                     {rank === 0 ? (
-                      <span className={styles.tag}>پیشنهاد اصلی</span>
+                      <span className={styles.hint}>پیشنهاد اصلی</span>
                     ) : rank === 1 ? (
-                      <span className={styles.tagAlt}>پیشنهاد دوم</span>
-                    ) : plan.badge ? (
-                      <span className={styles.tag}>{plan.badge}</span>
+                      <span className={styles.hint}>پیشنهاد دوم</span>
                     ) : null}
                   </div>
 

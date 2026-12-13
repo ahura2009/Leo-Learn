@@ -1,23 +1,24 @@
-/* اشتراک — سه کارت Free / Plus / Max، هر کدام با هویت بصری خودش:
-   Free آرام، Plus طلایی و پیشنهادی، Max تیره و عمیق. نوار پیشنهاد و
-   جدول مقایسهٔ سه‌ستونه زیرش. */
+/* اشتراک — سه کارت Free / Plus / Max، همه ماهانه.
+   طرح خالی: بدون آیکون، نشان و گرادیان. هویت هر پلن فقط از رنگ می‌آید —
+   Free بی‌رنگ، Plus طلایی، Max بنفشِ سیاه. نوار پیشنهاد و جدول مقایسه
+   زیرش با همان زبان آرام. */
 
 .panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 20px;
-  padding: 18px 20px;
-  border: 1px solid rgba(244, 189, 13, 0.36);
-  border-radius: var(--radius-lg);
-  background: rgba(244, 189, 13, 0.07);
+  gap: 12px 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
 }
 
 .panelTitle {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--text);
@@ -25,7 +26,7 @@
 
 .panelText {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
@@ -43,15 +44,15 @@
   gap: 16px;
   padding: 20px;
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--surface);
 }
 
 .toolbarTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.5;
   color: var(--text);
 }
@@ -59,13 +60,13 @@
 .groups {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px 28px;
+  gap: 16px 26px;
 }
 
 .group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -74,8 +75,8 @@
 
 .legend {
   padding: 0;
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1.6;
   color: var(--text-muted);
 }
@@ -90,45 +91,29 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  padding: 9px 16px;
+  padding: 7px 14px;
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: 999px;
+  background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.6;
   cursor: pointer;
   transition:
     border-color 0.15s ease,
-    background 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+    color 0.15s ease;
 }
 
 .option:hover {
-  border-color: rgba(244, 189, 13, 0.45);
+  border-color: var(--hairline-strong);
   color: var(--text);
-  transform: translateY(-1px);
 }
 
 .option[aria-pressed="true"] {
-  border-color: var(--gold);
-  background: rgba(244, 189, 13, 0.16);
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
   color: var(--gold);
-  font-weight: 700;
-  box-shadow: 0 0 0 1px rgba(244, 189, 13, 0.25), 0 6px 18px -12px rgba(244, 189, 13, 0.8);
-}
-
-.option[aria-pressed="true"]::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  transform: translateY(-3px);
 }
 
 .option:focus-visible {
@@ -138,12 +123,7 @@
 
 .optionHint {
   font-size: 11.5px;
-  font-weight: 500;
   color: var(--text-muted);
-}
-
-.option[aria-pressed="true"] .optionHint {
-  color: rgba(244, 189, 13, 0.8);
 }
 
 .advise {
@@ -151,7 +131,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
 .advise button:disabled {
@@ -161,26 +141,25 @@
 
 .progress {
   font-size: 12.5px;
-  font-weight: 600;
   color: var(--text-muted);
+}
+
+.result {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--text-secondary);
 }
 
 .resultReady {
   color: var(--text);
 }
 
-.result {
-  margin: 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--text-secondary);
-}
-
 .result strong {
   color: var(--gold);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* ---------- بخش پلن‌ها ---------- */
@@ -188,14 +167,14 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .sectionTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 18px;
+  font-weight: 700;
   line-height: 1.5;
   color: var(--text);
 }
@@ -203,7 +182,7 @@
 .plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -214,54 +193,40 @@
   min-width: 0;
 }
 
-/* همهٔ کارت‌ها یک ساختار دارند: سر، قیمت، دوره، توضیح، امکانات، دکمه */
 .card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   flex: 1;
   min-width: 0;
   padding: 22px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: transparent;
   transition:
     border-color 0.18s ease,
-    background 0.18s ease,
     box-shadow 0.18s ease;
 }
 
-/* Free — ساده و آرام */
+/* ---------- سه هویت، سه رنگ ---------- */
+
 .free {
   background: var(--surface);
 }
 
-/* Plus — کارت پیشنهادی: یک پله روشن‌تر، با موی‌خط طلایی */
 .plus {
-  border-color: color-mix(in srgb, var(--gold) 46%, transparent);
-  background: var(--surface-raised);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 22%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 38%, transparent);
+  background: var(--surface);
 }
 
-/* Max — تیره‌ترین کارت با تأکید طلایی */
 .max {
-  border-color: var(--hairline-strong);
-  background: var(--surface-sunken);
-}
-
-.max::before {
-  content: "";
-  position: absolute;
-  inset: 0 22px auto;
-  height: 2px;
-  border-radius: 0 0 2px 2px;
-  background: color-mix(in srgb, var(--gold) 45%, transparent);
+  border-color: color-mix(in srgb, var(--violet) 45%, transparent);
+  background: var(--violet-deep);
 }
 
 .cardTop {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 10px;
   min-height: 26px;
@@ -270,18 +235,26 @@
 .nameWrap {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
 }
 
 .name {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 18px;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--text);
   unicode-bidi: isolate;
+}
+
+.plus .name {
+  color: var(--gold);
+}
+
+.max .name {
+  color: var(--violet-soft);
 }
 
 .tagline {
@@ -291,19 +264,22 @@
   color: var(--text-muted);
 }
 
-/* روی کارت روشن‌ترِ Plus، خاکستری خاموش به ۴٫۵ نمی‌رسد */
-.plus .tagline,
-.plus .unit,
-.plus .period {
-  color: var(--text-secondary);
+/* پیشنهاد — یک کلمهٔ آرام، نه قرص رنگی */
+.hint {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--gold);
+  white-space: nowrap;
 }
 
-.plus .name {
+.plus .hint {
   color: var(--gold);
 }
 
-.max .name {
-  color: var(--gold-soft);
+.max .hint {
+  color: var(--violet-soft);
 }
 
 /* ---------- قیمت ---------- */
@@ -313,14 +289,14 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 6px;
-  margin: 0;
+  margin: 16px 0 0;
   font-family: var(--font-heading);
   line-height: 1.3;
 }
 
 .priceNum {
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -331,80 +307,105 @@
 }
 
 .max .priceNum {
-  color: var(--gold-soft);
+  color: var(--violet-soft);
 }
 
 .unit {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
 .period {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 12.5px;
   line-height: 1.7;
   color: var(--text-muted);
 }
 
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.8;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
-/* ---------- فهرست امکانات ---------- */
+/* ---------- امکانات: سه خط، بی‌نشان ---------- */
 
 .features {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 4px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.8;
   color: var(--text-secondary);
 }
 
-.feature svg {
-  flex: none;
-  margin-top: 5px;
-  color: rgba(244, 189, 13, 0.85);
+.feature::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-inline-end: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  vertical-align: 0.45em;
 }
 
-/* ---------- دکمه و وضعیت انتخاب ---------- */
+/* ---------- پا: وضعیت انتخاب و دکمه ---------- */
 
 .foot {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 14px;
 }
 
 .cta {
   width: 100%;
+  height: auto;
   margin-top: 2px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 14px;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 
-/* Max — دکمهٔ خط‌دار طلایی، متفاوت از دکمهٔ پر Plus */
+.cta:hover {
+  background: transparent;
+}
+
+/* Plus — خط طلایی */
+.cta.ctaPlus {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--gold);
+}
+
+.cta.ctaPlus:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Max — خط بنفش */
 .cta.ctaMax {
-  border-color: color-mix(in srgb, var(--gold) 46%, transparent);
-  color: var(--gold-soft);
+  border-color: color-mix(in srgb, var(--violet) 55%, transparent);
+  color: var(--violet-soft);
 }
 
 .cta.ctaMax:hover {
-  border-color: color-mix(in srgb, var(--gold) 72%, transparent);
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
-  color: var(--gold-soft);
+  border-color: var(--violet-soft);
+  color: var(--violet-soft);
 }
 
 .cta:focus-visible {
@@ -421,7 +422,7 @@
   align-items: center;
   gap: 6px;
   align-self: flex-start;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   color: var(--gold);
@@ -431,55 +432,28 @@
   flex: none;
 }
 
-.tag,
-.tagAlt {
-  flex: none;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.6;
-  white-space: nowrap;
-}
-
-.tag {
-  border: 1px solid rgba(244, 189, 13, 0.42);
-  background: rgba(244, 189, 13, 0.14);
-  color: var(--gold);
-}
-
-.tagAlt {
-  border: 1px solid rgba(244, 189, 13, 0.24);
-  background: transparent;
-  color: rgba(244, 189, 13, 0.8);
-}
-
-/* ---------- پیشنهاد: دو پلن طلایی و پررنگ ---------- */
+/* ---------- پیشنهاد: فقط یک خط دور، بی‌رنگ ---------- */
 
 .recommend {
-  border-color: rgba(244, 189, 13, 0.62);
-  background: rgba(244, 189, 13, 0.05);
-  box-shadow: inset 0 0 0 1px rgba(244, 189, 13, 0.3);
-}
-
-.recommend .name,
-.recommendAlt .name {
-  color: var(--gold);
-}
-
-.recommend .name {
-  font-weight: 900;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 34%, transparent);
 }
 
 .recommendAlt {
-  border-color: rgba(244, 189, 13, 0.34);
-  background: rgba(244, 189, 13, 0.025);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
 }
 
-/* انتخاب — هم حاشیه، هم تیک متنی «انتخاب‌شده»؛ فقط رنگ نیست */
+.max.recommend,
+.max.recommendAlt {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 55%, transparent);
+}
+
+/* انتخاب — تیک متنی دارد، پس فقط خط */
 .card[data-selected="true"] {
-  border-color: rgba(244, 189, 13, 0.62);
-  box-shadow: inset 0 0 0 1px rgba(244, 189, 13, 0.32);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent);
+}
+
+.max[data-selected="true"] {
+  box-shadow: inset 0 0 0 1px var(--violet-soft);
 }
 
 /* ---------- جدول مقایسه ---------- */
@@ -490,7 +464,7 @@
   gap: 10px;
   padding: var(--app-card-padding);
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--surface);
 }
 
@@ -519,7 +493,7 @@
 
 .table thead th {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -530,7 +504,7 @@
 
 .table tbody th {
   width: 22%;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -540,7 +514,6 @@
 
 .table tbody td.colRecommend {
   color: var(--text);
-  background: rgba(244, 189, 13, 0.06);
 }
 
 .table tr:last-child th,
@@ -571,23 +544,17 @@
 
 @media (min-width: 680px) {
   .toolbar {
-    padding: 24px;
+    padding: 22px;
   }
 
   .card {
     padding: 24px;
-  }
-}
-
-@media (min-width: 900px) {
-  .card {
-    padding: 26px;
   }
 }
 
 @media (min-width: 1120px) {
   .sectionTitle {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .compare {
@@ -597,11 +564,5 @@
   .table th,
   .table td {
     padding: 13px 14px;
-  }
-}
-
-@media (min-width: 1240px) {
-  .priceNum {
-    font-size: 24px;
   }
 }
