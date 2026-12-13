@@ -218,12 +218,13 @@
 /* جملهٔ توضیح، زیر گفت‌وگو */
 .note {
   max-width: 620px;
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 2.05;
-  color: var(--text-secondary);
+  /* متن معرفی باید بعد از حباب‌ها اولین چیزی باشد که چشم می‌گیرد. */
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.9;
+  color: var(--text);
 }
 
 .noteKey {
