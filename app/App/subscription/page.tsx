@@ -6,11 +6,12 @@ import { useRequireProfile } from "../hooks/useRequireProfile";
 import ui from "../components/Ui.module.css";
 import styles from "./subscription.module.css";
 
-import { PLANS, FOUNDERS, ALL_PLANS } from "@/lib/plans";
+import { PLANS, ALL_PLANS } from "@/lib/plans";
 
-/* اشتراک — پلن‌ها از lib/plans می‌آیند تا لندینگ و اپ یک قیمت و یک فهرست
-   امکانات داشته باشند. انتخاب پلن فقط در همین صفحه ثبت می‌شود؛ پرداخت
-   آنلاین هنوز فعال نیست و فعال‌سازی هم از مسیر پشتیبانی انجام نمی‌شود. */
+/* اشتراک — سه پلن Free / Plus / Max، همه ماهانه. پلن‌ها از lib/plans
+   می‌آیند تا لندینگ و اپ یک قیمت و یک فهرست امکانات داشته باشند. انتخاب
+   پلن فقط در همین صفحه ثبت می‌شود؛ پرداخت آنلاین هنوز فعال نیست و
+   فعال‌سازی هم از مسیر پشتیبانی انجام نمی‌شود. */
 
 /* ---------- نوار پیشنهاد ---------- */
 
@@ -24,19 +25,19 @@ const LEVELS: Option[] = [
     id: "a1",
     label: "مبتدی",
     hint: "A1–A2",
-    scores: { monthly: 3, quarterly: 2, annual: 0, founders: -1 },
+    scores: { free: 3, plus: 2, max: 0 },
   },
   {
     id: "b1",
     label: "متوسط",
     hint: "B1",
-    scores: { monthly: 1, quarterly: 2, annual: 2, founders: 1 },
+    scores: { free: 1, plus: 3, max: 1 },
   },
   {
     id: "b2",
     label: "پیشرفته",
     hint: "B2+",
-    scores: { monthly: 0, quarterly: 1, annual: 2, founders: 3 },
+    scores: { free: 0, plus: 2, max: 3 },
   },
 ];
 
@@ -44,17 +45,17 @@ const TIMES: Option[] = [
   {
     id: "t10",
     label: "۱۰ دقیقه",
-    scores: { monthly: 3, quarterly: 2, annual: 0, founders: 0 },
+    scores: { free: 3, plus: 1, max: 0 },
   },
   {
     id: "t20",
     label: "۲۰ دقیقه",
-    scores: { monthly: 1, quarterly: 3, annual: 1, founders: 1 },
+    scores: { free: 1, plus: 3, max: 1 },
   },
   {
     id: "t45",
     label: "۴۵ دقیقه",
-    scores: { monthly: 0, quarterly: 1, annual: 3, founders: 3 },
+    scores: { free: 0, plus: 1, max: 3 },
   },
 ];
 
@@ -62,17 +63,17 @@ const GOALS: Option[] = [
   {
     id: "travel",
     label: "سفر",
-    scores: { monthly: 3, quarterly: 2, annual: 0, founders: 0 },
+    scores: { free: 2, plus: 3, max: 1 },
   },
   {
     id: "work",
     label: "کار",
-    scores: { monthly: 1, quarterly: 1, annual: 3, founders: 2 },
+    scores: { free: 1, plus: 2, max: 3 },
   },
   {
     id: "exam",
     label: "آزمون",
-    scores: { monthly: 0, quarterly: 2, annual: 3, founders: 3 },
+    scores: { free: 0, plus: 2, max: 3 },
   },
 ];
 
@@ -80,41 +81,41 @@ const SESSIONS: Option[] = [
   {
     id: "s2",
     label: "۲ جلسه",
-    scores: { monthly: 3, quarterly: 2, annual: 0, founders: 0 },
+    scores: { free: 3, plus: 1, max: 0 },
   },
   {
     id: "s4",
     label: "۴ جلسه",
-    scores: { monthly: 1, quarterly: 3, annual: 2, founders: 1 },
+    scores: { free: 1, plus: 3, max: 1 },
   },
   {
     id: "s7",
     label: "هر روز",
-    scores: { monthly: 0, quarterly: 1, annual: 3, founders: 3 },
+    scores: { free: 0, plus: 2, max: 3 },
   },
 ];
 
 const BUDGETS: Option[] = [
   {
-    id: "b200",
-    label: "زیر ۲۰۰ هزار",
-    hint: "در ماه",
-    scores: { monthly: 3, quarterly: 2, annual: 1, founders: 0 },
+    id: "b0",
+    label: "فقط رایگان",
+    scores: { free: 3, plus: 0, max: 0 },
   },
   {
-    id: "b500",
-    label: "تا ۵۰۰ هزار",
+    id: "b400",
+    label: "تا ۴۰۰ هزار",
     hint: "در ماه",
-    scores: { monthly: 2, quarterly: 3, annual: 2, founders: 0 },
+    scores: { free: 1, plus: 3, max: 0 },
   },
   {
-    id: "bno",
-    label: "محدودیت ندارد",
-    scores: { monthly: 0, quarterly: 1, annual: 2, founders: 3 },
+    id: "b700",
+    label: "بیش از ۴۰۰ هزار",
+    hint: "در ماه",
+    scores: { free: 0, plus: 1, max: 3 },
   },
 ];
 
-const SCORED_IDS = ["monthly", "quarterly", "annual", "founders"];
+const SCORED_IDS = ["free", "plus", "max"];
 
 function findOption(list: Option[], id: string | null) {
   return list.find((option) => option.id === id) ?? null;
@@ -123,37 +124,39 @@ function findOption(list: Option[], id: string | null) {
 /* ---------- جدول مقایسه ---------- */
 
 const COLUMNS = [
-  { id: "free", label: "رایگان" },
-  { id: "monthly", label: "ماهانه" },
-  { id: "quarterly", label: "سه‌ماهه" },
-  { id: "annual", label: "سالانه" },
-  { id: "founders", label: "بنیان‌گذاران" },
+  { id: "free", label: "Free" },
+  { id: "plus", label: "Plus" },
+  { id: "max", label: "Max" },
 ];
 
 const COMPARISON: { label: string; values: string[] }[] = [
   {
-    label: 'مدت دسترسی',
-    values: ['همیشگی', '۱ ماه', '۳ ماه', '۱ سال', 'مادام‌العمر'],
+    label: 'قیمت ماهانه (تومان)',
+    values: ['۰', '۳۴۹٬۰۰۰', '۵۹۹٬۰۰۰'],
   },
   {
     label: 'درس‌ها',
-    values: ['سفارش در کافه', 'به‌همراه سناریوهای تازه', 'به‌همراه سناریوهای تازه', 'به‌همراه سناریوهای تازه', 'به‌همراه سناریوهای تازه'],
+    values: [
+      'سفارش در کافه',
+      'همهٔ سناریوها، به‌محض انتشار',
+      'همهٔ سناریوها + دسترسی زودتر',
+    ],
   },
   {
     label: 'چهار ابزار',
-    values: ['دارد', 'دارد', 'دارد', 'دارد', 'دارد'],
+    values: ['دارد', 'دارد', 'دارد'],
   },
   {
     label: 'مرور فاصله‌دار واژه',
-    values: ['دارد', 'دارد', 'دارد', 'دارد', 'دارد'],
+    values: ['دارد', 'دارد', 'دارد'],
+  },
+  {
+    label: 'پیشرفت روی مرورگر',
+    values: ['دارد', 'دارد', 'دارد'],
   },
   {
     label: 'پشتیبانی مستقیم',
-    values: ['—', 'دارد', 'دارد', 'دارد', 'دارد'],
-  },
-  {
-    label: 'قیمت (تومان)',
-    values: ['۰', '۳۴۹٬۰۰۰', '۹۶۹٬۰۰۰', '۲٬۹۹۰٬۰۰۰', '۹٬۹۰۰٬۰۰۰'],
+    values: ['—', 'دارد', 'با اولویت'],
   },
 ];
 
@@ -175,9 +178,9 @@ function Check() {
   );
 }
 
-function Price({ value, gold = false }: { value: string; gold?: boolean }) {
+function Price({ value }: { value: string }) {
   return (
-    <p className={`${styles.price}${gold ? ` ${styles.priceGold}` : ""}`}>
+    <p className={styles.price}>
       <span className={styles.priceNum}>{value}</span>
       <span className={styles.unit}>تومان</span>
     </p>
@@ -199,17 +202,22 @@ function FeatureList({ items }: { items: string[] }) {
 
 function SelectButton({
   id,
+  tone,
   selected,
   onSelect,
 }: {
   id: string;
+  tone: "free" | "plus" | "max";
   selected: boolean;
   onSelect: (id: string) => void;
 }) {
+  const base = selected || tone === "plus" ? ui.button : ui.ghost;
+  const extra = tone === "max" && !selected ? styles.ctaMax : "";
+
   return (
     <button
       type="button"
-      className={`${selected ? ui.button : ui.ghost} ${styles.cta}`}
+      className={`${base} ${styles.cta} ${extra}`}
       aria-pressed={selected}
       onClick={() => onSelect(id)}
     >
@@ -313,8 +321,8 @@ export default function SubscriptionPage() {
       <header className={ui.head}>
         <h1 className={ui.title}>پلن‌ها و قیمت‌ها</h1>
         <p className={ui.lead}>
-          پلن رایگان همین حالا کار می‌کند. پرداخت آنلاین هنوز فعال نیست و
-          قیمت پلن‌های دیگر فقط برای اطلاع است.
+          سه پلن ماهانه: Free، Plus و Max. پلن Free همین حالا کار می‌کند؛
+          پرداخت آنلاین هنوز فعال نیست و قیمت دو پلن دیگر فقط برای اطلاع است.
         </p>
       </header>
 
@@ -377,7 +385,7 @@ export default function SubscriptionPage() {
         </p>
       </section>
 
-      {chosen ? (
+      {chosen && chosen.id !== "free" ? (
         <div className={styles.panel} role="status" aria-live="polite">
           <div>
             <p className={styles.panelTitle}>پلن {chosen.name} انتخاب شد</p>
@@ -405,25 +413,30 @@ export default function SubscriptionPage() {
             return (
               <li key={plan.id} className={styles.item}>
                 <article
-                  className={`${styles.card}${
+                  className={`${styles.card} ${styles[plan.tone]}${
                     rank === 0 ? ` ${styles.recommend}` : ""
                   }${rank === 1 ? ` ${styles.recommendAlt}` : ""}`}
                   data-selected={isSelected ? "true" : undefined}
                 >
                   <div className={styles.cardTop}>
-                    <h3 className={styles.name}>{plan.name}</h3>
+                    <div className={styles.nameWrap}>
+                      <h3 className={styles.name} dir="ltr">
+                        {plan.name}
+                      </h3>
+                      <p className={styles.tagline}>{plan.tagline}</p>
+                    </div>
                     {rank === 0 ? (
                       <span className={styles.tag}>پیشنهاد اصلی</span>
                     ) : rank === 1 ? (
                       <span className={styles.tagAlt}>پیشنهاد دوم</span>
+                    ) : plan.badge ? (
+                      <span className={styles.tag}>{plan.badge}</span>
                     ) : null}
                   </div>
 
-                  <Price value={plan.price} gold={rank === 0} />
+                  <Price value={plan.price} />
                   <p className={styles.period}>{plan.period}</p>
-                  <p className={`${styles.note}${rank === 0 ? ` ${styles.noteGold}` : ""}`}>
-                    {plan.note}
-                  </p>
+                  <p className={styles.note}>{plan.note}</p>
 
                   <FeatureList items={plan.features} />
 
@@ -434,86 +447,24 @@ export default function SubscriptionPage() {
                         انتخاب‌شده
                       </span>
                     ) : null}
-                    <SelectButton
-                      id={plan.id}
-                      selected={isSelected}
-                      onSelect={choose}
-                    />
+                    {plan.id === "free" ? (
+                      <Link href="/App" className={`${ui.ghost} ${styles.cta}`}>
+                        شروع رایگان
+                      </Link>
+                    ) : (
+                      <SelectButton
+                        id={plan.id}
+                        tone={plan.tone}
+                        selected={isSelected}
+                        onSelect={choose}
+                      />
+                    )}
                   </div>
                 </article>
               </li>
             );
           })}
         </ul>
-      </section>
-
-      {/* ---------- بنیان‌گذاران: کارت + توضیح بیرون از کارت ---------- */}
-      <section className={styles.founders} aria-labelledby="founders-heading">
-        <article
-          className={`${styles.card} ${styles.foundersCard}${
-            rankOf(FOUNDERS.id) === 0 ? ` ${styles.recommend}` : ""
-          }${rankOf(FOUNDERS.id) === 1 ? ` ${styles.recommendAlt}` : ""}`}
-          data-selected={selected === FOUNDERS.id ? "true" : undefined}
-        >
-          <div className={styles.cardTop}>
-            <h3 className={styles.name}>{FOUNDERS.name}</h3>
-            {rankOf(FOUNDERS.id) === 0 ? (
-              <span className={styles.tag}>پیشنهاد اصلی</span>
-            ) : rankOf(FOUNDERS.id) === 1 ? (
-              <span className={styles.tagAlt}>پیشنهاد دوم</span>
-            ) : (
-              <span className={styles.tag}>محدود</span>
-            )}
-          </div>
-
-          <Price value={FOUNDERS.price} gold={rankOf(FOUNDERS.id) === 0} />
-          <p className={styles.period}>{FOUNDERS.period}</p>
-          <p
-            className={`${styles.note}${
-              rankOf(FOUNDERS.id) === 0 ? ` ${styles.noteGold}` : ""
-            }`}
-          >
-            {FOUNDERS.note}
-          </p>
-
-          <FeatureList items={FOUNDERS.features} />
-
-          <div className={styles.foot}>
-            {selected === FOUNDERS.id ? (
-              <span className={styles.chosen}>
-                <Check />
-                انتخاب‌شده
-              </span>
-            ) : null}
-            <SelectButton
-              id={FOUNDERS.id}
-              selected={selected === FOUNDERS.id}
-              onSelect={choose}
-            />
-          </div>
-        </article>
-
-        <div className={styles.foundersInfo}>
-          <h2 id="founders-heading" className={styles.foundersTitle}>
-            پلن بنیان‌گذاران چیست؟
-          </h2>
-          <p className={styles.foundersText}>
-            یک پرداخت یک‌باره به‌جای اشتراک ماهانه: با ۹٬۹۰۰٬۰۰۰ تومان، دسترسی
-            مادام‌العمر به همهٔ نسخه‌های لئولرن را می‌گیری و دیگر لازم نیست هر ماه یا هر سال
-            تمدید کنی. این پلن برای ۱۰۰ نفر اول باز است و شامل همهٔ امکانات پلن
-            سالانه به‌همراه نشان بنیان‌گذار و دسترسی زودتر به محتوای تازه است.
-          </p>
-          <p className={styles.foundersText}>
-            <strong>برای چه کسانی است؟</strong> کسانی که تصمیمشان قطعی است و
-            می‌خواهند یک‌بار برای همیشه هزینه کنند؛ کسانی که می‌خواهند محتوای جدید
-            را پیش از بقیه ببینند؛ و کسانی که می‌خواهند بخشی از ساخت لئولرن باشند.
-            اگر تازه شروع کرده‌ای یا هنوز مطمئن نیستی، پلن ماهانه انتخاب
-            کم‌ریسک‌تری است.
-          </p>
-          <p className={styles.foundersNote}>
-            دسترسی مادام‌العمر به همهٔ نسخه‌هاست؛ لازم نیست دوباره خرید کنی.
-          </p>
-        </div>
       </section>
 
       {/* ---------- جدول مقایسه ---------- */}
@@ -525,7 +476,7 @@ export default function SubscriptionPage() {
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <caption className={styles.srOnly}>
-              مقایسهٔ امکانات پلن رایگان، ماهانه، سه‌ماهه، سالانه و بنیان‌گذاران
+              مقایسهٔ امکانات پلن‌های Free، Plus و Max
             </caption>
             <thead>
               <tr>
@@ -568,7 +519,10 @@ export default function SubscriptionPage() {
           </table>
         </div>
 
-        <p className={styles.footNote}>* گفتگوی نامحدود با سقف استفادهٔ منصفانه.</p>
+        <p className={styles.footNote}>
+          قیمت‌ها به تومان و برای پرداخت ماهانه است. پرداخت آنلاین هنوز فعال
+          نیست.
+        </p>
       </section>
     </div>
   );

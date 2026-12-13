@@ -1,11 +1,12 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaLink } from "@/components/ui/CtaLink";
-import { PLANS, FOUNDERS } from "@/lib/plans";
+import { PLANS } from "@/lib/plans";
 import { SITE } from "@/lib/site";
 import styles from "./Pricing.module.css";
 
-/* قیمت — پلن‌ها از همان منبع اپ (`lib/plans`) می‌آیند تا لندینگ و
-   صفحهٔ اشتراک یک قیمت و یک فهرست امکانات داشته باشند. */
+/* قیمت — سه پلن Free / Plus / Max، همه ماهانه. پلن‌ها از همان منبع اپ
+   (`lib/plans`) می‌آیند تا لندینگ و صفحهٔ اشتراک یک قیمت و یک فهرست
+   امکانات داشته باشند. هر پلن طرح بصری خودش را دارد. */
 
 function Check() {
   return (
@@ -25,11 +26,48 @@ function Check() {
   );
 }
 
-function CrownIcon() {
+function FreeMark() {
   return (
     <svg
-      width="22"
-      height="22"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v8M8 12h8" />
+    </svg>
+  );
+}
+
+function PlusMark() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3v18M3 12h18" />
+    </svg>
+  );
+}
+
+function MaxMark() {
+  return (
+    <svg
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -44,24 +82,7 @@ function CrownIcon() {
   );
 }
 
-function PersonIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="8" r="3.4" />
-      <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" />
-    </svg>
-  );
-}
+const MARKS = { free: FreeMark, plus: PlusMark, max: MaxMark } as const;
 
 function FeatureList({ items }: { items: string[] }) {
   return (
@@ -76,9 +97,6 @@ function FeatureList({ items }: { items: string[] }) {
   );
 }
 
-/* فقط یادداشت‌های صرفه‌جویی نمایش داده می‌شوند؛ بقیه متن‌های داخلی اپ‌اند. */
-const savingsOf = (note: string) => (note.includes("صرفه‌جویی") ? note : null);
-
 export function Pricing() {
   return (
     <section
@@ -90,36 +108,46 @@ export function Pricing() {
         <h2 id="pricing-title" className={styles.title}>
           اشتراک‌ها
         </h2>
+        <p className={styles.lead}>
+          ماهانه، بدون تعهد بلندمدت. از Free شروع کن؛ هر وقت خواستی به Plus یا
+          Max برو.
+        </p>
       </Reveal>
 
       <div className={styles.grid}>
         {PLANS.map((plan, index) => {
-          const savings = savingsOf(plan.note);
+          const Mark = MARKS[plan.tone];
           const isFree = plan.id === "free";
 
           return (
-            <Reveal key={plan.id} delay={index * 70}>
-              <article
-                className={`${styles.card} ${isFree ? styles.cardFree : ""}`}
-              >
+            <Reveal key={plan.id} delay={index * 80}>
+              <article className={`${styles.card} ${styles[plan.tone]}`}>
                 <header className={styles.cardHead}>
-                  <h3 className={styles.planName}>{plan.name}</h3>
-                  <p className={styles.price}>
-                    <span className={styles.priceNum}>{plan.price}</span>
-                    <span className={styles.unit}>تومان</span>
-                  </p>
-                  {savings ? (
-                    <p className={styles.savings}>{savings}</p>
-                  ) : null}
+                  <div className={styles.nameRow}>
+                    <span className={styles.mark} aria-hidden="true">
+                      <Mark />
+                    </span>
+                    <h3 className={styles.planName} dir="ltr">
+                      {plan.name}
+                    </h3>
+                    {plan.badge ? (
+                      <span className={styles.badge}>{plan.badge}</span>
+                    ) : null}
+                  </div>
+                  <p className={styles.tagline}>{plan.tagline}</p>
                 </header>
+
+                <p className={styles.price}>
+                  <span className={styles.priceNum}>{plan.price}</span>
+                  <span className={styles.unit}>تومان</span>
+                </p>
+                <p className={styles.period}>{plan.period}</p>
 
                 <FeatureList items={plan.features} />
 
                 <CtaLink
                   href={isFree ? SITE.demoHref : "/App/subscription"}
-                  className={`${styles.cta} ${
-                    isFree ? "" : styles.ctaGhost
-                  }`}
+                  className={`${styles.cta} ${styles[`${plan.tone}Cta`]}`}
                   where={`pricing-${plan.id}`}
                 >
                   {isFree ? SITE.cta : "انتخاب پلن"}
@@ -130,44 +158,11 @@ export function Pricing() {
         })}
       </div>
 
-      {/* ---------- بنیان‌گذاران ---------- */}
-      <Reveal className={styles.founders}>
-        <div className={styles.foundersInfo}>
-          <h3 className={styles.foundersTitle}>
-            یک‌بار بخر،
-            <br />
-            همیشه داشته باش.
-          </h3>
-          <p className={styles.foundersText}>
-            یک پرداخت یک‌باره، بدون تمدید: دسترسی مادام‌العمر به همهٔ نسخه‌های
-            لئولرن. این پلن فقط برای ۱۰۰ نفر اول باز است.
-          </p>
-
-          <CtaLink
-            href="/App/subscription"
-            className={styles.foundersCta}
-            where="pricing-founders"
-          >
-            بنیان‌گذار شو
-          </CtaLink>
-        </div>
-
-        <article className={styles.foundersCard}>
-          <div className={styles.medal} aria-hidden="true">
-            <CrownIcon />
-          </div>
-          <h4 className={styles.foundersName}>{FOUNDERS.name}</h4>
-          <p className={styles.foundersPrice}>
-            <span className={styles.foundersNum}>{FOUNDERS.price}</span>
-            <span className={styles.unit}>تومان</span>
-          </p>
-          <span className={styles.foundersTag}>
-            <PersonIcon />
-            محدود به ۱۰۰ نفر
-          </span>
-
-          <FeatureList items={FOUNDERS.features} />
-        </article>
+      <Reveal className={styles.footNoteWrap}>
+        <p className={styles.footNote}>
+          پرداخت آنلاین هنوز فعال نیست؛ تا آن روز پلن Free همین حالا کار
+          می‌کند و قیمت Plus و Max فقط برای اطلاع است.
+        </p>
       </Reveal>
     </section>
   );
