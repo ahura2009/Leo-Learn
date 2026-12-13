@@ -12,7 +12,7 @@ const columns = [
     title: "محصول",
     links: [
       { label: "سناریوها", href: "#scenarios" },
-      { label: "مسیر یادگیری", href: "#path" },
+      { label: "قابلیت‌ها", href: "#capabilities" },
       { label: "اشتراک‌ها", href: "#pricing" },
     ],
   },

@@ -6,7 +6,7 @@ import styles from "./Header.module.css";
 /* ترتیب از راست به چپ است: اولین عضو، راست‌ترین لینک هدر. */
 const navItems = [
   { label: "لئو", href: "#leo" },
-  { label: "مسیر", href: "#path" },
+  { label: "قابلیت‌ها", href: "#capabilities" },
   { label: "سناریوها", href: "#scenarios" },
   { label: "اشتراک‌ها", href: "#pricing" },
   { label: "سؤالات متداول", href: "#faq" },
