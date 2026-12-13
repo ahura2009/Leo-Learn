@@ -8,7 +8,7 @@
 
 .strip {
   position: relative;
-  height: 86px;
+  height: 102px;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
@@ -71,9 +71,9 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 100%;
-  padding: 0 34px;
+  padding: 0 40px;
   white-space: nowrap;
 }
 
@@ -83,8 +83,8 @@
   position: absolute;
   inset-inline-start: 0;
   top: 50%;
-  width: 3.5px;
-  height: 3.5px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--gold) 42%, transparent);
   transform: translateY(-50%);
@@ -99,13 +99,13 @@
 }
 
 .icon svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
 }
 
 .label {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1;
   color: var(--text);
