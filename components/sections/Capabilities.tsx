@@ -4,84 +4,39 @@ import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Capabilities.module.css";
 
 /* سه ستون کارت که خودکار و عمودی حرکت می‌کنند.
-   ستون وسط قابلیت‌های اصلی درس است و دو ستون کناری ابزارهایی که
-   کنارِ یادگیری می‌نشینند. هر کارت یک قاب تصویرِ افقی دارد؛ تا وقتی
-   تصویر نهایی آماده نشود، قاب خالی می‌ماند. */
+   ستون وسط قابلیت‌های اصلی درس است و مثل ریلز، هر بار یک کارت را
+   نشان می‌دهد؛ دو ستون کناری ابزارهایی که کنارِ یادگیری می‌نشینند و
+   پیوسته بالا می‌روند. هر کارت یک قاب تصویر دارد؛ تا وقتی تصویر
+   نهایی آماده نشود، قاب خالی می‌ماند. */
 
 type Capability = {
   title: string;
-  text: string;
-  /** تصویر افقی کارت؛ نبودنش یعنی قاب فعلاً خالی است. */
+  /** تصویر کارت؛ نبودنش یعنی قاب فعلاً خالی است. */
   image?: string;
 };
 
 const main: Capability[] = [
-  {
-    title: "انتخاب موقعیت",
-    text: "از کافه تا مصاحبه؛ موقعیت را انتخاب کن و از همان اول داخلش برو.",
-  },
-  {
-    title: "گوش دادن",
-    text: "اول گفت‌وگو را کامل بشنو؛ هر جمله با ترجمهٔ فارسی کنارش است.",
-  },
-  {
-    title: "انتخاب جمله",
-    text: "بین چند جمله، همان را انتخاب کن که در واقعیت به گوشت می‌خورد.",
-  },
-  {
-    title: "ساختن جمله",
-    text: "کلمه‌ها را بچین و جملهٔ کامل را خودت بساز.",
-  },
-  {
-    title: "گفت‌وگو با لئو",
-    text: "لئو نقش طرف مقابل را بازی می‌کند؛ جواب بده و اگر گیر کردی راهنما بگیر.",
-  },
+  { title: "انتخاب موقعیت" },
+  { title: "گوش دادن" },
+  { title: "انتخاب جمله" },
+  { title: "ساختن جمله" },
+  { title: "گفت‌وگو با لئو" },
 ];
 
 const tools: Capability[] = [
-  {
-    title: "بررسی متن",
-    text: "متن انگلیسی‌ات را بده؛ خوانایی و سطح تقریبی‌اش را ببین.",
-  },
-  {
-    title: "دیکشنری",
-    text: "معنی واژه را همان‌جا پیدا کن.",
-  },
-  {
-    title: "فلش‌کارت",
-    text: "واژه‌ها را در فاصله‌های رو به افزایش مرور کن.",
-  },
-  {
-    title: "تلفظ",
-    text: "واژه یا جمله را در سه سرعت بشنو و تکرار کن.",
-  },
-  {
-    title: "مرور فاصله‌دار",
-    text: "هر واژه سر وقت خودش برمی‌گردد؛ نه زودتر، نه دیرتر.",
-  },
+  { title: "بررسی متن" },
+  { title: "دیکشنری" },
+  { title: "فلش‌کارت" },
+  { title: "تلفظ" },
+  { title: "مرور فاصله‌دار" },
 ];
 
 const support: Capability[] = [
-  {
-    title: "دفتر واژه",
-    text: "واژه‌هایی که جمع می‌کنی، یک‌جا و مرتب.",
-  },
-  {
-    title: "گرامر",
-    text: "قاعده‌ها را کوتاه و به فارسی بخوان.",
-  },
-  {
-    title: "پیشرفت",
-    text: "ببین چه کردی و کجا ایستاده‌ای.",
-  },
-  {
-    title: "دستاوردها",
-    text: "برای هر قدم، یک نشان می‌گیری.",
-  },
-  {
-    title: "ادامهٔ درس",
-    text: "از همان مرحله‌ای که ماندی، ادامه بده.",
-  },
+  { title: "دفتر واژه" },
+  { title: "گرامر" },
+  { title: "پیشرفت" },
+  { title: "دستاوردها" },
+  { title: "ادامهٔ درس" },
 ];
 
 function Card({ item, main }: { item: Capability; main?: boolean }) {
@@ -93,7 +48,6 @@ function Card({ item, main }: { item: Capability; main?: boolean }) {
         ) : null}
       </div>
       <h3 className={styles.cardTitle}>{item.title}</h3>
-      <p className={styles.cardText}>{item.text}</p>
     </article>
   );
 }
@@ -101,17 +55,32 @@ function Card({ item, main }: { item: Capability; main?: boolean }) {
 type ColumnProps = {
   items: Capability[];
   main?: boolean;
-  /** مدت یک دور کامل؛ عدد بزرگ‌تر یعنی حرکت آرام‌تر. */
-  speed: number;
-  /** ستون وسط به سمت بالا می‌رود و ستون‌های کناری به سمت پایین. */
-  direction: "up" | "down";
+  /** ستون وسط: کارت‌ها یکی‌یکی با حرکت آرام-تند-آرام جابه‌جا می‌شوند. */
+  reel?: boolean;
+  /** مدت یک دور کامل ستون‌های پیوسته؛ عدد بزرگ‌تر یعنی حرکت آرام‌تر. */
+  speed?: number;
+  /** ستون‌های کناری به سمت پایین می‌روند. */
+  direction?: "up" | "down";
   label: string;
 };
 
-function Column({ items, main, speed, direction, label }: ColumnProps) {
+function Column({
+  items,
+  main,
+  reel,
+  speed = 60,
+  direction = "down",
+  label,
+}: ColumnProps) {
   /* دو نسخه از همان فهرست؛ نسخهٔ دوم فقط برای بستن حلقه است و از دید
      screen reader پنهان می‌ماند. */
   const copies = [0, 1];
+
+  const trackClass = reel
+    ? styles.reel
+    : direction === "up"
+      ? styles.rise
+      : styles.fall;
 
   return (
     <div
@@ -120,8 +89,8 @@ function Column({ items, main, speed, direction, label }: ColumnProps) {
       role="group"
     >
       <div
-        className={`${styles.track} ${direction === "up" ? styles.rise : styles.fall}`}
-        style={{ "--duration": `${speed}s` } as CSSProperties}
+        className={`${styles.track} ${trackClass}`}
+        style={reel ? undefined : ({ "--duration": `${speed}s` } as CSSProperties)}
       >
         {copies.map((copy) => (
           <div
@@ -165,8 +134,7 @@ export function Capabilities() {
         <Column
           items={main}
           main
-          speed={52}
-          direction="up"
+          reel
           label="قابلیت‌های اصلی درس"
         />
         <Column

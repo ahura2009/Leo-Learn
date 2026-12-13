@@ -1,37 +1,22 @@
 /* ============================================================
    Capabilities — سه ستون کارت که آرام و عمودی حرکت می‌کنند
-   ستون وسط قابلیت‌های اصلی درس است و دو ستون کناری ابزارهای همراه.
-   هر ستون دو نسخه از فهرستش را دارد و دقیقاً یک نسخه جابه‌جا
-   می‌شود، پس حلقه بدون درز و مکث می‌بندد. حرکت فقط با transform
-   است تا روی کامپوزیتور بماند؛ با هاور روی هر ستون همان ستون
+   ستون وسط قابلیت‌های اصلی درس است: کارت‌ها بلندند و مثل ریلز،
+   هر بار یکی در قاب می‌نشیند و با منحنی درجه‌دو (آرام-تند-آرام)
+   جای کارت بعدی را می‌دهد. دو ستون کناری ابزارهای همراه‌اند و
+   پیوسته و بی‌درز بالا می‌روند. بخش هیچ پس‌زمینهٔ جدا ندارد و
+   دقیقاً روی زمینهٔ خود لندینگ می‌نشیند؛ حرکت فقط با transform
+   است تا روی کامپوزیتور بماند. با هاور روی هر ستون همان ستون
    می‌ایستد تا کارت خوانده شود.
    ============================================================ */
 
 .capabilities {
-  position: relative;
   padding: 112px 0 48px;
-  overflow: hidden;
-}
-
-/* هالهٔ محوِ آبی برند پشت ستون‌ها — مثل بقیهٔ بخش‌های لندینگ */
-.capabilities::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(
-    55% 42% at 50% 26%,
-    color-mix(in srgb, var(--navy-bright) 14%, transparent),
-    transparent 72%
-  );
-  pointer-events: none;
+  background: transparent;
 }
 
 /* ---------- سرِ بخش ---------- */
 
 .head {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -69,8 +54,6 @@
 /* ---------- سه ستون ---------- */
 
 .board {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 26px;
@@ -81,7 +64,7 @@
 }
 
 /* قاب ستون: ارتفاع ثابت، سر و ته محو. ماسک به‌جای پردهٔ رنگی، تا
-   کارت‌ها روی هالهٔ پس‌زمینه هم نرم تمام شوند. */
+   کارت‌ها نرم تمام شوند. */
 .column {
   position: relative;
   height: 660px;
@@ -142,6 +125,42 @@
   }
 }
 
+/* ---------- ستون وسط: ریلز ---------- */
+
+/* پنج کارت در یک نسخه؛ هر پله ۱۰٪ از ارتفاع ریل است. بین پله‌ها
+   مکث کوتاهی هست و جابه‌جایی با همان منحنی درجه‌دو انجام می‌شود:
+   آرام شروع می‌شود، وسط تند است و آرام می‌ایستد. بعد از پلهٔ پنجم،
+   نسخهٔ دوم دقیقاً همان تصویر اول است، پس حلقه بی‌درز می‌بندد. */
+.reel {
+  animation: reel 30s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+@keyframes reel {
+  0%,
+  14% {
+    transform: translate3d(0, 0, 0);
+  }
+  20%,
+  34% {
+    transform: translate3d(0, -10%, 0);
+  }
+  40%,
+  54% {
+    transform: translate3d(0, -20%, 0);
+  }
+  60%,
+  74% {
+    transform: translate3d(0, -30%, 0);
+  }
+  80%,
+  94% {
+    transform: translate3d(0, -40%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
 /* یک نسخه از فهرست. فاصلهٔ پایینِ گروه همان gap بین کارت‌هاست تا
    -۵۰٪ دقیقاً به اندازهٔ یک نسخه باشد و حلقه نپرد. */
 .group {
@@ -188,27 +207,12 @@
   border-color: color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
-/* خط کوتاه کهربایی بالای عنوان — همان نشانهٔ «قابلیت اصلی».
-   روی خودِ عنوان می‌نشیند، نه روی کارت، تا بعد از تصویر بیاید. */
-.cardMain .cardTitle {
-  margin-top: 12px;
-}
-
-.cardMain .cardTitle::before {
-  content: "";
-  display: block;
-  width: 34px;
-  height: 2px;
-  margin: 0 4px 10px auto;
-  border-radius: var(--radius-pill);
-  background: var(--gold);
-  opacity: 0.85;
-}
-
-/* قاب تصویر افقی — تا آمدن عکس نهایی، خالی و آرام می‌ماند */
+/* قاب تصویر — تا آمدن عکس نهایی خالی و آرام می‌ماند.
+   کناری‌ها کوتاه‌اند؛ وسط بلندتر است تا در حالت ریلز، کارت
+   همسایه فقط از لبهٔ قاب بیرون بزند. */
 .media {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 21 / 9;
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: 12px;
@@ -225,10 +229,15 @@
     );
 }
 
+.columnMain .media {
+  aspect-ratio: 3 / 4;
+}
+
 .media img {
   object-fit: cover;
 }
 
+/* عنوان هر کارت، وسط و بدون توضیح */
 .cardTitle {
   margin-top: 16px;
   padding: 0 4px;
@@ -237,19 +246,11 @@
   font-weight: 700;
   line-height: 1.6;
   color: var(--text);
+  text-align: center;
 }
 
-.cardMain .cardTitle {
-  font-size: 21px;
-}
-
-.cardText {
-  margin-top: 6px;
-  padding: 0 4px;
-  font-family: var(--font-body);
-  font-size: 14.5px;
-  line-height: 1.95;
-  color: var(--text-secondary);
+.columnMain .cardTitle {
+  font-size: 22px;
 }
 
 /* ---------- حرکت کم ---------- */
