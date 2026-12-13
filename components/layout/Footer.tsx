@@ -12,7 +12,6 @@ const columns = [
     title: "محصول",
     links: [
       { label: "سناریوها", href: "#scenarios" },
-      { label: "روش کار", href: "#how" },
       { label: "مسیر یادگیری", href: "#path" },
       { label: "اشتراک‌ها", href: "#pricing" },
     ],

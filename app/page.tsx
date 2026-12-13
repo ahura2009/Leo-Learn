@@ -2,7 +2,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
-import { Method } from "@/components/sections/Method";
 import { Companion } from "@/components/sections/Companion";
 import { Path } from "@/components/sections/Path";
 import { Scenarios } from "@/components/sections/Scenarios";
@@ -58,7 +57,6 @@ export default function Home() {
       <main>
         <Hero />
         <FeatureStrip />
-        <Method />
         <Companion />
         <Path />
         <Scenarios />
