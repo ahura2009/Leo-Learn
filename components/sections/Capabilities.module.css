@@ -188,19 +188,21 @@
   border-color: color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
-/* خط کوتاه کهربایی بالای عنوان — همان نشانهٔ «قابلیت اصلی» */
-.cardMain::before {
+/* خط کوتاه کهربایی بالای عنوان — همان نشانهٔ «قابلیت اصلی».
+   روی خودِ عنوان می‌نشیند، نه روی کارت، تا بعد از تصویر بیاید. */
+.cardMain .cardTitle {
+  margin-top: 12px;
+}
+
+.cardMain .cardTitle::before {
   content: "";
+  display: block;
   width: 34px;
   height: 2px;
-  margin: 16px 4px 0 auto;
+  margin: 0 4px 10px auto;
   border-radius: var(--radius-pill);
   background: var(--gold);
   opacity: 0.85;
-}
-
-.cardMain .cardTitle {
-  margin-top: 10px;
 }
 
 /* قاب تصویر افقی — تا آمدن عکس نهایی، خالی و آرام می‌ماند */
