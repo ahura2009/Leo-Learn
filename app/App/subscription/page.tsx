@@ -102,14 +102,14 @@ const BUDGETS: Option[] = [
     scores: { free: 3, plus: 0, max: 0 },
   },
   {
-    id: "b400",
-    label: "تا ۴۰۰ هزار",
+    id: "b600",
+    label: "تا ۶۰۰ هزار",
     hint: "در ماه",
     scores: { free: 1, plus: 3, max: 0 },
   },
   {
-    id: "b700",
-    label: "بیش از ۴۰۰ هزار",
+    id: "b1000",
+    label: "بیش از ۶۰۰ هزار",
     hint: "در ماه",
     scores: { free: 0, plus: 1, max: 3 },
   },
@@ -132,7 +132,7 @@ const COLUMNS = [
 const COMPARISON: { label: string; values: string[] }[] = [
   {
     label: 'قیمت ماهانه (تومان)',
-    values: ['۰', '۳۴۹٬۰۰۰', '۵۹۹٬۰۰۰'],
+    values: ['۰', '۵۲۰٬۰۰۰', '۱٬۰۸۰٬۰۰۰'],
   },
   {
     label: 'درس‌ها',
