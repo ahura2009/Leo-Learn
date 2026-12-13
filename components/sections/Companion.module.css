@@ -41,7 +41,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(36px, 4.4vw, 56px);
+  font-size: clamp(40px, 4.7vw, 62px);
   font-weight: 800;
   line-height: 1.5;
   color: var(--text);
