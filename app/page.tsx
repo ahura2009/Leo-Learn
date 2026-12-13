@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
+import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { Why } from "@/components/sections/Why";
 import { Method } from "@/components/sections/Method";
 import { Companion } from "@/components/sections/Companion";
@@ -57,6 +58,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <FeatureStrip />
         <Why />
         <Method />
         <Companion />

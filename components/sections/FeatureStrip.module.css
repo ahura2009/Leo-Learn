@@ -1,0 +1,157 @@
+/* ============================================================
+   نوار قابلیت‌ها — یک ردیف بی‌پایان زیر هیرو
+   چهار نسخهٔ پشت‌سرهم از همان ده قابلیت در یک ریل می‌نشینند و ریل
+   دقیقاً به‌اندازهٔ یک نسخه جابه‌جا می‌شود؛ پس حلقه هیچ درز و
+   مکثی ندارد. چهار نسخه برای نمایشگرهای خیلی عریض هم کافی است.
+   حرکت فقط با transform است تا روی کامپوزیتور بماند.
+   ============================================================ */
+
+.strip {
+  position: relative;
+  height: 86px;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* لبه‌های نوار نرم محو می‌شوند تا آیتم‌ها با خط بریده نشوند */
+.window {
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: marquee 64s linear infinite;
+}
+
+/* روی خود نوار، حرکت آرام می‌ایستد تا چشم بتواند بخواند */
+.strip:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  /* در RTL ریل از لبهٔ راست آویزان است و به سمت چپ سرریز می‌کند؛ پس
+     حرکت باید به راست باشد. چهار نسخه در ریل است؛ یک‌چهارم جابه‌جایی =
+     دقیقاً یک نسخه، و الگوی انتهای دور با ابتدای آن یکی است. نسخهٔ
+     چهارم تضمین می‌کند حتی روی نمایشگر ۵K هم انتهای دور خالی نماند. */
+  to {
+    transform: translate3d(calc(100% / 4), 0, 0);
+  }
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 34px;
+  white-space: nowrap;
+}
+
+/* جداکنندهٔ نازک میان آیتم‌ها — یک نقطهٔ طلاییِ کم‌رنگ */
+.item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 42%, transparent);
+  transform: translateY(-50%);
+  transition: background 0.25s ease;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+  transition: color 0.25s ease;
+}
+
+/* تأکید ظریف روی آیتم زیر نشانگر */
+.item:hover .icon {
+  color: var(--gold);
+}
+
+.item:hover::before {
+  background: var(--gold);
+}
+
+/* ---------- حرکت کمتر: یک ردیف ثابت و خوانا ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    height: auto;
+  }
+
+  .window {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    width: 100%;
+    animation: none;
+  }
+
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+    padding: 18px 24px;
+    row-gap: 14px;
+  }
+
+  /* نسخهٔ دوم فقط برای حلقه بود؛ حالا تکراری است */
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .item {
+    height: auto;
+  }
+}
