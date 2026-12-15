@@ -124,7 +124,7 @@ export function Capabilities() {
       <div className={styles.board}>
         <Column
           items={tools}
-          speed={44}
+          speed={29}
           direction="down"
           label="ابزارهای همراه"
         />
@@ -136,7 +136,7 @@ export function Capabilities() {
         />
         <Column
           items={support}
-          speed={40}
+          speed={27}
           direction="down"
           label="پیشرفت و پشتیبانی"
         />
