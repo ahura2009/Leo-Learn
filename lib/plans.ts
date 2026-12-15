@@ -77,3 +77,40 @@ export const PLANS: Plan[] = [
 ];
 
 export const ALL_PLANS: Plan[] = PLANS;
+
+/** ترتیب ستون‌های جدول مقایسه — همان ترتیب کارت‌ها در صفحه */
+export const PLAN_ORDER: PlanTone[] = ["free", "plus", "max"];
+
+/** جدول مقایسهٔ پلن‌ها — منبع مشترک لندینگ و صفحهٔ اشتراک اپ.
+    مقادیر هر ردیف به ترتیبِ PLAN_ORDER هستند: Free، Plus، Max. */
+export type PlanComparisonRow = {
+  label: string;
+  values: [string, string, string];
+};
+
+export const PLAN_COMPARISON: PlanComparisonRow[] = [
+  {
+    label: "قیمت ماهانه (تومان)",
+    values: ["۰", "۴۹۹٬۰۰۰", "۸۸۹٬۰۰۰"],
+  },
+  {
+    label: "سناریوها",
+    values: ["درس کافه", "بیشتر", "تازه، زودتر"],
+  },
+  {
+    label: "ابزارها",
+    values: ["سقف ماهانه", "بدون سقف", "بدون سقف"],
+  },
+  {
+    label: "مرور فاصله‌دار واژه",
+    values: ["دارد", "دارد", "دارد"],
+  },
+  {
+    label: "پیشرفت روی مرورگر",
+    values: ["دارد", "دارد", "دارد"],
+  },
+  {
+    label: "پشتیبانی مستقیم",
+    values: ["—", "دارد", "با اولویت"],
+  },
+];

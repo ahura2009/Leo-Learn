@@ -1,9 +1,11 @@
 /* قیمت — سه پلن Free / Plus / Max، همه ماهانه.
-   طرح خالی است: بدون آیکون، نشان و گرادیان. هویت هر پلن فقط از رنگ
-   می‌آید — Free بی‌رنگ، Plus طلایی روی موی‌خط طلایی، Max بنفشِ سیاه. */
+   هر پلن هویت خودش را دارد: Free سطح آرام و مینیمال، Plus سطح برجسته با
+   حاشیهٔ طلایی و دکمهٔ پر، Max سرمه‌ایِ تیره با جزئیات طلایی. با هاور
+   کارت کمی بالا می‌آید و حاشیه و سایه نرم عوض می‌شوند. رنگ‌ها فقط از
+   توکن‌های برند می‌آیند؛ هیچ هگز خامی اینجا نیست. */
 
 .pricing {
-  padding: 96px 0 80px;
+  padding: 96px 0 88px;
 }
 
 .head {
@@ -17,9 +19,9 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1.5;
+  font-size: clamp(40px, 4.7vw, 60px);
+  font-weight: 800;
+  line-height: 1.55;
   color: var(--text);
 }
 
@@ -37,40 +39,113 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
   width: 100%;
   max-width: var(--page-width);
-  margin: 40px auto 0;
+  margin: 52px auto 0;
   padding: 0 var(--gutter);
   align-items: stretch;
 }
 
+/* Plus کمی از دو کارت دیگر بلندتر است — هم از بالا، هم از پایین */
+.plusSlot {
+  margin-block: -10px;
+}
+
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 28px 26px 26px;
+  padding: 30px 28px 28px;
   border: 1px solid var(--hairline);
-  border-radius: 16px;
-  background: transparent;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   box-sizing: border-box;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    background-color 0.32s ease;
 }
 
-/* Free — بی‌رنگ، فقط سطح */
-.free {
-  background: var(--surface);
+.card:hover {
+  transform: translateY(-4px);
 }
 
-/* Plus — طلایی: یک موی‌خط طلایی و قیمت طلایی. هیچ پرکننده‌ای نه. */
+/* Free — ساده و بی‌رنگ، فقط سطح */
+.free:hover {
+  border-color: var(--hairline-strong);
+  box-shadow: 0 22px 44px -32px color-mix(in srgb, var(--ink) 95%, transparent);
+}
+
+/* Plus — سطح برجسته، حاشیهٔ طلایی و سایهٔ گرمِ ملایم */
 .plus {
-  border-color: color-mix(in srgb, var(--gold) 38%, transparent);
-  background: var(--surface);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+  background: var(--surface-raised);
+  box-shadow:
+    0 24px 50px -32px color-mix(in srgb, var(--gold) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 14%, transparent);
 }
 
-/* Max — بنفشِ سیاه: زمینهٔ بنفشِ عمیق و تأکید بنفش */
+.plus:hover {
+  border-color: color-mix(in srgb, var(--gold) 80%, transparent);
+  box-shadow:
+    0 28px 56px -30px color-mix(in srgb, var(--gold) 62%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 22%, transparent);
+}
+
+/* Max — سرمه‌ایِ تیره با جزئیات طلایی */
 .max {
-  border-color: color-mix(in srgb, var(--violet) 45%, transparent);
-  background: var(--violet-deep);
+  border-color: color-mix(in srgb, var(--gold-deep) 42%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--navy) 42%, var(--dark-navy)) 0%,
+    var(--dark-navy) 68%
+  );
+  box-shadow: 0 24px 50px -34px color-mix(in srgb, var(--ink) 100%, transparent);
+}
+
+/* موی‌خط طلاییِ محو در لبهٔ بالای کارت Max */
+.max::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 28px;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--gold-soft) 60%, transparent) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.max:hover {
+  border-color: color-mix(in srgb, var(--gold) 62%, transparent);
+  box-shadow: 0 28px 56px -32px color-mix(in srgb, var(--ink) 100%, transparent);
+}
+
+/* ---------- نشان روی لبهٔ کارت ---------- */
+
+.badge {
+  position: absolute;
+  top: -15px;
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 2px 14px 3px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.7;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--gold) 80%, transparent);
 }
 
 /* ---------- سر کارت ---------- */
@@ -78,7 +153,13 @@
 .cardHead {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .planName {
@@ -96,7 +177,7 @@
 }
 
 .max .planName {
-  color: var(--violet-soft);
+  color: var(--gold-soft);
 }
 
 .tagline {
@@ -107,18 +188,22 @@
   color: var(--text-muted);
 }
 
+.max .tagline {
+  color: var(--text-secondary);
+}
+
 /* ---------- قیمت ---------- */
 
 .price {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  margin: 26px 0 0;
+  margin: 24px 0 0;
 }
 
 .priceNum {
   font-family: var(--font-heading);
-  font-size: 34px;
+  font-size: 40px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--text);
@@ -130,95 +215,366 @@
   color: var(--gold);
 }
 
-.max .priceNum {
-  color: var(--violet-soft);
-}
-
-.unit {
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  color: var(--text-muted);
-}
-
 .period {
-  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
   font-family: var(--font-body);
   font-size: 12.5px;
   line-height: 1.7;
   color: var(--text-muted);
 }
 
-/* ---------- امکانات: سه خط، بی‌نشان ---------- */
+.max .period,
+.max .unit {
+  color: var(--text-secondary);
+}
+
+.unit {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sep {
+  opacity: 0.55;
+}
+
+.rule {
+  height: 1px;
+  margin: 22px 0 20px;
+  border: 0;
+  background: var(--hairline);
+}
+
+.plus .rule {
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
+.max .rule {
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
+}
+
+/* ---------- امکانات: آیکون + متن ---------- */
 
 .features {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
-  margin: 22px 0 0;
+  gap: 14px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.featureIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 1px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text-secondary);
+}
+
+.plus .featureIcon {
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  color: var(--gold);
+}
+
+.max .featureIcon {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold-soft);
+}
+
+.featureBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.featureText {
   font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.8;
   color: var(--text-secondary);
 }
 
-.feature::before {
-  content: "";
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin-inline-end: 10px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.5;
-  vertical-align: 0.45em;
+.plus .featureText,
+.max .featureText {
+  color: var(--text);
 }
 
-/* ---------- دکمه: خط، نه پر ---------- */
+/* ---------- نوار سقف ابزارها ----------
+   فقط «محدود در برابر بی‌سقف» را نشان می‌دهد؛ عددی روی آن نیست. */
+
+.meter {
+  display: block;
+  width: 100%;
+  max-width: 170px;
+}
+
+.meterTrack {
+  display: block;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--steel);
+  opacity: 0.85;
+}
+
+.meter[data-kind="capped"] .meterFill {
+  width: 42%;
+}
+
+.meter[data-kind="uncapped"] .meterFill {
+  width: 100%;
+}
+
+.plus .meterTrack {
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+}
+
+.plus .meterFill,
+.max .meterFill {
+  background: var(--gold);
+}
+
+.max .meterTrack {
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
+/* ---------- مشاهدهٔ همهٔ امکانات ---------- */
+
+.details {
+  margin-top: 18px;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.7;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.more:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.plus .more:hover {
+  color: var(--gold);
+}
+
+.max .more {
+  color: var(--text-secondary);
+}
+
+.max .more:hover {
+  color: var(--gold-soft);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+}
+
+.moreChevron {
+  flex: none;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.more[aria-expanded="true"] .moreChevron {
+  transform: rotate(180deg);
+}
+
+/* باز و بسته شدن نرمِ جزئیات با تغییر ارتفاع ردیف شبکه */
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapseInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+}
+
+.plus .detailList {
+  border-top-color: color-mix(in srgb, var(--gold) 16%, transparent);
+}
+
+.max .detailList {
+  border-top-color: color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.detailLabel {
+  color: var(--text-muted);
+}
+
+.max .detailLabel {
+  color: var(--text-secondary);
+}
+
+.detailValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.detailValue svg {
+  flex: none;
+  color: var(--ok);
+}
+
+.detailValue[data-off="true"] {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detailValue[data-off="true"] svg {
+  color: currentColor;
+}
+
+.max .detailValue {
+  color: var(--gold-soft);
+}
+
+.max .detailValue svg {
+  color: var(--gold);
+}
+
+.max .detailValue[data-off="true"] {
+  color: var(--text-muted);
+}
+
+.max .detailValue[data-off="true"] svg {
+  color: currentColor;
+}
+
+/* ---------- دکمه ---------- */
 
 .cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 26px;
-  padding: 11px 16px;
+  margin-top: 10px;
+  padding: 12px 16px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition:
-    border-color 0.16s ease,
-    color 0.16s ease;
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
-.cta:hover {
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+.cta:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.free .cta:hover {
+  border-color: var(--steel);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
 }
 
 .plus .cta {
-  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
-  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 700;
+  box-shadow: 0 12px 26px -16px color-mix(in srgb, var(--gold) 90%, transparent);
 }
 
 .plus .cta:hover {
-  border-color: var(--gold);
+  border-color: var(--gold-soft);
+  background: var(--gold-soft);
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--gold) 80%, transparent);
 }
 
 .max .cta {
-  border-color: color-mix(in srgb, var(--violet) 55%, transparent);
-  color: var(--violet-soft);
+  border-color: color-mix(in srgb, var(--gold-soft) 55%, transparent);
+  color: var(--gold-soft);
 }
 
 .max .cta:hover {
-  border-color: var(--violet-soft);
+  border-color: var(--gold-soft);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 /* ---------- پانوشت ---------- */
@@ -226,7 +582,7 @@
 .footNoteWrap {
   width: 100%;
   max-width: var(--page-width);
-  margin: 28px auto 0;
+  margin: 32px auto 0;
   padding: 0 var(--gutter);
   text-align: center;
 }
@@ -239,18 +595,36 @@
   color: var(--text-muted);
 }
 
+/* ---------- حرکت کمتر ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transform: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .collapse,
+  .moreChevron {
+    transition: none;
+  }
+}
+
 /* ---------- باریک‌تر ---------- */
 
 @media (max-width: 1100px) {
   .grid {
-    gap: 12px;
+    gap: 14px;
   }
 
   .card {
-    padding: 22px 20px;
+    padding: 24px 22px;
   }
 
   .priceNum {
-    font-size: 28px;
+    font-size: 34px;
   }
 }

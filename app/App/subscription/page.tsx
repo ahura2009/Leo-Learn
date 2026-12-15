@@ -6,7 +6,7 @@ import { useRequireProfile } from "../hooks/useRequireProfile";
 import ui from "../components/Ui.module.css";
 import styles from "./subscription.module.css";
 
-import { PLANS, ALL_PLANS } from "@/lib/plans";
+import { PLANS, ALL_PLANS, PLAN_COMPARISON } from "@/lib/plans";
 
 /* اشتراک — سه پلن Free / Plus / Max، همه ماهانه. پلن‌ها از lib/plans
    می‌آیند تا لندینگ و اپ یک قیمت و یک فهرست امکانات داشته باشند. انتخاب
@@ -129,32 +129,7 @@ const COLUMNS = [
   { id: "max", label: "Max" },
 ];
 
-const COMPARISON: { label: string; values: string[] }[] = [
-  {
-    label: 'قیمت ماهانه (تومان)',
-    values: ['۰', '۴۹۹٬۰۰۰', '۸۸۹٬۰۰۰'],
-  },
-  {
-    label: 'سناریوها',
-    values: ['درس کافه', 'بیشتر', 'تازه، زودتر'],
-  },
-  {
-    label: 'ابزارها',
-    values: ['سقف ماهانه', 'بدون سقف', 'بدون سقف'],
-  },
-  {
-    label: 'مرور فاصله‌دار واژه',
-    values: ['دارد', 'دارد', 'دارد'],
-  },
-  {
-    label: 'پیشرفت روی مرورگر',
-    values: ['دارد', 'دارد', 'دارد'],
-  },
-  {
-    label: 'پشتیبانی مستقیم',
-    values: ['—', 'دارد', 'با اولویت'],
-  },
-];
+/* جدول مقایسه در lib/plans است تا لندینگ و این صفحه یک منبع داشته باشند. */
 
 function Check() {
   return (
@@ -486,7 +461,7 @@ export default function SubscriptionPage() {
               </tr>
             </thead>
             <tbody>
-              {COMPARISON.map((row) => (
+              {PLAN_COMPARISON.map((row) => (
                 <tr key={row.label}>
                   <th scope="row">{row.label}</th>
                   {row.values.map((value, index) => (
