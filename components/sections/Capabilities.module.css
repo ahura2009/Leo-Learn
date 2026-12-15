@@ -95,8 +95,9 @@
   animation-name: fall;
 }
 
-/* روی هر ستون جداگانه توقف می‌کند تا فقط همان کارت‌ها خوانده شوند */
-.column:hover .track {
+/* روی هر ستون کناری جداگانه توقف می‌کند تا فقط همان کارت‌ها خوانده شوند؛
+   ستون وسط با هاور نمی‌ایستد و ریزش ادامه دارد. */
+.column:not(.columnMain):hover .track {
   animation-play-state: paused;
 }
 
