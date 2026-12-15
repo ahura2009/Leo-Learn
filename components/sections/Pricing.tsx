@@ -6,11 +6,15 @@ import {
   Check,
   ChevronDown,
   Coffee,
+  Crown,
   Headset,
   Layers,
   Minus,
   Repeat2,
   Rocket,
+  Sprout,
+  Star,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -29,26 +33,62 @@ import styles from "./Pricing.module.css";
    امکانات داشته باشند.
 
    طرح: هر پلن هویت خودش را دارد — Free آرام و بی‌رنگ، Plus با حاشیهٔ
-   طلایی و دکمهٔ پر به‌عنوان پیشنهاد ما، Max سرمه‌ایِ تیره با جزئیات
-   طلایی. امکانات آیکون دارند و سقف ابزارها به‌جای عدد، با نوار نمایش
-   داده می‌شود؛ چون سقف عددیِ ثابتی در کد اپ تعریف نشده، هیچ عددی
-   از خودمان نمی‌گذاریم. «همهٔ امکانات» همان جدول مقایسهٔ واقعی اپ است. */
+   طلایی و دکمهٔ پر به‌عنوان پیشنهاد ما، Max سرمه‌ایِ تیره با قاب و
+   جزئیات طلایی. هر امکان یک خط توضیح کوتاه دارد که از `docs/truth.md`
+   می‌آید. «همهٔ امکانات» همان جدول مقایسهٔ واقعی اپ است. */
 
 type FeatureVisual = {
   icon: LucideIcon;
-  /** فقط ابزارها سقف دارند؛ مقدارش نوعِ نوار است، نه یک عدد */
-  meter?: "capped" | "uncapped";
+  /** یک خط توضیح زیر عنوان امکان — همه از قابلیت‌های واقعی محصول */
+  hint: string;
+  /** امکان شاخص پلن که جدا برجسته می‌شود */
+  star?: boolean;
 };
 
 const FEATURE_VISUALS: Record<string, FeatureVisual> = {
-  "درس کافه": { icon: Coffee },
-  "مرور واژه‌ها": { icon: Repeat2 },
-  "سناریوهای بیشتر": { icon: Layers },
-  "سناریوهای تازه، زودتر": { icon: Rocket },
-  "ابزارها با سقف ماهانه": { icon: Boxes, meter: "capped" },
-  "ابزارها بدون سقف": { icon: Boxes, meter: "uncapped" },
-  "پشتیبانی مستقیم": { icon: Headset },
-  "پشتیبانی با اولویت": { icon: Headset },
+  "گفت‌وگوی تصویری با لئو": {
+    icon: Video,
+    hint: "فقط در پلن Max",
+    star: true,
+  },
+  "درس کافه": {
+    icon: Coffee,
+    hint: "۵ مرحله، حدود ۱۱ دقیقه، بازخورد فارسی",
+  },
+  "ابزارها با سقف ماهانه": {
+    icon: Boxes,
+    hint: "بررسی متن، دیکشنری، فلش‌کارت و تلفظ",
+  },
+  "ابزارها بدون سقف": {
+    icon: Boxes,
+    hint: "بررسی متن، دیکشنری، فلش‌کارت و تلفظ",
+  },
+  "مرور واژه‌ها": {
+    icon: Repeat2,
+    hint: "مرور فاصله‌دار تا واژه‌ها در ذهنت بمانند",
+  },
+  "سناریوهای بیشتر": {
+    icon: Layers,
+    hint: "موقعیت‌های بیشتری برای تمرین",
+  },
+  "سناریوهای تازه، زودتر": {
+    icon: Rocket,
+    hint: "هر سناریوی جدید، اول دست تو",
+  },
+  "پشتیبانی مستقیم": {
+    icon: Headset,
+    hint: "جواب مستقیم از تیم",
+  },
+  "پشتیبانی با اولویت": {
+    icon: Headset,
+    hint: "جواب از تیم، پیش از بقیه",
+  },
+};
+
+const PLAN_ICONS: Record<PlanTone, LucideIcon> = {
+  free: Sprout,
+  plus: Star,
+  max: Crown,
 };
 
 /* ردیف اول جدول مقایسه قیمت است و بالای کارت دیده می‌شود؛ بقیهٔ ردیف‌ها
@@ -70,7 +110,6 @@ export function Pricing() {
         <h2 id="pricing-title" className={styles.title}>
           اشتراک‌ها
         </h2>
-        <p className={styles.lead}>ماهانه، بدون تعهد بلندمدت.</p>
       </Reveal>
 
       <div className={styles.grid}>
@@ -78,6 +117,7 @@ export function Pricing() {
           const isFree = plan.id === "free";
           const isOpen = openPlan === plan.id;
           const badge = BADGES[plan.tone];
+          const PlanIcon = PLAN_ICONS[plan.tone];
           const column = PLAN_ORDER.indexOf(plan.tone);
           const detailsId = `plan-details-${plan.id}`;
 
@@ -92,6 +132,9 @@ export function Pricing() {
 
                 <header className={styles.cardHead}>
                   <div className={styles.nameRow}>
+                    <span className={styles.emblem} aria-hidden="true">
+                      <PlanIcon size={19} strokeWidth={1.9} />
+                    </span>
                     <h3 className={styles.planName} dir="ltr">
                       {plan.name}
                     </h3>
@@ -119,21 +162,25 @@ export function Pricing() {
                     const Icon = visual?.icon ?? Check;
 
                     return (
-                      <li key={feature} className={styles.feature}>
+                      <li
+                        key={feature}
+                        className={`${styles.feature}${
+                          visual?.star ? ` ${styles.featureStar}` : ""
+                        }`}
+                      >
                         <span className={styles.featureIcon} aria-hidden="true">
                           <Icon size={17} strokeWidth={1.8} />
                         </span>
                         <span className={styles.featureBody}>
-                          <span className={styles.featureText}>{feature}</span>
-                          {visual?.meter ? (
-                            <span
-                              className={styles.meter}
-                              data-kind={visual.meter}
-                              aria-hidden="true"
-                            >
-                              <span className={styles.meterTrack}>
-                                <span className={styles.meterFill} />
-                              </span>
+                          <span className={styles.featureTitle}>
+                            <span className={styles.featureText}>{feature}</span>
+                            {visual?.star ? (
+                              <span className={styles.starTag}>ویژه</span>
+                            ) : null}
+                          </span>
+                          {visual?.hint ? (
+                            <span className={styles.featureHint}>
+                              {visual.hint}
                             </span>
                           ) : null}
                         </span>
