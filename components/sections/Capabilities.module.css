@@ -10,7 +10,7 @@
    ============================================================ */
 
 .capabilities {
-  padding: 112px 0 48px;
+  padding: 40px 0 24px;
   background: transparent;
 }
 
@@ -41,16 +41,6 @@
   color: var(--gold);
 }
 
-.subtitle {
-  max-width: 640px;
-  margin-top: 14px;
-  font-family: var(--font-body);
-  font-size: 19px;
-  font-weight: 400;
-  line-height: 2;
-  color: var(--text-secondary);
-}
-
 /* ---------- سه ستون ---------- */
 
 .board {
@@ -59,28 +49,31 @@
   gap: 26px;
   width: 100%;
   max-width: 1320px;
-  margin: 52px auto 0;
+  margin: 28px auto 0;
   padding: 0 var(--gutter);
 }
 
 /* قاب ستون: ارتفاع ثابت، سر و ته محو. ماسک به‌جای پردهٔ رنگی، تا
-   کارت‌ها نرم تمام شوند. */
+   کارت‌ها نرم تمام شوند. ارتفاع قاب با کارت‌های کوتاه‌شدهٔ ستون وسط
+   هم‌اندازه است تا کارتِ وسط کامل داخل ناحیهٔ شفاف بایستد. */
 .column {
+  --column-h: 530px;
+  --fade: 9%;
   position: relative;
-  height: 660px;
+  height: var(--column-h);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 9%,
-    #000 91%,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
-    #000 9%,
-    #000 91%,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
     transparent 100%
   );
 }
@@ -132,7 +125,11 @@
    آرام شروع می‌شود، وسط تند است و آرام می‌ایستد. بعد از پلهٔ پنجم،
    نسخهٔ دوم دقیقاً همان تصویر اول است، پس حلقه بی‌درز می‌بندد. */
 .reel {
-  animation: reel 30s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  /* کارتِ در حال استراحت باید داخل ناحیهٔ کاملاً شفافِ ماسک بنشیند؛
+     margin-top بدون تغییر دادن ارتفاع ترک، کل ریل را به اندازهٔ نوارِ
+     محوِ بالا پایین می‌آورد تا لبهٔ بالای کارت بریده نشود. */
+  margin-top: calc(var(--column-h) * 0.09 + 3px);
+  animation: reel 20s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
 }
 
 @keyframes reel {
@@ -208,7 +205,7 @@
 }
 
 /* قاب تصویر — تا آمدن عکس نهایی خالی و آرام می‌ماند.
-   کناری‌ها کوتاه‌اند؛ وسط بلندتر است تا در حالت ریلز، کارت
+   کناری‌ها کوتاه‌اند؛ قاب وسط بلندتر است تا در حالت ریلز، کارت
    همسایه فقط از لبهٔ قاب بیرون بزند. */
 .media {
   position: relative;
@@ -229,8 +226,10 @@
     );
 }
 
+/* کارت وسط سه‌چهارمِ ارتفاع قبل است (۵۶۸ → ۴۲۶ پیکسل): با همان عرض،
+   نسبت قاب تصویر ۳/۴ به ۱۷/۱۶ می‌رسد تا ارتفاع کل کارت ×۰٫۷۵ شود. */
 .columnMain .media {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 17 / 16;
 }
 
 .media img {
@@ -264,6 +263,10 @@
 
   .track {
     animation: none;
+  }
+
+  .reel {
+    margin-top: 0;
   }
 
   .duplicate {

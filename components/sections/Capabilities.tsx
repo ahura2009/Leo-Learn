@@ -119,15 +119,12 @@ export function Capabilities() {
         <h2 id="capabilities-title" className={styles.title}>
           هر قدم یادگیری، <span className={styles.accent}>با لئو</span>
         </h2>
-        <p className={styles.subtitle}>
-          از انتخاب موقعیت تا حرف زدن با لئو؛ هر کارت، یک کار واقعی در اپ است.
-        </p>
       </Reveal>
 
       <div className={styles.board}>
         <Column
           items={tools}
-          speed={68}
+          speed={44}
           direction="down"
           label="ابزارهای همراه"
         />
@@ -139,7 +136,7 @@ export function Capabilities() {
         />
         <Column
           items={support}
-          speed={62}
+          speed={40}
           direction="down"
           label="پیشرفت و پشتیبانی"
         />
