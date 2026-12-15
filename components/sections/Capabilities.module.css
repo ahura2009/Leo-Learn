@@ -129,7 +129,8 @@
      margin-top بدون تغییر دادن ارتفاع ترک، کل ریل را به اندازهٔ نوارِ
      محوِ بالا پایین می‌آورد تا لبهٔ بالای کارت بریده نشود. */
   margin-top: calc(var(--column-h) * 0.09 + 3px);
-  animation: reel 20s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  /* ۱۰ ثانیه برای پنج کارت: هر پله (کارت + مکث) ۲۰٪ یعنی ۲ ثانیه است. */
+  animation: reel 10s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
 }
 
 @keyframes reel {
