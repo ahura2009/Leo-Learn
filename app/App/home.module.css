@@ -1,19 +1,37 @@
-/* صفحهٔ خانه — بنر فصل/قسمت و مسیر قسمت‌ها.
-   رنگ‌ها فقط از توکن‌های design-system.css می‌آیند. هر قسمت یک tone دارد
-   که سه متغیر می‌سازد:
-     --ep       رنگ پرِ دایرهٔ قسمت و بنر
-     --ep-ink   رنگ آیکون و متن روی آن (سرمه‌ای تیره روی رنگ‌های روشن، سفید روی تیره‌ها)
-     --ep-edge  لبهٔ پایینی سه‌بعدی دکمه */
+/* صفحهٔ خانه — مسیر یادگیری، بنر فصل، مأموریت‌ها، رویداد، صندوق، نشان‌ها
+   و لایه‌های جشن. رنگ‌ها فقط از توکن‌های design-system.css می‌آیند.
+   هر قسمت یک tone دارد که این متغیرها را می‌سازد:
+     --ep       رنگ پرِ دایره و لهجهٔ قسمت
+     --ep-ink   رنگ آیکون و متن روی آن
+     --ep-edge  لبهٔ پایینی سه‌بعدی
+     --ep-soft  ته‌رنگ ملایم برای زمینهٔ آیکون
+     --ep-icon  رنگ خوانای آیکون روی ته‌رنگ */
 
 .screen {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .screen::-webkit-scrollbar {
   display: none;
+}
+
+.pane {
+  animation: paneIn 0.3s var(--ll-ease) both;
+}
+@keyframes paneIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- رنگ ده قسمت ---------- */
@@ -69,15 +87,58 @@
   --ep-edge: var(--ll-primary-press);
 }
 
+.toneGreen,
+.toneSky,
+.toneSunny,
+.toneCoral,
+.toneOrange,
+.toneGreenDeep,
+.toneSkyDeep,
+.toneCoralDeep,
+.toneSunnyDeep,
+.toneOrangeDeep {
+  --ep-soft: color-mix(in srgb, var(--ep) 15%, var(--ll-surface));
+  --ep-icon: color-mix(in srgb, var(--ep) 72%, var(--ll-text));
+}
+
 /* ---------- بنر فصل و قسمت ---------- */
 
 .banner {
-  margin: 6px 16px 0;
-  padding: 13px 18px 15px;
+  position: relative;
+  overflow: hidden;
+  margin: 4px 16px 0;
+  padding: 13px 18px 14px;
   border-radius: var(--ll-r-lg);
   background: var(--ep);
   color: var(--ep-ink);
   box-shadow: 0 4px 0 var(--ep-edge);
+  transition: background-color 0.35s var(--ll-ease), box-shadow 0.35s var(--ll-ease);
+}
+.banner::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -36px;
+  top: -52px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ep-ink) 10%, transparent);
+  pointer-events: none;
+}
+.bannerBody {
+  position: relative;
+  z-index: 1;
+  animation: bannerIn 0.45s var(--ll-ease-spring) both;
+}
+@keyframes bannerIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .kicker {
   margin: 0;
@@ -85,7 +146,7 @@
   font-weight: 700;
   font-size: 12.5px;
   line-height: 1.5;
-  opacity: 0.82;
+  opacity: 0.84;
 }
 .bannerTitle {
   margin: 1px 0 0;
@@ -94,67 +155,290 @@
   font-size: 21px;
   line-height: 1.5;
 }
+.bannerFoot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+}
+.miniTrack {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--ll-r-pill);
+  background: color-mix(in srgb, var(--ep-ink) 16%, transparent);
+  overflow: hidden;
+}
+.miniFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ep-ink);
+  transition: width 0.6s var(--ll-ease);
+}
+.miniLabel {
+  flex: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- سر فصل (کارت سرمه‌ای) ---------- */
+
+.seasonHead {
+  margin: 14px 16px 0;
+  padding: 14px 16px 14px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+  border: 1px solid var(--ll-primary-edge);
+  box-shadow: 0 4px 0 var(--ll-primary-press), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.seasonTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.seasonChip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 11.5px;
+  line-height: 1;
+}
+.seasonName {
+  margin: 6px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ll-on-primary);
+}
+.seasonStat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  white-space: nowrap;
+}
+.seasonStat b {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ll-sunny);
+}
+.seasonStat span {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ll-on-primary) 74%, transparent);
+}
+.seasonBar {
+  height: 9px;
+  margin-top: 11px;
+  border-radius: var(--ll-r-pill);
+  background: color-mix(in srgb, var(--ll-on-primary) 16%, transparent);
+  overflow: hidden;
+}
+.seasonFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ll-sunny);
+  transition: width 0.6s var(--ll-ease);
+}
 
 /* ---------- مسیر قسمت‌ها ---------- */
 
-.path {
+.track {
+  --rowH: 156px;
+  position: relative;
+  height: calc(var(--rows, 10) * var(--rowH));
+  margin-top: 6px;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.line {
+  fill: none;
+  stroke: var(--ll-border-strong);
+  stroke-width: 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.lineDone {
+  fill: none;
+  stroke: var(--ll-green);
+  stroke-width: 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+}
+
+.rows {
   list-style: none;
   margin: 0;
-  padding: 30px 0 40px;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+.row {
+  position: relative;
+  height: var(--rowH);
+}
+/* جابه‌جایی افقی نسبت به عرض مسیر: --dx کسری از عرض است */
+.shift {
+  position: relative;
+  left: calc(var(--dx, 0) * 100%);
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
 }
 
-.ep {
+.epHead {
+  height: 26px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: 168px;
-  transform: translateX(var(--dx, 0px));
+  gap: 6px;
+  white-space: nowrap;
 }
-
 .epTitle {
+  padding: 3px 9px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-bg);
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13.5px;
+  line-height: 1;
   color: var(--ll-text);
-  text-align: center;
-  text-wrap: balance;
 }
-.ep[data-status="done"] .epTitle {
+.row[data-status="completed"] .epTitle {
   font-weight: 500;
   color: var(--ll-text-2);
 }
-.ep[data-status="locked"] .epTitle {
+.row[data-status="locked"] .epTitle {
   font-weight: 500;
   color: var(--ll-text-3);
 }
+.specialTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 10.5px;
+  line-height: 1;
+}
+.specialTag svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
 
+.nodeZone {
+  position: relative;
+  width: 100%;
+  height: 88px;
+  display: grid;
+  place-items: center;
+}
+
+/* حلقهٔ پیشرفت دور درس فعلی */
+.ring {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.ringTrack {
+  fill: none;
+  stroke: var(--ll-border-strong);
+  stroke-width: 6;
+}
+.ringFill {
+  fill: none;
+  stroke: var(--ll-sunny);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.pulse {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--ep);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulse 2.6s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+/* دکمهٔ دایره‌ای قسمت — عمق با لبهٔ پایین و هایلایت بالا */
 .node {
   position: relative;
   display: grid;
   place-items: center;
-  width: 66px;
-  height: 66px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: var(--ep);
   color: var(--ep-ink);
-  box-shadow: 0 5px 0 var(--ep-edge);
+  box-shadow:
+    0 6px 0 var(--ep-edge),
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.1);
   appearance: none;
   cursor: pointer;
   transition:
     transform var(--ll-dur-fast) var(--ll-ease),
-    box-shadow var(--ll-dur-fast) var(--ll-ease);
+    box-shadow var(--ll-dur-fast) var(--ll-ease),
+    filter var(--ll-dur-base) var(--ll-ease),
+    background-color 0.3s var(--ll-ease);
+}
+.node:hover:not(:disabled) {
+  filter: brightness(1.05);
 }
 .node:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 var(--ep-edge);
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 var(--ep-edge),
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.1);
 }
 .node:focus-visible {
   outline: 3px solid var(--ll-sky);
@@ -166,141 +450,1040 @@
   height: 34px;
 }
 
-/* قسمت فعلی: کمی بزرگ‌تر، با حلقهٔ نبض‌دار */
-.ep[data-status="current"] .node {
-  width: 78px;
-  height: 78px;
-  box-shadow: 0 6px 0 var(--ep-edge);
+.row[data-status="completed"] .node {
+  width: 64px;
+  height: 64px;
+  box-shadow:
+    0 5px 0 var(--ep-edge),
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.1);
 }
-.ep[data-status="current"] .nodeIcon {
+.row[data-status="completed"] .nodeIcon {
+  width: 30px;
+  height: 30px;
+}
+
+.row[data-status="available"] .node {
+  width: 70px;
+  height: 70px;
+}
+
+.row[data-status="current"] .node {
+  width: 82px;
+  height: 82px;
+  box-shadow:
+    0 7px 0 var(--ep-edge),
+    inset 0 4px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+}
+.row[data-status="current"] .nodeIcon {
   width: 40px;
   height: 40px;
 }
-.ep[data-status="current"] .node::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  border: 3px solid var(--ep);
-  opacity: 0;
-  pointer-events: none;
-  animation: ring 2.4s ease-out infinite;
-}
-@keyframes ring {
-  0% {
-    transform: scale(0.88);
-    opacity: 0.7;
-  }
-  70%,
-  100% {
-    transform: scale(1.2);
-    opacity: 0;
-  }
-}
 
-/* قسمت‌های قفل: همان رنگ قسمت، کم‌رنگ و بی‌لبه تا بازِ بعدی به چشم بیاید */
-.ep[data-status="locked"] .node {
-  background: color-mix(in srgb, var(--ep) 14%, var(--ll-surface));
-  color: color-mix(in srgb, var(--ep) 64%, var(--ll-text-2));
-  border: 1.5px solid color-mix(in srgb, var(--ep) 40%, var(--ll-border));
+/* قفل: همان رنگ قسمت، کم‌رنگ و بی‌لبه */
+.row[data-status="locked"] .node {
+  width: 60px;
+  height: 60px;
+  background: color-mix(in srgb, var(--ep) 10%, var(--ll-surface));
+  color: color-mix(in srgb, var(--ep) 52%, var(--ll-text-3));
+  border: 1.5px solid color-mix(in srgb, var(--ep) 32%, var(--ll-border));
   box-shadow: none;
   cursor: default;
 }
+.row[data-status="locked"] .nodeIcon {
+  width: 28px;
+  height: 28px;
+}
 
-.done {
+/* رویداد ویژه: مربعِ گردِ طلایی با حلقهٔ روشن */
+.row[data-status="special"] .node {
+  --ep: var(--ll-sunny);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-sunny-deep);
+  width: 78px;
+  height: 78px;
+  border-radius: 26px;
+  box-shadow:
+    0 6px 0 var(--ep-edge),
+    0 0 0 5px color-mix(in srgb, var(--ll-sunny) 18%, transparent),
+    inset 0 3px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+.row[data-status="special"] .nodeIcon {
+  width: 36px;
+  height: 36px;
+}
+.row[data-status="special"][data-joined="true"] .node {
+  box-shadow:
+    0 6px 0 var(--ep-edge),
+    0 0 0 5px color-mix(in srgb, var(--ll-green) 22%, transparent),
+    inset 0 3px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* نشان‌های گوشهٔ دایره */
+.done,
+.lockBadge,
+.spark {
   position: absolute;
-  inset-inline-end: -4px;
-  bottom: -4px;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
   border-radius: 50%;
+  border: 2px solid var(--ll-bg);
+}
+.done {
+  inset-inline-end: -3px;
+  bottom: -3px;
+  width: 27px;
+  height: 27px;
   background: var(--ll-surface);
   color: var(--ll-green-ink);
-  border: 2px solid var(--ll-bg);
   box-shadow: var(--ll-shadow-xs);
 }
 .done svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+.lockBadge {
+  inset-inline-end: -4px;
+  bottom: -4px;
+  width: 23px;
+  height: 23px;
+  background: var(--ll-surface);
+  color: var(--ll-text-3);
+}
+.lockBadge svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+.spark {
+  inset-inline-end: -6px;
+  top: -6px;
+  width: 28px;
+  height: 28px;
+  background: var(--ll-primary);
+  color: var(--ll-sunny);
+  border-color: var(--ll-bg);
+}
+.spark svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+/* برچسب «ادامه بده» زیر درس فعلی */
+.cta {
+  position: absolute;
+  top: calc(50% + 55px);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding-inline: 13px 9px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ep);
+  color: var(--ep-ink);
+  box-shadow: 0 3px 0 var(--ep-edge);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  animation: ctaFloat 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.cta svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+@keyframes ctaFloat {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -3px);
+  }
+}
+
+/* انیمیشن لحظهٔ تمام شدن درس */
+.row[data-just="true"] .node {
+  animation: nodeCheer 0.7s var(--ll-ease-spring);
+}
+.row[data-just="true"] .done,
+.row[data-just="true"] .spark {
+  animation: badgePop 0.5s 0.18s var(--ll-ease-spring) both;
+}
+@keyframes nodeCheer {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.16) rotate(-4deg);
+  }
+  65% {
+    transform: scale(0.96) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* یادداشت پایان نقشه و دروازهٔ فصل بعد */
+.pathNote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 16px 0;
+  padding: 11px 14px;
+  border-radius: var(--ll-r-md);
+  border: 1.5px dashed var(--ll-border-strong);
+  color: var(--ll-text-2);
+}
+.pathNoteIc {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--ll-surface-2);
+  color: var(--ll-text-3);
+}
+.pathNoteIc svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.pathNote b {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ll-text);
+}
+.pathNote span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ll-text-3);
+}
+
+.gate {
+  margin: 12px 16px 0;
+  padding: 14px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.gateHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gateLock {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--ll-surface-2);
+  color: var(--ll-text-3);
+}
+.gateLock svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.gateTitle {
+  flex: 1;
+  min-width: 0;
+}
+.gateTitle b {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.gateTitle span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ll-text-3);
+}
+.gateScore {
+  margin-top: 12px;
+}
+.gateScoreRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--ll-text-2);
+}
+.gateScoreRow b {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ll-text);
+  font-variant-numeric: tabular-nums;
+}
+.gateBar {
+  height: 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+  overflow: hidden;
+}
+.gateFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ll-sunny);
+  transition: width 0.6s var(--ll-ease);
+}
+.gateHint {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ll-text-2);
+}
+.gateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  color: var(--ll-primary-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.gateLink:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.gateLink svg {
   display: block;
   width: 14px;
   height: 14px;
 }
 
-.continue {
+/* ---------- بخش‌های بازی‌وارسازی ---------- */
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 16px 34px;
+}
+
+.panel {
+  padding: 14px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.panelKicker {
+  margin: 0 0 1px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ll-text-3);
+}
+.panelTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.countPill {
+  flex: none;
   display: inline-flex;
   align-items: center;
   height: 26px;
-  padding: 0 13px;
+  padding: 0 10px;
   border-radius: var(--ll-r-pill);
-  background: var(--ep);
-  color: var(--ep-ink);
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 12px;
   line-height: 1;
-  box-shadow: 0 3px 0 var(--ep-edge);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- شیت «دربارهٔ امتیاز» ---------- */
+/* ---------- مأموریت‌های روزانه ---------- */
 
-.scoreSheet {
+.questList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface-2);
+  border: 1px solid transparent;
+  transition:
+    background-color 0.3s var(--ll-ease),
+    border-color 0.3s var(--ll-ease);
+}
+.quest[data-done="true"] {
+  background: var(--ll-green-soft);
+  border-color: color-mix(in srgb, var(--ll-green) 38%, transparent);
+}
+.questIc {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--ep-soft);
+  color: var(--ep-icon);
+  transition: transform 0.3s var(--ll-ease-spring);
+}
+.quest[data-done="true"] .questIc {
+  background: var(--ll-surface);
+  color: var(--ll-green-ink);
+  transform: scale(1.04);
+}
+.questIc svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.questBody {
+  flex: 1;
+  min-width: 0;
+}
+.questTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.questTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ll-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.questReward {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.questBarRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.questBar {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+  overflow: hidden;
+}
+.questFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ep);
+  transition: width 0.6s var(--ll-ease);
+}
+.quest[data-done="true"] .questFill {
+  background: var(--ll-green);
+}
+.questCount {
+  flex: none;
+  min-width: 40px;
+  text-align: start;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--ll-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.questCheck {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ll-green);
+  color: var(--ll-primary-press);
+  animation: badgePop 0.45s var(--ll-ease-spring) both;
+}
+.questCheck svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- رویداد هفتهٔ کافه ---------- */
+
+.event {
+  position: relative;
+  overflow: hidden;
+  padding-block: 16px;
+  padding-inline-start: 16px;
+  padding-inline-end: 122px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+  border: 1px solid var(--ll-primary-edge);
+  box-shadow: 0 4px 0 var(--ll-primary-press);
+  min-height: 172px;
+}
+.eventArt {
   position: absolute;
-  z-index: 11;
-  inset-inline: 12px;
-  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-  padding: 10px 16px 16px;
-  border-radius: var(--ll-r-xl);
+  inset-inline-end: 2px;
+  bottom: 0;
+  width: 118px;
+  height: 158px;
+  pointer-events: none;
+}
+.eventArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+.eventTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1;
+}
+.eventTag svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+}
+.eventTitle {
+  margin: 8px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ll-on-primary);
+}
+.eventLead {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--ll-on-primary) 80%, transparent);
+}
+.eventDays {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+.day {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1;
+  border: 1.5px solid color-mix(in srgb, var(--ll-on-primary) 26%, transparent);
+  color: color-mix(in srgb, var(--ll-on-primary) 62%, transparent);
+}
+.dayDone {
+  background: var(--ll-sunny);
+  border-color: var(--ll-sunny);
+  color: var(--ll-primary-press);
+}
+.dayToday {
+  border-color: var(--ll-sunny);
+  color: var(--ll-sunny);
+  animation: dayPulse 2s ease-in-out infinite;
+}
+@keyframes dayPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ll-sunny) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ll-sunny) 0%, transparent);
+  }
+}
+.eventDaysLabel {
+  margin-inline-start: 4px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--ll-on-primary);
+  white-space: nowrap;
+}
+.eventCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+  box-shadow: 0 3px 0 var(--ll-sunny-deep);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  transition: transform var(--ll-dur-fast) var(--ll-ease), box-shadow var(--ll-dur-fast) var(--ll-ease);
+}
+.eventCta:hover {
+  background: var(--ll-sunny-ink);
+}
+.eventCta:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ll-sunny-deep);
+}
+.eventCta:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+}
+.eventCta[data-done="true"] {
+  background: color-mix(in srgb, var(--ll-on-primary) 16%, transparent);
+  color: var(--ll-on-primary);
+  box-shadow: none;
+  cursor: default;
+}
+.eventCta[data-done="true"]:hover {
+  background: color-mix(in srgb, var(--ll-on-primary) 16%, transparent);
+}
+.eventCta svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- صندوق پاداش ---------- */
+
+.chest {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 10px;
+}
+.chestArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--ll-surface-2);
+  transition: background-color 0.35s var(--ll-ease);
+}
+.chestArt img {
+  display: block;
+  height: 44px;
+  width: auto;
+  transition: filter 0.3s var(--ll-ease), transform 0.3s var(--ll-ease-spring);
+}
+.chest[data-state="locked"] .chestArt img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.chest[data-state="ready"] .chestArt {
+  background: var(--ll-sunny-soft);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ll-sunny) 20%, transparent);
+  animation: chestBob 2.2s ease-in-out infinite;
+}
+.chest[data-state="opened"] .chestArt {
+  background: var(--ll-green-soft);
+}
+.chest[data-state="opened"] .chestArt img {
+  opacity: 0.85;
+}
+.chestShake .chestArt {
+  animation: chestShake 0.42s ease-in-out;
+}
+@keyframes chestBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+}
+@keyframes chestShake {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  20% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+  45% {
+    transform: rotate(8deg) scale(1.08);
+  }
+  70% {
+    transform: rotate(-5deg) scale(1.04);
+  }
+}
+.chestBody {
+  min-width: 0;
+}
+.chestTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.chestDesc {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ll-text-2);
+}
+.chestFoot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chestReward {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ll-text-2);
+  white-space: nowrap;
+}
+.chestReward img {
+  display: block;
+  width: auto;
+}
+.chestRewardGem {
+  height: 17px;
+}
+.chestRewardXp {
+  height: 18px;
+  margin-inline-start: 4px;
+}
+.chestBtn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+  box-shadow: 0 4px 0 var(--ll-primary-press), inset 0 0 0 1px var(--ll-primary-edge);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  transition: transform var(--ll-dur-fast) var(--ll-ease), box-shadow var(--ll-dur-fast) var(--ll-ease), background-color var(--ll-dur-base) var(--ll-ease);
+}
+.chestBtn:hover:not(:disabled) {
+  background: var(--ll-primary-hover);
+}
+.chestBtn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ll-primary-press), inset 0 0 0 1px var(--ll-primary-edge);
+}
+.chestBtn:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+}
+.chestBtn:disabled {
+  background: var(--ll-surface-2);
+  color: var(--ll-text-3);
+  box-shadow: none;
+  cursor: default;
+}
+.chestBtn svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- نشان‌ها ---------- */
+
+.badgeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.badgeHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 4px;
+}
+.badgeHead h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.badgeHead span {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ll-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.badgeRow {
+  list-style: none;
+  margin: 0 -16px;
+  padding: 4px 16px 4px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.badgeRow::-webkit-scrollbar {
+  display: none;
+}
+.badge {
+  flex: 0 0 108px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px 11px;
+  border-radius: var(--ll-r-md);
   background: var(--ll-surface);
   border: 1px solid var(--ll-border);
-  box-shadow: var(--ll-shadow-lg);
-  opacity: 0;
-  transform: translateY(14px) scale(0.97);
-  transform-origin: 80% 100%;
-  pointer-events: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.34s var(--ll-ease-spring),
-    background-color var(--ll-dur-base) var(--ll-ease),
-    border-color var(--ll-dur-base) var(--ll-ease);
+  text-align: center;
+  transition: border-color var(--ll-dur-base) var(--ll-ease), transform var(--ll-dur-base) var(--ll-ease-spring);
 }
-.scoreSheetOpen {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
+.badge[data-earned="true"] {
+  border-color: color-mix(in srgb, var(--ep) 48%, var(--ll-border));
 }
-
-.grabber {
+.medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ep-soft);
+  border: 2px solid color-mix(in srgb, var(--ep) 55%, transparent);
+  transition: transform var(--ll-dur-base) var(--ll-ease-spring);
+}
+.badge[data-earned="true"] .medal {
+  background: var(--ep-soft);
+  border-color: var(--ep);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ep) 45%, transparent);
+  animation: medalPop 0.55s var(--ll-ease-spring) both;
+}
+@keyframes medalPop {
+  0% {
+    transform: scale(0.86);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.medal img {
   display: block;
-  width: 38px;
+  height: 30px;
+  width: auto;
+}
+.badge[data-earned="false"] .medal {
+  background: var(--ll-surface-2);
+  border-color: var(--ll-border);
+}
+.badge[data-earned="false"] .medal img {
+  filter: grayscale(1);
+  opacity: 0.42;
+}
+.medalLock {
+  position: absolute;
+  bottom: -4px;
+  inset-inline-start: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ll-surface);
+  border: 1.5px solid var(--ll-border);
+  color: var(--ll-text-3);
+}
+.medalLock svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+.badgeTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.badge[data-earned="false"] .badgeTitle {
+  color: var(--ll-text-2);
+}
+.badgeMeta {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ll-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.badge[data-earned="true"] .badgeMeta {
+  color: var(--ll-green-ink);
+}
+.badgeBar {
+  width: 100%;
   height: 4px;
-  margin: 0 auto 12px;
-  border-radius: 4px;
-  background: var(--ll-border-strong);
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+  overflow: hidden;
+}
+.badgeFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ep);
+  transition: width 0.5s var(--ll-ease);
 }
 
-.scoreHead {
+/* ---------- شیت درس و رویداد ---------- */
+
+.lessonHead {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.scoreFlag {
-  flex: 0 0 auto;
+.lessonIcon {
+  flex: none;
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 15px;
-  background: var(--ll-surface-2);
-  border: 1px solid var(--ll-border);
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background: var(--ep);
+  color: var(--ep-ink);
+  box-shadow: 0 4px 0 var(--ep-edge), inset 0 2px 0 rgba(255, 255, 255, 0.28);
 }
-.scoreFlag img {
+.lessonIcon svg {
   display: block;
-  width: 30px;
-  height: auto;
-  border-radius: 4px;
+  width: 28px;
+  height: 28px;
 }
-.scoreTitle {
+.lessonKicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ll-text-3);
+}
+.lessonTitle {
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 800;
@@ -308,69 +1491,19 @@
   line-height: 1.5;
   color: var(--ll-text);
 }
-.scoreLead {
-  margin: 2px 0 0;
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--ll-text-2);
-}
-.scoreLead b {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  color: var(--ll-text);
-}
-
-.scoreNote {
-  margin: 12px 0 12px;
-  padding: 10px 12px;
-  border-radius: var(--ll-r-md);
-  background: var(--ll-surface-2);
-  color: var(--ll-text-2);
-  font-size: 12.5px;
-  line-height: 1.8;
-}
-
-.seasonTable {
+.lessonMeta {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.seasonRow {
-  display: grid;
-  grid-template-columns: 1.15fr 0.8fr 1.45fr 0.8fr;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 10px;
-  border-radius: 11px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--ll-text-2);
-  font-variant-numeric: tabular-nums;
-}
-.seasonHead {
-  min-height: 26px;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 11.5px;
-  color: var(--ll-text-3);
-}
-.seasonName {
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  color: var(--ll-text);
+  margin-top: 12px;
 }
-.seasonRange {
-  color: var(--ll-text);
-}
-.seasonLevel {
-  justify-self: start;
+.chip {
   display: inline-flex;
   align-items: center;
-  height: 22px;
-  padding: 0 8px;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
   border-radius: var(--ll-r-pill);
   background: var(--ll-surface-2);
   color: var(--ll-text-2);
@@ -378,36 +1511,374 @@
   font-weight: 700;
   font-size: 11.5px;
   line-height: 1;
+  white-space: nowrap;
 }
-.seasonCurrent {
-  background: var(--ll-primary-soft);
-  color: var(--ll-primary-ink);
+.chip svg {
+  display: block;
+  width: 13px;
+  height: 13px;
 }
-.seasonCurrent .seasonName,
-.seasonCurrent .seasonRange {
-  color: var(--ll-primary-ink);
+.chipReward {
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
 }
-.seasonCurrent .seasonLevel {
+.lessonLead {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ll-text-2);
+}
+.lessonProgress {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface-2);
+}
+.lessonProgressRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--ll-text-2);
+}
+.lessonProgressRow b {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ll-text);
+  font-variant-numeric: tabular-nums;
+}
+.lessonProgressBar {
+  height: 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+  overflow: hidden;
+}
+.lessonProgressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ll-sunny);
+  transition: width 0.6s var(--ll-ease);
+}
+.lessonCta {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 14px;
+}
+
+/* ---------- لایهٔ جلوه‌ها: XP پرنده و کاغذرنگی ---------- */
+
+.fxLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+.flyXp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+  box-shadow: 0 3px 0 var(--ll-sunny-deep);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  animation: flyXp 0.95s cubic-bezier(0.45, -0.15, 0.55, 1) forwards;
+}
+@keyframes flyXp {
+  0% {
+    transform: translate(var(--fx), var(--fy)) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(var(--fx), calc(var(--fy) - 18px)) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--fx) + var(--tx)), calc(var(--fy) + var(--ty))) scale(0.72);
+    opacity: 0.15;
+  }
+}
+
+.burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.burst i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: confetti 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d, 0ms) forwards;
+}
+.burst i:nth-child(3n) {
+  width: 6px;
+  height: 10px;
+  border-radius: 3px;
+}
+.burst i:nth-child(3n + 1) {
+  border-radius: 50%;
+}
+@keyframes confetti {
+  0% {
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--px), var(--py)) scale(0.9) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- جشن صندوق پاداش ---------- */
+
+.rewardOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border: 0;
+  padding: 0;
+  background: var(--ll-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  cursor: default;
+}
+.rewardOverlayOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+.reward {
+  position: absolute;
+  z-index: 21;
+  top: 50%;
+  left: 50%;
+  width: min(320px, calc(100% - 36px));
+  padding: 18px 18px 18px;
+  border-radius: var(--ll-r-xl);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-lg);
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -46%) scale(0.88);
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    transform 0.42s var(--ll-ease-spring);
+}
+.rewardOpen {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+.rewardArt {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ll-sunny-soft);
+  border: 2px solid color-mix(in srgb, var(--ll-sunny) 55%, transparent);
+}
+.rewardArt img {
+  display: block;
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+  transform: translateY(-2px) scale(0.94);
+}
+.rewardOpen .rewardArt img {
+  animation: leoPop 0.6s 0.08s var(--ll-ease-spring) both;
+}
+@keyframes leoPop {
+  0% {
+    transform: translateY(8px) scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-2px) scale(0.94);
+    opacity: 1;
+  }
+}
+.rewardTitle {
+  margin: 14px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.rewardLead {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ll-text-2);
+}
+.rewardItems {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.rewardItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rewardItem img {
+  display: block;
+  width: auto;
+}
+.rewardGem {
+  height: 19px;
+}
+.rewardXp {
+  height: 20px;
+}
+.rewardBtn {
+  width: 100%;
+  margin-top: 16px;
+  min-height: 48px;
+}
+
+/* ---------- صفحهٔ «به‌زودی» تب‌های دیگر ---------- */
+
+.soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 62vh;
+  padding: 24px 28px;
+  text-align: center;
+}
+.soonIc {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 26px;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-sm);
+  margin-bottom: 6px;
+}
+.soonIc img {
+  display: block;
+  height: 46px;
+  width: auto;
+}
+.soonTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.soonLead {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ll-text-2);
+}
+.soonBtn {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1px solid var(--ll-border);
   background: var(--ll-surface);
   color: var(--ll-primary-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  appearance: none;
+  cursor: pointer;
 }
-.hereDot {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
+.soonBtn:active {
+  transform: scale(0.97);
+}
+.soonBtn:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ep[data-status="current"] .node::after {
+  .pane,
+  .bannerBody,
+  .pulse,
+  .cta,
+  .dayToday,
+  .chest[data-state="ready"] .chestArt,
+  .chestShake .chestArt,
+  .row[data-just="true"] .node,
+  .row[data-just="true"] .done,
+  .row[data-just="true"] .spark,
+  .badge[data-earned="true"] .medal,
+  .questCheck,
+  .rewardOpen .rewardArt img,
+  .flyXp,
+  .burst i {
     animation: none;
-    opacity: 0.55;
-    transform: none;
   }
+  .flyXp,
+  .burst {
+    display: none;
+  }
+  .miniFill,
+  .seasonFill,
+  .gateFill,
+  .questFill,
+  .badgeFill,
+  .ringFill,
+  .lessonProgressFill,
   .node,
-  .scoreSheet,
-  .grabber {
+  .quest,
+  .questIc,
+  .medal,
+  .badge,
+  .chestArt img,
+  .eventCta,
+  .chestBtn,
+  .reward,
+  .rewardArt img {
     transition: none;
   }
 }

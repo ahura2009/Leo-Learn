@@ -1,0 +1,694 @@
+/* پوستهٔ اپ موبایل: قاب، نوار بالا، نوار پایین و شیت‌های مشترک.
+   توکن‌ها از design-system.css می‌آیند و با data-theme روی <html> عوض
+   می‌شوند؛ این‌جا هیچ رنگ ثابتی مخصوص یک تم نیست. */
+
+.app {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ll-backdrop);
+  color: var(--ll-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease);
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ll-bg);
+  transition: background-color var(--ll-dur-base) var(--ll-ease);
+}
+
+/* روی نمایشگر پهن: همان قاب گوشی، تمیز */
+@media (min-width: 720px) {
+  .shell {
+    width: 390px;
+    height: min(844px, calc(100dvh - 40px));
+    border-radius: 44px;
+    border: 1px solid var(--ll-border);
+    box-shadow: var(--ll-shadow-lg);
+  }
+}
+
+/* ---------- نوار بالا ---------- */
+
+.topbar {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 10px;
+  background: var(--ll-bg);
+  transition: background-color var(--ll-dur-base) var(--ll-ease);
+}
+
+/* پروفایل: آواتار با حلقهٔ پیشرفت سطح، نام، سطح و نوار XP */
+.avatar {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  appearance: none;
+  transition: transform var(--ll-dur-fast) var(--ll-ease);
+}
+.avatar:active {
+  transform: scale(0.94);
+}
+.avatar:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 3px;
+}
+.avatarRing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border-radius: 50%;
+  /* کمان طلایی پیشرفت سطح — درصدش از --xp می‌آید */
+  background: conic-gradient(
+    from 20deg,
+    var(--ll-sunny) calc(var(--xp, 0) * 1%),
+    var(--ll-border-strong) 0
+  );
+}
+.avatarRing img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--ll-surface);
+  border: 2px solid var(--ll-surface);
+}
+.levelChip {
+  position: absolute;
+  bottom: -3px;
+  inset-inline-start: -3px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-primary);
+  color: var(--ll-sunny);
+  border: 2px solid var(--ll-bg);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.who {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.whoTop {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--ll-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.levelTag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  color: var(--ll-text-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+}
+.xpTrack {
+  height: 7px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+  overflow: hidden;
+}
+.xpFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ll-sunny);
+  transition: width 0.6s var(--ll-ease);
+}
+
+.themeBtn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
+}
+.themeBtn:active {
+  transform: scale(0.92);
+}
+.themeBtn:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+}
+.themeBtn svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.themeBtn[data-mode="dark"] {
+  color: var(--ll-sunny-ink);
+}
+.themeBtn[data-mode="light"] {
+  color: var(--ll-primary-ink);
+}
+
+/* ردیف چهار قرص آمار: زنجیره، XP، جم، امتیاز انگلیسی */
+.stats {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pill {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 7px;
+  border: 1px solid var(--ll-border);
+  border-radius: 12px;
+  background: var(--ll-surface);
+  color: var(--ll-text);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  appearance: none;
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
+}
+.pill img {
+  flex: 0 0 auto;
+  display: block;
+  width: auto;
+}
+.pillFlame img {
+  height: 20px;
+}
+.pillXp img {
+  height: 19px;
+}
+.pillGem img {
+  height: 17px;
+}
+.pillScore img {
+  width: 19px;
+  height: auto;
+  border-radius: 2px;
+}
+.pillUnit {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 10.5px;
+  color: var(--ll-text-3);
+}
+button.pill {
+  cursor: pointer;
+}
+button.pill:hover {
+  background: var(--ll-surface-2);
+}
+button.pill:active {
+  transform: scale(0.96);
+}
+button.pill:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+}
+.pillScore[aria-expanded="true"] {
+  border-color: var(--ll-primary-ink);
+}
+
+/* بالا پریدن عدد وقتی XP یا جم اضافه می‌شود */
+.pillBump {
+  animation: pillBump 0.55s var(--ll-ease-spring);
+}
+@keyframes pillBump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.12);
+    border-color: var(--ll-sunny);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- نوار پایین ---------- */
+
+.dock {
+  position: relative;
+  z-index: 10;
+  padding: 2px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--ll-surface);
+  border-top: 1px solid var(--ll-border);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease);
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+/* قرص فعال که با تغییر تب می‌لغزد — در RTL از راست شروع می‌شود */
+.indicator {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  height: 32px;
+  width: calc(100% / 6 - 8px);
+  inset-inline-start: calc(var(--i) * (100% / 6) + 4px);
+  border-radius: 12px;
+  background: var(--ll-primary-soft);
+  pointer-events: none;
+  transition: inset-inline-start 0.34s var(--ll-ease-spring);
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 6px 0 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  appearance: none;
+  color: var(--ll-text-3);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color var(--ll-dur-base) var(--ll-ease);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: -2px;
+}
+.ic {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 32px;
+}
+.ic img {
+  display: block;
+  height: 26px;
+  width: auto;
+  transition: transform 0.25s var(--ll-ease-spring);
+}
+.tab:active .ic img {
+  transform: scale(0.88);
+}
+.tabActive {
+  color: var(--ll-primary-ink);
+  font-weight: 700;
+}
+.tabActive .ic img {
+  animation: navPop 0.45s var(--ll-ease-spring);
+}
+@keyframes navPop {
+  0% {
+    transform: scale(0.8) translateY(2px);
+  }
+  55% {
+    transform: scale(1.14) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ---------- لایهٔ تیره + شیت‌های پایین ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: var(--ll-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  cursor: default;
+}
+.overlayOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: absolute;
+  z-index: 16;
+  inset-inline: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 14px 14px;
+  border-radius: var(--ll-r-xl);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-lg);
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.34s var(--ll-ease-spring),
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease);
+}
+.sheetOpen {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.grabber {
+  display: block;
+  width: 38px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  background: var(--ll-border-strong);
+  transition: background-color var(--ll-dur-base) var(--ll-ease);
+}
+
+.sheetGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 4px 11px;
+  border-radius: 18px;
+  appearance: none;
+  background: var(--ll-surface-2);
+  border: 1px solid var(--ll-border);
+  color: var(--ll-text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--ll-fs-label);
+  line-height: 1;
+  transition:
+    border-color var(--ll-dur-base) var(--ll-ease),
+    background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
+}
+.opt:hover {
+  border-color: var(--ll-primary-ink);
+  background: var(--ll-surface);
+}
+.opt:active {
+  transform: scale(0.96);
+}
+.optIc {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary-ink);
+  transition:
+    transform var(--ll-dur-base) var(--ll-ease-spring),
+    background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease);
+}
+.opt:hover .optIc {
+  transform: translateY(-2px);
+}
+.optIc svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.opt[data-tone="orange"] .optIc {
+  background: var(--ll-orange-soft);
+  color: var(--ll-orange-ink);
+}
+.opt[data-tone="sky"] .optIc {
+  background: var(--ll-sky-soft);
+  color: var(--ll-sky-ink);
+}
+
+/* پرچم آمریکا و بریتانیا در گزینهٔ «لهجه‌ها» */
+.flags {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 26px;
+}
+.flags img {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: 17px;
+  border-radius: 3px;
+}
+.flags img:first-child {
+  top: 0;
+  inset-inline-end: 0;
+}
+.flags img:last-child {
+  bottom: 0;
+  inset-inline-start: 0;
+  box-shadow: 0 0 0 1.5px var(--ll-surface);
+}
+
+/* ---------- شیت «دربارهٔ امتیاز» ---------- */
+
+.scoreSheet {
+  padding: 10px 16px 16px;
+}
+.scoreHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.scoreFlag {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: var(--ll-surface-2);
+  border: 1px solid var(--ll-border);
+}
+.scoreFlag img {
+  display: block;
+  width: 30px;
+  height: auto;
+  border-radius: 4px;
+}
+.scoreTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.scoreLead {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ll-text-2);
+}
+.scoreLead b {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ll-text);
+}
+.scoreNote {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.seasonTable {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.seasonRow {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr 1.45fr 0.8fr;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ll-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.seasonHead {
+  min-height: 26px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--ll-text-3);
+}
+.seasonName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ll-text);
+}
+.seasonRange {
+  color: var(--ll-text);
+}
+.seasonLevel {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1;
+}
+.seasonCurrent {
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary-ink);
+}
+.seasonCurrent .seasonName,
+.seasonCurrent .seasonRange {
+  color: var(--ll-primary-ink);
+}
+.seasonCurrent .seasonLevel {
+  background: var(--ll-surface);
+  color: var(--ll-primary-ink);
+}
+.hereDot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app,
+  .shell,
+  .avatar,
+  .avatarRing,
+  .xpFill,
+  .themeBtn,
+  .pill,
+  .pillBump,
+  .dock,
+  .indicator,
+  .tab,
+  .ic img,
+  .tabActive .ic img,
+  .overlay,
+  .sheet,
+  .grabber,
+  .opt,
+  .optIc {
+    transition: none;
+    animation: none;
+  }
+}
