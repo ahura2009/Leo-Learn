@@ -5,11 +5,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
 import { assetPath } from "@/lib/asset-path";
 import { Reveal } from "@/components/ui/Reveal";
-import { scenarioMeta } from "@/app/App/lib/scenarios";
+import { scenarioMeta } from "@/lib/scenario-meta";
 import { SITE } from "@/lib/site";
 import styles from "./Scenarios.module.css";
 
-/* کارت‌های سناریو از همان رجیستری اپ خوانده می‌شوند: عنوان، تصویر و سطح.
+/* کارت‌های سناریو از فهرست خود لندینگ خوانده می‌شوند: عنوان، تصویر و سطح.
    همهٔ کارت‌ها مثل کافه کلیک‌پذیرند و به درس نمایشی می‌روند — بدون برچسب
    «آماده» و بدون حالت قفل. */
 
