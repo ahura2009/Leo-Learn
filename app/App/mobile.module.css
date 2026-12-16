@@ -56,7 +56,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 10px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 8px 14px;
 }
 
 .avatar {
@@ -114,68 +114,70 @@
   transition: border-color var(--ll-dur-base) var(--ll-ease);
 }
 
+/* امتیاز، زنجیره و جم — آیکون رنگی + عدد، بدون قرص و قاب */
 .stats {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  margin-inline-start: 4px;
+  margin-inline-start: 2px;
 }
 
 .stat {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding-inline: 5px 12px;
+  gap: 5px;
+  height: 42px;
+  padding: 0 4px;
+  border: 0;
   border-radius: var(--ll-r-pill);
-  background: var(--ll-surface);
-  border: 1px solid var(--ll-border);
-  box-shadow: var(--ll-shadow-xs);
-  transition:
-    background-color var(--ll-dur-base) var(--ll-ease),
-    border-color var(--ll-dur-base) var(--ll-ease),
-    box-shadow var(--ll-dur-base) var(--ll-ease);
+  background: none;
+  appearance: none;
+  color: var(--ll-text);
+  font-family: var(--font-heading);
+  line-height: 1;
 }
 .stat b {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   color: var(--ll-text);
   font-variant-numeric: tabular-nums;
   transition: color var(--ll-dur-base) var(--ll-ease);
 }
-.well {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  transition:
-    background-color var(--ll-dur-base) var(--ll-ease),
-    color var(--ll-dur-base) var(--ll-ease);
-}
-.well svg {
+.stat img {
   display: block;
-  width: 18px;
+  width: auto;
+  flex: 0 0 auto;
+}
+.statStreak img {
+  height: 25px;
+}
+.statGem img {
+  height: 23px;
+}
+.statScore img {
   height: 18px;
 }
-.statStreak .well {
-  background: var(--ll-orange-soft);
-  color: var(--ll-orange-ink);
+
+button.stat {
+  cursor: pointer;
+  padding: 0 9px;
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
 }
-.statPower .well {
-  background: var(--ll-sky-soft);
-  color: var(--ll-sky-ink);
+button.stat:hover {
+  background: var(--ll-surface);
 }
-.statCoin .well {
-  background: var(--ll-sunny-soft);
-  color: var(--ll-sunny);
+button.stat:active {
+  transform: scale(0.95);
 }
-.statCoin .well svg {
-  width: 19px;
-  height: 19px;
+button.stat:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
 }
 
 /* دکمهٔ تغییر تم — خورشید در تم تیره، ماه در تم روشن */
@@ -217,41 +219,27 @@
   color: var(--ll-primary-ink);
 }
 
-/* بدنهٔ صفحه — عمداً خالی تا صفحه‌های بعدی این‌جا بنشینند */
-.canvas {
-  flex: 1;
-  min-height: 0;
-  background-image: radial-gradient(var(--ll-border) 1.1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(74% 58% at 50% 46%, #000 18%, transparent 92%);
-  mask-image: radial-gradient(74% 58% at 50% 46%, #000 18%, transparent 92%);
-}
-
 /* ---------- نوار پایین ---------- */
 
 .dock {
   position: relative;
   z-index: 10;
   display: flex;
-  align-items: center;
-  gap: 2px;
-  margin: 0 12px calc(14px + env(safe-area-inset-bottom, 0px));
-  padding: 8px;
-  border-radius: var(--ll-r-xl);
+  align-items: stretch;
+  gap: 0;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
   background: var(--ll-surface);
-  border: 1px solid var(--ll-border);
-  box-shadow: var(--ll-shadow-md);
+  border-top: 1px solid var(--ll-border);
   transition:
     background-color var(--ll-dur-base) var(--ll-ease),
-    border-color var(--ll-dur-base) var(--ll-ease),
-    box-shadow var(--ll-dur-base) var(--ll-ease);
+    border-color var(--ll-dur-base) var(--ll-ease);
 }
 
 .tab {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  height: 54px;
+  height: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -259,10 +247,10 @@
   gap: 3px;
   padding: 0;
   border: 0;
-  border-radius: 18px;
+  border-radius: 14px;
   background: none;
   appearance: none;
-  color: var(--ll-text-2);
+  color: var(--ll-text-3);
   font-family: var(--font-heading);
   font-weight: 500;
   font-size: 10.5px;
@@ -270,28 +258,25 @@
   white-space: nowrap;
   transition: color var(--ll-dur-base) var(--ll-ease);
 }
-.tab:focus-visible,
-.menuBtn:focus-visible,
-.themeBtn:focus-visible,
-.opt:focus-visible {
+.tab:focus-visible {
   outline: 2px solid var(--ll-sky);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 .ic {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 28px;
-  border-radius: var(--ll-r-pill);
+  width: 44px;
+  height: 30px;
+  border-radius: 11px;
   transition:
     background-color var(--ll-dur-base) var(--ll-ease),
-    color var(--ll-dur-base) var(--ll-ease),
     transform var(--ll-dur-fast) var(--ll-ease);
 }
-.ic svg {
+.ic img {
   display: block;
-  width: 23px;
-  height: 23px;
+  height: 26px;
+  width: auto;
+  transition: transform var(--ll-dur-base) var(--ll-ease-spring);
 }
 .tab:active .ic {
   transform: scale(0.9);
@@ -301,72 +286,10 @@
   font-weight: 700;
 }
 .tabActive .ic {
-  color: var(--ll-primary-ink);
   background: var(--ll-primary-soft);
 }
-
-.menuBtn {
-  position: relative;
-  flex: 0 0 auto;
-  width: 42px;
-  height: 42px;
-  margin-inline-start: 3px;
-  padding: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  appearance: none;
-  color: var(--ll-primary-ink);
-  background: var(--ll-surface);
-  border: 1px solid var(--ll-border);
-  box-shadow: var(--ll-shadow-xs);
-  transition:
-    background-color var(--ll-dur-base) var(--ll-ease),
-    border-color var(--ll-dur-base) var(--ll-ease),
-    color var(--ll-dur-base) var(--ll-ease),
-    transform var(--ll-dur-fast) var(--ll-ease);
-}
-.menuBtn:active {
-  transform: scale(0.94);
-}
-.bars {
-  position: relative;
-  display: block;
-  width: 18px;
-  height: 12px;
-}
-.bars i {
-  position: absolute;
-  inset-inline-start: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transition:
-    transform 0.26s var(--ll-ease),
-    opacity var(--ll-dur-fast) ease,
-    width var(--ll-dur-base) var(--ll-ease);
-}
-.bars i:nth-child(1) { top: 0; width: 18px; }
-.bars i:nth-child(2) { top: 5px; width: 11px; }
-.bars i:nth-child(3) { top: 10px; width: 18px; }
-
-.menuBtn[aria-expanded="true"] {
-  background: var(--ll-primary);
-  border-color: var(--ll-primary);
-  color: var(--ll-on-primary);
-}
-.menuBtn[aria-expanded="true"] .bars i {
-  width: 18px;
-}
-.menuBtn[aria-expanded="true"] .bars i:nth-child(1) {
-  transform: translateY(5px) rotate(45deg);
-}
-.menuBtn[aria-expanded="true"] .bars i:nth-child(2) {
-  opacity: 0;
-  transform: translateX(-6px);
-}
-.menuBtn[aria-expanded="true"] .bars i:nth-child(3) {
-  transform: translateY(-5px) rotate(-45deg);
+.tabActive .ic img {
+  transform: scale(1.06);
 }
 
 /* ---------- لایهٔ تیره + شیت پایین ---------- */
@@ -394,7 +317,7 @@
   position: absolute;
   z-index: 11;
   inset-inline: 12px;
-  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   padding: 10px 10px 12px;
   border-radius: var(--ll-r-xl);
   background: var(--ll-surface);
@@ -402,7 +325,7 @@
   box-shadow: var(--ll-shadow-lg);
   opacity: 0;
   transform: translateY(14px) scale(0.97);
-  transform-origin: 20% 100%;
+  transform-origin: 80% 100%;
   pointer-events: none;
   transition:
     opacity 0.2s ease,
@@ -494,6 +417,30 @@
   color: var(--ll-sky-ink);
 }
 
+/* پرچم آمریکا و بریتانیا در گزینهٔ «لهجه‌ها» */
+.flags {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 26px;
+}
+.flags img {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: 17px;
+  border-radius: 3px;
+}
+.flags img:first-child {
+  top: 0;
+  inset-inline-end: 0;
+}
+.flags img:last-child {
+  bottom: 0;
+  inset-inline-start: 0;
+  box-shadow: 0 0 0 1.5px var(--ll-surface);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app,
   .shell,
@@ -502,13 +449,12 @@
   .avatarRing img,
   .stat,
   .stat b,
-  .well,
+  button.stat,
   .themeBtn,
   .dock,
   .tab,
   .ic,
-  .menuBtn,
-  .bars i,
+  .ic img,
   .overlay,
   .sheet,
   .grabber,

@@ -87,7 +87,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl">
+    /* اسکریپت آغازینِ تم، data-theme را پیش از hydration روی <html> می‌گذارد؛
+       suppressHydrationWarning همین تفاوت عمدی را از هشدار React کنار می‌گذارد. */
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className={`${dana.variable} ${vazirmatn.variable}`}>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {children}

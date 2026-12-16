@@ -1,0 +1,413 @@
+/* صفحهٔ خانه — بنر فصل/قسمت و مسیر قسمت‌ها.
+   رنگ‌ها فقط از توکن‌های design-system.css می‌آیند. هر قسمت یک tone دارد
+   که سه متغیر می‌سازد:
+     --ep       رنگ پرِ دایرهٔ قسمت و بنر
+     --ep-ink   رنگ آیکون و متن روی آن (سرمه‌ای تیره روی رنگ‌های روشن، سفید روی تیره‌ها)
+     --ep-edge  لبهٔ پایینی سه‌بعدی دکمه */
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- رنگ ده قسمت ---------- */
+
+.toneGreen {
+  --ep: var(--ll-green);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-green-deep);
+}
+.toneSky {
+  --ep: var(--ll-sky);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-sky-deep);
+}
+.toneSunny {
+  --ep: var(--ll-sunny);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-sunny-deep);
+}
+.toneCoral {
+  --ep: var(--ll-coral);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-coral-deep);
+}
+.toneOrange {
+  --ep: var(--ll-orange);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-orange-deep);
+}
+.toneGreenDeep {
+  --ep: var(--ll-green-deep);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-primary-press);
+}
+.toneSkyDeep {
+  --ep: var(--ll-sky-deep);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-primary-press);
+}
+.toneCoralDeep {
+  --ep: var(--ll-coral-deep);
+  --ep-ink: var(--ll-on-primary);
+  --ep-edge: var(--ll-primary-press);
+}
+.toneSunnyDeep {
+  --ep: var(--ll-sunny-deep);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-primary-press);
+}
+.toneOrangeDeep {
+  --ep: var(--ll-orange-deep);
+  --ep-ink: var(--ll-primary-press);
+  --ep-edge: var(--ll-primary-press);
+}
+
+/* ---------- بنر فصل و قسمت ---------- */
+
+.banner {
+  margin: 6px 16px 0;
+  padding: 13px 18px 15px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ep);
+  color: var(--ep-ink);
+  box-shadow: 0 4px 0 var(--ep-edge);
+}
+.kicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+.bannerTitle {
+  margin: 1px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+/* ---------- مسیر قسمت‌ها ---------- */
+
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 30px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.ep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 168px;
+  transform: translateX(var(--dx, 0px));
+}
+
+.epTitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ll-text);
+  text-align: center;
+  text-wrap: balance;
+}
+.ep[data-status="done"] .epTitle {
+  font-weight: 500;
+  color: var(--ll-text-2);
+}
+.ep[data-status="locked"] .epTitle {
+  font-weight: 500;
+  color: var(--ll-text-3);
+}
+
+.node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ep);
+  color: var(--ep-ink);
+  box-shadow: 0 5px 0 var(--ep-edge);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    transform var(--ll-dur-fast) var(--ll-ease),
+    box-shadow var(--ll-dur-fast) var(--ll-ease);
+}
+.node:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ep-edge);
+}
+.node:focus-visible {
+  outline: 3px solid var(--ll-sky);
+  outline-offset: 4px;
+}
+.nodeIcon {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+/* قسمت فعلی: کمی بزرگ‌تر، با حلقهٔ نبض‌دار */
+.ep[data-status="current"] .node {
+  width: 78px;
+  height: 78px;
+  box-shadow: 0 6px 0 var(--ep-edge);
+}
+.ep[data-status="current"] .nodeIcon {
+  width: 40px;
+  height: 40px;
+}
+.ep[data-status="current"] .node::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 3px solid var(--ep);
+  opacity: 0;
+  pointer-events: none;
+  animation: ring 2.4s ease-out infinite;
+}
+@keyframes ring {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* قسمت‌های قفل: همان رنگ قسمت، کم‌رنگ و بی‌لبه تا بازِ بعدی به چشم بیاید */
+.ep[data-status="locked"] .node {
+  background: color-mix(in srgb, var(--ep) 14%, var(--ll-surface));
+  color: color-mix(in srgb, var(--ep) 64%, var(--ll-text-2));
+  border: 1.5px solid color-mix(in srgb, var(--ep) 40%, var(--ll-border));
+  box-shadow: none;
+  cursor: default;
+}
+
+.done {
+  position: absolute;
+  inset-inline-end: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ll-surface);
+  color: var(--ll-green-ink);
+  border: 2px solid var(--ll-bg);
+  box-shadow: var(--ll-shadow-xs);
+}
+.done svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.continue {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 13px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ep);
+  color: var(--ep-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 3px 0 var(--ep-edge);
+}
+
+/* ---------- شیت «دربارهٔ امتیاز» ---------- */
+
+.scoreSheet {
+  position: absolute;
+  z-index: 11;
+  inset-inline: 12px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 16px 16px;
+  border-radius: var(--ll-r-xl);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-lg);
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transform-origin: 80% 100%;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.34s var(--ll-ease-spring),
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease);
+}
+.scoreSheetOpen {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.grabber {
+  display: block;
+  width: 38px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 4px;
+  background: var(--ll-border-strong);
+}
+
+.scoreHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.scoreFlag {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: var(--ll-surface-2);
+  border: 1px solid var(--ll-border);
+}
+.scoreFlag img {
+  display: block;
+  width: 30px;
+  height: auto;
+  border-radius: 4px;
+}
+.scoreTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.scoreLead {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ll-text-2);
+}
+.scoreLead b {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ll-text);
+}
+
+.scoreNote {
+  margin: 12px 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.seasonTable {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.seasonRow {
+  display: grid;
+  grid-template-columns: 1.15fr 0.8fr 1.45fr 0.8fr;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ll-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.seasonHead {
+  min-height: 26px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--ll-text-3);
+}
+.seasonName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ll-text);
+}
+.seasonRange {
+  color: var(--ll-text);
+}
+.seasonLevel {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1;
+}
+.seasonCurrent {
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary-ink);
+}
+.seasonCurrent .seasonName,
+.seasonCurrent .seasonRange {
+  color: var(--ll-primary-ink);
+}
+.seasonCurrent .seasonLevel {
+  background: var(--ll-surface);
+  color: var(--ll-primary-ink);
+}
+.hereDot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep[data-status="current"] .node::after {
+    animation: none;
+    opacity: 0.55;
+    transform: none;
+  }
+  .node,
+  .scoreSheet,
+  .grabber {
+    transition: none;
+  }
+}
