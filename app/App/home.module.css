@@ -97,6 +97,20 @@
   --ep-edge: var(--ll-primary-press);
 }
 
+/* رنگ روشن‌ترِ خودِ دایره — برای جزئیات و سایهٔ Pictogram‌ها */
+.toneGreen,
+.toneSky,
+.toneSunny,
+.toneCoral,
+.toneOrange,
+.toneGreenDeep,
+.toneSkyDeep,
+.toneCoralDeep,
+.toneSunnyDeep,
+.toneOrangeDeep {
+  --ep-lite: color-mix(in srgb, var(--ep) 58%, var(--ll-on-primary));
+}
+
 /* ---------- نوار فصل / قسمت / درس ---------- */
 
 .seasonBar {
@@ -139,8 +153,8 @@
 /* ---------- مسیر قسمت‌ها ---------- */
 
 .path {
-  --rowH: 156px;
-  padding: 14px 0 30px;
+  --rowH: 120px;
+  padding: 16px 0 34px;
 }
 .rows {
   list-style: none;
@@ -159,59 +173,14 @@
   left: calc(var(--dx, 0) * 100%);
   height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
-}
-
-.epHead {
-  height: 26px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-.epTitle {
-  padding: 3px 9px;
-  border-radius: var(--ll-r-pill);
-  background: var(--ll-bg);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 13.5px;
-  line-height: 1;
-  color: var(--ll-text);
-}
-.row[data-status="completed"] .epTitle {
-  font-weight: 500;
-  color: var(--ll-text-2);
-}
-.row[data-status="locked"] .epTitle {
-  font-weight: 500;
-  color: var(--ll-text-3);
-}
-.specialTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 20px;
-  padding: 0 7px;
-  border-radius: var(--ll-r-pill);
-  background: var(--ll-sunny);
-  color: var(--ll-primary-press);
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 10.5px;
-  line-height: 1;
-}
-.specialTag svg {
-  display: block;
-  width: 10px;
-  height: 10px;
+  justify-content: center;
 }
 
 .nodeZone {
   position: relative;
   width: 100%;
-  height: 88px;
+  height: 100%;
   display: grid;
   place-items: center;
 }
@@ -296,35 +265,37 @@
   outline: 3px solid var(--ll-sky);
   outline-offset: 4px;
 }
-/* نوار براق مورب روی صورت دکمه — زیر آیکون، بریده در شکل دکمه */
-.gloss {
+/* نوار ناقص روشن کنار لبهٔ بیرونی — ۲۰٪ محیط، شفافیت حدود ۰٫۲ */
+.rim {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  overflow: visible;
 }
-.gloss::before {
-  content: "";
-  position: absolute;
-  left: -32%;
-  top: 50%;
-  width: 164%;
-  height: 38%;
-  border-radius: var(--ll-r-pill);
-  background: rgba(255, 255, 255, 0.22);
-  transform: translateY(-50%) rotate(-38deg);
+.rimRound,
+.rimSquare {
+  fill: none;
+  stroke: var(--ll-on-primary);
+  stroke-opacity: 0.22;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 20 80;
+  transform-origin: 50% 50%;
 }
-.gloss::after {
-  content: "";
-  position: absolute;
-  left: -32%;
-  top: -8%;
-  width: 164%;
-  height: 11%;
-  border-radius: var(--ll-r-pill);
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-50%) rotate(-38deg);
+.rimRound {
+  transform: rotate(-150deg);
+}
+.rimSquare {
+  display: none;
+  transform: rotate(-80deg);
+}
+.row[data-status="special"] .rimRound {
+  display: none;
+}
+.row[data-status="special"] .rimSquare {
+  display: block;
 }
 .nodeIcon {
   position: relative;
@@ -375,20 +346,22 @@
   box-shadow: none;
   cursor: default;
 }
-.row[data-status="locked"] .gloss {
+.row[data-status="locked"] .rim {
   display: none;
 }
 .row[data-status="locked"] {
-  --ep-cut: color-mix(in srgb, var(--ep) 10%, var(--ll-surface));
+  --k-main: color-mix(in srgb, var(--ep) 52%, var(--ll-text-3));
+  --k-detail: color-mix(in srgb, var(--ep) 10%, var(--ll-surface));
 }
 .row[data-status="locked"] .nodeIcon {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
 }
 
 /* رویداد ویژه: مربعِ گردِ طلایی با حلقهٔ روشن */
 .row[data-status="special"] .node {
   --ep: var(--ll-sunny);
+  --ep-lite: color-mix(in srgb, var(--ll-sunny) 58%, var(--ll-on-primary));
   --ep-ink: var(--ll-primary-press);
   --ep-edge: var(--ll-sunny-deep);
   width: 78px;
@@ -467,7 +440,7 @@
 /* برچسب «ادامه بده» زیر درس فعلی */
 .cta {
   position: absolute;
-  top: calc(50% + 55px);
+  top: calc(50% + 46px);
   left: 50%;
   display: inline-flex;
   align-items: center;
@@ -758,6 +731,12 @@
   display: block;
   height: 46px;
   width: auto;
+}
+.soonIc svg {
+  display: block;
+  width: 46px;
+  height: 46px;
+  color: var(--ll-orange-ink);
 }
 .soonTitle {
   margin: 0;

@@ -62,7 +62,7 @@
   transition: background-color var(--ll-dur-base) var(--ll-ease);
 }
 
-/* پروفایل: آواتار با حلقهٔ پیشرفت سطح و نشان سطح */
+/* پروفایل: آواتار ساده بدون حلقه و نشان سطح */
 .avatar {
   position: relative;
   display: block;
@@ -79,7 +79,7 @@
 .avatar:active {
   transform: scale(0.94);
 }
-/* وقتی XP می‌رسد حلقهٔ سطح بالا می‌پرد */
+/* وقتی XP می‌رسد آواتار بالا می‌پرد */
 .avatarBump {
   animation: avatarBump 0.6s var(--ll-ease-spring);
 }
@@ -98,20 +98,7 @@
   outline: 2px solid var(--ll-sky);
   outline-offset: 3px;
 }
-.avatarRing {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 3px;
-  border-radius: 50%;
-  /* کمان طلایی پیشرفت سطح — درصدش از --xp می‌آید */
-  background: conic-gradient(
-    from 20deg,
-    var(--ll-sunny) calc(var(--xp, 0) * 1%),
-    var(--ll-border-strong) 0
-  );
-}
-.avatarRing img {
+.avatar img {
   display: block;
   width: 100%;
   height: 100%;
@@ -119,24 +106,7 @@
   object-fit: cover;
   background: var(--ll-surface);
   border: 2px solid var(--ll-surface);
-}
-.levelChip {
-  position: absolute;
-  bottom: -3px;
-  inset-inline-start: -3px;
-  display: grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 5px;
-  border-radius: var(--ll-r-pill);
-  background: var(--ll-primary);
-  color: var(--ll-sunny);
-  border: 2px solid var(--ll-bg);
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 11px;
-  line-height: 1;
+  box-shadow: 0 0 0 1.5px var(--ll-border-strong);
 }
 
 .themeBtn {
@@ -218,9 +188,8 @@
 .pillFlame img {
   height: 20px;
 }
-.pillPower svg {
-  flex: 0 0 auto;
-  display: block;
+.pillPower img {
+  height: 19px;
 }
 .pillGem img {
   height: 17px;
@@ -269,7 +238,7 @@ button.pill:focus-visible {
 .dock {
   position: relative;
   z-index: 10;
-  padding: 2px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
   background: var(--ll-surface);
   border-top: 1px solid var(--ll-border);
   transition:
@@ -287,11 +256,11 @@ button.pill:focus-visible {
 .indicator {
   position: absolute;
   z-index: 0;
-  top: 4px;
-  height: 32px;
-  width: calc(100% / var(--n, 5) - 8px);
-  inset-inline-start: calc(var(--i) * (100% / var(--n, 5)) + 4px);
-  border-radius: 12px;
+  top: 8px;
+  height: 38px;
+  width: calc(100% / var(--n, 5) - 10px);
+  inset-inline-start: calc(var(--i) * (100% / var(--n, 5)) + 5px);
+  border-radius: 13px;
   background: var(--ll-primary-soft);
   pointer-events: none;
   transition: inset-inline-start 0.34s var(--ll-ease-spring);
@@ -302,23 +271,16 @@ button.pill:focus-visible {
   z-index: 1;
   flex: 1 1 0;
   min-width: 0;
-  height: 60px;
+  height: 54px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 4px;
-  padding: 6px 0 0;
+  justify-content: center;
+  padding: 0;
   border: 0;
   border-radius: 12px;
   background: none;
   appearance: none;
   color: var(--ll-text-3);
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 11px;
-  line-height: 1;
-  white-space: nowrap;
   transition: color var(--ll-dur-base) var(--ll-ease);
 }
 .tab:focus-visible {
@@ -329,22 +291,29 @@ button.pill:focus-visible {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 32px;
+  height: 38px;
 }
 .ic img {
   display: block;
-  height: 26px;
+  height: 28px;
   width: auto;
   transition: transform 0.25s var(--ll-ease-spring);
+}
+/* باشگاه آیکون خطی دارد و رنگش از توکن نارنجی می‌آید */
+.ic svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  color: var(--ll-orange-ink);
 }
 .tab:active .ic img {
   transform: scale(0.88);
 }
-.tabActive {
-  color: var(--ll-primary-ink);
-  font-weight: 700;
+.tab:active .ic svg {
+  transform: scale(0.88);
 }
-.tabActive .ic img {
+.tabActive .ic img,
+.tabActive .ic svg {
   animation: navPop 0.45s var(--ll-ease-spring);
 }
 @keyframes navPop {
@@ -478,6 +447,15 @@ button.pill:focus-visible {
 .opt[data-tone="sky"] .optIc {
   background: var(--ll-sky-soft);
   color: var(--ll-sky-ink);
+}
+.opt[data-tone="coral"] .optIc {
+  background: var(--ll-coral-soft);
+  color: var(--ll-coral-ink);
+}
+.optIc img {
+  display: block;
+  height: 24px;
+  width: auto;
 }
 
 /* پرچم آمریکا و بریتانیا در گزینهٔ «لهجه‌ها» */
@@ -631,7 +609,6 @@ button.pill:focus-visible {
   .app,
   .shell,
   .avatar,
-  .avatarRing,
   .themeBtn,
   .pill,
   .pillBump,

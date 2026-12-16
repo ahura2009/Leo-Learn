@@ -59,7 +59,7 @@ export function xpLevel(xp: number) {
 /* ---------- وضعیت صفحه ---------- */
 
 /** سقف قدرت (انرژی) — نقش باتری را دارد، نه XP */
-export const POWER_MAX = 25;
+export const POWER_MAX = 100;
 
 /** تعداد قسمت‌های هر درس؛ هر درس یک واحد مسیر است */
 export const EPISODES_PER_UNIT = 5;
@@ -90,7 +90,7 @@ export type HomeState = {
 export const initialHomeState: HomeState = {
   score: 12,
   streak: 4,
-  power: 18,
+  power: 65,
   xp: 1140,
   gems: 250,
   done: [1, 2, 3],

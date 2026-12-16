@@ -54,18 +54,6 @@ export function LessonNode({ episode, status, progress, specialDone, justDone, n
       style={{ "--dx": episode.offset } as CSSProperties}
     >
       <div className={home.shift}>
-        <div className={home.epHead}>
-          {isSpecial && (
-            <span className={home.specialTag}>
-              <svg aria-hidden="true">
-                <use href="#i-sparkle" />
-              </svg>
-              ویژه
-            </span>
-          )}
-          <span className={home.epTitle}>{episode.title}</span>
-        </div>
-
         <div className={home.nodeZone}>
           {status === "current" && (
             <>
@@ -92,8 +80,11 @@ export function LessonNode({ episode, status, progress, specialDone, justDone, n
             onClick={() => onOpen(episode)}
             aria-label={ariaFor(episode, status, p, specialDone)}
           >
-            {/* نوار براق مورب روی دکمه — از قالب آیکون‌های مرجع، بدون کپی */}
-            <span className={home.gloss} aria-hidden="true" />
+            {/* نوار ناقص روشن کنار لبهٔ بیرونی دکمه — ۰٫۲ محیط، با شفافیت کم */}
+            <svg className={home.rim} viewBox="0 0 100 100" aria-hidden="true">
+              <circle className={home.rimRound} cx="50" cy="50" r="44" pathLength="100" />
+              <rect className={home.rimSquare} x="6" y="6" width="88" height="88" rx="28" pathLength="100" />
+            </svg>
             <svg className={home.nodeIcon} aria-hidden="true">
               <use href={`#k-${episode.kind}`} />
             </svg>

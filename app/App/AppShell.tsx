@@ -332,13 +332,19 @@ function ComingSoon({
   tab,
   onHome,
 }: {
-  tab: { label: string; icon: IconName };
+  tab: { label: string; icon?: IconName; glyph?: string };
   onHome: () => void;
 }) {
   return (
     <div className={home.soon}>
       <span className={home.soonIc}>
-        <UiIcon name={tab.icon} />
+        {tab.icon ? (
+          <UiIcon name={tab.icon} />
+        ) : (
+          <svg aria-hidden="true">
+            <use href={`#${tab.glyph}`} />
+          </svg>
+        )}
       </span>
       <h1 className={home.soonTitle}>{tab.label}</h1>
       <p className={home.soonLead}>

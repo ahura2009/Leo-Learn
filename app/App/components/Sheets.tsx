@@ -5,16 +5,22 @@ import type { EpisodeStatus } from "../lib/home-state";
 import home from "../home.module.css";
 import shell from "../shell.module.css";
 import { toneClass } from "./tone";
-import { UiIcon } from "./UiIcon";
+import { UiIcon, type IconName } from "./UiIcon";
 
 /* ---------- شیت «بیشتر» ---------- */
 
-type MoreOption = { id: "club" | "accents" | "pron"; label: string; tone: "orange" | "sky"; icon?: string };
+type MoreOption = {
+  id: "feed" | "accents" | "pron";
+  label: string;
+  tone: "coral" | "orange" | "sky";
+  icon?: string;
+  raster?: IconName;
+};
 
-/* باشگاه و تلفظ آیکون خطی دارند و لهجه‌ها پرچم آمریکا و بریتانیا. */
+/* فید (جای باشگاه) آیکون تصویری قلب دارد، لهجه‌ها پرچم آمریکا و بریتانیا و تلفظ آیکون خطی. */
 const MORE_OPTIONS: MoreOption[] = [
-  { id: "club", label: "باشگاه", tone: "orange", icon: "i-club" },
-  { id: "accents", label: "لهجه‌ها", tone: "sky" },
+  { id: "feed", label: "فید", tone: "coral", raster: "feed" },
+  { id: "accents", label: "لهجه‌ها", tone: "orange" },
   { id: "pron", label: "تلفظ", tone: "sky", icon: "i-pron" },
 ];
 
@@ -39,7 +45,9 @@ export function MoreSheet({ open, onClose }: { open: boolean; onClose: () => voi
             onClick={onClose}
           >
             <span className={shell.optIc}>
-              {option.icon ? (
+              {option.raster ? (
+                <UiIcon name={option.raster} />
+              ) : option.icon ? (
                 <svg aria-hidden="true">
                   <use href={`#${option.icon}`} />
                 </svg>

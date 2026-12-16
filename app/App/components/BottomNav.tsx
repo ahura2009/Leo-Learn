@@ -4,12 +4,13 @@ import type { CSSProperties } from "react";
 import shell from "../shell.module.css";
 import { UiIcon, type IconName } from "./UiIcon";
 
-export type TabId = "home" | "league" | "feed" | "store";
+export type TabId = "home" | "league" | "club" | "store";
 
-export const TABS: { id: TabId; label: string; icon: IconName }[] = [
+/* تب‌های نوار پایین (فقط آیکون): خانه، لیگ، باشگاه، فروشگاه */
+export const TABS: { id: TabId; label: string; icon?: IconName; glyph?: string }[] = [
   { id: "home", label: "خانه", icon: "home" },
   { id: "league", label: "لیگ", icon: "league" },
-  { id: "feed", label: "فید", icon: "feed" },
+  { id: "club", label: "باشگاه", glyph: "i-club" },
   { id: "store", label: "فروشگاه", icon: "gem" },
 ];
 
@@ -20,8 +21,9 @@ type Props = {
   onMore: () => void;
 };
 
-/* نوار پایین با پنج مقصد (چهار تب + «بیشتر»). قرص فعال با تغییر تب
-   می‌لغزد و آیکون تب تازه بالا می‌پرد. */
+/* نوار پایین با پنج مقصد (چهار تب + «بیشتر»). فقط آیکون؛ نام هر تب
+   برای صفحه‌خوان با aria-label می‌آید. قرص فعال با تغییر تب می‌لغزد و
+   آیکون تب تازه بالا می‌پرد. */
 export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {
   const count = TABS.length + 1;
   const activeIndex = menuOpen ? TABS.length : Math.max(0, TABS.findIndex((t) => t.id === active));
@@ -41,13 +43,19 @@ export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {
               key={tab.id}
               className={`${shell.tab} ${isActive ? shell.tabActive : ""}`}
               type="button"
+              aria-label={tab.label}
               aria-current={isActive ? "page" : undefined}
               onClick={() => onSelect(tab.id)}
             >
-              <span className={shell.ic}>
-                <UiIcon name={tab.icon} />
+              <span className={shell.ic} aria-hidden="true">
+                {tab.icon ? (
+                  <UiIcon name={tab.icon} />
+                ) : (
+                  <svg>
+                    <use href={`#${tab.glyph}`} />
+                  </svg>
+                )}
               </span>
-              <span>{tab.label}</span>
             </button>
           );
         })}
@@ -55,14 +63,14 @@ export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {
         <button
           className={`${shell.tab} ${menuOpen ? shell.tabActive : ""}`}
           type="button"
+          aria-label="بیشتر"
           aria-haspopup="menu"
           aria-expanded={menuOpen}
           onClick={onMore}
         >
-          <span className={shell.ic}>
+          <span className={shell.ic} aria-hidden="true">
             <UiIcon name="more" />
           </span>
-          <span>بیشتر</span>
         </button>
       </div>
     </nav>
