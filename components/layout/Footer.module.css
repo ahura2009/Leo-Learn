@@ -91,20 +91,11 @@
   font-size: 15.5px;
   font-weight: 700;
   white-space: nowrap;
-  transition:
-    transform 0.16s ease,
-    box-shadow 0.16s ease,
-    background 0.16s ease;
+  transition: background 0.16s ease;
 }
 
 .cta:hover {
   background: var(--gold-soft);
-  box-shadow: 0 6px 20px var(--gold-shadow);
-  transform: translateY(-1px);
-}
-
-.cta:active {
-  transform: translateY(0);
 }
 
 /* ---------- گروه‌های لینک ---------- */

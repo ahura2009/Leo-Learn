@@ -54,69 +54,34 @@
   background: var(--surface);
   box-sizing: border-box;
   transition:
-    transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1),
-    border-color 0.32s ease,
-    box-shadow 0.32s ease,
-    background-color 0.32s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 /* Free — ساده و بی‌رنگ، فقط سطح */
 .free:hover {
   border-color: var(--hairline-strong);
-  box-shadow: 0 22px 44px -32px color-mix(in srgb, var(--ink) 95%, transparent);
 }
 
-/* Plus — سطح برجسته، حاشیهٔ طلایی و سایهٔ گرمِ ملایم */
+/* Plus — سطح برجسته با حاشیهٔ طلایی، مات و بدون سایه */
 .plus {
   border-color: color-mix(in srgb, var(--gold) 50%, transparent);
   background: var(--surface-raised);
-  box-shadow:
-    0 24px 50px -32px color-mix(in srgb, var(--gold) 55%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 14%, transparent);
 }
 
 .plus:hover {
   border-color: color-mix(in srgb, var(--gold) 80%, transparent);
-  box-shadow:
-    0 28px 56px -30px color-mix(in srgb, var(--gold) 62%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 22%, transparent);
 }
 
-/* Max — سرمه‌ایِ تیره با قاب و جزئیات طلایی */
+/* Max — سطح سرمه‌ایِ یکدست با حاشیهٔ طلایی */
 .max {
   padding: 34px 32px 32px;
   border-color: color-mix(in srgb, var(--gold-deep) 55%, transparent);
-  background:
-    radial-gradient(
-      120% 70% at 85% 0%,
-      color-mix(in srgb, var(--navy) 60%, transparent) 0%,
-      transparent 60%
-    ),
-    linear-gradient(180deg, var(--dark-navy) 0%, var(--ink) 100%);
-  box-shadow:
-    0 28px 56px -34px color-mix(in srgb, var(--ink) 100%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 18%, transparent);
-}
-
-/* قاب طلاییِ داخلی — خط دومِ ظریف، شبیه کادر نسخهٔ ویژه */
-.max::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
-  border-radius: calc(var(--radius-lg) - 6px);
-  pointer-events: none;
+  background: var(--dark-navy);
 }
 
 .max:hover {
   border-color: color-mix(in srgb, var(--gold) 75%, transparent);
-  box-shadow:
-    0 32px 60px -34px color-mix(in srgb, var(--ink) 100%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 26%, transparent);
 }
 
 /* ---------- نشان روی لبهٔ کارت ---------- */
@@ -137,7 +102,6 @@
   font-weight: 700;
   line-height: 1.7;
   white-space: nowrap;
-  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--gold) 80%, transparent);
 }
 
 /* ---------- سر کارت: نشان پلن + نام ---------- */
@@ -176,9 +140,8 @@
 /* مدال طلایی Max */
 .max .emblem {
   border-color: color-mix(in srgb, var(--gold-soft) 60%, transparent);
-  background: linear-gradient(180deg, var(--gold-soft) 0%, var(--gold) 100%);
+  background: var(--gold);
   color: var(--on-gold);
-  box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--gold) 75%, transparent);
 }
 
 .planName {
@@ -192,19 +155,11 @@
 }
 
 .plus .planName {
-  color: var(--gold);
-  background: linear-gradient(180deg, var(--gold-soft) 10%, var(--gold) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--gold-ink);
 }
 
 .max .planName {
   color: var(--gold-soft);
-  background: linear-gradient(180deg, var(--text) 0%, var(--gold-soft) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .tagline {
@@ -376,7 +331,7 @@
 
 .max .featureStar .featureIcon {
   border-color: color-mix(in srgb, var(--gold-soft) 60%, transparent);
-  background: linear-gradient(180deg, var(--gold-soft) 0%, var(--gold) 100%);
+  background: var(--gold);
   color: var(--on-gold);
 }
 
@@ -563,8 +518,7 @@
   transition:
     border-color 0.22s ease,
     background-color 0.22s ease,
-    color 0.22s ease,
-    box-shadow 0.22s ease;
+    color 0.22s ease;
 }
 
 .cta:focus-visible {
@@ -582,13 +536,11 @@
   background: var(--gold);
   color: var(--on-gold);
   font-weight: 700;
-  box-shadow: 0 12px 26px -16px color-mix(in srgb, var(--gold) 90%, transparent);
 }
 
 .plus .cta:hover {
   border-color: var(--gold-soft);
   background: var(--gold-soft);
-  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--gold) 80%, transparent);
 }
 
 .max .cta {
@@ -624,15 +576,6 @@
 /* ---------- حرکت کمتر ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .card:hover {
-    transform: none;
-    transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      background-color 0.2s ease;
-  }
-
   .collapse,
   .moreChevron {
     transition: none;
@@ -683,15 +626,5 @@
   --gold-soft: #ffd45e;
   --gold-deep: #c8940a;
   --on-gold: #241a00;
-  --gold-shadow: rgba(244, 189, 13, 0.32);
-  --gold-shadow-strong: rgba(244, 189, 13, 0.65);
   --hover-tint: rgba(255, 255, 255, 0.05);
-}
-
-/* عنوان Plus در تم روشن: گرادیان کهرباییِ پرمایه و خوانا */
-:global(:root[data-theme="light"]) .plus .planName {
-  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-ink) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }

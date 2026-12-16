@@ -4,7 +4,6 @@ import { Hero } from "@/components/sections/Hero";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { Pillars } from "@/components/sections/Pillars";
 import { Companion } from "@/components/sections/Companion";
-import { Capabilities } from "@/components/sections/Capabilities";
 import { Scenarios } from "@/components/sections/Scenarios";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
@@ -60,7 +59,6 @@ export default function Home() {
         <FeatureStrip />
         <Pillars />
         <Companion />
-        <Capabilities />
         <Scenarios />
         <Pricing />
         <Faq />

@@ -73,20 +73,11 @@
   font-weight: 700;
   color: var(--on-gold);
   white-space: nowrap;
-  transition:
-    transform 0.16s ease,
-    box-shadow 0.16s ease,
-    background 0.16s ease;
+  transition: background 0.16s ease;
 }
 
 .primary:hover {
   background: var(--gold-soft);
-  box-shadow: 0 10px 28px var(--gold-shadow);
-  transform: translateY(-2px);
-}
-
-.primary:active {
-  transform: translateY(0);
 }
 
 /* ---------- ترکیب لئو و کارت‌ها (چپ) ---------- */

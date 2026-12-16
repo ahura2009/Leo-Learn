@@ -154,30 +154,22 @@
   padding: 0 22px;
   border: none;
   border-radius: var(--radius-pill);
-  /* طلاییِ روشن در همهٔ حالت‌ها؛ نه فقط هنگام هاور. */
+  /* طلاییِ روشن در همهٔ حالت‌ها؛ نه فقط هنگام هاور. دکمه مات است: بدون سایه. */
   background: var(--gold-soft);
   color: var(--on-gold);
   font-family: var(--font-body);
   font-size: 16.5px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 6px 18px -8px var(--gold-shadow-strong);
-  transition:
-    transform 0.16s ease,
-    background 0.16s ease,
-    box-shadow 0.16s ease;
+  transition: background 0.16s ease;
 }
 
 .cta:hover {
-  background: var(--gold-soft);
-  box-shadow: 0 10px 24px -10px var(--gold-shadow-strong);
-  transform: translateY(-1px);
+  background: var(--gold);
 }
 
 .cta:active {
-  background: var(--gold);
-  box-shadow: 0 4px 12px -8px var(--gold-shadow);
-  transform: translateY(0);
+  background: var(--gold-deep);
 }
 
 .cta:focus-visible {

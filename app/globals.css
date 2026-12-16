@@ -107,26 +107,15 @@
   --warn: #e8a33d;
   --info: #7ba7e8;
 
-  /* ---- کمکی‌های سطح و سایه ---- */
-  --header-bg: rgba(11, 18, 32, 0.72);
-  --footer-bg: rgba(6, 10, 18, 0.5);
+  /* ---- کمکی‌های سطح ----
+     لندینگ صاف و مات است: هدر و فوتر پس‌زمینهٔ یکدست دارند، نه نیمه‌شفاف،
+     و سایه‌ای در کار نیست. عمق فقط از خط جداکننده و پله‌های سطح می‌آید. */
+  --header-bg: var(--ink);
+  --footer-bg: transparent;
   --hover-tint: rgba(255, 255, 255, 0.05);
   --hover-tint-strong: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(255, 255, 255, 0.32);
-  --gold-shadow: rgba(244, 189, 13, 0.32);
-  --gold-shadow-strong: rgba(244, 189, 13, 0.65);
-  --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
-  --card-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.26);
-  --card-shadow-lift: 0 14px 34px rgba(0, 0, 0, 0.34);
-  --iso-shadow: 0 26px 46px rgba(0, 0, 0, 0.5);
   --logo-plate: transparent;
-
-  /* پس‌زمینهٔ یکپارچهٔ صفحه؛ هاله‌ها روی viewport ثابت‌اند */
-  --page-bg-image:
-    radial-gradient(58% 62% at 20% 42%, rgba(10, 42, 102, 0.42) 0%, rgba(10, 42, 102, 0) 72%),
-    radial-gradient(52% 50% at 82% 6%, rgba(5, 23, 61, 0.62) 0%, rgba(5, 23, 61, 0) 74%),
-    radial-gradient(44% 40% at 10% 92%, rgba(240, 180, 41, 0.06) 0%, rgba(240, 180, 41, 0) 70%),
-    radial-gradient(36% 34% at 34% 20%, rgba(110, 140, 184, 0.07) 0%, rgba(110, 140, 184, 0) 68%);
 }
 
 /* ============================================================
@@ -175,24 +164,12 @@
   --warn: #b9761a;
   --info: #2f6bd0;
 
-  --header-bg: #ffffff;
-  --footer-bg: rgba(238, 242, 248, 0.6);
+  --header-bg: var(--surface);
+  --footer-bg: transparent;
   --hover-tint: rgba(38, 52, 69, 0.05);
   --hover-tint-strong: rgba(38, 52, 69, 0.09);
   --border-hover: rgba(38, 52, 69, 0.28);
-  --gold-shadow: rgba(240, 180, 41, 0.3);
-  --gold-shadow-strong: rgba(240, 180, 41, 0.5);
-  --card-shadow: 0 10px 26px rgba(38, 52, 69, 0.1);
-  --card-shadow-soft: 0 10px 26px rgba(38, 52, 69, 0.08);
-  --card-shadow-lift: 0 14px 34px rgba(38, 52, 69, 0.14);
-  --iso-shadow: 0 26px 46px rgba(38, 52, 69, 0.16);
   --logo-plate: var(--navy);
-
-  --page-bg-image:
-    radial-gradient(58% 62% at 20% 42%, rgba(0, 37, 111, 0.06) 0%, rgba(0, 37, 111, 0) 72%),
-    radial-gradient(52% 50% at 82% 6%, rgba(0, 37, 111, 0.05) 0%, rgba(0, 37, 111, 0) 74%),
-    radial-gradient(44% 40% at 10% 92%, rgba(240, 180, 41, 0.08) 0%, rgba(240, 180, 41, 0) 70%),
-    radial-gradient(36% 34% at 34% 20%, rgba(110, 140, 184, 0.07) 0%, rgba(110, 140, 184, 0) 68%);
 }
 
 /* ---------- 3. پاک‌سازی پایه ---------- */
@@ -219,17 +196,8 @@ section[id] {
 }
 
 body {
+  /* پس‌زمینهٔ یکدست و مات: یک رنگ در سراسر صفحه، بدون هاله و گرادیان. */
   background-color: var(--ink);
-
-  /* پس‌زمینهٔ یکپارچهٔ کل صفحه.
-     به جای اینکه هر بخش هالهٔ خودش را داشته باشد، این هاله‌ها روی
-     viewport ثابت‌اند و محتوا روی آن‌ها اسکرول می‌شود — نتیجه: یک
-     بافت پیوسته از بالای صفحه تا پایین، بدون درز بین بخش‌ها.
-     مقادیر هر تم در --page-bg-image همان تم است. */
-  background-image: var(--page-bg-image);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;

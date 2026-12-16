@@ -53,7 +53,6 @@
   overflow: clip;
 
   --tone-wash: color-mix(in srgb, var(--tone) 14%, transparent);
-  --tone-wash-strong: color-mix(in srgb, var(--tone) 26%, transparent);
   --tone-line: color-mix(in srgb, var(--tone) 42%, transparent);
 }
 
@@ -171,36 +170,13 @@
   margin-inline: auto;
 }
 
-/* لکهٔ نرمِ رنگی پشت ماکت — جای تصویر را گرم می‌کند */
+/* لکهٔ رنگیِ سادهٔ پشت ماکت — یک سطح مات، بدون گرادیان یا درخشش */
 .blob {
   position: absolute;
   inset: 6% 4%;
   border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
-  background:
-    radial-gradient(
-      circle at 32% 28%,
-      var(--tone-wash-strong) 0%,
-      transparent 62%
-    ),
-    radial-gradient(
-      circle at 74% 78%,
-      var(--tone-wash) 0%,
-      transparent 66%
-    );
+  background: var(--tone-wash);
   border: 1px solid var(--tone-line);
-  animation: blobDrift 14s ease-in-out infinite;
-}
-
-@keyframes blobDrift {
-  0%,
-  100% {
-    border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    border-radius: 54% 46% 44% 56% / 56% 52% 48% 44%;
-    transform: translateY(-8px) rotate(3deg);
-  }
 }
 
 /* ---------- کارت شناور (ماکت مشترک) ---------- */
@@ -213,7 +189,6 @@
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-lg);
   background: var(--surface-raised);
-  box-shadow: var(--card-shadow-lift);
   animation: cardBob 7s ease-in-out infinite;
 }
 
@@ -239,7 +214,6 @@
   border: 1px solid var(--tone-line);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--surface-raised) 86%, var(--tone) 14%);
-  box-shadow: var(--card-shadow);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
@@ -567,7 +541,6 @@
 /* ---------- حرکت کمتر ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .blob,
   .floatCard,
   .chip {
     animation: none;

@@ -10,7 +10,6 @@
   border-radius: 50%;
   background: var(--surface);
   border: 1px solid var(--hairline-strong);
-  box-shadow: var(--ll-shadow-xs);
   appearance: none;
   transition:
     background-color 0.2s ease,

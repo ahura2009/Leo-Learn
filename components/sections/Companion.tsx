@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { assetPath } from "@/lib/asset-path";
 import { Reveal } from "@/components/ui/Reveal";
@@ -77,8 +77,6 @@ const STEP_DEG = 360 / COUNT;
    طول می‌کشد — تندتر از قبل، ولی هنوز به‌قدری آرام که چشم جابه‌جایی را
    دنبال کند. */
 const ROTATE_MS = 2400;
-/** مدت انتقال در CSS — باید با transition در Companion.module.css یکی باشد */
-const MOVE_MS = 850;
 /** رفتنِ حباب‌های قبلی — باید با انیمیشن خروج در Companion.module.css یکی باشد */
 const EXIT_MS = 150;
 
@@ -106,62 +104,19 @@ export function Companion() {
      زاویهٔ حلقه پیوسته بماند و کارت‌ها دور بزنند، نه اینکه از یک لبهٔ
      صفحه به لبهٔ دیگر بپرند. همیشه با active هم‌ارز است (mod ۴). */
   const [phase, setPhase] = useState(0);
-  /* وقتی کاربر نقشی را انتخاب می‌کند که چند خانه دورتر است، به‌جای
-     پرش مستقیم، خانه‌به‌خانه دور حلقه می‌چرخیم. تا رسیدن به هدف،
-     این مقدار شمارش معکوس گام‌های باقی‌مانده است. */
-  const [stepsLeft, setStepsLeft] = useState(0);
-  // با هر انتخاب کاربر، شمارنده بالا می‌رود و تایمر خودکار از نو شروع می‌شود
-  const [tick, setTick] = useState(0);
 
-  const step = useCallback(() => {
-    setPhase((p) => p + 1);
-    setActive((a) => (a + 1) % COUNT);
-  }, []);
-
-  /* چرخش خودکار. کلیک کاربر آن را متوقف نمی‌کند — فقط از نقش
-     انتخاب‌شده ادامه می‌دهد، به همین دلیل tick در وابستگی‌هاست.
-     وقتی در حال گام‌برداشتن به سمت هدف هستیم، تایمر خودکار
-     دخالت نمی‌کند. */
+  /* چرخش خودکارِ حلقه. بازدیدکننده کنترلش نمی‌کند؛ هر ۲٫۴ ثانیه یک نقش
+     جلو می‌آید تا همهٔ نقش‌ها نوبتی دیده شوند. */
   useEffect(() => {
-    if (stepsLeft > 0) return;
     if (prefersReducedMotion()) return;
 
-    const id = setInterval(step, ROTATE_MS);
+    const id = setInterval(() => {
+      setPhase((p) => p + 1);
+      setActive((a) => (a + 1) % COUNT);
+    }, ROTATE_MS);
+
     return () => clearInterval(id);
-  }, [phase, tick, stepsLeft, step]);
-
-  /* گام‌های انتخاب کاربر — یکی‌یکی، با همان سرعت حرکت عادی */
-  useEffect(() => {
-    if (stepsLeft <= 0) return;
-
-    const id = setTimeout(() => {
-      step();
-      setStepsLeft((n) => n - 1);
-    }, MOVE_MS);
-
-    return () => clearTimeout(id);
-  }, [stepsLeft, phase, step]);
-
-  /* کلیک روی نقش.
-     اگر نقش یکی جلوتر است، یک گام. اگر چند خانه دورتر است،
-     همان تعداد گام دور حلقه — نه پرش مستقیم. این‌طور لئوی پشتی با
-     همان چرخش حلقه می‌آید جلو، نه با ظاهر شدن ناگهانی. */
-  const select = (index: number) => {
-    if (index === active) return;
-
-    // چند گام رو به جلو لازم است تا به این نقش برسیم
-    const distance = ((index - active) % COUNT + COUNT) % COUNT;
-
-    if (prefersReducedMotion()) {
-      setPhase((p) => p + distance);
-      setActive(index);
-      setStepsLeft(0);
-    } else {
-      setStepsLeft(distance - 1);
-      step();
-    }
-    setTick((t) => t + 1);
-  };
+  }, []);
 
   /* گفت‌وگوی سمت راست با نقش فعال عوض می‌شود، نه با پرش:
      اول حباب‌های نقش قبلی کوتاه بیرون می‌روند، بعد حباب‌های نقش تازه
@@ -250,10 +205,7 @@ export function Companion() {
         {/* چهار نقش، روی یک حلقهٔ چرخان */}
         <Reveal className={styles.stage} delay={120}>
           <div className={styles.media}>
-            <span className={styles.mediaGlow} aria-hidden="true" />
             <div className={styles.mediaStage}>
-              <span className={styles.floorGlow} aria-hidden="true" />
-
               <div className={styles.mediaRing}>
                 {roles.map((role, index) => {
                   /* موقعیت کارت روی حلقه. با هر گام ۹۰ درجه کم می‌شود،
@@ -276,11 +228,9 @@ export function Companion() {
                     "--psi": `${r(turnDeg - posDeg)}deg`,
                     "--lift": `${r(-depth * LIFT)}%`,
                     "--scale": `${r(1 - depth * 0.4)}`,
-                    "--blur": `${r(depth * 3.2)}px`,
                     /* عمق با تیره‌شدن نشان داده می‌شود، نه شفافیت. با
                        شفافیت، کارت‌های لایه‌های پشتی از روی هم دیده
                        می‌شدند و وسط حرکت تصویر گِل می‌شد. */
-                    "--alpha": `${r(1 - depth * 0.18)}`,
                     "--dim": `${r(1 - depth * 0.42)}`,
                     /* ترتیب لایه‌ها از عمق می‌آید، نه از ترتیب DOM. بدون
                        این، لئوی پشتی روی لئوی جلو نقاشی می‌شود. مقدار
@@ -300,9 +250,7 @@ export function Companion() {
                       aria-hidden={index !== active}
                       loading="eager"
                       preload={index === 0}
-                      className={`${styles.mediaImage} ${
-                        index === active ? styles.mediaImageActive : ""
-                      }`}
+                      className={styles.mediaImage}
                       style={style}
                     />
                   );
@@ -310,25 +258,6 @@ export function Companion() {
               </div>
             </div>
           </div>
-
-          {/* نام چهار نقش — فقط عنوان، بدون توضیح؛ هر کدام حلقه را می‌چرخاند */}
-          <ul className={styles.roles}>
-            {roles.map((role, index) => (
-              <li key={role.name}>
-                <button
-                  type="button"
-                  onClick={() => select(index)}
-                  aria-pressed={active === index}
-                  className={`${styles.role} ${
-                    active === index ? styles.roleActive : ""
-                  }`}
-                >
-                  <span className={styles.roleDot} aria-hidden="true" />
-                  {role.name}
-                </button>
-              </li>
-            ))}
-          </ul>
         </Reveal>
       </div>
     </section>

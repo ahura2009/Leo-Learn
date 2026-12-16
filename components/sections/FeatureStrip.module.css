@@ -13,24 +13,10 @@
   border-bottom: 1px solid var(--hairline);
 }
 
-/* لبه‌های نوار نرم محو می‌شوند تا آیتم‌ها با خط بریده نشوند */
+/* برش لبه‌ها صاف است؛ محوشدگیِ گرادیانی ندارد. */
 .window {
   height: 100%;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 7%,
-    #000 93%,
-    transparent 100%
-  );
 }
 
 .track {
@@ -126,11 +112,6 @@
 @media (prefers-reduced-motion: reduce) {
   .strip {
     height: auto;
-  }
-
-  .window {
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 
   .track {
