@@ -8,8 +8,12 @@
    ============================================================ */
 
 :root {
-  /* ---- اصلی: سرمه‌ای برند و رنگ‌های مکمل، مشترک بین دو تم ---- */
+  /* ---- اصلی: سرمه‌ای برند و رنگ‌های مکمل، مشترک بین دو تم ----
+     سرمه‌ای #00256F رنگ اصلی و Primary Actions است. سبز فقط موفقیت،
+     آبی تعامل و اطلاع، زرد XP و پاداش، نارنجی انرژی و قرمز خطاست.
+     بنفش عمیق #493078 اختصاصی پلن Max است. */
   --ll-navy: #00256f;
+  --ll-purple-max: #493078;
 
   /* ---- پله‌های تایپوگرافی ---- */
   --ll-fs-caption: 12px;
@@ -46,7 +50,7 @@
 
 /* ============================================================
    تم تیره — پیش‌فرض و امضای بصری Leo Lern
-   سرمه‌ایِ عمیق (نه مشکی مطلق)، سطوح Solid کمی روشن‌تر، متن روشن.
+   ذغالی (#263238) به‌جای مشکی مطلق، سطوح Solid کمی روشن‌تر، متن روشن.
    ============================================================ */
 
 :root,
@@ -60,48 +64,49 @@
   --ll-input: #2a373f; /* ورودی‌ها */
 
   --ll-border: #3e4e58;
-  --ll-border-strong: #4f616c;
+  --ll-border-strong: #566a75;
 
-  --ll-text: #eceff1;
-  --ll-text-2: #b0bec5;
-  --ll-text-3: #8698a3;
+  --ll-text: #ffffff;
+  --ll-text-2: #c5d0d6;
+  --ll-text-3: #a3b4be;
 
-  --ll-primary: #2a5bd7; /* پرکنندهٔ سرمه‌ای روی تیره */
-  --ll-primary-hover: #3468e6;
-  --ll-primary-press: #1c3f9e;
+  --ll-primary: #00256f; /* سرمه‌ای برند — Primary Actions */
+  --ll-primary-hover: #0b3a9c;
+  --ll-primary-press: #001a4d;
   --ll-on-primary: #ffffff;
+  --ll-primary-edge: rgba(143, 176, 255, 0.42); /* لبهٔ روشن تا دکمه از ذغالی جدا شود */
   --ll-primary-ink: #8fb0ff; /* سرمه‌ایِ خوانا برای آیکون و متن */
-  --ll-primary-soft: #34475f;
+  --ll-primary-soft: #273b5e;
 
   --ll-green: #58cc02;
-  --ll-green-deep: #3f8e02;
-  --ll-green-ink: #6bdb2b;
-  --ll-green-soft: #15301d;
+  --ll-green-deep: #46a302;
+  --ll-green-ink: #7ed957;
+  --ll-green-soft: #1d3522;
 
   --ll-sky: #1cb0f6;
   --ll-sky-deep: #0e8fd0;
   --ll-sky-ink: #38b6f6;
-  --ll-sky-soft: #10293d;
+  --ll-sky-soft: #163247;
 
   --ll-sunny: #ffc800;
   --ll-sunny-deep: #d9a400;
-  --ll-sunny-ink: #ffce2e;
-  --ll-sunny-soft: #322a0e;
+  --ll-sunny-ink: #ffd23f;
+  --ll-sunny-soft: #3a3110;
 
   --ll-orange: #ff9600;
   --ll-orange-deep: #d97e00;
-  --ll-orange-ink: #ffa02e;
-  --ll-orange-soft: #33230f;
+  --ll-orange-ink: #ffa733;
+  --ll-orange-soft: #3a2812;
 
-  --ll-purple: #ce82ff;
-  --ll-purple-deep: #a855e8;
-  --ll-purple-ink: #c78bff;
-  --ll-purple-soft: #291c3c;
+  --ll-purple: #493078; /* بنفش عمیق — اختصاصی پلن Max */
+  --ll-purple-deep: #35215a;
+  --ll-purple-ink: #b79bf0;
+  --ll-purple-soft: #2e2049;
 
   --ll-coral: #ff4b4b;
   --ll-coral-deep: #d93a3a;
-  --ll-coral-ink: #ff6b6b;
-  --ll-coral-soft: #351a1f;
+  --ll-coral-ink: #ff8a8a;
+  --ll-coral-soft: #3a1f22;
 
   --ll-scrim: rgba(15, 22, 26, 0.66);
 
@@ -118,25 +123,26 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --ll-bg: #f7f9fc;
+  --ll-bg: #f7f7f7;
   --ll-surface: #ffffff;
-  --ll-surface-2: #f1f5fa;
+  --ll-surface-2: #efefef;
   --ll-card: #ffffff;
   --ll-input: #ffffff;
 
-  --ll-border: #e5eaf1;
-  --ll-border-strong: #d3dce7;
+  --ll-border: #e6e6e6;
+  --ll-border-strong: #d2d2d2;
 
-  --ll-text: #263445;
-  --ll-text-2: #5f6f84;
-  --ll-text-3: #8896a8;
+  --ll-text: #263238;
+  --ll-text-2: #52616b;
+  --ll-text-3: #61707a;
 
   --ll-primary: #00256f;
-  --ll-primary-hover: #0a3387;
+  --ll-primary-hover: #0b3a9c;
   --ll-primary-press: #001a4d;
   --ll-on-primary: #ffffff;
+  --ll-primary-edge: transparent;
   --ll-primary-ink: #00256f;
-  --ll-primary-soft: #e7eef9;
+  --ll-primary-soft: #e6edf8;
 
   --ll-green: #58cc02;
   --ll-green-deep: #46a302;
@@ -145,23 +151,23 @@
 
   --ll-sky: #1cb0f6;
   --ll-sky-deep: #0e8fd0;
-  --ll-sky-ink: #0a78ae;
+  --ll-sky-ink: #097bb5;
   --ll-sky-soft: #e3f5fe;
 
   --ll-sunny: #ffc800;
   --ll-sunny-deep: #e0a800;
-  --ll-sunny-ink: #a87600;
+  --ll-sunny-ink: #8a6400;
   --ll-sunny-soft: #fff6d6;
 
   --ll-orange: #ff9600;
   --ll-orange-deep: #d97e00;
-  --ll-orange-ink: #b56600;
+  --ll-orange-ink: #ad6100;
   --ll-orange-soft: #fff0dd;
 
-  --ll-purple: #ce82ff;
-  --ll-purple-deep: #a855e8;
-  --ll-purple-ink: #8f45d6;
-  --ll-purple-soft: #f5e7ff;
+  --ll-purple: #493078; /* بنفش عمیق — اختصاصی پلن Max */
+  --ll-purple-deep: #35215a;
+  --ll-purple-ink: #493078;
+  --ll-purple-soft: #ece4f7;
 
   --ll-coral: #ff4b4b;
   --ll-coral-deep: #e03a3a;
@@ -211,17 +217,21 @@
 .ll-btn--primary {
   background: var(--ll-primary);
   color: var(--ll-on-primary);
-  box-shadow: 0 4px 0 var(--ll-primary-press);
+  box-shadow:
+    0 4px 0 var(--ll-primary-press),
+    inset 0 0 0 1px var(--ll-primary-edge);
 }
 .ll-btn--primary:hover {
   background: var(--ll-primary-hover);
 }
 .ll-btn--primary:active {
-  box-shadow: 0 2px 0 var(--ll-primary-press);
+  box-shadow:
+    0 2px 0 var(--ll-primary-press),
+    inset 0 0 0 1px var(--ll-primary-edge);
 }
 .ll-btn--success {
   background: var(--ll-green);
-  color: #ffffff;
+  color: var(--ll-on-primary);
   box-shadow: 0 4px 0 var(--ll-green-deep);
 }
 .ll-btn--success:active {

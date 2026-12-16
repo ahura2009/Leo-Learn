@@ -10,7 +10,7 @@ type Theme = "dark" | "light";
 /* تم پیش‌فرض تیره است. انتخاب کاربر در localStorage می‌ماند و اسکریپت
    آغازین در layout همان را پیش از اولین رنگ‌آمیزی روی <html> می‌گذارد. */
 const THEME_KEY = "leo-learn:theme";
-const THEME_COLORS: Record<Theme, string> = { dark: "#263238", light: "#f7f9fc" };
+const THEME_COLORS: Record<Theme, string> = { dark: "#263238", light: "#f7f7f7" };
 
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;

@@ -42,6 +42,19 @@
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-pill: 999px;
+
+  /* ---- پالت پایهٔ برند ----
+     تنوع رنگیِ شاد و هدفمند؛ سرمه‌ای رنگ اصلی برند است و سبز فقط نقش
+     معنایی دارد. این هشت رنگ در هر دو تم یکی‌اند و نقش‌های معنایی هر تم
+     پایین‌تر از همین‌ها ساخته می‌شوند. */
+  --blue: #1cb0f6; /* تعامل و اطلاع */
+  --yellow: #ffc800; /* XP، امتیاز و پاداش */
+  --orange: #ff9600; /* انرژی و انگیزه */
+  --red: #ff4b4b; /* خطا و هشدار */
+  --green: #58cc02; /* موفقیت و تکمیل */
+  --purple: #493078; /* هویت پلن Max */
+  --white: #ffffff;
+  --light-gray: #f7f7f7;
 }
 
 /* ============================================================
@@ -53,68 +66,73 @@
   color-scheme: dark;
 
   /* ---- رنگ اصلی برند ----
-     سرمه‌ای یک پله عمیق‌تر و کم‌تر «الکتریک» از نسخهٔ پیشین، تا روی
-     زمینهٔ تیره به‌جای رنگ بانکی، عمق بدهد. طلای لیمویی جای خودش را به
-     کهربا داده: روی زمینهٔ سرمه‌ای، زرد خالص نمی‌لرزد و چشم را نمی‌زند. */
-  --navy: #0a2a66;
-  --dark-navy: #05173d;
-  --navy-bright: #1e4fb8; /* حالت تعاملی: هاور، فوکوس، لینک */
+     سرمه‌ای برند #00256F رنگ اصلی و دکمه‌های Primary است. زرد #FFC800
+     نقش تأکید و پاداش دارد و سبز دیگر رنگ اصلی برند نیست. */
+  --navy: #00256f;
+  --dark-navy: #001a4d;
+  --navy-bright: #0b3a9c; /* حالت تعاملی: هاور، فوکوس */
 
-  /* پله‌های طلایی. سه پله، نه یک رنگ و پنج هگزِ پراکنده در کامپوننت‌ها:
-     gold پایه برای آیکون و خط، gold-soft برای متن روی زمینهٔ تیره،
-     gold-deep برای حاشیه و حالت فشرده. */
-  --gold: #f0b429;
-  --gold-soft: #ffd45e;
-  --gold-deep: #c8940a;
-  --on-gold: #241a00; /* متن روی سطح طلایی */
-  --gold-ink: #f0b429; /* همان طلایی؛ روی زمینهٔ تیره خودش خواناست */
+  /* دکمه‌های اصلی — سرمه‌ای با متن سفید. لبهٔ روشن در تم تیره کمک می‌کند
+     دکمه از پس‌زمینهٔ ذغالی جدا دیده شود. */
+  --primary: var(--navy);
+  --primary-hover: var(--navy-bright);
+  --primary-press: var(--dark-navy);
+  --on-primary: #ffffff;
+  --primary-edge: rgba(143, 176, 255, 0.42);
+  --primary-shadow: rgba(0, 0, 0, 0.45);
+  --primary-shadow-strong: rgba(0, 0, 0, 0.6);
 
-  --steel: #6e8cb8; /* لهجهٔ ثانویهٔ خنثی؛ جای زیتونی که با آبی و زرد نمی‌خواند */
-  --olive: #4f5f35; /* نگه داشته شده برای سازگاری؛ جای --steel را گرفته */
+  /* نام‌های قدیمی طلایی برای سازگاری مانده‌اند و اکنون به زرد پاداش
+     اشاره می‌کنند. gold پایه برای آیکون و خط، gold-soft برای متن روی
+     زمینهٔ تیره، gold-deep برای حاشیه و حالت فشرده. */
+  --gold: var(--yellow);
+  --gold-soft: #ffd84d;
+  --gold-deep: #d9a400;
+  --on-gold: #3d2b00; /* متن روی سطح زرد */
+  --gold-ink: #ffc800; /* زرد خوانا روی زمینهٔ تیره */
 
-  /* بنفش — فقط برای هویت پلن Max. یک پلهٔ خاموش و کمی مایل به آبی که
-     روی سرمه‌ای سیاه می‌نشیند و با کهربا رقابت نمی‌کند. */
-  --violet: #6d4bb0;
-  --violet-soft: #b9a0ec; /* متن و تأکید روی همان سطح */
-  --violet-deep: #14101f; /* زمینهٔ کارت Max — سیاه با یک خاک بنفش */
+  --steel: #90a4ae; /* لهجهٔ ثانویهٔ خنثی */
+  --olive: #4f5f35; /* بازنشسته — تازه استفاده نشود */
 
-  /* ---- سطوح ----
-     ink تیره‌تر و خنثی‌تر از #0b1220 است تا کارت‌ها واقعاً از زمینه جدا
-     شوند، نه اینکه سه سطح تقریباً یک رنگ به نظر برسند. */
-  --ink: #070c18;
-  --charcoal: #070c18; /* نام قدیمی، همان ink */
-  --surface: #0f1626;
-  --surface-raised: #151e32; /* کارت‌هایی که کمی از سطح جدا می‌شوند */
-  --surface-sunken: #05090f;
-  --hairline: rgba(255, 255, 255, 0.07); /* خطوط جداکنندهٔ محو */
-  --hairline-strong: rgba(255, 255, 255, 0.13);
+  /* بنفش — فقط برای هویت پلن Max. */
+  --violet: var(--purple);
+  --violet-soft: #c0a6f0; /* متن و تأکید روی زمینهٔ تیره */
+  --violet-deep: #2b1b4d; /* زمینهٔ کارت Max در تم تیره */
+
+  /* ---- سطوح — ذغالی (#263238) به‌جای مشکی مطلق ---- */
+  --ink: #263238;
+  --charcoal: #263238;
+  --surface: #2f3e46;
+  --surface-raised: #37474f; /* کارت‌هایی که کمی از سطح جدا می‌شوند */
+  --surface-sunken: #1e2a30;
+  --hairline: rgba(255, 255, 255, 0.08); /* خطوط جداکنندهٔ محو */
+  --hairline-strong: rgba(255, 255, 255, 0.16);
 
   /* ---- متن ----
-     text-muted پیش‌تر #6b7a92 بود و روی سطح، نسبت کنتراست ۴٫۰۵ می‌داد —
-     زیر حد AA برای متن معمولی. این پله ۴٫۷ می‌دهد. */
-  --text: #f3f6fb;
-  --text-secondary: #a3afc2;
-  --text-muted: #77839a;
-  --on-media: #f3f6fb; /* متن روی عکس و کارت تصویری، در هر دو تم */
+     متن اصلی سفید، ثانویه خاکستری روشن، و خاموش نسبت کنتراست AA را روی
+     سطح و کارت نگه می‌دارد. */
+  --text: #ffffff;
+  --text-secondary: #c5d0d6;
+  --text-muted: #a3b4be;
+  --on-media: #ffffff; /* متن روی عکس و کارت تصویری، در هر دو تم */
 
   /* ---- رنگ‌های معنایی ----
-     تا این‌ها نبودند، هر کامپوننت سبز و صورتی و بنفش خودش را اختراع
-     می‌کرد. حالا هر «موفق / خطا / هشدار / اطلاع» یک مقصد دارد. */
-  --ok: #4fc08d;
-  --ok-soft: #7fd9b4;
-  --danger: #e5677e;
-  --danger-soft: #f3a0ae;
-  --warn: #e8a33d;
-  --info: #7ba7e8;
+     سبز موفقیت، آبی اطلاع، نارنجی انرژی، قرمز خطا. */
+  --ok: var(--green);
+  --ok-soft: #7ed957;
+  --danger: var(--red); /* پرکردن و آیکون */
+  --danger-soft: #ff8a8a; /* متن خطا روی زمینهٔ تیره */
+  --warn: var(--orange);
+  --info: var(--blue);
 
   /* ---- کمکی‌های سطح و سایه ---- */
-  --header-bg: rgba(11, 18, 32, 0.72);
-  --footer-bg: rgba(6, 10, 18, 0.5);
-  --hover-tint: rgba(255, 255, 255, 0.05);
+  --header-bg: rgba(38, 50, 56, 0.86);
+  --footer-bg: rgba(30, 42, 48, 0.55);
+  --hover-tint: rgba(255, 255, 255, 0.06);
   --hover-tint-strong: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(255, 255, 255, 0.32);
-  --gold-shadow: rgba(244, 189, 13, 0.32);
-  --gold-shadow-strong: rgba(244, 189, 13, 0.65);
+  --gold-shadow: rgba(255, 200, 0, 0.32);
+  --gold-shadow-strong: rgba(255, 200, 0, 0.55);
   --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
   --card-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.26);
   --card-shadow-lift: 0 14px 34px rgba(0, 0, 0, 0.34);
@@ -123,10 +141,10 @@
 
   /* پس‌زمینهٔ یکپارچهٔ صفحه؛ هاله‌ها روی viewport ثابت‌اند */
   --page-bg-image:
-    radial-gradient(58% 62% at 20% 42%, rgba(10, 42, 102, 0.42) 0%, rgba(10, 42, 102, 0) 72%),
-    radial-gradient(52% 50% at 82% 6%, rgba(5, 23, 61, 0.62) 0%, rgba(5, 23, 61, 0) 74%),
-    radial-gradient(44% 40% at 10% 92%, rgba(240, 180, 41, 0.06) 0%, rgba(240, 180, 41, 0) 70%),
-    radial-gradient(36% 34% at 34% 20%, rgba(110, 140, 184, 0.07) 0%, rgba(110, 140, 184, 0) 68%);
+    radial-gradient(58% 62% at 20% 42%, rgba(0, 37, 111, 0.5) 0%, rgba(0, 37, 111, 0) 72%),
+    radial-gradient(52% 50% at 82% 6%, rgba(28, 176, 246, 0.1) 0%, rgba(28, 176, 246, 0) 74%),
+    radial-gradient(44% 40% at 10% 92%, rgba(255, 200, 0, 0.05) 0%, rgba(255, 200, 0, 0) 70%),
+    radial-gradient(36% 34% at 34% 20%, rgba(73, 48, 120, 0.18) 0%, rgba(73, 48, 120, 0) 68%);
 }
 
 /* ============================================================
@@ -136,63 +154,71 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* سرمه‌ای برند همان #00256F؛ طلایی برای متن کمی عمیق‌تر شده تا روی
-     زمینهٔ روشن خوانا بماند و روشنِ آن برای دکمه‌ها و سطح‌ها مانده. */
+  /* همان هویت روشن: سرمه‌ای #00256F رنگ اصلی، زمینهٔ خاکستریِ بسیار
+     روشن، کارت سفید و متن ذغالی. */
   --navy: #00256f;
   --dark-navy: #001a4d;
-  --navy-bright: #1e4fb8;
+  --navy-bright: #0b3a9c;
 
-  --gold: #f0b429;
-  --gold-soft: #ffd45e;
-  --gold-deep: #c8940a;
-  --on-gold: #241a00;
-  --gold-ink: #916000; /* کهربای خوانا برای متن کوچک و آیکون روی زمینهٔ روشن */
+  --primary: var(--navy);
+  --primary-hover: var(--navy-bright);
+  --primary-press: var(--dark-navy);
+  --on-primary: #ffffff;
+  --primary-edge: transparent;
+  --primary-shadow: rgba(0, 37, 111, 0.28);
+  --primary-shadow-strong: rgba(0, 37, 111, 0.4);
 
-  --steel: #5c7599;
+  --gold: var(--yellow);
+  --gold-soft: #ffd84d;
+  --gold-deep: #d9a400;
+  --on-gold: #3d2b00;
+  --gold-ink: #8a6400; /* زردِ خوانا برای متن کوچک و آیکون روی زمینهٔ روشن */
+
+  --steel: #607d8b;
   --olive: #4f5f35;
 
-  --violet: #6d4bb0;
-  --violet-soft: #7a56c2;
-  --violet-deep: #f1ecfb;
+  --violet: var(--purple);
+  --violet-soft: #6b4fa3;
+  --violet-deep: #f1ecfa;
 
-  --ink: #f7f9fc;
-  --charcoal: #f7f9fc;
+  --ink: var(--light-gray);
+  --charcoal: var(--light-gray);
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-sunken: #eef2f8;
-  --hairline: #e5eaf1;
-  --hairline-strong: #d3dce7;
+  --surface-sunken: #efefef;
+  --hairline: #e6e6e6;
+  --hairline-strong: #d2d2d2;
 
-  --text: #263445;
-  --text-secondary: #566579;
-  --text-muted: #6f7d91;
+  --text: #263238;
+  --text-secondary: #52616b;
+  --text-muted: #61707a;
   --on-media: #ffffff;
 
-  --ok: #2e9e6b;
-  --ok-soft: #1f7a51;
-  --danger: #d1435c;
-  --danger-soft: #b3334a;
-  --warn: #b9761a;
-  --info: #2f6bd0;
+  --ok: #3a8600;
+  --ok-soft: #2f7a00;
+  --danger: #d63a3a;
+  --danger-soft: #c93030;
+  --warn: #ad6100;
+  --info: #097bb5;
 
   --header-bg: #ffffff;
-  --footer-bg: rgba(238, 242, 248, 0.6);
-  --hover-tint: rgba(38, 52, 69, 0.05);
-  --hover-tint-strong: rgba(38, 52, 69, 0.09);
-  --border-hover: rgba(38, 52, 69, 0.28);
-  --gold-shadow: rgba(240, 180, 41, 0.3);
-  --gold-shadow-strong: rgba(240, 180, 41, 0.5);
-  --card-shadow: 0 10px 26px rgba(38, 52, 69, 0.1);
-  --card-shadow-soft: 0 10px 26px rgba(38, 52, 69, 0.08);
-  --card-shadow-lift: 0 14px 34px rgba(38, 52, 69, 0.14);
-  --iso-shadow: 0 26px 46px rgba(38, 52, 69, 0.16);
+  --footer-bg: rgba(239, 239, 239, 0.6);
+  --hover-tint: rgba(38, 50, 56, 0.05);
+  --hover-tint-strong: rgba(38, 50, 56, 0.09);
+  --border-hover: rgba(38, 50, 56, 0.28);
+  --gold-shadow: rgba(255, 200, 0, 0.35);
+  --gold-shadow-strong: rgba(255, 200, 0, 0.55);
+  --card-shadow: 0 10px 26px rgba(38, 50, 56, 0.1);
+  --card-shadow-soft: 0 10px 26px rgba(38, 50, 56, 0.08);
+  --card-shadow-lift: 0 14px 34px rgba(38, 50, 56, 0.14);
+  --iso-shadow: 0 26px 46px rgba(38, 50, 56, 0.16);
   --logo-plate: var(--navy);
 
   --page-bg-image:
     radial-gradient(58% 62% at 20% 42%, rgba(0, 37, 111, 0.06) 0%, rgba(0, 37, 111, 0) 72%),
-    radial-gradient(52% 50% at 82% 6%, rgba(0, 37, 111, 0.05) 0%, rgba(0, 37, 111, 0) 74%),
-    radial-gradient(44% 40% at 10% 92%, rgba(240, 180, 41, 0.08) 0%, rgba(240, 180, 41, 0) 70%),
-    radial-gradient(36% 34% at 34% 20%, rgba(110, 140, 184, 0.07) 0%, rgba(110, 140, 184, 0) 68%);
+    radial-gradient(52% 50% at 82% 6%, rgba(28, 176, 246, 0.07) 0%, rgba(28, 176, 246, 0) 74%),
+    radial-gradient(44% 40% at 10% 92%, rgba(255, 200, 0, 0.1) 0%, rgba(255, 200, 0, 0) 70%),
+    radial-gradient(36% 34% at 34% 20%, rgba(73, 48, 120, 0.05) 0%, rgba(73, 48, 120, 0) 68%);
 }
 
 /* ---------- 3. پاک‌سازی پایه ---------- */

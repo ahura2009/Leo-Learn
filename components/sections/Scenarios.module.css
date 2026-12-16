@@ -92,10 +92,10 @@
 }
 
 .navBtn:hover {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--on-gold);
-  box-shadow: 0 14px 30px var(--gold-shadow);
+  border-color: var(--info);
+  background: var(--info);
+  color: var(--dark-navy);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--info) 35%, transparent);
   transform: translateY(calc(-50% - 2px));
 }
 
@@ -104,7 +104,7 @@
 }
 
 .navBtn:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--info);
   outline-offset: 3px;
 }
 
