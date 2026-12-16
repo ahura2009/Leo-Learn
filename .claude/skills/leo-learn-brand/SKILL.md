@@ -24,15 +24,22 @@ skills.
 2. **Persian RTL UI.** `<html lang="fa" dir="rtl">`. English appears only as
    practice content, wrapped `dir="ltr"` inside the Persian layout. Persian
    numerals (۱۲۳). Informal «تو» everywhere — never mix تو and شما.
-3. **Palette — deep navy ground, amber accent.** `--navy #0a2a66`,
-   `--dark-navy #05173d`, `--navy-bright #1e4fb8`, `--gold #f0b429`,
-   `--gold-soft #ffd45e`, `--gold-deep #c8940a`, `--on-gold #241a00`,
-   `--steel #6e8cb8`, `--ink #070c18`, `--surface #0f1626`,
-   `--surface-raised #151e32`, `--surface-sunken #05090f`, text `#f3f6fb` /
-   `#a3afc2` / `#77839a`. Semantic: `--ok #4fc08d`, `--danger #e5677e`,
-   `--warn #e8a33d`, `--info #7ba7e8`. App shell: `--app-bg #081528`,
-   `--app-bg-deep #040d1a`. No new colours outside these tokens, and no raw
-   hex in component CSS.
+3. **Palette — navy primary, Duolingo-like accents.** `--navy #00256f`
+   (primary brand + Primary Actions), `--dark-navy #001a4d`,
+   `--navy-bright #0b3a9c`, `--on-primary #ffffff`. Base accents:
+   `--blue #1cb0f6` (interactions/info), `--yellow #ffc800` (XP/reward),
+   `--orange #ff9600` (energy), `--red #ff4b4b` (error), `--green #58cc02`
+   (success only — not brand primary), `--purple #493078` (Max plan).
+   Legacy gold tokens now point at yellow: `--gold #ffc800`,
+   `--gold-soft #ffd84d`, `--gold-deep #d9a400`, `--on-gold #3d2b00`.
+   Dark theme: charcoal `--ink #263238`, surfaces `#2f3e46` / `#37474f` /
+   `#1e2a30`, text `#ffffff` / `#c5d0d6` / `#a3b4be`, Max card
+   `--violet-deep #2b1b4d`, `--violet-soft #c0a6f0`. Light theme:
+   `--ink #f7f7f7`, surface `#ffffff`, text `#263238` / `#52616b` /
+   `#61707a`, semantic `--ok #3a8600`, `--danger #d63a3a`,
+   `--warn #ad6100`, `--info #097bb5`. App shell tokens live in
+   `app/design-system.css` (`--ll-*`), mirroring the same values.
+   No new colours outside these tokens, and no raw hex in component CSS.
 4. **Fonts:** Dana (headings, 400/500/700/800, `app/fonts/Dana-*.woff2`),
    Vazirmatn (body, 400/500/600/700), loaded via `next/font/local` from
    `app/fonts`. Estedad and IRANYekan are no longer loaded. Never put a font
