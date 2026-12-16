@@ -54,17 +54,15 @@
 .topbar {
   position: relative;
   z-index: 4;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: center;
-  column-gap: 10px;
-  row-gap: 8px;
+  gap: 6px;
   padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 10px;
   background: var(--ll-bg);
   transition: background-color var(--ll-dur-base) var(--ll-ease);
 }
 
-/* پروفایل: آواتار با حلقهٔ پیشرفت سطح، نام، سطح و نوار XP */
+/* پروفایل: آواتار با حلقهٔ پیشرفت سطح و نشان سطح */
 .avatar {
   position: relative;
   display: block;
@@ -80,6 +78,21 @@
 }
 .avatar:active {
   transform: scale(0.94);
+}
+/* وقتی XP می‌رسد حلقهٔ سطح بالا می‌پرد */
+.avatarBump {
+  animation: avatarBump 0.6s var(--ll-ease-spring);
+}
+@keyframes avatarBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 .avatar:focus-visible {
   outline: 2px solid var(--ll-sky);
@@ -126,22 +139,6 @@
   line-height: 1;
 }
 
-.who {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-}
-.name {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 15px;
-  line-height: 1.2;
-  color: var(--ll-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .themeBtn {
   position: relative;
   flex: 0 0 auto;
@@ -180,13 +177,14 @@
   color: var(--ll-primary-ink);
 }
 
-/* ردیف چهار قرص آمار: زنجیره، XP، جم، امتیاز انگلیسی */
+/* چهار قرص آمار کنار پروفایل: امتیاز، زنجیره، قدرت، جم */
 .stats {
-  grid-column: 1 / -1;
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
+  margin-inline-start: 2px;
 }
 .pill {
   flex: 1 1 auto;
@@ -194,8 +192,8 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 34px;
-  padding: 0 7px;
+  height: 36px;
+  padding: 0 6px;
   border: 1px solid var(--ll-border);
   border-radius: 12px;
   background: var(--ll-surface);
@@ -220,8 +218,9 @@
 .pillFlame img {
   height: 20px;
 }
-.pillXp img {
-  height: 19px;
+.pillPower svg {
+  flex: 0 0 auto;
+  display: block;
 }
 .pillGem img {
   height: 17px;
@@ -248,7 +247,7 @@ button.pill:focus-visible {
   border-color: var(--ll-primary-ink);
 }
 
-/* بالا پریدن عدد وقتی XP یا جم اضافه می‌شود */
+/* بالا پریدن قرص وقتی مقدارش عوض می‌شود */
 .pillBump {
   animation: pillBump 0.55s var(--ll-ease-spring);
 }
@@ -636,6 +635,7 @@ button.pill:focus-visible {
   .themeBtn,
   .pill,
   .pillBump,
+  .avatarBump,
   .dock,
   .indicator,
   .tab,

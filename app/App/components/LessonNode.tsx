@@ -92,6 +92,8 @@ export function LessonNode({ episode, status, progress, specialDone, justDone, n
             onClick={() => onOpen(episode)}
             aria-label={ariaFor(episode, status, p, specialDone)}
           >
+            {/* نوار براق مورب روی دکمه — از قالب آیکون‌های مرجع، بدون کپی */}
+            <span className={home.gloss} aria-hidden="true" />
             <svg className={home.nodeIcon} aria-hidden="true">
               <use href={`#k-${episode.kind}`} />
             </svg>

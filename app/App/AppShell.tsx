@@ -10,7 +10,13 @@ import {
   useSyncExternalStore,
 } from "react";
 import { fa, SEASON_ONE_EPISODES, seasonForScore, type Episode } from "./lib/curriculum";
-import { currentEpisode, homeReducer, initialHomeState, statusesFor } from "./lib/home-state";
+import {
+  currentEpisode,
+  homeReducer,
+  initialHomeState,
+  statusesFor,
+  unitOfEpisode,
+} from "./lib/home-state";
 import { applyTheme, readTheme, serverTheme, subscribeTheme } from "./lib/theme";
 import home from "./home.module.css";
 import shell from "./shell.module.css";
@@ -18,6 +24,7 @@ import { BottomNav, TABS, type TabId } from "./components/BottomNav";
 import { FxLayer, type BurstFx, type FlyFx } from "./components/FxLayer";
 import { IconSprite } from "./components/IconSprite";
 import { LearningPath } from "./components/LearningPath";
+import { SeasonBar } from "./components/SeasonBar";
 import { LessonSheet, MoreSheet, ScoreSheet } from "./components/Sheets";
 import { TopBar } from "./components/TopBar";
 import { UiIcon, type IconName } from "./components/UiIcon";
@@ -45,14 +52,14 @@ export function AppShell() {
   const [justDone, setJustDone] = useState<number | null>(null);
   const [flies, setFlies] = useState<FlyFx[]>([]);
   const [bursts, setBursts] = useState<BurstFx[]>([]);
-  const [bumpXp, setBumpXp] = useState(false);
+  const [bumpLevel, setBumpLevel] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const theme = useSyncExternalStore(subscribeTheme, readTheme, serverTheme);
 
   const shellRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLElement>(null);
-  const xpRef = useRef<HTMLSpanElement>(null);
+  const avatarRef = useRef<HTMLButtonElement>(null);
   const nodeRefs = useRef(new Map<number, HTMLButtonElement>());
   const timers = useRef<number[]>([]);
   const fxSeq = useRef(0);
@@ -128,9 +135,10 @@ export function AppShell() {
     [later],
   );
 
-  const pulseXp = useCallback(() => {
-    setBumpXp(true);
-    later(() => setBumpXp(false), 650);
+  /* وقتی XP می‌رسد حلقهٔ سطح دور آواتار بالا می‌پرد */
+  const pulseLevel = useCallback(() => {
+    setBumpLevel(true);
+    later(() => setBumpLevel(false), 650);
   }, [later]);
 
   const celebrateNode = useCallback(
@@ -138,14 +146,14 @@ export function AppShell() {
       const center = nodeCenter(number);
       if (center) {
         addBurst(center);
-        const target = centerOf(xpRef.current);
+        const target = centerOf(avatarRef.current);
         if (target && xpGain > 0) addFly(center, target, `+${fa(xpGain)} XP`);
       }
       setJustDone(number);
       later(() => setJustDone(null), 1300);
-      if (xpGain > 0) later(pulseXp, 760);
+      if (xpGain > 0) later(pulseLevel, 760);
     },
-    [addBurst, addFly, centerOf, later, nodeCenter, pulseXp],
+    [addBurst, addFly, centerOf, later, nodeCenter, pulseLevel],
   );
 
   /* ---------- حرکت‌ها ---------- */
@@ -237,6 +245,8 @@ export function AppShell() {
 
   const overlayOpen = sheet !== null || lesson.open;
   const news = TABS.find((t) => t.id === activeTab) ?? TABS[0];
+  /* قسمت و درسِ روی نوار بالای مسیر: قسمت فعلی، یا آخرین قسمت وقتی همه تمام شده‌اند */
+  const headerEpisode = current ?? [...SEASON_ONE_EPISODES].reverse().find((e) => !e.special) ?? SEASON_ONE_EPISODES[0];
 
   return (
     <div className={shell.app}>
@@ -249,8 +259,8 @@ export function AppShell() {
           onToggleTheme={() => applyTheme(theme === "dark" ? "light" : "dark")}
           onOpenScore={() => setSheet((s) => (s === "score" ? null : "score"))}
           scoreOpen={sheet === "score"}
-          bumpXp={bumpXp}
-          xpRef={xpRef}
+          bumpLevel={bumpLevel}
+          avatarRef={avatarRef}
         />
 
         <main className={home.screen} ref={scrollRef}>
@@ -258,9 +268,13 @@ export function AppShell() {
             {activeTab === "home" ? (
               <>
                 <h1 className={home.srOnly}>
-                  مسیر یادگیری — فصل {fa(season.id)}
-                  {current ? `، قسمت ${fa(current.number)}` : ""}
+                  مسیر یادگیری — فصل {fa(season.id)}: قسمت {fa(headerEpisode.number)}
                 </h1>
+                <SeasonBar
+                  seasonId={season.id}
+                  episodeNumber={headerEpisode.number}
+                  unitNumber={unitOfEpisode(headerEpisode.number)}
+                />
                 <LearningPath
                   done={state.done}
                   statuses={statuses}

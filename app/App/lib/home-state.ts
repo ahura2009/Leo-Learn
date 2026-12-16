@@ -58,12 +58,24 @@ export function xpLevel(xp: number) {
 
 /* ---------- وضعیت صفحه ---------- */
 
+/** سقف قدرت (انرژی) — نقش باتری را دارد، نه XP */
+export const POWER_MAX = 25;
+
+/** تعداد قسمت‌های هر درس؛ هر درس یک واحد مسیر است */
+export const EPISODES_PER_UNIT = 5;
+
+/** شمارهٔ درس (واحد) هر قسمت روی مسیر */
+export function unitOfEpisode(episodeNumber: number): number {
+  return Math.ceil(episodeNumber / EPISODES_PER_UNIT);
+}
+
 export type HomeState = {
-  name: string;
   /** امتیاز انگلیسی (۰ تا ۵۰۰) */
   score: number;
   /** روزهای پیوسته */
   streak: number;
+  /** قدرت (انرژی) — مثل باتری، بین ۰ و POWER_MAX */
+  power: number;
   xp: number;
   gems: number;
   /** شمارهٔ قسمت‌های ترتیبیِ تمام‌شده */
@@ -76,9 +88,9 @@ export type HomeState = {
 
 /* دادهٔ نمونه تا پیشرفت واقعی کاربر به اپ وصل شود. */
 export const initialHomeState: HomeState = {
-  name: "آهورا",
   score: 12,
   streak: 4,
+  power: 18,
   xp: 1140,
   gems: 250,
   done: [1, 2, 3],

@@ -64,36 +64,58 @@ export function IconSprite() {
           <rect x="16.4" y="12.4" width="5.1" height="7.8" rx="2.5" fill="currentColor" />
         </symbol>
 
-        {/* نوع قسمت‌ها */}
+        {/* نوع قسمت‌ها — طراحی اختصاصی لئو لرن: Pictogram پر و گرد با
+            برش‌های هم‌رنگ دکمه (var(--ep)); الگو از آیکون‌های مرجع، بدون کپی */}
+
+        {/* شنیداری: هدفون */}
         <symbol id="k-listening" viewBox="0 0 24 24">
-          <path d="M4.2 14.4v-2.6a7.8 7.8 0 0 1 15.6 0v2.6" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
-          <rect x="2.5" y="12.4" width="5.1" height="7.8" rx="2.5" fill="currentColor" />
-          <rect x="16.4" y="12.4" width="5.1" height="7.8" rx="2.5" fill="currentColor" />
+          <path d="M3.8 14.6v-2.8a8.2 8.2 0 0 1 16.4 0v2.8" fill="none" stroke="currentColor" strokeWidth="2.9" strokeLinecap="round" />
+          <rect x="2.2" y="12.2" width="6.2" height="9" rx="3.1" fill="currentColor" />
+          <rect x="15.6" y="12.2" width="6.2" height="9" rx="3.1" fill="currentColor" />
+          <rect x="4.2" y="14" width="2.2" height="5.4" rx="1.1" fill="var(--ep-cut, var(--ep))" />
+          <rect x="17.6" y="14" width="2.2" height="5.4" rx="1.1" fill="var(--ep-cut, var(--ep))" />
         </symbol>
+
+        {/* واژگان: کتاب باز */}
         <symbol id="k-vocabulary" viewBox="0 0 24 24">
-          <rect x="4.2" y="3.6" width="15.6" height="16.8" rx="3.6" fill="none" stroke="currentColor" strokeWidth="2.1" />
-          <path d="M8.3 16.8 12 7.2l3.7 9.6M9.9 13.9h4.2" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12 6.7C10.3 5.2 8 4.5 4.9 4.8a1.5 1.5 0 0 0-1.35 1.5v10.2c0 1 .86 1.7 1.84 1.55 3-.42 5.4.14 6.61 1.55 1.21-1.41 3.61-1.97 6.61-1.55.98.15 1.84-.55 1.84-1.55V6.3a1.5 1.5 0 0 0-1.35-1.5c-3.1-.3-5.4.4-7.1 1.9z" fill="currentColor" />
+          <path d="M12 7.4v12.2" fill="none" stroke="var(--ep-cut, var(--ep))" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M5.5 9.1c1.6-.05 3 .25 4.3.85M5.5 12.2c1.6-.05 3 .25 4.3.85M18.5 9.1c-1.6-.05-3 .25-4.3.85M18.5 12.2c-1.6-.05-3 .25-4.3.85" fill="none" stroke="var(--ep-cut, var(--ep))" strokeWidth="1.6" strokeLinecap="round" />
         </symbol>
+
+        {/* گرامر: دفتر فنری */}
         <symbol id="k-grammar" viewBox="0 0 24 24">
-          <rect x="7" y="3.4" width="13.4" height="17.2" rx="2.8" fill="none" stroke="currentColor" strokeWidth="2.1" />
-          <path d="M4 8.2h4.6M4 12h4.6M4 15.8h4.6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M11.4 8.6h5.8M11.4 12h5.8M11.4 15.4h3.8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <rect x="6.2" y="3.2" width="14.4" height="17.6" rx="3.6" fill="currentColor" />
+          <path d="M3 7.2h5.6M3 12h5.6M3 16.8h5.6" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
+          <path d="M10.4 8.4h6.4M10.4 12h6.4M10.4 15.6h4" fill="none" stroke="var(--ep-cut, var(--ep))" strokeWidth="1.8" strokeLinecap="round" />
         </symbol>
+
+        {/* مکالمه: دو حباب گفت‌وگو */}
         <symbol id="k-conversation" viewBox="0 0 24 24">
-          <path d="M3.2 8.2A4 4 0 0 1 7.2 4.2h5.4a4 4 0 0 1 4 4v2.4a4 4 0 0 1-4 4h-2.4l-3.4 3v-3.1a4 4 0 0 1-3.6-4z" fill="currentColor" />
-          <path d="M18.2 10.4a3.3 3.3 0 0 1 3 3.3v1.7a3.3 3.3 0 0 1-3.3 3.3h-.1v2.2l-2.6-2.3" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M2.6 8.6a4.9 4.9 0 0 1 4.9-4.9h5.7a4.9 4.9 0 0 1 4.9 4.9v2.7a4.9 4.9 0 0 1-4.9 4.9h-1.6l-4 3.2v-3.35a4.9 4.9 0 0 1-5-4.75z" fill="currentColor" />
+          <path d="M19 10.2a3.8 3.8 0 0 1 2.7 3.65v1.8a3.8 3.8 0 0 1-3.8 3.8h-.1v2.5l-3.3-2.75" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="7.5" cy="10" r="1.2" fill="var(--ep-cut, var(--ep))" />
+          <circle cx="11.1" cy="10" r="1.2" fill="var(--ep-cut, var(--ep))" />
+          <circle cx="14.7" cy="10" r="1.2" fill="var(--ep-cut, var(--ep))" />
         </symbol>
+
+        {/* مرور: دو فلش چرخشی */}
         <symbol id="k-review" viewBox="0 0 24 24">
-          <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3.2 12a8.8 8.8 0 0 1 8.8-8.8 9.6 9.6 0 0 1 6.6 2.7L20.8 8" />
-            <path d="M20.8 3.2v4.8H16" />
-            <path d="M20.8 12a8.8 8.8 0 0 1-8.8 8.8 9.6 9.6 0 0 1-6.6-2.7L3.2 16" />
-            <path d="M8 16H3.2v4.8" />
+          <g fill="none" stroke="currentColor" strokeWidth="2.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4.1 12a7.9 7.9 0 0 1 13.4-5.6l2 2" />
+            <path d="M19.5 3.8v4.6h-4.6" />
+            <path d="M19.9 12a7.9 7.9 0 0 1-13.4 5.6l-2-2" />
+            <path d="M4.5 20.2v-4.6h4.6" />
           </g>
         </symbol>
+
+        {/* آزمون: جام قهرمانی */}
         <symbol id="k-test" viewBox="0 0 24 24">
-          <path d="M6.2 21V4.2" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M6.2 5.2c2.5-1.5 4.8-1.5 7.1-.2 1.7.9 3.4 1 5.3.1v8.3c-1.9.9-3.6.8-5.3-.1-2.3-1.2-4.6-1.2-7.1.3z" fill="currentColor" />
+          <path d="M6.6 3.4h10.8v4.3a5.4 5.4 0 0 1-10.8 0z" fill="currentColor" />
+          <path d="M6.8 5.1H4.1a.9.9 0 0 0-.9 1c.15 2.6 1.55 4.2 4 4.55M17.2 5.1h2.7a.9.9 0 0 1 .9 1c-.15 2.6-1.55 4.2-4 4.55" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <rect x="10.7" y="12.3" width="2.6" height="3.4" fill="currentColor" />
+          <rect x="7.4" y="15.2" width="9.2" height="2.5" rx="1.25" fill="currentColor" />
+          <rect x="5.6" y="18.4" width="12.8" height="2.6" rx="1.3" fill="currentColor" />
         </symbol>
 
         {/* گزینه‌های شیت بیشتر */}

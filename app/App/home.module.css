@@ -97,41 +97,51 @@
   --ep-edge: var(--ll-primary-press);
 }
 
+/* ---------- نوار فصل / قسمت / درس ---------- */
+
+.seasonBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  margin: 10px 16px 0;
+  padding: 8px 14px 8px 12px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
+}
+.seasonBarTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ll-text);
+  white-space: nowrap;
+}
+.seasonBarUnit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 /* ---------- مسیر قسمت‌ها ---------- */
 
 .path {
-  padding: 12px 0 30px;
-}
-
-.track {
   --rowH: 156px;
-  position: relative;
-  height: calc(var(--rows, 10) * var(--rowH));
+  padding: 14px 0 30px;
 }
-.lines {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.line {
-  fill: none;
-  stroke: var(--ll-border-strong);
-  stroke-width: 8;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.lineDone {
-  fill: none;
-  stroke: var(--ll-green);
-  stroke-width: 8;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.85;
-}
-
 .rows {
   list-style: none;
   margin: 0;
@@ -286,7 +296,39 @@
   outline: 3px solid var(--ll-sky);
   outline-offset: 4px;
 }
+/* نوار براق مورب روی صورت دکمه — زیر آیکون، بریده در شکل دکمه */
+.gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gloss::before {
+  content: "";
+  position: absolute;
+  left: -32%;
+  top: 50%;
+  width: 164%;
+  height: 38%;
+  border-radius: var(--ll-r-pill);
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-50%) rotate(-38deg);
+}
+.gloss::after {
+  content: "";
+  position: absolute;
+  left: -32%;
+  top: -8%;
+  width: 164%;
+  height: 11%;
+  border-radius: var(--ll-r-pill);
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-50%) rotate(-38deg);
+}
 .nodeIcon {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 34px;
   height: 34px;
@@ -332,6 +374,12 @@
   border: 1.5px solid color-mix(in srgb, var(--ep) 32%, var(--ll-border));
   box-shadow: none;
   cursor: default;
+}
+.row[data-status="locked"] .gloss {
+  display: none;
+}
+.row[data-status="locked"] {
+  --ep-cut: color-mix(in srgb, var(--ep) 10%, var(--ll-surface));
 }
 .row[data-status="locked"] .nodeIcon {
   width: 28px;
