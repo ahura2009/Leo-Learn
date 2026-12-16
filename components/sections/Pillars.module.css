@@ -1,0 +1,575 @@
+/* ============================================================
+   Pillars — سه ردیف متناوب به سبک صفحهٔ معرفی دوئولینگو
+   هر ردیف یک صفحهٔ کامل است: یک طرف تیتر درشتِ رنگی و یک خط متن،
+   طرف دیگر قاب تصویر با ماکتی از خود محصول. ردیف‌های دوم و سوم
+   آینه‌اند (.flip). عدد بزرگِ پس‌زمینه پشت قاب می‌نشیند و رنگ هر
+   ردیف از --tone می‌آید؛ همهٔ رنگ‌ها از توکن‌های تم‌اند.
+   ============================================================ */
+
+.pillars {
+  position: relative;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- رنگ هر ردیف ----------
+   gold-ink در تم روشن به کهربای خوانا می‌رود و در تیره همان طلاست؛
+   info آبی و warn نارنجیِ انرژی است. */
+
+.toneGold {
+  --tone: var(--gold-ink);
+}
+
+.toneBlue {
+  --tone: var(--info);
+}
+
+.toneOrange {
+  --tone: var(--warn);
+}
+
+/* ---------- ردیف ---------- */
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 104px);
+  width: 100%;
+  max-width: var(--page-width);
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  margin: 0 auto;
+  padding: 64px var(--gutter);
+  /* عدد پس‌زمینه و چیپ‌های شناور نباید صفحه را افقی بکشند */
+  overflow: clip;
+
+  --tone-wash: color-mix(in srgb, var(--tone) 14%, transparent);
+  --tone-wash-strong: color-mix(in srgb, var(--tone) 26%, transparent);
+  --tone-line: color-mix(in srgb, var(--tone) 42%, transparent);
+}
+
+/* در RTL ستون اول سمت راست است: متن راست، قاب چپ.
+   در ردیف آینه، متن به چپ و قاب به راست می‌رود. */
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.media {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.flip .copy {
+  grid-column: 2;
+}
+
+.flip .media {
+  grid-column: 1;
+}
+
+/* ---------- عدد بزرگ پس‌زمینه ---------- */
+
+.ghost {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 2%;
+  z-index: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(200px, 24vw, 330px);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--tone-line);
+  transform: translateY(-52%) rotate(-6deg);
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* در ردیف آینه، قاب سمت راست است و عدد هم به آن طرف می‌رود. */
+.flip .ghost {
+  inset-inline-end: auto;
+  inset-inline-start: 2%;
+  transform: translateY(-52%) rotate(6deg);
+}
+
+/* ---------- متن ---------- */
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4.1vw, 60px);
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--tone);
+  text-align: right;
+  text-wrap: balance;
+}
+
+/* کلمهٔ کلیدی با خط ماژیکِ دست‌کشیده زیرش تأکید می‌شود. */
+.mark {
+  position: relative;
+  display: inline-block;
+}
+
+.swash {
+  position: absolute;
+  inset-inline: -3%;
+  bottom: -0.06em;
+  width: 106%;
+  height: 0.24em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.swash path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.line {
+  max-width: 36ch;
+  margin: 20px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 400;
+  line-height: 2;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+/* ---------- قاب تصویر ---------- */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 0.86;
+  margin-inline: auto;
+}
+
+/* لکهٔ نرمِ رنگی پشت ماکت — جای تصویر را گرم می‌کند */
+.blob {
+  position: absolute;
+  inset: 6% 4%;
+  border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      var(--tone-wash-strong) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      circle at 74% 78%,
+      var(--tone-wash) 0%,
+      transparent 66%
+    );
+  border: 1px solid var(--tone-line);
+  animation: blobDrift 14s ease-in-out infinite;
+}
+
+@keyframes blobDrift {
+  0%,
+  100% {
+    border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    border-radius: 54% 46% 44% 56% / 56% 52% 48% 44%;
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+/* ---------- کارت شناور (ماکت مشترک) ---------- */
+
+.floatCard {
+  position: relative;
+  z-index: 1;
+  width: min(78%, 380px);
+  padding: 24px 24px 22px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--card-shadow-lift);
+  animation: cardBob 7s ease-in-out infinite;
+}
+
+@keyframes cardBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ---------- چیپ‌های شناور کنار کارت ---------- */
+
+.chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--tone-line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface-raised) 86%, var(--tone) 14%);
+  box-shadow: var(--card-shadow);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tone);
+  white-space: nowrap;
+  animation: chipBob 5.6s ease-in-out infinite;
+}
+
+.chipA {
+  top: 8%;
+  inset-inline-start: 0;
+  animation-delay: -1.2s;
+}
+
+.chipB {
+  bottom: 9%;
+  inset-inline-end: 0;
+  animation-delay: -3s;
+}
+
+@keyframes chipBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+/* ---------- ماکت ۱: کارت سناریو ---------- */
+
+.scenarioCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: rotate(-2deg);
+  animation-name: cardBobTiltLeft;
+}
+
+@keyframes cardBobTiltLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--tone-wash);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tone);
+}
+
+.cardName {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.step {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+}
+
+.stepDone {
+  background: var(--tone);
+}
+
+.stepNow {
+  background: var(--tone-line);
+}
+
+.freeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.freePill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border: 1px solid var(--tone-line);
+  border-radius: var(--radius-pill);
+  background: var(--tone-wash);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tone);
+}
+
+.freeNote {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ---------- ماکت ۲: گفت‌وگو ---------- */
+
+.chatCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: rotate(1.5deg);
+  animation-name: cardBobTiltRight;
+}
+
+@keyframes cardBobTiltRight {
+  0%,
+  100% {
+    transform: translateY(0) rotate(1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+.msgLeo,
+.msgYou {
+  max-width: 86%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.msgLeo {
+  align-self: flex-start;
+  border: 1px solid var(--hairline-strong);
+  border-start-start-radius: 6px;
+  border-start-end-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+  border-end-start-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.msgWho {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tone);
+}
+
+.msgYou {
+  align-self: flex-end;
+  border: 1px solid var(--tone-line);
+  border-end-end-radius: 6px;
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+  border-end-start-radius: var(--radius-md);
+  background: var(--tone-wash);
+  color: var(--text);
+}
+
+.en {
+  margin: 0;
+  text-align: left;
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ok-soft);
+}
+
+.tick {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: var(--surface-raised);
+}
+
+.tick svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- ماکت ۳: زنجیرهٔ روزها ---------- */
+
+.streakCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transform: rotate(-1.5deg);
+  animation-name: cardBobTiltLeft;
+}
+
+.streakHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flame {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: var(--tone-wash);
+  color: var(--tone);
+}
+
+.flame svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.streakNum {
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--tone);
+}
+
+.streakLabel {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dayLabel {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.dayDot {
+  width: 100%;
+  height: 30px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+}
+
+.dayDone .dayDot {
+  border-color: transparent;
+  background: var(--tone);
+}
+
+.dayDone .dayLabel {
+  color: var(--tone);
+}
+
+/* ---------- حرکت کمتر ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .floatCard,
+  .chip {
+    animation: none;
+  }
+}

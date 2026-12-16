@@ -2,6 +2,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
+import { Pillars } from "@/components/sections/Pillars";
 import { Companion } from "@/components/sections/Companion";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Scenarios } from "@/components/sections/Scenarios";
@@ -57,6 +58,7 @@ export default function Home() {
       <main>
         <Hero />
         <FeatureStrip />
+        <Pillars />
         <Companion />
         <Capabilities />
         <Scenarios />
