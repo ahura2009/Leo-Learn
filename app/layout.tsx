@@ -73,12 +73,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#263238",
+  themeColor: "#4b4b4b",
 };
 
 /* پیش از اولین رنگ‌آمیزی اجرا می‌شود تا تم ذخیره‌شدهٔ کاربر بدون پرش
    اعمال شود: نبودِ مقدار یعنی تم تیره (پیش‌فرض). */
-const themeInit = `(function(){try{var t=localStorage.getItem("leo-learn:theme");var m=t==="light"?"light":"dark";document.documentElement.dataset.theme=m;var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",m==="light"?"#f7f7f7":"#263238");}catch(e){document.documentElement.dataset.theme="dark";}})();`;
+const themeInit = `(function(){try{var t=localStorage.getItem("leo-learn:theme");var m=t==="light"?"light":"dark";document.documentElement.dataset.theme=m;var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",m==="light"?"#f7f7f7":"#4b4b4b");}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({
   children,
