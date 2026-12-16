@@ -1,0 +1,193 @@
+/* ============================================================
+   Leo Lern — سیستم طراحی اپ موبایل (تم روشن)
+   همهٔ رنگ‌ها، فاصله‌ها، گوشه‌ها، سایه‌ها و حرکت از همین‌جا می‌آیند.
+   پیشوند ll تا با توکن‌های لندینگ (تم تیره) قاطی نشود.
+   فلسفه: فلت مدرن، بدون شیشه و بلور، سایه‌های ملایم، رنگ‌های شاد و هدفمند.
+   ============================================================ */
+
+:root {
+  /* ---- اصلی: سرمه‌ای برند ---- */
+  --ll-navy: #00256f;
+  --ll-navy-hover: #0a3387;
+  --ll-navy-press: #001a4d;
+  --ll-navy-soft: #e7eef9;
+  --ll-navy-softer: #f1f5fb;
+
+  /* ---- مکمل‌ها: هر رنگ یک نقش ---- */
+  --ll-green: #58cc02; /* موفقیت و پیشرفت */
+  --ll-green-deep: #46a302;
+  --ll-green-soft: #eaf8dd;
+
+  --ll-sky: #1cb0f6; /* تعامل و اقدام */
+  --ll-sky-deep: #0e8fd0;
+  --ll-sky-soft: #e3f5fe;
+
+  --ll-sunny: #ffc800; /* امتیاز و پاداش */
+  --ll-sunny-deep: #e0a800;
+  --ll-sunny-soft: #fff6d6;
+
+  --ll-orange: #ff9600; /* انرژی و انگیزه */
+  --ll-orange-deep: #d97e00;
+  --ll-orange-soft: #fff0dd;
+
+  --ll-purple: #ce82ff; /* قابلیت ویژه */
+  --ll-purple-deep: #a855e8;
+  --ll-purple-soft: #f5e7ff;
+
+  --ll-coral: #ff4b4b; /* هشدار و خطا */
+  --ll-coral-deep: #e03a3a;
+  --ll-coral-soft: #ffe6e6;
+
+  /* ---- خنثی‌ها ---- */
+  --ll-white: #ffffff;
+  --ll-bg: #f7f9fc;
+  --ll-border: #e5eaf1;
+  --ll-border-strong: #d3dce7;
+  --ll-text: #263445;
+  --ll-text-2: #5f6f84;
+  --ll-text-3: #8896a8;
+
+  /* ---- پله‌های تایپوگرافی ---- */
+  --ll-fs-caption: 12px;
+  --ll-fs-label: 13px;
+  --ll-fs-body: 15px;
+  --ll-fs-title: 18px;
+  --ll-fs-h2: 22px;
+  --ll-fs-h1: 28px;
+
+  /* ---- گوشه‌های گرد ---- */
+  --ll-r-sm: 12px;
+  --ll-r-md: 16px;
+  --ll-r-lg: 20px;
+  --ll-r-xl: 26px;
+  --ll-r-pill: 999px;
+
+  /* ---- سایه‌های ملایم (بدون درخشش) ---- */
+  --ll-shadow-xs: 0 1px 2px rgba(38, 52, 69, 0.06);
+  --ll-shadow-sm: 0 1px 2px rgba(38, 52, 69, 0.05), 0 4px 10px -6px rgba(38, 52, 69, 0.14);
+  --ll-shadow-md: 0 2px 4px rgba(38, 52, 69, 0.05), 0 12px 24px -10px rgba(38, 52, 69, 0.18);
+  --ll-shadow-lg: 0 4px 8px rgba(38, 52, 69, 0.06), 0 24px 48px -16px rgba(38, 52, 69, 0.24);
+
+  /* ---- حرکت ---- */
+  --ll-dur-fast: 120ms;
+  --ll-dur-base: 200ms;
+  --ll-dur-slow: 320ms;
+  --ll-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ll-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   پایه‌های مشترک برای صفحه‌های بعدی اپ
+   ============================================================ */
+
+/* دکمه: لبهٔ پایینی ضخیم که با فشار جمع می‌شود — همان حس بازی‌وار اما فلت */
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--ll-r-md);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--ll-fs-body);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform var(--ll-dur-fast) var(--ll-ease),
+    box-shadow var(--ll-dur-fast) var(--ll-ease),
+    background-color var(--ll-dur-base) var(--ll-ease);
+}
+.ll-btn:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 3px;
+}
+.ll-btn:active {
+  transform: translateY(2px);
+}
+.ll-btn--primary {
+  background: var(--ll-navy);
+  color: var(--ll-white);
+  box-shadow: 0 4px 0 var(--ll-navy-press);
+}
+.ll-btn--primary:hover {
+  background: var(--ll-navy-hover);
+}
+.ll-btn--primary:active {
+  box-shadow: 0 2px 0 var(--ll-navy-press);
+}
+.ll-btn--success {
+  background: var(--ll-green);
+  color: var(--ll-white);
+  box-shadow: 0 4px 0 var(--ll-green-deep);
+}
+.ll-btn--success:active {
+  box-shadow: 0 2px 0 var(--ll-green-deep);
+}
+.ll-btn--ghost {
+  background: var(--ll-white);
+  color: var(--ll-navy);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
+}
+.ll-btn--ghost:hover {
+  border-color: var(--ll-border-strong);
+}
+.ll-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* کارت */
+.ll-card {
+  background: var(--ll-white);
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-r-lg);
+  box-shadow: var(--ll-shadow-sm);
+}
+
+/* نوار پیشرفت */
+.ll-progress {
+  height: 12px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+  overflow: hidden;
+}
+.ll-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ll-green);
+  transition: width var(--ll-dur-slow) var(--ll-ease);
+}
+
+/* نشان رنگی */
+.ll-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--ll-r-pill);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--ll-fs-caption);
+  line-height: 1;
+}
+.ll-badge--navy { background: var(--ll-navy-soft); color: var(--ll-navy); }
+.ll-badge--green { background: var(--ll-green-soft); color: var(--ll-green-deep); }
+.ll-badge--sky { background: var(--ll-sky-soft); color: var(--ll-sky-deep); }
+.ll-badge--sunny { background: var(--ll-sunny-soft); color: var(--ll-orange-deep); }
+.ll-badge--orange { background: var(--ll-orange-soft); color: var(--ll-orange-deep); }
+.ll-badge--purple { background: var(--ll-purple-soft); color: var(--ll-purple-deep); }
+.ll-badge--coral { background: var(--ll-coral-soft); color: var(--ll-coral-deep); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-btn,
+  .ll-progress__bar {
+    transition: none;
+  }
+}

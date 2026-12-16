@@ -1,17 +1,14 @@
-/* شل اپ موبایل — همان طراحی صفحهٔ ارائه (public/design/mobile-nav)،
-   این‌بار تمام‌صفحه روی گوشی. روی نمایشگر پهن داخل قاب گوشی می‌نشیند. */
+/* شل اپ موبایل — تم روشن و فلت.
+   توکن‌ها از design-system.css می‌آیند. بدون شیشه، بدون بلور، بدون درخشش:
+   سطح‌های یکدست سفید، مرز نازک، سایه‌های ملایم و رنگ‌های مکمل هدفمند. */
 
 .app {
   position: fixed;
   inset: 0;
   display: grid;
   place-items: center;
-  background-color: var(--app-bg-deep);
-  background-image:
-    radial-gradient(50% 42% at 50% 0%, rgba(10, 42, 102, 0.55) 0%, rgba(10, 42, 102, 0) 75%),
-    radial-gradient(34% 30% at 12% 88%, rgba(240, 180, 41, 0.06) 0%, rgba(240, 180, 41, 0) 70%),
-    radial-gradient(30% 30% at 92% 78%, rgba(30, 79, 184, 0.14) 0%, rgba(30, 79, 184, 0) 70%);
-  color: var(--text);
+  background: var(--ll-navy-softer);
+  color: var(--ll-text);
   font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -33,25 +30,17 @@
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--app-bg);
-  background-image:
-    radial-gradient(64% 60% at 84% 2%, rgba(10, 42, 102, 0.52) 0%, rgba(10, 42, 102, 0) 74%),
-    radial-gradient(58% 56% at 8% 92%, rgba(5, 23, 61, 0.5) 0%, rgba(5, 23, 61, 0) 74%),
-    radial-gradient(72% 66% at 48% 54%, rgba(10, 42, 102, 0.34) 0%, rgba(10, 42, 102, 0) 76%),
-    radial-gradient(56% 44% at 14% 98%, rgba(240, 180, 41, 0.05) 0%, rgba(240, 180, 41, 0) 70%);
+  background: var(--ll-bg);
 }
 
-/* روی نمایشگر پهن: همان قاب گوشیِ صفحهٔ طراحی */
+/* روی نمایشگر پهن: همان قاب گوشی، تمیز و روشن */
 @media (min-width: 720px) {
   .shell {
     width: 390px;
     height: min(844px, calc(100dvh - 40px));
-    border-radius: 47px;
-    box-shadow:
-      0 0 0 10px var(--surface-raised),
-      0 0 0 11px var(--hairline-strong),
-      0 40px 90px -20px rgba(0, 0, 0, 0.8),
-      0 0 110px -30px rgba(30, 79, 184, 0.5);
+    border-radius: 44px;
+    border: 1px solid var(--ll-border);
+    box-shadow: var(--ll-shadow-lg);
   }
 }
 
@@ -61,7 +50,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 8px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 10px;
 }
 
 .avatar {
@@ -75,9 +64,13 @@
   border-radius: 50%;
   background: none;
   appearance: none;
+  transition: transform var(--ll-dur-fast) var(--ll-ease);
+}
+.avatar:active {
+  transform: scale(0.95);
 }
 .avatar:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--ll-sky);
   outline-offset: 3px;
 }
 .avatarRing {
@@ -86,8 +79,8 @@
   height: 100%;
   padding: 2.5px;
   border-radius: 50%;
-  background: conic-gradient(from 20deg, var(--gold) 0 68%, rgba(255, 255, 255, 0.14) 68% 100%);
-  box-shadow: 0 0 16px -4px rgba(240, 180, 41, 0.55);
+  /* کمان طلایی — حلقهٔ پیشرفت دور آواتار */
+  background: conic-gradient(from 20deg, var(--ll-sunny) 0 68%, var(--ll-border) 68% 100%);
 }
 .avatarRing img {
   display: block;
@@ -95,8 +88,8 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--surface-raised);
-  border: 2.5px solid var(--app-bg);
+  background: var(--ll-white);
+  border: 2.5px solid var(--ll-white);
 }
 .avatar::after {
   content: "";
@@ -106,8 +99,8 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: var(--ok);
-  border: 2.5px solid var(--app-bg);
+  background: var(--ll-green);
+  border: 2.5px solid var(--ll-bg);
 }
 
 .stats {
@@ -124,17 +117,17 @@
   gap: 6px;
   height: 36px;
   padding-inline: 5px 12px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(21, 30, 50, 0.9), rgba(9, 16, 30, 0.9));
-  border: 1px solid var(--hairline);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 12px -8px rgba(0, 0, 0, 0.7);
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-white);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
 }
 .stat b {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 15px;
   line-height: 1;
-  color: var(--text);
+  color: var(--ll-text);
   font-variant-numeric: tabular-nums;
 }
 .well {
@@ -150,19 +143,16 @@
   height: 18px;
 }
 .statStreak .well {
-  background: rgba(232, 163, 61, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(232, 163, 61, 0.3);
-  color: var(--warn);
+  background: var(--ll-orange-soft);
+  color: var(--ll-orange);
 }
 .statPower .well {
-  background: rgba(123, 167, 232, 0.15);
-  box-shadow: inset 0 0 0 1px rgba(123, 167, 232, 0.28);
-  color: var(--info);
+  background: var(--ll-sky-soft);
+  color: var(--ll-sky);
 }
 .statCoin .well {
-  background: rgba(240, 180, 41, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(240, 180, 41, 0.26);
-  color: var(--gold);
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny);
 }
 .statCoin .well svg {
   width: 19px;
@@ -173,55 +163,33 @@
 .canvas {
   flex: 1;
   min-height: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1.3px);
+  background-image: radial-gradient(var(--ll-border) 1.1px, transparent 1.4px);
   background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(72% 56% at 50% 46%, #000 20%, transparent 92%);
-  mask-image: radial-gradient(72% 56% at 50% 46%, #000 20%, transparent 92%);
+  -webkit-mask-image: radial-gradient(74% 58% at 50% 46%, #000 18%, transparent 92%);
+  mask-image: radial-gradient(74% 58% at 50% 46%, #000 18%, transparent 92%);
 }
 
-/* ---------- نوار پایین (اسکلهٔ شناور) ---------- */
+/* ---------- نوار پایین ---------- */
 
 .dock {
   position: relative;
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
   margin: 0 12px calc(14px + env(safe-area-inset-bottom, 0px));
-  padding: 7px;
-  border-radius: 30px;
-  background: linear-gradient(180deg, rgba(26, 37, 62, 0.82), rgba(8, 15, 29, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 22px 44px -14px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-}
-.dock::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  inset-inline: 30%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(240, 180, 41, 0.55), transparent);
-}
-.dock::after {
-  content: "";
-  position: absolute;
-  top: -34px;
-  inset-inline: 14%;
-  height: 34px;
-  background: radial-gradient(60% 100% at 50% 100%, rgba(240, 180, 41, 0.1), transparent 75%);
-  pointer-events: none;
+  padding: 8px;
+  border-radius: var(--ll-r-xl);
+  background: var(--ll-white);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-md);
 }
 
 .tab {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  height: 56px;
+  height: 54px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -229,21 +197,21 @@
   gap: 3px;
   padding: 0;
   border: 0;
-  border-radius: 20px;
+  border-radius: 18px;
   background: none;
   appearance: none;
-  color: var(--text-muted);
+  color: var(--ll-text-2);
   font-family: var(--font-heading);
   font-weight: 500;
   font-size: 10.5px;
   line-height: 1;
   white-space: nowrap;
-  transition: color 0.18s ease;
+  transition: color var(--ll-dur-base) var(--ll-ease);
 }
 .tab:focus-visible,
 .menuBtn:focus-visible,
 .opt:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--ll-sky);
   outline-offset: 2px;
 }
 .ic {
@@ -251,32 +219,27 @@
   place-items: center;
   width: 40px;
   height: 28px;
-  border-radius: 999px;
-  transition: background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+  border-radius: var(--ll-r-pill);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
 }
 .ic svg {
   display: block;
   width: 23px;
   height: 23px;
 }
+.tab:active .ic {
+  transform: scale(0.9);
+}
 .tabActive {
-  color: var(--gold-soft);
+  color: var(--ll-navy);
   font-weight: 700;
 }
 .tabActive .ic {
-  color: var(--gold);
-  background: radial-gradient(120% 150% at 50% 0%, rgba(240, 180, 41, 0.28), rgba(240, 180, 41, 0.05) 72%);
-  box-shadow: inset 0 0 0 1px rgba(240, 180, 41, 0.36), 0 0 18px -4px rgba(240, 180, 41, 0.6);
-}
-.tabActive::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 8px 1px rgba(240, 180, 41, 0.8);
+  color: var(--ll-navy);
+  background: var(--ll-navy-soft);
 }
 
 .menuBtn {
@@ -290,10 +253,18 @@
   display: grid;
   place-items: center;
   appearance: none;
-  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
-  border: 1px solid var(--hairline-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 12px -8px rgba(0, 0, 0, 0.8);
-  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  color: var(--ll-navy);
+  background: var(--ll-white);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
+}
+.menuBtn:active {
+  transform: scale(0.94);
 }
 .bars {
   position: relative;
@@ -306,20 +277,22 @@
   inset-inline-start: 0;
   height: 2px;
   border-radius: 2px;
-  background: var(--text);
-  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.16s ease, background 0.2s ease;
+  background: currentColor;
+  transition:
+    transform 0.26s var(--ll-ease),
+    opacity var(--ll-dur-fast) ease,
+    width var(--ll-dur-base) var(--ll-ease);
 }
 .bars i:nth-child(1) { top: 0; width: 18px; }
 .bars i:nth-child(2) { top: 5px; width: 11px; }
 .bars i:nth-child(3) { top: 10px; width: 18px; }
 
 .menuBtn[aria-expanded="true"] {
-  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
-  border-color: transparent;
-  box-shadow: 0 8px 20px -6px rgba(240, 180, 41, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: var(--ll-navy);
+  border-color: var(--ll-navy);
+  color: var(--ll-white);
 }
 .menuBtn[aria-expanded="true"] .bars i {
-  background: var(--on-gold);
   width: 18px;
 }
 .menuBtn[aria-expanded="true"] .bars i:nth-child(1) {
@@ -343,10 +316,10 @@
   padding: 0;
   border: 0;
   appearance: none;
-  background: linear-gradient(180deg, rgba(4, 13, 26, 0.42) 0%, rgba(4, 13, 26, 0.5) 52%, rgba(4, 13, 26, 0.7) 100%);
+  background: rgba(38, 52, 69, 0.38);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.24s ease;
   cursor: default;
 }
 .overlayOpen {
@@ -359,19 +332,18 @@
   z-index: 11;
   inset-inline: 12px;
   bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  padding: 9px 10px 10px;
-  border-radius: 28px;
-  background: linear-gradient(180deg, var(--surface-raised) 0%, var(--surface) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 28px 54px -14px rgba(0, 0, 0, 0.75),
-    0 0 60px -18px rgba(240, 180, 41, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  padding: 10px 10px 12px;
+  border-radius: var(--ll-r-xl);
+  background: var(--ll-white);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-lg);
   opacity: 0;
-  transform: translateY(18px) scale(0.97);
+  transform: translateY(14px) scale(0.97);
   transform-origin: 20% 100%;
   pointer-events: none;
-  transition: opacity 0.24s ease, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    opacity 0.2s ease,
+    transform 0.34s var(--ll-ease-spring);
 }
 .sheetOpen {
   opacity: 1;
@@ -383,9 +355,9 @@
   display: block;
   width: 38px;
   height: 4px;
-  margin: 0 auto 9px;
+  margin: 0 auto 10px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--ll-border-strong);
 }
 
 .sheetGrid {
@@ -399,37 +371,69 @@
   flex-direction: column;
   align-items: center;
   gap: 9px;
-  padding: 13px 4px 11px;
-  border-radius: 20px;
+  padding: 12px 4px 11px;
+  border-radius: 18px;
   appearance: none;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  color: var(--text);
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-border);
+  color: var(--ll-text);
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: var(--ll-fs-label);
   line-height: 1;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition:
+    border-color var(--ll-dur-base) var(--ll-ease),
+    background-color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
 }
 .opt:hover {
-  background: rgba(240, 180, 41, 0.08);
-  border-color: rgba(240, 180, 41, 0.28);
+  border-color: var(--ll-navy);
+  background: var(--ll-white);
 }
 .opt:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 .optIc {
   display: grid;
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 16px;
-  color: var(--gold-soft);
-  background: radial-gradient(120% 120% at 50% 0%, rgba(240, 180, 41, 0.26), rgba(240, 180, 41, 0.05) 75%);
-  box-shadow: inset 0 0 0 1px rgba(240, 180, 41, 0.3), 0 6px 14px -8px rgba(240, 180, 41, 0.5);
+  border-radius: 15px;
+  background: var(--ll-navy-soft);
+  color: var(--ll-navy);
+  transition: transform var(--ll-dur-base) var(--ll-ease-spring);
+}
+.opt:hover .optIc {
+  transform: translateY(-2px);
 }
 .optIc svg {
   display: block;
   width: 24px;
   height: 24px;
+}
+.opt[data-tone="orange"] .optIc {
+  background: var(--ll-orange-soft);
+  color: var(--ll-orange);
+}
+.opt[data-tone="purple"] .optIc {
+  background: var(--ll-purple-soft);
+  color: var(--ll-purple-deep);
+}
+.opt[data-tone="sky"] .optIc {
+  background: var(--ll-sky-soft);
+  color: var(--ll-sky);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar,
+  .tab,
+  .ic,
+  .menuBtn,
+  .bars i,
+  .overlay,
+  .sheet,
+  .opt,
+  .optIc {
+    transition: none;
+  }
 }

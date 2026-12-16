@@ -20,10 +20,10 @@ const tabs: { id: TabId; label: string; icon: string }[] = [
   { id: "store", label: "فروشگاه", icon: "i-store" },
 ];
 
-const moreOptions: { id: MoreId; label: string; icon: string }[] = [
-  { id: "club", label: "باشگاه", icon: "i-club" },
-  { id: "accents", label: "لهجه‌ها", icon: "i-accents" },
-  { id: "pron", label: "تلفظ", icon: "i-pron" },
+const moreOptions: { id: MoreId; label: string; icon: string; tone: "orange" | "purple" | "sky" }[] = [
+  { id: "club", label: "باشگاه", icon: "i-club", tone: "orange" },
+  { id: "accents", label: "لهجه‌ها", icon: "i-accents", tone: "purple" },
+  { id: "pron", label: "تلفظ", icon: "i-pron", tone: "sky" },
 ];
 
 export default function AppPage() {
@@ -94,6 +94,7 @@ export default function AppPage() {
                 className={styles.opt}
                 type="button"
                 role="menuitem"
+                data-tone={option.tone}
                 tabIndex={menuOpen ? 0 : -1}
                 onClick={() => setMenuOpen(false)}
               >
@@ -201,16 +202,15 @@ function IconSprite() {
         </symbol>
         <symbol id="i-flame" viewBox="0 0 24 24">
           <path d="M12.5 2.4c.6 3 5 5 5 9.9a5.5 5.5 0 0 1-11 0c0-2 .8-3.5 2-4.8.1 1.4.7 2.3 1.6 2.8.2-3.2 1.1-5.6 2.4-7.9z" fill="currentColor" />
-          <path d="M12 13.6c1 1.2 1.9 2.1 1.9 3.3a1.95 1.95 0 0 1-3.9 0c0-.9.5-1.7 2-3.3z" fill="var(--gold-soft)" />
+          <path d="M12 13.6c1 1.2 1.9 2.1 1.9 3.3a1.95 1.95 0 0 1-3.9 0c0-.9.5-1.7 2-3.3z" fill="var(--ll-sunny)" />
         </symbol>
         <symbol id="i-bolt" viewBox="0 0 24 24">
           <path d="M13.5 2.4 5.1 13.5h5.1l-1 8.1 8.5-11.2h-5.2z" fill="currentColor" />
         </symbol>
         <symbol id="i-coin" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9.4" fill="var(--gold)" />
-          <circle cx="12" cy="12" r="9.4" fill="none" stroke="var(--gold-soft)" strokeWidth="1" opacity=".7" />
-          <circle cx="12" cy="12" r="6.3" fill="none" stroke="var(--gold-deep)" strokeWidth="1.5" />
-          <path d="m12 8.7.75 2.05 2.05.75-2.05.75L12 14.3l-.75-2.05L9.2 11.5l2.05-.75z" fill="var(--gold-deep)" />
+          <circle cx="12" cy="12" r="9.4" fill="var(--ll-sunny)" />
+          <circle cx="12" cy="12" r="6.3" fill="none" stroke="var(--ll-sunny-deep)" strokeWidth="1.6" />
+          <path d="m12 8.7.75 2.05 2.05.75-2.05.75L12 14.3l-.75-2.05L9.2 11.5l2.05-.75z" fill="var(--ll-sunny-deep)" />
         </symbol>
       </defs>
     </svg>
