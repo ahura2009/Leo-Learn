@@ -1,9 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { assetPath } from "@/lib/asset-path";
 import styles from "./mobile.module.css";
+
+type Theme = "dark" | "light";
+
+/* تم پیش‌فرض تیره است. انتخاب کاربر در localStorage می‌ماند و اسکریپت
+   آغازین در layout همان را پیش از اولین رنگ‌آمیزی روی <html> می‌گذارد. */
+const THEME_KEY = "leo-learn:theme";
+const THEME_COLORS: Record<Theme, string> = { dark: "#0a1425", light: "#f7f9fc" };
+
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", THEME_COLORS[theme]);
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    /* ذخیره‌سازی در دسترس نبود؛ تم همین نشست اعمال می‌شود */
+  }
+}
 
 /* شل اپ موبایل — نوار بالا (پروفایل، زنجیره، قدرت، سکه) و نوار پایین
    (خانه، سناریوها، لیگ، فید، فروشگاه و دکمهٔ سه‌خط با شیت باشگاه/لهجه‌ها/تلفظ).
@@ -29,6 +48,20 @@ const moreOptions: { id: MoreId; label: string; icon: string; tone: "orange" | "
 export default function AppPage() {
   const [activeTab, setActiveTab] = useState<TabId>("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  /* تم ذخیره‌شده را از روی <html> بخوان (اسکریپت آغازین از قبل گذاشته) */
+  useEffect(() => {
+    if (document.documentElement.dataset.theme === "light") setTheme("light");
+  }, []);
+
+  const toggleTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    applyTheme(next);
+  };
+
+  const themeLabel = theme === "dark" ? "رفتن به تم روشن" : "رفتن به تم تاریک";
 
   return (
     <div className={styles.app}>
@@ -68,6 +101,17 @@ export default function AppPage() {
               <b>۲۵۰</b>
             </span>
           </div>
+
+          <button
+            className={styles.themeBtn}
+            type="button"
+            data-mode={theme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            onClick={toggleTheme}
+          >
+            <svg aria-hidden="true"><use href={theme === "dark" ? "#i-sun" : "#i-moon"} /></svg>
+          </button>
         </header>
 
         <main className={styles.canvas} aria-hidden="true" />
@@ -206,6 +250,15 @@ function IconSprite() {
         </symbol>
         <symbol id="i-bolt" viewBox="0 0 24 24">
           <path d="M13.5 2.4 5.1 13.5h5.1l-1 8.1 8.5-11.2h-5.2z" fill="currentColor" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" />
+          </g>
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1z" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
         </symbol>
         <symbol id="i-coin" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9.4" fill="var(--ll-sunny)" />

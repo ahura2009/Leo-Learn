@@ -1,17 +1,21 @@
-/* شل اپ موبایل — تم روشن و فلت.
-   توکن‌ها از design-system.css می‌آیند. بدون شیشه، بدون بلور، بدون درخشش:
-   سطح‌های یکدست سفید، مرز نازک، سایه‌های ملایم و رنگ‌های مکمل هدفمند. */
+/* شل اپ موبایل — دو تم (تیره پیش‌فرض، روشن جایگزین کامل).
+   توکن‌ها از design-system.css می‌آیند و با data-theme روی <html> عوض
+   می‌شوند؛ این‌جا هیچ رنگ ثابتِ مخصوص یک تم نیست.
+   بدون شیشه، بدون بلور، بدون درخشش: سطح‌های یکدست، مرز نازک، سایهٔ ملایم. */
 
 .app {
   position: fixed;
   inset: 0;
   display: grid;
   place-items: center;
-  background: var(--ll-navy-softer);
+  background: var(--ll-surface-2);
   color: var(--ll-text);
   font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease);
 }
 
 .sprite {
@@ -31,9 +35,10 @@
   overflow: hidden;
   isolation: isolate;
   background: var(--ll-bg);
+  transition: background-color var(--ll-dur-base) var(--ll-ease);
 }
 
-/* روی نمایشگر پهن: همان قاب گوشی، تمیز و روشن */
+/* روی نمایشگر پهن: همان قاب گوشی، تمیز */
 @media (min-width: 720px) {
   .shell {
     width: 390px;
@@ -49,7 +54,7 @@
 .topbar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 10px;
 }
 
@@ -81,6 +86,7 @@
   border-radius: 50%;
   /* کمان طلایی — حلقهٔ پیشرفت دور آواتار */
   background: conic-gradient(from 20deg, var(--ll-sunny) 0 68%, var(--ll-border) 68% 100%);
+  transition: background-color var(--ll-dur-base) var(--ll-ease);
 }
 .avatarRing img {
   display: block;
@@ -88,8 +94,11 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--ll-white);
-  border: 2.5px solid var(--ll-white);
+  background: var(--ll-surface);
+  border: 2.5px solid var(--ll-surface);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease);
 }
 .avatar::after {
   content: "";
@@ -101,6 +110,7 @@
   border-radius: 50%;
   background: var(--ll-green);
   border: 2.5px solid var(--ll-bg);
+  transition: border-color var(--ll-dur-base) var(--ll-ease);
 }
 
 .stats {
@@ -118,9 +128,13 @@
   height: 36px;
   padding-inline: 5px 12px;
   border-radius: var(--ll-r-pill);
-  background: var(--ll-white);
+  background: var(--ll-surface);
   border: 1px solid var(--ll-border);
   box-shadow: var(--ll-shadow-xs);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease),
+    box-shadow var(--ll-dur-base) var(--ll-ease);
 }
 .stat b {
   font-family: var(--font-heading);
@@ -129,6 +143,7 @@
   line-height: 1;
   color: var(--ll-text);
   font-variant-numeric: tabular-nums;
+  transition: color var(--ll-dur-base) var(--ll-ease);
 }
 .well {
   display: grid;
@@ -136,6 +151,9 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease);
 }
 .well svg {
   display: block;
@@ -144,11 +162,11 @@
 }
 .statStreak .well {
   background: var(--ll-orange-soft);
-  color: var(--ll-orange);
+  color: var(--ll-orange-ink);
 }
 .statPower .well {
   background: var(--ll-sky-soft);
-  color: var(--ll-sky);
+  color: var(--ll-sky-ink);
 }
 .statCoin .well {
   background: var(--ll-sunny-soft);
@@ -157,6 +175,45 @@
 .statCoin .well svg {
   width: 19px;
   height: 19px;
+}
+
+/* دکمهٔ تغییر تم — خورشید در تم تیره، ماه در تم روشن */
+.themeBtn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
+}
+.themeBtn:active {
+  transform: scale(0.92);
+}
+.themeBtn:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+}
+.themeBtn svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.themeBtn[data-mode="dark"] {
+  color: var(--ll-sunny-ink);
+}
+.themeBtn[data-mode="light"] {
+  color: var(--ll-primary-ink);
 }
 
 /* بدنهٔ صفحه — عمداً خالی تا صفحه‌های بعدی این‌جا بنشینند */
@@ -180,9 +237,13 @@
   margin: 0 12px calc(14px + env(safe-area-inset-bottom, 0px));
   padding: 8px;
   border-radius: var(--ll-r-xl);
-  background: var(--ll-white);
+  background: var(--ll-surface);
   border: 1px solid var(--ll-border);
   box-shadow: var(--ll-shadow-md);
+  transition:
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease),
+    box-shadow var(--ll-dur-base) var(--ll-ease);
 }
 
 .tab {
@@ -210,6 +271,7 @@
 }
 .tab:focus-visible,
 .menuBtn:focus-visible,
+.themeBtn:focus-visible,
 .opt:focus-visible {
   outline: 2px solid var(--ll-sky);
   outline-offset: 2px;
@@ -234,12 +296,12 @@
   transform: scale(0.9);
 }
 .tabActive {
-  color: var(--ll-navy);
+  color: var(--ll-primary-ink);
   font-weight: 700;
 }
 .tabActive .ic {
-  color: var(--ll-navy);
-  background: var(--ll-navy-soft);
+  color: var(--ll-primary-ink);
+  background: var(--ll-primary-soft);
 }
 
 .menuBtn {
@@ -253,8 +315,8 @@
   display: grid;
   place-items: center;
   appearance: none;
-  color: var(--ll-navy);
-  background: var(--ll-white);
+  color: var(--ll-primary-ink);
+  background: var(--ll-surface);
   border: 1px solid var(--ll-border);
   box-shadow: var(--ll-shadow-xs);
   transition:
@@ -288,9 +350,9 @@
 .bars i:nth-child(3) { top: 10px; width: 18px; }
 
 .menuBtn[aria-expanded="true"] {
-  background: var(--ll-navy);
-  border-color: var(--ll-navy);
-  color: var(--ll-white);
+  background: var(--ll-primary);
+  border-color: var(--ll-primary);
+  color: var(--ll-on-primary);
 }
 .menuBtn[aria-expanded="true"] .bars i {
   width: 18px;
@@ -316,7 +378,7 @@
   padding: 0;
   border: 0;
   appearance: none;
-  background: rgba(38, 52, 69, 0.38);
+  background: var(--ll-scrim);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.24s ease;
@@ -334,7 +396,7 @@
   bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   padding: 10px 10px 12px;
   border-radius: var(--ll-r-xl);
-  background: var(--ll-white);
+  background: var(--ll-surface);
   border: 1px solid var(--ll-border);
   box-shadow: var(--ll-shadow-lg);
   opacity: 0;
@@ -343,7 +405,9 @@
   pointer-events: none;
   transition:
     opacity 0.2s ease,
-    transform 0.34s var(--ll-ease-spring);
+    transform 0.34s var(--ll-ease-spring),
+    background-color var(--ll-dur-base) var(--ll-ease),
+    border-color var(--ll-dur-base) var(--ll-ease);
 }
 .sheetOpen {
   opacity: 1;
@@ -358,6 +422,7 @@
   margin: 0 auto 10px;
   border-radius: 4px;
   background: var(--ll-border-strong);
+  transition: background-color var(--ll-dur-base) var(--ll-ease);
 }
 
 .sheetGrid {
@@ -374,7 +439,7 @@
   padding: 12px 4px 11px;
   border-radius: 18px;
   appearance: none;
-  background: var(--ll-bg);
+  background: var(--ll-surface-2);
   border: 1px solid var(--ll-border);
   color: var(--ll-text);
   font-family: var(--font-heading);
@@ -384,11 +449,12 @@
   transition:
     border-color var(--ll-dur-base) var(--ll-ease),
     background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease),
     transform var(--ll-dur-fast) var(--ll-ease);
 }
 .opt:hover {
-  border-color: var(--ll-navy);
-  background: var(--ll-white);
+  border-color: var(--ll-primary-ink);
+  background: var(--ll-surface);
 }
 .opt:active {
   transform: scale(0.96);
@@ -399,9 +465,12 @@
   width: 46px;
   height: 46px;
   border-radius: 15px;
-  background: var(--ll-navy-soft);
-  color: var(--ll-navy);
-  transition: transform var(--ll-dur-base) var(--ll-ease-spring);
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary-ink);
+  transition:
+    transform var(--ll-dur-base) var(--ll-ease-spring),
+    background-color var(--ll-dur-base) var(--ll-ease),
+    color var(--ll-dur-base) var(--ll-ease);
 }
 .opt:hover .optIc {
   transform: translateY(-2px);
@@ -413,25 +482,35 @@
 }
 .opt[data-tone="orange"] .optIc {
   background: var(--ll-orange-soft);
-  color: var(--ll-orange);
+  color: var(--ll-orange-ink);
 }
 .opt[data-tone="purple"] .optIc {
   background: var(--ll-purple-soft);
-  color: var(--ll-purple-deep);
+  color: var(--ll-purple-ink);
 }
 .opt[data-tone="sky"] .optIc {
   background: var(--ll-sky-soft);
-  color: var(--ll-sky);
+  color: var(--ll-sky-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .app,
+  .shell,
   .avatar,
+  .avatarRing,
+  .avatarRing img,
+  .stat,
+  .stat b,
+  .well,
+  .themeBtn,
+  .dock,
   .tab,
   .ic,
   .menuBtn,
   .bars i,
   .overlay,
   .sheet,
+  .grabber,
   .opt,
   .optIc {
     transition: none;
