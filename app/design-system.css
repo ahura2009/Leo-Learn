@@ -62,6 +62,7 @@
   --ll-surface-2: #2c2c2c; /* سطوح ثانویه: کاشی‌ها، ورودی */
   --ll-card: #222222; /* کارت */
   --ll-input: #1f1f1f; /* ورودی‌ها */
+  --ll-backdrop: #000000; /* بیرون قاب گوشی در نمای دسکتاپ — مشکی خالص */
 
   --ll-border: #333333;
   --ll-border-strong: #474747;
@@ -128,6 +129,7 @@
   --ll-surface-2: #efefef;
   --ll-card: #ffffff;
   --ll-input: #ffffff;
+  --ll-backdrop: #efefef; /* بیرون قاب گوشی در تم روشن */
 
   --ll-border: #e6e6e6;
   --ll-border-strong: #d2d2d2;

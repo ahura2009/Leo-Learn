@@ -73,12 +73,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#4b4b4b",
+  themeColor: "#070c18",
 };
 
 /* پیش از اولین رنگ‌آمیزی اجرا می‌شود تا تم ذخیره‌شدهٔ کاربر بدون پرش
-   اعمال شود: نبودِ مقدار یعنی تم تیره (پیش‌فرض). */
-const themeInit = `(function(){try{var t=localStorage.getItem("leo-learn:theme");var m=t==="light"?"light":"dark";document.documentElement.dataset.theme=m;var meta=document.querySelector('meta[name="theme-color"]');if(meta){var d=location.pathname.indexOf("/App")>-1?"#171717":"#4b4b4b";meta.setAttribute("content",m==="light"?"#f7f7f7":d);}}catch(e){document.documentElement.dataset.theme="dark";}})();`;
+   اعمال شود: نبودِ مقدار یعنی تم تیره (پیش‌فرض). رنگ نوار وضعیت برای
+   اپ با لندینگ فرق دارد و از روی مسیر تعیین می‌شود. */
+const themeInit = `(function(){try{var t=localStorage.getItem("leo-learn:theme");var m=t==="light"?"light":"dark";document.documentElement.dataset.theme=m;var meta=document.querySelector('meta[name="theme-color"]');if(meta){var app=location.pathname.indexOf("/App")>-1;var d=app?"#171717":"#070c18";var l=app?"#f7f7f7":"#f7f9fc";meta.setAttribute("content",m==="light"?l:d);}}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({
   children,
