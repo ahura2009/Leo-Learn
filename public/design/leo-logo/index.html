@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوگوی لئو لرن — صورت لئو</title>
+<link rel="icon" href="png/leo-face-badge-64.png">
+<style>
+/* ============================================================
+   لوگوی صورت لئو — صفحهٔ معرفی و مقایسه.
+   فقط توکن‌های برند؛ فونت‌ها از public/design/fonts با مسیر نسبی.
+   ============================================================ */
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-Regular.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+
+:root {
+  --navy: #00256f;
+  --dark-navy: #001a4d;
+  --navy-bright: #0b3a9c;
+  --blue: #1cb0f6;
+  --yellow: #ffc800;
+  --orange: #ff9600;
+  --green: #58cc02;
+  --red: #ff4b4b;
+  --purple: #493078;
+  --ink: #263238;
+  --surf: #2f3e46;
+  --surf-2: #37474f;
+  --text: #ffffff;
+  --text-2: #c5d0d6;
+  --text-3: #a3b4be;
+  /* تم روشن صفحه */
+  --paper: #f4f6fa;
+  --card: #ffffff;
+  --line: rgba(0, 37, 111, 0.1);
+  --line-strong: rgba(0, 37, 111, 0.18);
+  --t1: #0d1b2e;
+  --t2: #52616b;
+  --t3: #7b8a94;
+  /* پالت خود لوگو */
+  --leo-mane: #ff9600;
+  --leo-face: #ffb52e;
+  --leo-muzzle: #fff1d6;
+  --leo-ink: #6b3a1a;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255, 200, 0, 0.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 8%, rgba(28, 176, 246, 0.12), transparent 60%),
+    var(--paper);
+  color: var(--t1);
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+h1, h2, h3, .num, .btn { font-family: "Dana", "Vazirmatn", Tahoma, sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+
+/* ---------- هدر ---------- */
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: "Dana"; font-weight: 800; font-size: 18px; color: var(--navy);
+  text-decoration: none;
+}
+.brand img { width: 34px; height: 34px; }
+.top .tag {
+  font-size: 12.5px; color: var(--t2);
+  border: 1.5px solid var(--line-strong); border-radius: 999px;
+  padding: 4px 12px; background: rgba(255,255,255,.6);
+}
+
+/* ---------- هیرو ---------- */
+.hero {
+  display: grid; gap: 18px;
+  padding: 8px 0 34px;
+}
+.hero-art {
+  position: relative; overflow: hidden;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 32px;
+  box-shadow: 0 24px 60px -34px rgba(0, 37, 111, 0.35);
+  display: grid; place-items: center;
+  padding: 34px 20px 40px;
+  min-height: 320px;
+}
+.hero-art::before {
+  content: ""; position: absolute; inset: auto -12% -46% -12%; height: 70%;
+  background: radial-gradient(closest-side, rgba(255, 150, 0, 0.16), transparent);
+  pointer-events: none;
+}
+.hero-art::after {
+  content: ""; position: absolute; top: 22px; right: 22px;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--yellow);
+  box-shadow: -18px 0 0 var(--blue), -36px 0 0 var(--navy);
+}
+.hero-art img { width: min(74vw, 330px); height: auto; position: relative; }
+.hero-copy { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--navy);
+  letter-spacing: 0;
+}
+.eyebrow::before { content: ""; width: 22px; height: 3px; border-radius: 3px; background: var(--orange); }
+h1 {
+  margin: 0; font-weight: 800; color: var(--dark-navy);
+  font-size: clamp(34px, 9vw, 62px); line-height: 1.25;
+}
+.lead { margin: 0; color: var(--t2); font-size: 15.5px; max-width: 44ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; font-weight: 800; font-size: 14.5px;
+  padding: 12px 20px 14px; border-radius: 16px; border: 0;
+  transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+.btn-primary {
+  background: var(--navy); color: #fff;
+  box-shadow: 0 5px 0 var(--dark-navy);
+}
+.btn-primary:hover { background: var(--navy-bright); }
+.btn-ghost {
+  background: #fff; color: var(--navy);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong), 0 5px 0 rgba(0, 37, 111, 0.1);
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 26, 77, .9); }
+
+/* ---------- بخش‌ها ---------- */
+section { padding: 26px 0 8px; }
+.sec-head { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 2px; align-items: baseline; margin-bottom: 16px; }
+.sec-head p { grid-column: 1 / -1; padding-inline-start: 27px; }
+.sec-num {
+  font-family: "Dana"; font-weight: 800; font-size: 13px; color: var(--orange);
+  padding-top: 2px;
+}
+.sec-head h2 { margin: 0; font-weight: 800; font-size: clamp(21px, 5.4vw, 28px); color: var(--dark-navy); }
+.sec-head p { margin: 0; color: var(--t2); font-size: 13.5px; }
+.sec-rule { height: 1.5px; background: var(--line); margin-bottom: 16px; border-radius: 2px; }
+
+/* سه نسخه */
+.variants { display: grid; gap: 14px; }
+.vcard {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.vcard .stage {
+  display: grid; place-items: center; padding: 28px 16px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.7), transparent),
+    repeating-linear-gradient(45deg, rgba(0,37,111,.035) 0 2px, transparent 2px 14px),
+    #f7f9fc;
+  border-bottom: 1.5px solid var(--line);
+}
+.vcard .stage img { width: 180px; height: 180px; }
+.vcard .stage.navy { background: var(--navy); border-bottom-color: transparent; }
+.vcard .meta { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; }
+.vcard h3 { margin: 0; font-size: 17px; font-weight: 800; color: var(--dark-navy); display: flex; align-items: center; gap: 8px; }
+.chip {
+  font-family: "Vazirmatn"; font-weight: 600; font-size: 11px; line-height: 1.6;
+  padding: 1px 9px; border-radius: 999px; background: rgba(255, 150, 0, 0.14); color: #b35f00;
+}
+.chip.blue { background: rgba(28, 176, 246, 0.14); color: #097bb5; }
+.chip.navy { background: rgba(0, 37, 111, 0.09); color: var(--navy); }
+.vcard p { margin: 0; color: var(--t2); font-size: 13.5px; line-height: 1.85; }
+
+/* اندازه‌ها */
+.sizes-box {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+  padding: 22px 16px; display: flex; flex-direction: column; gap: 22px;
+}
+.sizes-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 18px 20px; }
+.size { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.size span { font-size: 11.5px; color: var(--t3); font-weight: 600; }
+.size img { display: block; }
+.badge-strip {
+  background: var(--navy); border-radius: 18px; padding: 22px 16px;
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 18px 22px;
+}
+.badge-strip .size span { color: var(--text-3); }
+
+/* زمینه‌ها */
+.bgs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.bg-tile {
+  border-radius: 20px; min-height: 150px; display: grid; place-items: center;
+  border: 1.5px solid var(--line); position: relative; overflow: hidden;
+}
+.bg-tile img { width: 104px; height: 104px; }
+.bg-tile b {
+  position: absolute; inset-inline-start: 12px; bottom: 10px;
+  font-family: "Dana"; font-weight: 700; font-size: 11.5px; opacity: .82;
+}
+.bg-white { background: #ffffff; color: var(--navy); }
+.bg-light { background: #f7f7f7; color: var(--navy); }
+.bg-charcoal { background: var(--ink); color: #fff; border-color: transparent; }
+.bg-navy { background: var(--navy); color: #fff; border-color: transparent; }
+.bg-yellow { background: var(--yellow); color: #3d2b00; border-color: transparent; }
+.bg-green { background: var(--green); color: #143300; border-color: transparent; }
+
+/* پالت */
+.palette { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.swatch {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 10px 12px;
+}
+.swatch i {
+  width: 40px; height: 40px; border-radius: 12px; flex: none;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.08);
+}
+.swatch b { display: block; font-family: "Dana"; font-weight: 700; font-size: 13.5px; color: var(--t1); line-height: 1.5; }
+.swatch small { display: block; font-size: 11.5px; color: var(--t3); direction: ltr; text-align: right; font-family: ui-monospace, Consolas, monospace; }
+
+/* فایل‌ها */
+.files { display: grid; gap: 10px; }
+.file-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 12px 14px; text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.file-row:hover { border-color: var(--navy); box-shadow: 0 10px 24px -18px rgba(0, 37, 111, .55); transform: translateY(-1px); }
+.file-row .ic {
+  width: 38px; height: 38px; border-radius: 11px; flex: none;
+  display: grid; place-items: center; background: rgba(0, 37, 111, 0.07);
+  font-family: "Dana"; font-weight: 800; font-size: 10.5px; color: var(--navy);
+  direction: ltr;
+}
+.file-row .ic.vec { background: rgba(255, 150, 0, 0.15); color: #b35f00; }
+.file-row strong { display: block; font-family: "Dana"; font-weight: 700; font-size: 14px; color: var(--t1); line-height: 1.6; }
+.file-row small { display: block; font-size: 12px; color: var(--t3); line-height: 1.6; }
+.file-row .dl { margin-inline-start: auto; color: var(--navy); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+
+footer {
+  margin-top: 34px; padding: 22px 0 36px; border-top: 1.5px solid var(--line);
+  color: var(--t3); font-size: 12.5px; text-align: center;
+}
+
+/* ---------- دسکتاپ ---------- */
+@media (min-width: 760px) {
+  .hero { grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: 36px; padding: 18px 0 48px; }
+  .hero-art { min-height: 460px; padding: 40px; }
+  .hero-art img { width: min(100%, 400px); }
+  .variants { grid-template-columns: repeat(3, 1fr); }
+  .bgs { grid-template-columns: repeat(3, 1fr); }
+  .palette { grid-template-columns: repeat(3, 1fr); }
+  .files { grid-template-columns: repeat(2, 1fr); }
+  .sizes-box { padding: 30px 28px; }
+  section { padding: 36px 0 8px; }
+  .sec-head { display: flex; align-items: baseline; column-gap: 12px; }
+  .sec-head p { padding-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .file-row { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="png/leo-face-badge-180.png" alt="">
+      <span>Leo Lern</span>
+    </a>
+    <span class="tag">پیشنهاد لوگو · نسخهٔ ۱</span>
+  </header>
+
+  <main>
+    <!-- هیرو -->
+    <section class="hero" aria-labelledby="t-main">
+      <div class="hero-art">
+        <img src="leo-face.svg" width="330" height="330" alt="لوگوی صورت لئو: شیر نارنجی با عینک گرد سرمه‌ای و چشمک">
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow">هویت بصری</span>
+        <h1 id="t-main">صورت لئو، همین.</h1>
+        <p class="lead">
+          لوگوی تازه فقط صورت لئو است: یال پفی نارنجی، عینک گرد سرمه‌ای و یک چشمک.
+          تخت، دو‌بعدی و مینیمال؛ بدون متن، بدون گرادیان، بدون سایه — در هر اندازه‌ای خوانا.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="leo-face.svg" download>دریافت طرح اصلی · SVG</a>
+          <a class="btn btn-ghost" href="#files">همهٔ فایل‌ها</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۰۱ نسخه‌ها -->
+    <section aria-labelledby="t-versions">
+      <div class="sec-head">
+        <span class="sec-num">۰۱</span>
+        <h2 id="t-versions">سه نسخه</h2>
+        <p>از یک طرح، برای هر کاربرد.</p>
+      </div>
+      <div class="sec-rule"></div>
+      <div class="variants">
+        <article class="vcard">
+          <div class="stage"><img src="leo-face.svg" width="180" height="180" alt="نسخهٔ چشمک"></div>
+          <div class="meta">
+            <h3>چشمک <span class="chip">اصلی</span></h3>
+            <p>برای سربرگ، لندینگ و جاهایی که لوگو درشت دیده می‌شود. چشمک به لئو شخصیت می‌دهد.</p>
+          </div>
+        </article>
+        <article class="vcard">
+          <div class="stage"><img src="leo-face-smile.svg" width="180" height="180" alt="نسخهٔ هر دو چشم باز"></div>
+          <div class="meta">
+            <h3>هر دو چشم باز <span class="chip blue">آرام‌تر</span></h3>
+            <p>وقتی چشمک در اندازهٔ کوچک یا برای مخاطب تازه گنگ باشد، این نسخه خنثی‌تر است.</p>
+          </div>
+        </article>
+        <article class="vcard">
+          <div class="stage navy"><img src="leo-face-badge.svg" width="180" height="180" alt="نشان سرمه‌ای لئو"></div>
+          <div class="meta">
+            <h3>نشان سرمه‌ای <span class="chip navy">آیکون</span></h3>
+            <p>صورت داخل مربع سرمه‌ای؛ مناسب آیکون اپ، فاوآیکون و آواتار شبکه‌های اجتماعی.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ۰۲ اندازه‌ها -->
+    <section aria-labelledby="t-sizes">
+      <div class="sec-head">
+        <span class="sec-num">۰۲</span>
+        <h2 id="t-sizes">اندازه‌ها</h2>
+        <p>از ۱۲۸ تا ۱۶ پیکسل.</p>
+      </div>
+      <div class="sec-rule"></div>
+      <div class="sizes-box">
+        <div class="sizes-row" aria-label="اندازه‌های لوگوی اصلی">
+          <div class="size"><img src="png/leo-face-128.png" width="128" height="128" alt=""><span>۱۲۸</span></div>
+          <div class="size"><img src="png/leo-face-64.png" width="64" height="64" alt=""><span>۶۴</span></div>
+          <div class="size"><img src="png/leo-face-64.png" width="48" height="48" alt=""><span>۴۸</span></div>
+          <div class="size"><img src="png/leo-face-64.png" width="32" height="32" alt=""><span>۳۲</span></div>
+          <div class="size"><img src="png/leo-face-64.png" width="24" height="24" alt=""><span>۲۴</span></div>
+          <div class="size"><img src="png/leo-face-64.png" width="16" height="16" alt=""><span>۱۶</span></div>
+        </div>
+        <div class="badge-strip" aria-label="اندازه‌های نشان سرمه‌ای">
+          <div class="size"><img src="png/leo-face-badge-192.png" width="96" height="96" alt=""><span>۹۶</span></div>
+          <div class="size"><img src="png/leo-face-badge-64.png" width="64" height="64" alt=""><span>۶۴</span></div>
+          <div class="size"><img src="png/leo-face-badge-64.png" width="48" height="48" alt=""><span>۴۸</span></div>
+          <div class="size"><img src="png/leo-face-badge-64.png" width="32" height="32" alt=""><span>۳۲</span></div>
+          <div class="size"><img src="png/leo-face-badge-64.png" width="24" height="24" alt=""><span>۲۴</span></div>
+          <div class="size"><img src="png/leo-face-badge-64.png" width="16" height="16" alt=""><span>۱۶</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۰۳ زمینه‌ها -->
+    <section aria-labelledby="t-bgs">
+      <div class="sec-head">
+        <span class="sec-num">۰۳</span>
+        <h2 id="t-bgs">روی زمینه‌های برند</h2>
+        <p>روی روشن، تیره، سرمه‌ای و زرد.</p>
+      </div>
+      <div class="sec-rule"></div>
+      <div class="bgs">
+        <div class="bg-tile bg-white"><img src="leo-face.svg" alt=""><b>سفید</b></div>
+        <div class="bg-tile bg-light"><img src="leo-face.svg" alt=""><b>خاکستری روشن</b></div>
+        <div class="bg-tile bg-charcoal"><img src="leo-face.svg" alt=""><b>زغالی</b></div>
+        <div class="bg-tile bg-navy"><img src="leo-face.svg" alt=""><b>سرمه‌ای</b></div>
+        <div class="bg-tile bg-yellow"><img src="leo-face-badge.svg" alt=""><b>زرد</b></div>
+        <div class="bg-tile bg-green"><img src="leo-face-badge.svg" alt=""><b>سبز</b></div>
+      </div>
+    </section>
+
+    <!-- ۰۴ پالت -->
+    <section aria-labelledby="t-palette">
+      <div class="sec-head">
+        <span class="sec-num">۰۴</span>
+        <h2 id="t-palette">پالت لوگو</h2>
+        <p>پنج رنگ، بدون رنگ تازه.</p>
+      </div>
+      <div class="sec-rule"></div>
+      <div class="palette">
+        <div class="swatch"><i style="background:#ff9600"></i><div><b>یال</b><small>#ff9600</small></div></div>
+        <div class="swatch"><i style="background:#ffb52e"></i><div><b>صورت</b><small>#ffb52e</small></div></div>
+        <div class="swatch"><i style="background:#fff1d6"></i><div><b>پوزه</b><small>#fff1d6</small></div></div>
+        <div class="swatch"><i style="background:#00256f"></i><div><b>عینک و نشان</b><small>#00256f</small></div></div>
+        <div class="swatch"><i style="background:#6b3a1a"></i><div><b>بینی و ابرو</b><small>#6b3a1a</small></div></div>
+        <div class="swatch"><i style="background:#ffffff"></i><div><b>سفیدی چشم</b><small>#ffffff</small></div></div>
+      </div>
+    </section>
+
+    <!-- ۰۵ فایل‌ها -->
+    <section id="files" aria-labelledby="t-files">
+      <div class="sec-head">
+        <span class="sec-num">۰۵</span>
+        <h2 id="t-files">فایل‌ها</h2>
+        <p>وکتور برای هر اندازه، PNG برای استفادهٔ فوری.</p>
+      </div>
+      <div class="sec-rule"></div>
+      <div class="files">
+        <a class="file-row" href="leo-face.svg" download><span class="ic vec">SVG</span><span><strong>لوگوی اصلی — چشمک</strong><small>وکتور · پس‌زمینهٔ شفاف · ۲٫۶ کیلوبایت</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="leo-face-smile.svg" download><span class="ic vec">SVG</span><span><strong>هر دو چشم باز</strong><small>وکتور · پس‌زمینهٔ شفاف</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="leo-face-badge.svg" download><span class="ic vec">SVG</span><span><strong>نشان سرمه‌ای</strong><small>وکتور · مربع گرد سرمه‌ای</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-1024.png" download><span class="ic">PNG</span><span><strong>لوگوی اصلی — ۱۰۲۴ پیکسل</strong><small>PNG · پس‌زمینهٔ شفاف</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-512.png" download><span class="ic">PNG</span><span><strong>لوگوی اصلی — ۵۱۲ پیکسل</strong><small>PNG · پس‌زمینهٔ شفاف</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-256.png" download><span class="ic">PNG</span><span><strong>لوگوی اصلی — ۲۵۶ پیکسل</strong><small>PNG · پس‌زمینهٔ شفاف</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-128.png" download><span class="ic">PNG</span><span><strong>لوگوی اصلی — ۱۲۸ پیکسل</strong><small>PNG · پس‌زمینهٔ شفاف</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-64.png" download><span class="ic">PNG</span><span><strong>لوگوی اصلی — ۶۴ پیکسل</strong><small>PNG · پس‌زمینهٔ شفاف</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-badge-512.png" download><span class="ic">PNG</span><span><strong>نشان سرمه‌ای — ۵۱۲ پیکسل</strong><small>PNG · همان نشان، بدون شفافیت</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-badge-180.png" download><span class="ic">PNG</span><span><strong>نشان سرمه‌ای — ۱۸۰ پیکسل</strong><small>PNG · اندازهٔ آیکون اپ</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-badge-64.png" download><span class="ic">PNG</span><span><strong>نشان سرمه‌ای — ۶۴ پیکسل</strong><small>PNG · اندازهٔ فاوآیکون</small></span><span class="dl">دریافت</span></a>
+        <a class="file-row" href="png/leo-face-smile-1024.png" download><span class="ic">PNG</span><span><strong>هر دو چشم باز — ۱۰۲۴ پیکسل</strong><small>PNG · پس‌زمینهٔ شفاف</small></span><span class="dl">دریافت</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    لوگوی صورت لئو — طرح پیشنهادی برای Leo Lern · لوگوی رسمی فعلی سایت دست‌نخورده مانده است.
+  </footer>
+</div>
+
+</body>
+</html>

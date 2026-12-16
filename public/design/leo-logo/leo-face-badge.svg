@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Leo Lern">
+  <defs>
+    <clipPath id="badgeClip"><rect x="8" y="8" width="240" height="240" rx="56"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#00256f"/>
+  <g clip-path="url(#badgeClip)">
+    <g transform="translate(128 130) scale(0.88) translate(-128 -131)">
+  <!-- mane -->
+  <path d="M128.00 43.00 C147.71 6.55 173.15 13.37 172.00 54.79 C207.29 33.08 225.92 51.71 204.21 87.00 C245.63 85.85 252.45 111.29 216.00 131.00 C252.45 150.71 245.63 176.15 204.21 175.00 C225.92 210.29 207.29 228.92 172.00 207.21 C173.15 248.63 147.71 255.45 128.00 219.00 C108.29 255.45 82.85 248.63 84.00 207.21 C48.71 228.92 30.08 210.29 51.79 175.00 C10.37 176.15 3.55 150.71 40.00 131.00 C3.55 111.29 10.37 85.85 51.79 87.00 C30.08 51.71 48.71 33.08 84.00 54.79 C82.85 13.37 108.29 6.55 128.00 43.00 Z" fill="#ff9600"/>
+  <!-- ears -->
+  <g>
+    <circle cx="58" cy="88" r="26" fill="#ffb02e"/>
+    <circle cx="60" cy="90" r="14" fill="#ffe0b0"/>
+    <circle cx="198" cy="88" r="26" fill="#ffb02e"/>
+    <circle cx="196" cy="90" r="14" fill="#ffe0b0"/>
+  </g>
+  <!-- face -->
+  <ellipse cx="128" cy="137" rx="74" ry="68" fill="#ffb52e"/>
+  <!-- muzzle -->
+  <g fill="#fff1d6">
+    <circle cx="110" cy="172" r="26"/>
+    <circle cx="146" cy="172" r="26"/>
+    <ellipse cx="128" cy="174" rx="34" ry="25"/>
+  </g>
+  <!-- freckles -->
+  <g fill="#e8952a">
+    <circle cx="92" cy="164" r="2.6"/><circle cx="101" cy="171" r="2.2"/>
+    <circle cx="164" cy="164" r="2.6"/><circle cx="155" cy="171" r="2.2"/>
+  </g>
+  <!-- eyes -->
+  
+      <circle cx="96" cy="126" r="21" fill="#ffffff"/>
+      <circle cx="97.5" cy="128" r="13.5" fill="#6b3a1a"/>
+      <circle cx="97.5" cy="128.5" r="8" fill="#2a1608"/>
+      <circle cx="92.5" cy="120.5" r="5" fill="#ffffff"/>
+      <circle cx="103" cy="133.5" r="2.2" fill="#ffffff" opacity=".9"/>
+  
+      <path d="M146 131 Q160 113 174 131" fill="none" stroke="#6b3a1a" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- glasses -->
+  <g fill="none" stroke="#00256f" stroke-width="5.5" stroke-linecap="round">
+    <circle cx="96" cy="126" r="28"/>
+    <circle cx="160" cy="126" r="28"/>
+    <path d="M124 121 Q128 114 132 121"/>
+    <path d="M68 122 L56 113"/>
+    <path d="M188 122 L200 113"/>
+  </g>
+  <!-- eyebrows -->
+  <g fill="none" stroke="#6b3a1a" stroke-width="7" stroke-linecap="round">
+    <path d="M80 93 Q95 82 112 89"/>
+    <path d="M146 87 Q162 77 178 86"/>
+  </g>
+  <!-- nose + mouth -->
+  <path d="M115 153 Q128 145 141 153 Q143 162 128 171 Q113 162 115 153 Z" fill="#6b3a1a"/>
+  <ellipse cx="122" cy="155" rx="5" ry="2.4" fill="#ffffff" opacity=".32"/>
+  <g fill="none" stroke="#6b3a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 171 V180"/>
+    <path d="M128 180 Q121 190 108 185"/>
+    <path d="M128 180 Q135 190 148 185"/>
+  </g>
+
+    </g>
+  </g>
+</svg>
