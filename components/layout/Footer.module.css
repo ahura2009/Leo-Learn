@@ -7,7 +7,8 @@
 .footer {
   margin-top: 40px;
   border-top: 1px solid var(--hairline);
-  background: rgba(6, 10, 18, 0.5);
+  background: var(--footer-bg);
+  transition: background-color 0.2s ease;
 }
 
 .inner {
@@ -98,7 +99,7 @@
 
 .cta:hover {
   background: var(--gold-soft);
-  box-shadow: 0 6px 20px rgba(244, 189, 13, 0.28);
+  box-shadow: 0 6px 20px var(--gold-shadow);
   transform: translateY(-1px);
 }
 

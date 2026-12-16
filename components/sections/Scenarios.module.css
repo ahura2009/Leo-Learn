@@ -59,11 +59,10 @@
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+  background: var(--surface-raised);
   color: var(--gold);
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  box-shadow: var(--card-shadow);
   transform: translateY(-50%);
   transition:
     background-color 0.18s ease,
@@ -96,7 +95,7 @@
   border-color: var(--gold);
   background: var(--gold);
   color: var(--on-gold);
-  box-shadow: 0 14px 30px rgba(244, 189, 13, 0.3);
+  box-shadow: 0 14px 30px var(--gold-shadow);
   transform: translateY(calc(-50% - 2px));
 }
 
@@ -171,7 +170,7 @@
 .carousel:hover .card {
   transform: perspective(900px) rotateY(0deg) scale(1);
   opacity: 1;
-  border-color: rgba(244, 189, 13, 0.28);
+  border-color: color-mix(in srgb, var(--gold) 36%, transparent);
 }
 
 /* پردهٔ محو پایین کارت.
@@ -246,14 +245,14 @@
   background:
     radial-gradient(
       100% 80% at 50% 0%,
-      rgba(30, 64, 175, 0.22) 0%,
-      rgba(30, 64, 175, 0) 70%
+      color-mix(in srgb, var(--navy-bright) 22%, transparent) 0%,
+      color-mix(in srgb, var(--navy-bright) 0%, transparent) 70%
     );
   text-align: center;
 }
 
 .thumbIcon {
-  color: rgba(244, 189, 13, 0.5);
+  color: color-mix(in srgb, var(--gold) 55%, transparent);
 }
 
 .thumbText {
@@ -272,7 +271,7 @@
   font-size: 16.5px;
   font-weight: 700;
   line-height: 1.55;
-  color: var(--text);
+  color: var(--on-media);
   text-align: center;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }

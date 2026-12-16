@@ -9,8 +9,11 @@
   z-index: 50;
   width: 100%;
   height: var(--header-height);
-  background: rgba(11, 18, 32, 0.72);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--hairline);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .headerInner {
@@ -134,8 +137,8 @@
 }
 
 .signIn:hover {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-hover);
+  background: var(--hover-tint);
 }
 
 .signIn:focus-visible {
@@ -158,7 +161,7 @@
   font-size: 16.5px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 6px 18px -8px rgba(244, 189, 13, 0.55);
+  box-shadow: 0 6px 18px -8px var(--gold-shadow-strong);
   transition:
     transform 0.16s ease,
     background 0.16s ease,
@@ -167,13 +170,13 @@
 
 .cta:hover {
   background: var(--gold-soft);
-  box-shadow: 0 10px 24px -10px rgba(244, 189, 13, 0.7);
+  box-shadow: 0 10px 24px -10px var(--gold-shadow-strong);
   transform: translateY(-1px);
 }
 
 .cta:active {
   background: var(--gold);
-  box-shadow: 0 4px 12px -8px rgba(244, 189, 13, 0.55);
+  box-shadow: 0 4px 12px -8px var(--gold-shadow);
   transform: translateY(0);
 }
 
@@ -198,8 +201,8 @@
 }
 
 .menuButton:hover {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-hover);
+  background: var(--hover-tint);
 }
 
 .menuButton:focus-visible {
@@ -247,11 +250,11 @@
   }
 
   .navLink:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--hover-tint);
   }
 
   .navLinkActive {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--hover-tint-strong);
   }
 
   /* خط طلایی زیر لینک، در چیدمان عمودی معنا ندارد. */

@@ -160,7 +160,7 @@
     var(--surface-raised);
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--gold) 7%, transparent),
-    0 10px 26px rgba(0, 0, 0, 0.4);
+    var(--card-shadow);
 }
 
 .avatarImage {
@@ -191,7 +191,7 @@
       color-mix(in srgb, var(--gold) 4%, var(--surface-raised)),
       var(--surface) 90%
     );
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  box-shadow: var(--card-shadow-lift);
 }
 
 /* حباب تو — آرام‌تر، تا چشم اول لئو را ببیند و بعد جواب تو را */
@@ -201,7 +201,7 @@
   border-radius: 18px;
   border-end-end-radius: 6px;
   background: color-mix(in srgb, var(--text) 5%, var(--surface));
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+  box-shadow: var(--card-shadow-soft);
 }
 
 /* متن انگلیسی تمرین — چپ‌به‌راست داخل چیدمان فارسی */
@@ -339,7 +339,7 @@
      drop-shadow. اگر لیست دو حالت فرق کند، مرورگر بینشان میان‌یابی
      نمی‌کند و وضوح یک‌باره می‌پرد. */
   filter: blur(var(--blur)) brightness(var(--dim))
-    drop-shadow(0 26px 46px rgba(0, 0, 0, 0.5));
+    drop-shadow(var(--iso-shadow));
   opacity: var(--alpha);
   z-index: var(--z);
 

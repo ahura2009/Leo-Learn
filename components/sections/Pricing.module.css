@@ -662,3 +662,28 @@
     font-size: 26px;
   }
 }
+
+/* کارت Max در هر دو تم سرمه‌ایِ تیره می‌ماند؛ در تم روشن توکن‌های روشن
+   را فقط داخل همین کارت به مقادیر تیرهٔ خودشان برمی‌گردانیم تا متن،
+   حاشیه و قاب طلایی‌اش همان‌طور که طراحی شده دیده شود. */
+:global(:root[data-theme="light"]) .max {
+  --ink: #070c18;
+  --dark-navy: #05173d;
+  --navy: #0a2a66;
+  --navy-bright: #1e4fb8;
+  --surface: #0f1626;
+  --surface-raised: #151e32;
+  --surface-sunken: #05090f;
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.13);
+  --text: #f3f6fb;
+  --text-secondary: #a3afc2;
+  --text-muted: #77839a;
+  --gold: #f0b429;
+  --gold-soft: #ffd45e;
+  --gold-deep: #c8940a;
+  --on-gold: #241a00;
+  --gold-shadow: rgba(244, 189, 13, 0.32);
+  --gold-shadow-strong: rgba(244, 189, 13, 0.65);
+  --hover-tint: rgba(255, 255, 255, 0.05);
+}

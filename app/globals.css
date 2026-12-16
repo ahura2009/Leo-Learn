@@ -2,8 +2,9 @@
    Leo Lern — globals.css
    فقط دو چيز اينجا زندگي مي‌کند:
      1) تعريف فونت‌ها
-     2) متغيرهای رنگ و فاصله (design tokens)
-   استايل هر کامپوننت در فايل خودش است.
+     2) متغيرهای رنگ و فاصله (design tokens) برای لندینگ و صفحه‌های عمومی
+   تم تیره پیش‌فرض است و تم روشن با data-theme="light" روی <html> عوض
+   می‌شود (همان مکانیزم اپ موبایل). استايل هر کامپوننت در فايل خودش است.
    ============================================================ */
 
 /* ---------- 1. فونت‌ها ---------- */
@@ -14,9 +15,43 @@
    NEXT_PUBLIC_BASE_PATH پر می‌شود. */
 /* دانا — برای تیترها (وزن‌های ۴۰۰، ۵۰۰، ۷۰۰، ۸۰۰) */
 /* وزیرمتن — برای متن‌ها */
+
 /* ---------- 2. توکن‌های رنگ ---------- */
 
+/* مشترک بین دو تم: فونت، اندازه‌ها، گوشه‌ها */
 :root {
+  /* فونت.
+     نام خانواده را مستقیم می‌نویسیم، نه با var() — next/font/local نام
+     خانواده را از نام فایل می‌سازد (Dana-Regular.woff2 ← dana). اگر در
+     var() بپیچیم، بعضی مرورگرها تا لحظهٔ محاسبهٔ نهایی فونت پیش‌فرض
+     نشان می‌دهند. */
+  --font-heading: dana, "dana Fallback", system-ui, sans-serif;
+  --font-body: vazirmatn, "vazirmatn Fallback", system-ui, sans-serif;
+
+  /* اندازه‌های پیمانه‌ای */
+  /* عرض محتوا. تیتر هیرو در دو خط می‌نشیند؛ ۱۲۸۰px یعنی هر دو خط با
+     فونت درشت جا می‌شوند و لئو هم بزرگ‌تر دیده می‌شود، بدون این‌که
+     حاشیهٔ ۴۸px خورده شود. */
+  --page-width: 1280px;
+  /* هیرو هم‌عرض بقیهٔ بخش‌هاست تا لبهٔ چپ تیتر و لبهٔ چپ کارت‌ها یکی باشد. */
+  --hero-width: 1280px;
+  --gutter: 48px;
+  --header-height: 76px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+}
+
+/* ============================================================
+   تم تیره — پیش‌فرض
+   ============================================================ */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
   /* ---- رنگ اصلی برند ----
      سرمه‌ای یک پله عمیق‌تر و کم‌تر «الکتریک» از نسخهٔ پیشین، تا روی
      زمینهٔ تیره به‌جای رنگ بانکی، عمق بدهد. طلای لیمویی جای خودش را به
@@ -59,6 +94,7 @@
   --text: #f3f6fb;
   --text-secondary: #a3afc2;
   --text-muted: #77839a;
+  --on-media: #f3f6fb; /* متن روی عکس و کارت تصویری، در هر دو تم */
 
   /* ---- رنگ‌های معنایی ----
      تا این‌ها نبودند، هر کامپوننت سبز و صورتی و بنفش خودش را اختراع
@@ -70,28 +106,91 @@
   --warn: #e8a33d;
   --info: #7ba7e8;
 
-  /* فونت.
-     نام خانواده را مستقیم می‌نویسیم، نه با var() — next/font/local نام
-     خانواده را از نام فایل می‌سازد (Dana-Regular.woff2 ← dana). اگر در
-     var() بپیچیم، بعضی مرورگرها تا لحظهٔ محاسبهٔ نهایی فونت پیش‌فرض
-     نشان می‌دهند. */
-  --font-heading: dana, "dana Fallback", system-ui, sans-serif;
-  --font-body: vazirmatn, "vazirmatn Fallback", system-ui, sans-serif;
+  /* ---- کمکی‌های سطح و سایه ---- */
+  --header-bg: rgba(11, 18, 32, 0.72);
+  --footer-bg: rgba(6, 10, 18, 0.5);
+  --hover-tint: rgba(255, 255, 255, 0.05);
+  --hover-tint-strong: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.32);
+  --gold-shadow: rgba(244, 189, 13, 0.32);
+  --gold-shadow-strong: rgba(244, 189, 13, 0.65);
+  --card-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  --card-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.26);
+  --card-shadow-lift: 0 14px 34px rgba(0, 0, 0, 0.34);
+  --iso-shadow: 0 26px 46px rgba(0, 0, 0, 0.5);
+  --logo-plate: transparent;
 
-  /* اندازه‌های پیمانه‌ای */
-  /* عرض محتوا. تیتر هیرو در دو خط می‌نشیند؛ ۱۲۸۰px یعنی هر دو خط با
-     فونت درشت جا می‌شوند و لئو هم بزرگ‌تر دیده می‌شود، بدون این‌که
-     حاشیهٔ ۴۸px خورده شود. */
-  --page-width: 1280px;
-  /* هیرو هم‌عرض بقیهٔ بخش‌هاست تا لبهٔ چپ تیتر و لبهٔ چپ کارت‌ها یکی باشد. */
-  --hero-width: 1280px;
-  --gutter: 48px;
-  --header-height: 76px;
+  /* پس‌زمینهٔ یکپارچهٔ صفحه؛ هاله‌ها روی viewport ثابت‌اند */
+  --page-bg-image:
+    radial-gradient(58% 62% at 20% 42%, rgba(10, 42, 102, 0.42) 0%, rgba(10, 42, 102, 0) 72%),
+    radial-gradient(52% 50% at 82% 6%, rgba(5, 23, 61, 0.62) 0%, rgba(5, 23, 61, 0) 74%),
+    radial-gradient(44% 40% at 10% 92%, rgba(240, 180, 41, 0.06) 0%, rgba(240, 180, 41, 0) 70%),
+    radial-gradient(36% 34% at 34% 20%, rgba(110, 140, 184, 0.07) 0%, rgba(110, 140, 184, 0) 68%);
+}
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+/* ============================================================
+   تم روشن — جایگزین کامل با همان هویت
+   ============================================================ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* سرمه‌ای برند همان #00256F؛ طلایی برای متن کمی عمیق‌تر شده تا روی
+     زمینهٔ روشن خوانا بماند و روشنِ آن برای دکمه‌ها و سطح‌ها مانده. */
+  --navy: #00256f;
+  --dark-navy: #001a4d;
+  --navy-bright: #1e4fb8;
+
+  --gold: #b87c00;
+  --gold-soft: #ffd45e;
+  --gold-deep: #8f5f00;
+  --on-gold: #241a00;
+
+  --steel: #5c7599;
+  --olive: #4f5f35;
+
+  --violet: #6d4bb0;
+  --violet-soft: #7a56c2;
+  --violet-deep: #f1ecfb;
+
+  --ink: #f7f9fc;
+  --charcoal: #f7f9fc;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eef2f8;
+  --hairline: #e5eaf1;
+  --hairline-strong: #d3dce7;
+
+  --text: #263445;
+  --text-secondary: #566579;
+  --text-muted: #6f7d91;
+  --on-media: #ffffff;
+
+  --ok: #2e9e6b;
+  --ok-soft: #1f7a51;
+  --danger: #d1435c;
+  --danger-soft: #b3334a;
+  --warn: #b9761a;
+  --info: #2f6bd0;
+
+  --header-bg: #ffffff;
+  --footer-bg: rgba(238, 242, 248, 0.6);
+  --hover-tint: rgba(38, 52, 69, 0.05);
+  --hover-tint-strong: rgba(38, 52, 69, 0.09);
+  --border-hover: rgba(38, 52, 69, 0.28);
+  --gold-shadow: rgba(184, 124, 0, 0.2);
+  --gold-shadow-strong: rgba(184, 124, 0, 0.38);
+  --card-shadow: 0 10px 26px rgba(38, 52, 69, 0.1);
+  --card-shadow-soft: 0 10px 26px rgba(38, 52, 69, 0.08);
+  --card-shadow-lift: 0 14px 34px rgba(38, 52, 69, 0.14);
+  --iso-shadow: 0 26px 46px rgba(38, 52, 69, 0.16);
+  --logo-plate: var(--navy);
+
+  --page-bg-image:
+    radial-gradient(58% 62% at 20% 42%, rgba(0, 37, 111, 0.06) 0%, rgba(0, 37, 111, 0) 72%),
+    radial-gradient(52% 50% at 82% 6%, rgba(0, 37, 111, 0.05) 0%, rgba(0, 37, 111, 0) 74%),
+    radial-gradient(44% 40% at 10% 92%, rgba(240, 180, 41, 0.08) 0%, rgba(240, 180, 41, 0) 70%),
+    radial-gradient(36% 34% at 34% 20%, rgba(110, 140, 184, 0.07) 0%, rgba(110, 140, 184, 0) 68%);
 }
 
 /* ---------- 3. پاک‌سازی پایه ---------- */
@@ -124,32 +223,8 @@ body {
      به جای اینکه هر بخش هالهٔ خودش را داشته باشد، این هاله‌ها روی
      viewport ثابت‌اند و محتوا روی آن‌ها اسکرول می‌شود — نتیجه: یک
      بافت پیوسته از بالای صفحه تا پایین، بدون درز بین بخش‌ها.
-     همهٔ هاله‌ها از سه رنگ برند ساخته می‌شوند: سرمه‌ای، فولاد، کهربا. */
-  background-image:
-    /* هالهٔ سرمه‌ای اصلی، سمت چپ صحنه */
-    radial-gradient(
-      58% 62% at 20% 42%,
-      rgba(10, 42, 102, 0.42) 0%,
-      rgba(10, 42, 102, 0) 72%
-    ),
-    /* عمق سرمه‌ای، گوشهٔ بالا-راست */
-    radial-gradient(
-      52% 50% at 82% 6%,
-      rgba(5, 23, 61, 0.62) 0%,
-      rgba(5, 23, 61, 0) 74%
-    ),
-    /* گرمای محو کهربایی، پایین-چپ */
-    radial-gradient(
-      44% 40% at 10% 92%,
-      rgba(240, 180, 41, 0.06) 0%,
-      rgba(240, 180, 41, 0) 70%
-    ),
-    /* روشنایی خیلی کم فولادی، وسط-چپ */
-    radial-gradient(
-      36% 34% at 34% 20%,
-      rgba(110, 140, 184, 0.07) 0%,
-      rgba(110, 140, 184, 0) 68%
-    );
+     مقادیر هر تم در --page-bg-image همان تم است. */
+  background-image: var(--page-bg-image);
   background-attachment: fixed;
   background-repeat: no-repeat;
 
@@ -158,6 +233,9 @@ body {
   font-size: 16px;
   line-height: 1.9;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 h1,

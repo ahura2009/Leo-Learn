@@ -1,0 +1,47 @@
+/* دکمهٔ تغییر تم — هم‌شکل با دکمهٔ نوار بالای اپ */
+
+.toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--ll-shadow-xs);
+  appearance: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.12s ease;
+}
+.toggle:hover {
+  border-color: var(--border-hover);
+}
+.toggle:active {
+  transform: scale(0.92);
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.toggle[data-mode="dark"] {
+  color: var(--gold);
+}
+.toggle[data-mode="light"] {
+  color: var(--navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+}

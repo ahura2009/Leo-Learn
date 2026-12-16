@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { HeaderNav } from "./HeaderNav";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.css";
 
 /* هدر لندینگ. روی دسکتاپ منو بین برند و دکمه‌ها می‌نشیند؛ روی موبایل
@@ -46,6 +47,7 @@ export function Header() {
 
         {/* دکمه‌ها — سمت چپ: ورود توخالی، ثبت‌نام پُر */}
         <div className={styles.actions}>
+          <ThemeToggle />
           <button
             type="button"
             className={styles.menuButton}

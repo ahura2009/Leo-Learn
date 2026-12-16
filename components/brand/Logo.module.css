@@ -3,4 +3,14 @@
   width: auto;
   height: var(--logo-height, 44px);
   flex-shrink: 0;
+
+  /* در تم روشن لوگوی سفید روی زمینهٔ روشن دیده نمی‌شود؛ بدون تغییر خود
+     تصویر، پشتش یک پلاک سرمه‌ای می‌نشیند (در تم تیره پلاک شفاف است).
+     box-shadow جای padding را می‌گیرد تا اندازهٔ لوگو جابه‌جا نشود. */
+  background: var(--logo-plate, transparent);
+  border-radius: 10px;
+  box-shadow: 0 0 0 5px var(--logo-plate, transparent);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
