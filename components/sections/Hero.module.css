@@ -67,11 +67,12 @@
   margin-top: 38px;
   padding: 0 36px;
   border-radius: var(--radius-md);
-  background: var(--gold);
+  background: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary-edge);
   font-family: var(--font-body);
   font-size: 18.5px;
   font-weight: 700;
-  color: var(--on-gold);
+  color: var(--on-primary);
   white-space: nowrap;
   transition:
     transform 0.16s ease,
@@ -80,13 +81,21 @@
 }
 
 .primary:hover {
-  background: var(--gold-soft);
-  box-shadow: 0 10px 28px var(--gold-shadow);
+  background: var(--primary-hover);
+  box-shadow:
+    0 10px 28px var(--primary-shadow),
+    inset 0 0 0 1px var(--primary-edge);
   transform: translateY(-2px);
 }
 
 .primary:active {
+  background: var(--primary-press);
   transform: translateY(0);
+}
+
+.primary:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 3px;
 }
 
 /* ---------- ترکیب لئو و کارت‌ها (چپ) ---------- */
