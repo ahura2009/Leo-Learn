@@ -53,25 +53,25 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --ll-bg: #0a1425; /* پس‌زمینهٔ صفحه */
-  --ll-surface: #12203a; /* اسکله، قرص‌ها، شیت */
-  --ll-surface-2: #192a47; /* سطوح ثانویه: کاشی‌ها، ورودی */
-  --ll-card: #12203a; /* کارت */
-  --ll-input: #0f1c33; /* ورودی‌ها */
+  --ll-bg: #263238; /* پس‌زمینهٔ صفحه */
+  --ll-surface: #2f3e46; /* اسکله، قرص‌ها، شیت */
+  --ll-surface-2: #37474f; /* سطوح ثانویه: کاشی‌ها، ورودی */
+  --ll-card: #2f3e46; /* کارت */
+  --ll-input: #2a373f; /* ورودی‌ها */
 
-  --ll-border: #21324f;
-  --ll-border-strong: #30466b;
+  --ll-border: #3e4e58;
+  --ll-border-strong: #4f616c;
 
-  --ll-text: #eef3fb;
-  --ll-text-2: #a8b6cb;
-  --ll-text-3: #7386a1;
+  --ll-text: #eceff1;
+  --ll-text-2: #b0bec5;
+  --ll-text-3: #8698a3;
 
   --ll-primary: #2a5bd7; /* پرکنندهٔ سرمه‌ای روی تیره */
   --ll-primary-hover: #3468e6;
   --ll-primary-press: #1c3f9e;
   --ll-on-primary: #ffffff;
-  --ll-primary-ink: #86aaff; /* سرمه‌ایِ خوانا برای آیکون و متن */
-  --ll-primary-soft: #182b52;
+  --ll-primary-ink: #8fb0ff; /* سرمه‌ایِ خوانا برای آیکون و متن */
+  --ll-primary-soft: #34475f;
 
   --ll-green: #58cc02;
   --ll-green-deep: #3f8e02;
@@ -103,7 +103,7 @@
   --ll-coral-ink: #ff6b6b;
   --ll-coral-soft: #351a1f;
 
-  --ll-scrim: rgba(3, 9, 20, 0.66);
+  --ll-scrim: rgba(15, 22, 26, 0.66);
 
   --ll-shadow-xs: 0 1px 2px rgba(2, 8, 20, 0.45);
   --ll-shadow-sm: 0 1px 2px rgba(2, 8, 20, 0.45), 0 4px 10px -6px rgba(0, 0, 0, 0.5);

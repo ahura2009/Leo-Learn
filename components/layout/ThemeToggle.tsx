@@ -10,7 +10,7 @@ import styles from "./ThemeToggle.module.css";
 type Theme = "dark" | "light";
 
 const THEME_KEY = "leo-learn:theme";
-const THEME_COLORS: Record<Theme, string> = { dark: "#0a1425", light: "#f7f9fc" };
+const THEME_COLORS: Record<Theme, string> = { dark: "#263238", light: "#f7f9fc" };
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("dark");
