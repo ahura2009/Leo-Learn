@@ -44,60 +44,43 @@
   border: 0;
 }
 
-/* ---------- رنگ ده قسمت ---------- */
+/* ---------- رنگ ده قسمت ----------
+   رنگ هر دایره عمداً تیره‌تر شده (ترکیب رنگ برند با مشکی) تا Pictogram سفید
+   روی همهٔ دایره‌ها واضح باشد: کنتراست سفید با هر ده رنگ بین ۴٫۸ تا ۷٫۶ است.
+   --ep-lite رنگ روشن‌ترِ همان دایره برای جزئیات، و --ep-edge لبهٔ پایین
+   سه‌بعدی است. */
 
 .toneGreen {
-  --ep: var(--ll-green);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-green-deep);
+  --ep: color-mix(in srgb, var(--ll-green) 64%, black);
 }
 .toneSky {
-  --ep: var(--ll-sky);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-sky-deep);
+  --ep: color-mix(in srgb, var(--ll-sky) 68%, black);
 }
 .toneSunny {
-  --ep: var(--ll-sunny);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-sunny-deep);
+  --ep: color-mix(in srgb, var(--ll-sunny) 54%, black);
 }
 .toneCoral {
-  --ep: var(--ll-coral);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-coral-deep);
+  --ep: color-mix(in srgb, var(--ll-coral) 74%, black);
 }
 .toneOrange {
-  --ep: var(--ll-orange);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-orange-deep);
+  --ep: color-mix(in srgb, var(--ll-orange) 64%, black);
 }
 .toneGreenDeep {
-  --ep: var(--ll-green-deep);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-primary-press);
+  --ep: color-mix(in srgb, var(--ll-green) 50%, black);
 }
 .toneSkyDeep {
-  --ep: var(--ll-sky-deep);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-primary-press);
+  --ep: color-mix(in srgb, var(--ll-sky) 54%, black);
 }
 .toneCoralDeep {
-  --ep: var(--ll-coral-deep);
-  --ep-ink: var(--ll-on-primary);
-  --ep-edge: var(--ll-primary-press);
+  --ep: color-mix(in srgb, var(--ll-coral) 60%, black);
 }
 .toneSunnyDeep {
-  --ep: var(--ll-sunny-deep);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-primary-press);
+  --ep: color-mix(in srgb, var(--ll-sunny) 42%, black);
 }
 .toneOrangeDeep {
-  --ep: var(--ll-orange-deep);
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-primary-press);
+  --ep: color-mix(in srgb, var(--ll-orange) 50%, black);
 }
 
-/* رنگ روشن‌ترِ خودِ دایره — برای جزئیات و سایهٔ Pictogram‌ها */
 .toneGreen,
 .toneSky,
 .toneSunny,
@@ -108,7 +91,9 @@
 .toneCoralDeep,
 .toneSunnyDeep,
 .toneOrangeDeep {
-  --ep-lite: color-mix(in srgb, var(--ep) 58%, var(--ll-on-primary));
+  --ep-ink: var(--ll-on-primary);
+  --ep-edge: color-mix(in srgb, var(--ep) 60%, black);
+  --ep-lite: color-mix(in srgb, var(--ep) 55%, var(--ll-on-primary));
 }
 
 /* ---------- نوار فصل / قسمت / درس ---------- */
@@ -360,10 +345,6 @@
 
 /* رویداد ویژه: مربعِ گردِ طلایی با حلقهٔ روشن */
 .row[data-status="special"] .node {
-  --ep: var(--ll-sunny);
-  --ep-lite: color-mix(in srgb, var(--ll-sunny) 58%, var(--ll-on-primary));
-  --ep-ink: var(--ll-primary-press);
-  --ep-edge: var(--ll-sunny-deep);
   width: 78px;
   height: 78px;
   border-radius: 26px;

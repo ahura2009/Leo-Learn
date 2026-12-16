@@ -64,64 +64,39 @@ export function IconSprite() {
           <rect x="16.4" y="12.4" width="5.1" height="7.8" rx="2.5" fill="currentColor" />
         </symbol>
 
-        {/* نوع قسمت‌ها — Pictogram سفید با جزئیات و سایه از همان رنگ دایرهٔ
-            روشن‌تر (--ep-lite). دو متغیر --k-main و --k-detail برای حالت‌های
-            خاص (مثل قفل) قابل بازنویسی‌اند. */}
+        {/* نوع قسمت‌ها — Pictogramهای سادهٔ سفید روی دایرهٔ تیره؛ فقط یک
+            جزئیات کوچک هم‌رنگِ روشن‌تر دایره (--k-detail) برای خوانایی. */}
 
         {/* شنیداری: هدفون */}
         <symbol id="k-listening" viewBox="0 0 24 24">
-          <g transform="translate(0.6 0.9)" fill="var(--k-detail, var(--ep-lite))" stroke="var(--k-detail, var(--ep-lite))">
-            <path d="M3.8 14.6v-2.8a8.2 8.2 0 0 1 16.4 0v2.8" fill="none" strokeWidth="2.9" strokeLinecap="round" />
-            <rect x="2.2" y="12.2" width="6.2" height="9" rx="3.1" stroke="none" />
-            <rect x="15.6" y="12.2" width="6.2" height="9" rx="3.1" stroke="none" />
-          </g>
-          <path d="M3.8 14.6v-2.8a8.2 8.2 0 0 1 16.4 0v2.8" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2.9" strokeLinecap="round" />
-          <rect x="2.2" y="12.2" width="6.2" height="9" rx="3.1" fill="var(--k-main, var(--ll-on-primary))" />
-          <rect x="15.6" y="12.2" width="6.2" height="9" rx="3.1" fill="var(--k-main, var(--ll-on-primary))" />
-          <rect x="4.2" y="14" width="2.2" height="5.4" rx="1.1" fill="var(--k-detail, var(--ep-lite))" />
-          <rect x="17.6" y="14" width="2.2" height="5.4" rx="1.1" fill="var(--k-detail, var(--ep-lite))" />
+          <path d="M4 14.6v-2.8a8 8 0 0 1 16 0v2.8" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2.8" strokeLinecap="round" />
+          <rect x="2.4" y="12.4" width="6" height="8.8" rx="3" fill="var(--k-main, var(--ll-on-primary))" />
+          <rect x="15.6" y="12.4" width="6" height="8.8" rx="3" fill="var(--k-main, var(--ll-on-primary))" />
+          <rect x="4.4" y="14.2" width="2" height="5.2" rx="1" fill="var(--k-detail, var(--ep-lite))" />
+          <rect x="17.6" y="14.2" width="2" height="5.2" rx="1" fill="var(--k-detail, var(--ep-lite))" />
         </symbol>
 
         {/* واژگان: کتاب باز */}
         <symbol id="k-vocabulary" viewBox="0 0 24 24">
-          <path transform="translate(0.6 0.9)" d="M12 6.7C10.3 5.2 8 4.5 4.9 4.8a1.5 1.5 0 0 0-1.35 1.5v10.2c0 1 .86 1.7 1.84 1.55 3-.42 5.4.14 6.61 1.55 1.21-1.41 3.61-1.97 6.61-1.55.98.15 1.84-.55 1.84-1.55V6.3a1.5 1.5 0 0 0-1.35-1.5c-3.1-.3-5.4.4-7.1 1.9z" fill="var(--k-detail, var(--ep-lite))" />
-          <path d="M12 6.7C10.3 5.2 8 4.5 4.9 4.8a1.5 1.5 0 0 0-1.35 1.5v10.2c0 1 .86 1.7 1.84 1.55 3-.42 5.4.14 6.61 1.55 1.21-1.41 3.61-1.97 6.61-1.55.98.15 1.84-.55 1.84-1.55V6.3a1.5 1.5 0 0 0-1.35-1.5c-3.1-.3-5.4.4-7.1 1.9z" fill="var(--k-main, var(--ll-on-primary))" />
-          <path d="M12 7.4v12.2" fill="none" stroke="var(--k-detail, var(--ep-lite))" strokeWidth="1.7" strokeLinecap="round" />
-          <path d="M5.5 9.1c1.6-.05 3 .25 4.3.85M5.5 12.2c1.6-.05 3 .25 4.3.85M18.5 9.1c-1.6-.05-3 .25-4.3.85M18.5 12.2c-1.6-.05-3 .25-4.3.85" fill="none" stroke="var(--k-detail, var(--ep-lite))" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M12 6.4C10.3 4.9 8 4.2 4.9 4.5a1.5 1.5 0 0 0-1.35 1.5v10.4c0 1 .86 1.7 1.84 1.55 3-.42 5.4.14 6.61 1.55 1.21-1.41 3.61-1.97 6.61-1.55.98.15 1.84-.55 1.84-1.55V6a1.5 1.5 0 0 0-1.35-1.5c-3.1-.3-5.4.4-7.1 1.9z" fill="var(--k-main, var(--ll-on-primary))" />
+          <path d="M12 7.2v12.4" fill="none" stroke="var(--k-detail, var(--ep-lite))" strokeWidth="1.8" strokeLinecap="round" />
         </symbol>
 
         {/* گرامر: دفتر فنری */}
         <symbol id="k-grammar" viewBox="0 0 24 24">
-          <g transform="translate(0.6 0.9)" fill="var(--k-detail, var(--ep-lite))" stroke="var(--k-detail, var(--ep-lite))">
-            <rect x="6.2" y="3.2" width="14.4" height="17.6" rx="3.6" stroke="none" />
-            <path d="M3 7.2h5.6M3 12h5.6M3 16.8h5.6" fill="none" strokeWidth="2.3" strokeLinecap="round" />
-          </g>
-          <rect x="6.2" y="3.2" width="14.4" height="17.6" rx="3.6" fill="var(--k-main, var(--ll-on-primary))" />
-          <path d="M3 7.2h5.6M3 12h5.6M3 16.8h5.6" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2.3" strokeLinecap="round" />
-          <path d="M10.4 8.4h6.4M10.4 12h6.4M10.4 15.6h4" fill="none" stroke="var(--k-detail, var(--ep-lite))" strokeWidth="1.8" strokeLinecap="round" />
+          <rect x="6.2" y="3.4" width="14.4" height="17.2" rx="3.6" fill="var(--k-main, var(--ll-on-primary))" />
+          <path d="M3 7.4h5.4M3 12h5.4M3 16.6h5.4" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M10.6 12h6.2" fill="none" stroke="var(--k-detail, var(--ep-lite))" strokeWidth="2.2" strokeLinecap="round" />
         </symbol>
 
         {/* مکالمه: دو حباب گفت‌وگو */}
         <symbol id="k-conversation" viewBox="0 0 24 24">
-          <g transform="translate(0.6 0.9)" fill="var(--k-detail, var(--ep-lite))" stroke="var(--k-detail, var(--ep-lite))">
-            <path d="M2.6 8.6a4.9 4.9 0 0 1 4.9-4.9h5.7a4.9 4.9 0 0 1 4.9 4.9v2.7a4.9 4.9 0 0 1-4.9 4.9h-1.6l-4 3.2v-3.35a4.9 4.9 0 0 1-5-4.75z" />
-            <path d="M19 10.2a3.8 3.8 0 0 1 2.7 3.65v1.8a3.8 3.8 0 0 1-3.8 3.8h-.1v2.5l-3.3-2.75" fill="none" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
           <path d="M2.6 8.6a4.9 4.9 0 0 1 4.9-4.9h5.7a4.9 4.9 0 0 1 4.9 4.9v2.7a4.9 4.9 0 0 1-4.9 4.9h-1.6l-4 3.2v-3.35a4.9 4.9 0 0 1-5-4.75z" fill="var(--k-main, var(--ll-on-primary))" />
-          <path d="M19 10.2a3.8 3.8 0 0 1 2.7 3.65v1.8a3.8 3.8 0 0 1-3.8 3.8h-.1v2.5l-3.3-2.75" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="7.5" cy="10" r="1.2" fill="var(--k-detail, var(--ep-lite))" />
-          <circle cx="11.1" cy="10" r="1.2" fill="var(--k-detail, var(--ep-lite))" />
-          <circle cx="14.7" cy="10" r="1.2" fill="var(--k-detail, var(--ep-lite))" />
+          <path d="M19 10.2a3.8 3.8 0 0 1 2.7 3.65v1.8a3.8 3.8 0 0 1-3.8 3.8h-.1v2.5l-3.3-2.75" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         </symbol>
 
         {/* مرور: دو فلش چرخشی */}
         <symbol id="k-review" viewBox="0 0 24 24">
-          <g transform="translate(0.6 0.9)" fill="none" stroke="var(--k-detail, var(--ep-lite))" strokeWidth="2.9" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4.1 12a7.9 7.9 0 0 1 13.4-5.6l2 2" />
-            <path d="M19.5 3.8v4.6h-4.6" />
-            <path d="M19.9 12a7.9 7.9 0 0 1-13.4 5.6l-2-2" />
-            <path d="M4.5 20.2v-4.6h4.6" />
-          </g>
           <g fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2.9" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4.1 12a7.9 7.9 0 0 1 13.4-5.6l2 2" />
             <path d="M19.5 3.8v4.6h-4.6" />
@@ -132,19 +107,11 @@ export function IconSprite() {
 
         {/* آزمون: جام قهرمانی */}
         <symbol id="k-test" viewBox="0 0 24 24">
-          <g transform="translate(0.6 0.9)" fill="var(--k-detail, var(--ep-lite))" stroke="var(--k-detail, var(--ep-lite))">
-            <path d="M6.6 3.4h10.8v4.3a5.4 5.4 0 0 1-10.8 0z" />
-            <path d="M6.8 5.1H4.1a.9.9 0 0 0-.9 1c.15 2.6 1.55 4.2 4 4.55M17.2 5.1h2.7a.9.9 0 0 1 .9 1c-.15 2.6-1.55 4.2-4 4.55" fill="none" strokeWidth="2" strokeLinecap="round" />
-            <rect x="10.7" y="12.3" width="2.6" height="3.4" stroke="none" />
-            <rect x="7.4" y="15.2" width="9.2" height="2.5" rx="1.25" stroke="none" />
-            <rect x="5.6" y="18.4" width="12.8" height="2.6" rx="1.3" stroke="none" />
-          </g>
-          <path d="M6.6 3.4h10.8v4.3a5.4 5.4 0 0 1-10.8 0z" fill="var(--k-main, var(--ll-on-primary))" />
-          <path d="M6.8 5.1H4.1a.9.9 0 0 0-.9 1c.15 2.6 1.55 4.2 4 4.55M17.2 5.1h2.7a.9.9 0 0 1 .9 1c-.15 2.6-1.55 4.2-4 4.55" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2" strokeLinecap="round" />
-          <rect x="10.7" y="12.3" width="2.6" height="3.4" fill="var(--k-main, var(--ll-on-primary))" />
-          <rect x="7.4" y="15.2" width="9.2" height="2.5" rx="1.25" fill="var(--k-main, var(--ll-on-primary))" />
-          <rect x="5.6" y="18.4" width="12.8" height="2.6" rx="1.3" fill="var(--k-main, var(--ll-on-primary))" />
-          <path d="m12 5.3.72 1.48 1.63.23-1.18 1.14.28 1.62L12 9.01l-1.45.77.28-1.62-1.18-1.14 1.63-.23z" fill="var(--k-detail, var(--ep-lite))" />
+          <path d="M6.6 3.4h10.8v4.4a5.4 5.4 0 0 1-10.8 0z" fill="var(--k-main, var(--ll-on-primary))" />
+          <path d="M6.8 5.2H4.2a.9.9 0 0 0-.9 1c.15 2.6 1.5 4.1 3.9 4.45M17.2 5.2h2.6a.9.9 0 0 1 .9 1c-.15 2.6-1.5 4.1-3.9 4.45" fill="none" stroke="var(--k-main, var(--ll-on-primary))" strokeWidth="2" strokeLinecap="round" />
+          <rect x="10.7" y="12.2" width="2.6" height="3.4" fill="var(--k-main, var(--ll-on-primary))" />
+          <rect x="7.2" y="15.2" width="9.6" height="2.5" rx="1.25" fill="var(--k-main, var(--ll-on-primary))" />
+          <rect x="5.4" y="18.4" width="13.2" height="2.6" rx="1.3" fill="var(--k-main, var(--ll-on-primary))" />
         </symbol>
 
         {/* گزینه‌های شیت بیشتر */}
