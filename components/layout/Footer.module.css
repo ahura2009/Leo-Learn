@@ -72,7 +72,7 @@
   font-weight: 600;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-ink);
   opacity: 0.85;
   white-space: nowrap;
 }
@@ -162,7 +162,7 @@
 }
 
 .link:hover {
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .link:focus-visible,
@@ -207,7 +207,7 @@
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* لوگوی رسمی تلگرام و بله، هم‌اندازهٔ آیکون‌های خطی. */
@@ -228,7 +228,7 @@
 
 .contactRow:hover,
 .contactRow:hover .contactValue {
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* ---------- نوار پایانی ---------- */
@@ -268,7 +268,7 @@
 }
 
 .toTop:hover {
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* ---------- باریک‌تر از دسکتاپ ---------- */

@@ -114,7 +114,7 @@
 
 /* تأکید ظریف روی آیتم زیر نشانگر */
 .item:hover .icon {
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .item:hover::before {

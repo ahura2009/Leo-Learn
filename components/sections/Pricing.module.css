@@ -170,7 +170,7 @@
 .plus .emblem {
   border-color: color-mix(in srgb, var(--gold) 32%, transparent);
   background: color-mix(in srgb, var(--gold) 14%, transparent);
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* مدال طلایی Max */
@@ -240,7 +240,7 @@
 }
 
 .plus .priceNum {
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .unit {
@@ -321,7 +321,7 @@
 
 .plus .featureIcon {
   background: color-mix(in srgb, var(--gold) 12%, transparent);
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .max .featureIcon {
@@ -428,7 +428,7 @@
 }
 
 .plus .more:hover {
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .max .more {
@@ -686,4 +686,12 @@
   --gold-shadow: rgba(244, 189, 13, 0.32);
   --gold-shadow-strong: rgba(244, 189, 13, 0.65);
   --hover-tint: rgba(255, 255, 255, 0.05);
+}
+
+/* عنوان Plus در تم روشن: گرادیان کهرباییِ پرمایه و خوانا */
+:global(:root[data-theme="light"]) .plus .planName {
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-ink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

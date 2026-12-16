@@ -112,7 +112,7 @@
 }
 
 .question:hover {
-  color: var(--gold-soft);
+  color: var(--gold-ink);
 }
 
 .question:focus-visible {

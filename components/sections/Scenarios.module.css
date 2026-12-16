@@ -60,7 +60,7 @@
   border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
   border-radius: 50%;
   background: var(--surface-raised);
-  color: var(--gold);
+  color: var(--gold-ink);
   cursor: pointer;
   box-shadow: var(--card-shadow);
   transform: translateY(-50%);
@@ -216,7 +216,7 @@
 
 .medium {
   background: color-mix(in srgb, var(--gold) 22%, var(--surface));
-  color: var(--gold-soft);
+  color: var(--gold-ink);
   border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
 }
 
