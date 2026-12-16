@@ -1,10 +1,9 @@
-/* وضعیت بازی‌وارسازی صفحهٔ خانه: امتیاز، XP، مأموریت‌های روزانه، صندوق
-   پاداش، رویداد هفته و نشان‌ها. همهٔ توابع خالص‌اند تا صفحه فقط نمایش بدهد. */
+/* وضعیت تعاملی صفحهٔ خانه: امتیاز، XP، جم و قسمت‌های تمام‌شدهٔ مسیر.
+   همهٔ توابع خالص‌اند تا صفحه فقط نمایش بدهد. */
 
 import {
   SEASON_ONE_EPISODES,
   type Episode,
-  type EpisodeTone,
 } from "./curriculum";
 
 /* ---------- وضعیت قسمت‌ها ---------- */
@@ -47,11 +46,6 @@ export function episodesDoneCount(done: number[]): number {
   return SEQUENTIAL_EPISODES.filter((e) => done.includes(e.number)).length;
 }
 
-/** تعداد روزهای انجام‌شدهٔ نقشه (ترتیبی + رویداد) — برای نشان فصل. */
-export function mapDoneCount(state: HomeState): number {
-  return episodesDoneCount(state.done) + (state.eventTodayDone ? 1 : 0);
-}
-
 /* ---------- سطح ---------- */
 
 export const XP_PER_LEVEL = 250;
@@ -62,43 +56,7 @@ export function xpLevel(xp: number) {
   return { level, into, progress: into / XP_PER_LEVEL, remaining: XP_PER_LEVEL - into };
 }
 
-/* ---------- مأموریت‌های روزانه ---------- */
-
-export type QuestId = "lesson" | "review" | "listen";
-
-export type QuestDef = {
-  id: QuestId;
-  title: string;
-  /** شناسهٔ آیکون در IconSprite */
-  icon: string;
-  tone: EpisodeTone;
-  target: number;
-  rewardXp: number;
-};
-
-export const DAILY_QUESTS: QuestDef[] = [
-  { id: "lesson", title: "یک درس کامل کن", icon: "i-play", tone: "green", target: 1, rewardXp: 10 },
-  { id: "review", title: "۶ جمله را مرور کن", icon: "i-review", tone: "sky", target: 6, rewardXp: 15 },
-  { id: "listen", title: "۵ دقیقه گوش بده", icon: "i-headphones", tone: "orange", target: 5, rewardXp: 10 },
-];
-
-/* ---------- صندوق پاداش ---------- */
-
-export const CHEST_REWARD = { gems: 60, xp: 20 };
-
-/* ---------- رویداد هفته ---------- */
-
-export const CAFE_EVENT = {
-  title: "هفتهٔ کافه",
-  lead: "پنج روز، پنج موقعیت در کافه؛ هر روز یک دیالوگ کوتاه.",
-  totalDays: 5,
-  /** قسمت ویژه‌ای که چالش امروز به آن وصل است */
-  episodeNumber: 9,
-};
-
 /* ---------- وضعیت صفحه ---------- */
-
-export type ChestState = "locked" | "ready" | "opened";
 
 export type HomeState = {
   name: string;
@@ -112,15 +70,8 @@ export type HomeState = {
   done: number[];
   /** پیشرفت قسمت فعلی، بین ۰ و ۱ */
   currentProgress: number;
-  /** پیشرفت هر مأموریت تا سقف هدفش */
-  quests: Record<QuestId, number>;
-  chest: ChestState;
-  /** روزهای انجام‌شدهٔ رویداد کافه پیش از امروز */
-  eventDoneDays: number;
-  /** چالش امروز رویداد ثبت شده است */
-  eventTodayDone: boolean;
-  /** واژه‌های یادگرفته‌شده — برای نشان‌ها */
-  words: number;
+  /** درس ویژه («در کافه: سفارش») انجام شده است */
+  specialDone: boolean;
 };
 
 /* دادهٔ نمونه تا پیشرفت واقعی کاربر به اپ وصل شود. */
@@ -132,18 +83,13 @@ export const initialHomeState: HomeState = {
   gems: 250,
   done: [1, 2, 3],
   currentProgress: 0.6,
-  quests: { lesson: 0, review: 4, listen: 3 },
-  chest: "locked",
-  eventDoneDays: 2,
-  eventTodayDone: false,
-  words: 12,
+  specialDone: false,
 };
 
 export type HomeAction =
   | { type: "fillLesson" }
   | { type: "completeEpisode"; number: number }
-  | { type: "openChest" }
-  | { type: "joinEventToday" };
+  | { type: "completeSpecial" };
 
 export function homeReducer(state: HomeState, action: HomeAction): HomeState {
   switch (action.type) {
@@ -156,14 +102,6 @@ export function homeReducer(state: HomeState, action: HomeAction): HomeState {
       const episode = SEASON_ONE_EPISODES.find((e) => e.number === action.number);
       if (!episode || episode.special) return state;
 
-      let xp = state.xp + episode.xp;
-
-      /* مأموریت درس با تمام شدن اولین قسمت کامل می‌شود؛ جایزه‌اش همان لحظه اضافه می‌شود */
-      const quest = DAILY_QUESTS.find((q) => q.id === "lesson");
-      const before = state.quests.lesson;
-      const after = quest ? Math.min(quest.target, before + 1) : before;
-      if (quest && before < quest.target && after >= quest.target) xp += quest.rewardXp;
-
       const current = currentEpisode(state.done);
       const isCurrent = current?.number === episode.number;
 
@@ -171,81 +109,16 @@ export function homeReducer(state: HomeState, action: HomeAction): HomeState {
         ...state,
         done: [...state.done, episode.number].sort((a, b) => a - b),
         currentProgress: isCurrent ? 0 : state.currentProgress,
-        xp,
-        quests: { ...state.quests, lesson: after },
-        chest: state.chest === "locked" ? "ready" : state.chest,
+        xp: state.xp + episode.xp,
       };
     }
-    case "openChest": {
-      if (state.chest !== "ready") return state;
-      return {
-        ...state,
-        chest: "opened",
-        gems: state.gems + CHEST_REWARD.gems,
-        xp: state.xp + CHEST_REWARD.xp,
-      };
-    }
-    case "joinEventToday": {
-      if (state.eventTodayDone) return state;
-      return { ...state, eventTodayDone: true };
+    case "completeSpecial": {
+      if (state.specialDone) return state;
+      const episode = SEASON_ONE_EPISODES.find((e) => e.special);
+      if (!episode) return state;
+      return { ...state, specialDone: true, xp: state.xp + episode.xp };
     }
     default:
       return state;
   }
-}
-
-/* ---------- انتخابگرها ---------- */
-
-export function eventDaysDone(state: HomeState): number {
-  return Math.min(CAFE_EVENT.totalDays, state.eventDoneDays + (state.eventTodayDone ? 1 : 0));
-}
-
-export function questsDoneCount(state: HomeState): number {
-  return DAILY_QUESTS.filter((q) => state.quests[q.id] >= q.target).length;
-}
-
-/* ---------- نشان‌ها ---------- */
-
-export type BadgeId =
-  | "first-step"
-  | "streak-3"
-  | "cafe-hero"
-  | "xp-1000"
-  | "words-25"
-  | "season-1";
-
-export type BadgeDef = {
-  id: BadgeId;
-  title: string;
-  description: string;
-  /** شناسهٔ آیکون تصویری در UiIcon */
-  icon: "home" | "flame" | "feed" | "bolt" | "stats" | "league";
-  tone: EpisodeTone;
-  goal: number;
-};
-
-export const BADGES: BadgeDef[] = [
-  { id: "first-step", title: "اولین قدم", description: "اولین درس را تمام کن", icon: "home", tone: "green", goal: 1 },
-  { id: "streak-3", title: "شعلهٔ سه‌روزه", description: "۳ روز پشت سر هم تمرین کن", icon: "flame", tone: "orange", goal: 3 },
-  { id: "cafe-hero", title: "قهرمان کافه", description: "۳ روز از هفتهٔ کافه را انجام بده", icon: "feed", tone: "coral", goal: 3 },
-  { id: "xp-1000", title: "هزار امتیاز", description: "۱٬۰۰۰ XP جمع کن", icon: "bolt", tone: "sunny", goal: 1000 },
-  { id: "words-25", title: "واژه‌نامه", description: "۲۵ واژه یاد بگیر", icon: "stats", tone: "sky", goal: 25 },
-  { id: "season-1", title: "فاتح نقشه", description: "ده قسمت نقشهٔ فصل ۱ را تمام کن", icon: "league", tone: "sunny", goal: 10 },
-];
-
-export type BadgeProgress = BadgeDef & { progress: number; earned: boolean };
-
-export function badgesFor(state: HomeState): BadgeProgress[] {
-  const values: Record<BadgeId, number> = {
-    "first-step": Math.min(episodesDoneCount(state.done), 1),
-    "streak-3": Math.min(state.streak, 3),
-    "cafe-hero": Math.min(eventDaysDone(state), 3),
-    "xp-1000": Math.min(state.xp, 1000),
-    "words-25": Math.min(state.words, 25),
-    "season-1": Math.min(mapDoneCount(state), 10),
-  };
-  return BADGES.map((badge) => {
-    const progress = values[badge.id];
-    return { ...badge, progress, earned: progress >= badge.goal };
-  });
 }

@@ -4,11 +4,10 @@ import type { CSSProperties } from "react";
 import shell from "../shell.module.css";
 import { UiIcon, type IconName } from "./UiIcon";
 
-export type TabId = "home" | "scenarios" | "league" | "feed" | "store";
+export type TabId = "home" | "league" | "feed" | "store";
 
 export const TABS: { id: TabId; label: string; icon: IconName }[] = [
   { id: "home", label: "خانه", icon: "home" },
-  { id: "scenarios", label: "سناریوها", icon: "scenarios" },
   { id: "league", label: "لیگ", icon: "league" },
   { id: "feed", label: "فید", icon: "feed" },
   { id: "store", label: "فروشگاه", icon: "gem" },
@@ -21,9 +20,10 @@ type Props = {
   onMore: () => void;
 };
 
-/* نوار پایین با شش مقصد (پنج تب + «بیشتر»). قرص فعال با تغییر تب
+/* نوار پایین با پنج مقصد (چهار تب + «بیشتر»). قرص فعال با تغییر تب
    می‌لغزد و آیکون تب تازه بالا می‌پرد. */
 export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {
+  const count = TABS.length + 1;
   const activeIndex = menuOpen ? TABS.length : Math.max(0, TABS.findIndex((t) => t.id === active));
 
   return (
@@ -31,7 +31,7 @@ export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {
       <div className={shell.tabs}>
         <span
           className={shell.indicator}
-          style={{ "--i": activeIndex } as CSSProperties}
+          style={{ "--i": activeIndex, "--n": count } as CSSProperties}
           aria-hidden="true"
         />
         {TABS.map((tab) => {

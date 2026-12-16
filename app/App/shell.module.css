@@ -129,14 +129,7 @@
 .who {
   min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.whoTop {
-  display: flex;
   align-items: center;
-  gap: 7px;
-  min-width: 0;
 }
 .name {
   font-family: var(--font-heading);
@@ -147,34 +140,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.levelTag {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 8px;
-  border-radius: var(--ll-r-pill);
-  background: var(--ll-surface);
-  border: 1px solid var(--ll-border);
-  color: var(--ll-text-2);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 1;
-}
-.xpTrack {
-  height: 7px;
-  border-radius: var(--ll-r-pill);
-  background: var(--ll-border);
-  overflow: hidden;
-}
-.xpFill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--ll-sunny);
-  transition: width 0.6s var(--ll-ease);
 }
 
 .themeBtn {
@@ -266,12 +231,6 @@
   height: auto;
   border-radius: 2px;
 }
-.pillUnit {
-  font-style: normal;
-  font-weight: 700;
-  font-size: 10.5px;
-  color: var(--ll-text-3);
-}
 button.pill {
   cursor: pointer;
 }
@@ -331,8 +290,8 @@ button.pill:focus-visible {
   z-index: 0;
   top: 4px;
   height: 32px;
-  width: calc(100% / 6 - 8px);
-  inset-inline-start: calc(var(--i) * (100% / 6) + 4px);
+  width: calc(100% / var(--n, 5) - 8px);
+  inset-inline-start: calc(var(--i) * (100% / var(--n, 5)) + 4px);
   border-radius: 12px;
   background: var(--ll-primary-soft);
   pointer-events: none;
@@ -674,7 +633,6 @@ button.pill:focus-visible {
   .shell,
   .avatar,
   .avatarRing,
-  .xpFill,
   .themeBtn,
   .pill,
   .pillBump,

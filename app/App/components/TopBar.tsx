@@ -15,14 +15,12 @@ type Props = {
   onToggleTheme: () => void;
   onOpenScore: () => void;
   scoreOpen: boolean;
-  /** جم یا XP تازه اضافه شده — عدد بالا می‌پرد */
+  /** XP تازه اضافه شده — عدد بالا می‌پرد */
   bumpXp: boolean;
-  bumpGems: boolean;
   xpRef?: Ref<HTMLSpanElement>;
-  gemRef?: Ref<HTMLSpanElement>;
 };
 
-/* نوار بالا: پروفایل با حلقهٔ سطح، نام و نوار XP، دکمهٔ تم و ردیف آمار
+/* نوار بالا: پروفایل با حلقهٔ سطح، نام، دکمهٔ تم و ردیف آمار
    (زنجیره، XP، جم، امتیاز انگلیسی که شیت «دربارهٔ امتیاز» را باز می‌کند). */
 export function TopBar({
   state,
@@ -31,9 +29,7 @@ export function TopBar({
   onOpenScore,
   scoreOpen,
   bumpXp,
-  bumpGems,
   xpRef,
-  gemRef,
 }: Props) {
   const level = xpLevel(state.xp);
   const themeLabel = theme === "dark" ? "رفتن به تم روشن" : "رفتن به تم تاریک";
@@ -64,20 +60,7 @@ export function TopBar({
       </button>
 
       <div className={shell.who}>
-        <div className={shell.whoTop}>
-          <span className={shell.name}>{state.name}</span>
-          <span className={shell.levelTag}>سطح {fa(level.level)}</span>
-        </div>
-        <div
-          className={shell.xpTrack}
-          role="progressbar"
-          aria-label={`پیشرفت سطح ${fa(level.level)}`}
-          aria-valuemin={0}
-          aria-valuemax={250}
-          aria-valuenow={level.into}
-        >
-          <span className={shell.xpFill} style={{ width: `${level.progress * 100}%` }} />
-        </div>
+        <span className={shell.name}>{state.name}</span>
       </div>
 
       <button
@@ -106,17 +89,15 @@ export function TopBar({
         <span
           ref={xpRef}
           className={`${shell.pill} ${shell.pillXp} ${bumpXp ? shell.pillBump : ""}`}
-          title="امتیاز تجربهٔ امروز و همیشگی"
-          aria-label={`${faGroup(state.xp)} XP`}
+          title="امتیاز تجربه"
+          aria-label={`${faGroup(state.xp)} امتیاز تجربه`}
         >
           <UiIcon name="bolt" />
           <span dir="ltr">{faGroup(state.xp)}</span>
-          <i className={shell.pillUnit}>XP</i>
         </span>
 
         <span
-          ref={gemRef}
-          className={`${shell.pill} ${shell.pillGem} ${bumpGems ? shell.pillBump : ""}`}
+          className={`${shell.pill} ${shell.pillGem}`}
           title="جم"
           aria-label={`${fa(state.gems)} جم`}
         >

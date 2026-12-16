@@ -14,17 +14,17 @@ type Props = {
   status: EpisodeStatus;
   /** پیشرفت قسمت فعلی، بین ۰ و ۱ */
   progress: number;
-  /** چالش امروز رویداد ثبت شده است */
-  joinedToday: boolean;
+  /** درس ویژه انجام شده است */
+  specialDone: boolean;
   /** همین حالا تمام شد — انیمیشن جشن روی گره */
   justDone: boolean;
   nodeRef?: (el: HTMLButtonElement | null) => void;
   onOpen: (episode: Episode) => void;
 };
 
-function ariaFor(episode: Episode, status: EpisodeStatus, progress: number, joinedToday: boolean) {
+function ariaFor(episode: Episode, status: EpisodeStatus, progress: number, specialDone: boolean) {
   if (status === "special") {
-    return `رویداد ویژه: ${episode.title}${joinedToday ? "، چالش امروز انجام شد" : "، چالش امروز"}`;
+    return `رویداد ویژه: ${episode.title}${specialDone ? "، انجام شد" : "، آماده برای شروع"}`;
   }
   const head = `قسمت ${fa(episode.number)}: ${episode.title} — ${KIND_LABEL[episode.kind]}`;
   switch (status) {
@@ -41,7 +41,7 @@ function ariaFor(episode: Episode, status: EpisodeStatus, progress: number, join
 
 /* یک ردیف از مسیر: عنوان قسمت بالای گره، گره با وضعیتش (تمام‌شده، فعلی
    با حلقهٔ پیشرفت، آماده، قفل یا رویداد ویژه) و برچسب «ادامه بده». */
-export function LessonNode({ episode, status, progress, joinedToday, justDone, nodeRef, onOpen }: Props) {
+export function LessonNode({ episode, status, progress, specialDone, justDone, nodeRef, onOpen }: Props) {
   const p = Math.max(0, Math.min(1, progress));
   const isSpecial = status === "special";
 
@@ -50,7 +50,7 @@ export function LessonNode({ episode, status, progress, joinedToday, justDone, n
       className={`${home.row} ${toneClass[episode.tone]}`}
       data-status={status}
       data-just={justDone ? "true" : undefined}
-      data-joined={isSpecial ? String(joinedToday) : undefined}
+      data-joined={isSpecial ? String(specialDone) : undefined}
       style={{ "--dx": episode.offset } as CSSProperties}
     >
       <div className={home.shift}>
@@ -90,7 +90,7 @@ export function LessonNode({ episode, status, progress, joinedToday, justDone, n
             className={home.node}
             disabled={status === "locked"}
             onClick={() => onOpen(episode)}
-            aria-label={ariaFor(episode, status, p, joinedToday)}
+            aria-label={ariaFor(episode, status, p, specialDone)}
           >
             <svg className={home.nodeIcon} aria-hidden="true">
               <use href={`#k-${episode.kind}`} />
@@ -111,7 +111,7 @@ export function LessonNode({ episode, status, progress, joinedToday, justDone, n
               </span>
             )}
             {isSpecial &&
-              (joinedToday ? (
+              (specialDone ? (
                 <span className={home.done} aria-hidden="true">
                   <svg>
                     <use href="#i-check" />
