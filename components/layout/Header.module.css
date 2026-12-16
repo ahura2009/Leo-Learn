@@ -142,7 +142,7 @@
 }
 
 .signIn:focus-visible {
-  outline: 2px solid var(--info);
+  outline: 2px solid var(--gold-soft);
   outline-offset: 3px;
 }
 
@@ -154,16 +154,14 @@
   padding: 0 22px;
   border: none;
   border-radius: var(--radius-pill);
-  /* Primary Action — سرمه‌ای برند با متن سفید در همهٔ حالت‌ها. */
-  background: var(--primary);
-  color: var(--on-primary);
+  /* طلاییِ روشن در همهٔ حالت‌ها؛ نه فقط هنگام هاور. */
+  background: var(--gold-soft);
+  color: var(--on-gold);
   font-family: var(--font-body);
   font-size: 16.5px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow:
-    inset 0 0 0 1px var(--primary-edge),
-    0 6px 18px -8px var(--primary-shadow-strong);
+  box-shadow: 0 6px 18px -8px var(--gold-shadow-strong);
   transition:
     transform 0.16s ease,
     background 0.16s ease,
@@ -171,23 +169,19 @@
 }
 
 .cta:hover {
-  background: var(--primary-hover);
-  box-shadow:
-    inset 0 0 0 1px var(--primary-edge),
-    0 10px 24px -10px var(--primary-shadow-strong);
+  background: var(--gold-soft);
+  box-shadow: 0 10px 24px -10px var(--gold-shadow-strong);
   transform: translateY(-1px);
 }
 
 .cta:active {
-  background: var(--primary-press);
-  box-shadow:
-    inset 0 0 0 1px var(--primary-edge),
-    0 4px 12px -8px var(--primary-shadow);
+  background: var(--gold);
+  box-shadow: 0 4px 12px -8px var(--gold-shadow);
   transform: translateY(0);
 }
 
 .cta:focus-visible {
-  outline: 2px solid var(--info);
+  outline: 2px solid var(--gold-soft);
   outline-offset: 3px;
 }
 

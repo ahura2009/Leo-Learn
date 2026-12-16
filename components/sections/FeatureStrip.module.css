@@ -114,11 +114,11 @@
 
 /* تأکید ظریف روی آیتم زیر نشانگر */
 .item:hover .icon {
-  color: var(--info);
+  color: var(--gold-ink);
 }
 
 .item:hover::before {
-  background: var(--info);
+  background: var(--gold);
 }
 
 /* ---------- حرکت کمتر: یک ردیف ثابت و خوانا ---------- */
