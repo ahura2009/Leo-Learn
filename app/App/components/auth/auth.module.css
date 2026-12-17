@@ -1,0 +1,698 @@
+/* صفحه‌های ورود و ثبت‌نام — فلت و تک‌ستونه داخل همان قاب گوشیِ اپ.
+   همهٔ رنگ‌ها از توکن‌های --ll-* در design-system.css می‌آیند و با
+   data-theme تیره/روشن عوض می‌شوند. دکمهٔ اصلی و حلقهٔ فوکوس همان
+   طلاییِ همیشگی فرم‌های احراز هویت‌اند. */
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 22px
+    calc(28px + env(safe-area-inset-bottom, 0px));
+  scrollbar-width: thin;
+}
+
+/* ستون باریک فرم؛ وقتی جا هست وسط‌چین و وقتی فرم بلند شد اسکرول‌شونده. */
+.card {
+  width: 100%;
+  max-width: 340px;
+  margin-block: auto;
+  padding: 4px 0;
+  animation: cardIn 0.45s var(--ll-ease) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.authHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  margin: 10px 0 0;
+  font-family: var(--font-heading);
+  font-size: var(--ll-fs-h1);
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ll-text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ll-text-2);
+}
+
+.inputWrap {
+  position: relative;
+}
+
+/* فیلدهای نوشتاری: سطح مات ورودی با لبهٔ نازک و حلقهٔ طلایی در فوکوس. */
+.input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-r-md);
+  background: var(--ll-input);
+  box-shadow: var(--ll-shadow-xs);
+  color: var(--ll-text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  outline: none;
+  transition:
+    border-color var(--ll-dur-base) var(--ll-ease),
+    box-shadow var(--ll-dur-base) var(--ll-ease),
+    background-color var(--ll-dur-base) var(--ll-ease);
+}
+
+.input[dir="ltr"] {
+  text-align: left;
+  letter-spacing: 0.3px;
+}
+
+/* پرکردن خودکار مرورگر (ذخیرهٔ شماره و رمز) نباید فیلد را سفید/زرد کند. */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus,
+.phoneInput:-webkit-autofill,
+.phoneInput:-webkit-autofill:hover,
+.phoneInput:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ll-text);
+  caret-color: var(--ll-text);
+  background-image: linear-gradient(var(--ll-input), var(--ll-input));
+  transition: background-color 600000s ease-out 0s, color 600000s ease-out 0s;
+}
+
+.input::placeholder {
+  color: var(--ll-text-3);
+  letter-spacing: 0;
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--ll-border-strong);
+}
+
+.input:focus {
+  border-color: var(--ll-sunny);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-sunny) 22%, transparent);
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+.invalid {
+  border-color: var(--ll-coral);
+}
+
+.invalid:focus {
+  border-color: var(--ll-coral);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-coral) 20%, transparent);
+}
+
+.eyeButton {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ll-text-2);
+  transform: translateY(-50%);
+  transition:
+    color var(--ll-dur-fast) var(--ll-ease),
+    background-color var(--ll-dur-fast) var(--ll-ease);
+}
+
+.eyeButton:hover {
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+}
+
+.eyeButton:focus-visible {
+  outline: 2px solid var(--ll-sunny);
+  outline-offset: 1px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ll-text-2);
+}
+
+.error {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ll-coral-ink);
+}
+
+/* ---------- شمارهٔ موبایل ---------- */
+
+/* یک مستطیل واحد: ورودی از راست تا نزدیک انتهای چپ، و در انتهای چپ
+   پیش‌شمارهٔ ثابت +98، جداکنندهٔ نازک و بعد ورودی. */
+.phoneRow {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-r-md);
+  overflow: hidden;
+  background: var(--ll-input);
+  box-shadow: var(--ll-shadow-xs);
+  transition:
+    border-color var(--ll-dur-base) var(--ll-ease),
+    box-shadow var(--ll-dur-base) var(--ll-ease),
+    background-color var(--ll-dur-base) var(--ll-ease);
+}
+
+.phoneRow:hover {
+  border-color: var(--ll-border-strong);
+}
+
+.phoneRow:focus-within {
+  border-color: var(--ll-sunny);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-sunny) 22%, transparent);
+}
+
+.phoneRowInvalid,
+.phoneRowInvalid:hover {
+  border-color: var(--ll-coral);
+}
+
+.phoneRowInvalid:focus-within {
+  border-color: var(--ll-coral);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-coral) 20%, transparent);
+}
+
+/* ورودی بی‌قاب داخل ردیف؛ قاب و حلقهٔ فوکوس مال خودِ ردیف است. */
+.phoneInput {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.phoneInput:hover:not(:disabled),
+.phoneInput:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.phonePrefix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 16px;
+  padding-inline-end: 4px;
+  direction: ltr;
+  color: var(--ll-text-2);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.phoneDivider {
+  flex: none;
+  width: 1px;
+  height: 22px;
+  margin-inline-start: 4px;
+  background: var(--ll-border-strong);
+}
+
+/* ---------- رمز عبور ---------- */
+
+.passwordInput {
+  padding-inline-end: 52px;
+  direction: ltr;
+  text-align: left;
+}
+
+/* چشمِ خود مرورگر (Edge) کنار دکمهٔ ما دوتایی می‌شد */
+.passwordInput::-ms-reveal,
+.passwordInput::-ms-clear {
+  display: none;
+}
+
+.strength {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.strengthBars {
+  display: flex;
+  gap: 5px;
+}
+
+.strengthSeg {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+  transition: background-color var(--ll-dur-base) var(--ll-ease);
+}
+
+.strengthSegOn {
+  background: var(--ll-sunny);
+}
+
+.strengthLabel {
+  font-size: 12.5px;
+  color: var(--ll-text-3);
+  text-align: left;
+  direction: rtl;
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--ll-text-3);
+}
+
+.ruleDone {
+  color: var(--ll-green-ink);
+}
+
+.ruleDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- شرایط و لینک‌ها ---------- */
+
+/* ردیف پذیرش قوانین — فقط متن، با لینک طلایی در همان خط. */
+.termsRow {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--ll-text-2);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ll-sunny-ink);
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  color: var(--ll-sunny-deep);
+}
+
+.termsLink {
+  margin-inline-start: 4px;
+  font-size: inherit;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 52px;
+  border: 0;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-sunny);
+  color: var(--on-gold);
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--ll-dur-fast) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease),
+    opacity var(--ll-dur-fast) var(--ll-ease);
+}
+
+.submit:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ll-sunny) 86%, white);
+}
+
+.submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--ll-sunny-ink);
+  outline-offset: 3px;
+}
+
+.submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, var(--on-gold) 28%, transparent);
+  border-top-color: var(--on-gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.linksRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--ll-text-2);
+}
+
+.linksCenter {
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.linkInline {
+  color: var(--ll-sunny-ink);
+  font-weight: 600;
+}
+
+.linkInline:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footerText {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--ll-border);
+  font-size: 15px;
+  color: var(--ll-text-2);
+  text-align: center;
+}
+
+/* دکمهٔ کوچک بازگشت، بالای فرم — لینک متنی ساده، بدون قاب یا پس‌زمینه. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ll-text-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--ll-dur-fast) var(--ll-ease);
+}
+
+.backLink:hover {
+  color: var(--ll-sunny-ink);
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--ll-sunny);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- پیام‌ها ---------- */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--ll-r-md);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.bannerIcon {
+  flex: none;
+  margin-top: 3px;
+}
+
+.bannerError {
+  border: 1px solid color-mix(in srgb, var(--ll-coral) 38%, transparent);
+  background: var(--ll-coral-soft);
+  color: var(--ll-coral-ink);
+}
+
+.bannerWarning {
+  border: 1px solid color-mix(in srgb, var(--ll-sunny) 40%, transparent);
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+}
+
+.bannerSuccess {
+  border: 1px solid color-mix(in srgb, var(--ll-green) 40%, transparent);
+  background: var(--ll-green-soft);
+  color: var(--ll-green-ink);
+}
+
+/* کد تأیید در نسخهٔ آزمایشی — عدد لاتین درشت و خوانا */
+.demoCode {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- کد یک‌بارمصرف ---------- */
+
+.otpRow {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  direction: ltr;
+}
+
+.otpCell {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 48px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid var(--ll-border-strong);
+  border-radius: 14px;
+  background: var(--ll-input);
+  color: var(--ll-text);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color var(--ll-dur-fast) var(--ll-ease),
+    box-shadow var(--ll-dur-fast) var(--ll-ease),
+    background-color var(--ll-dur-fast) var(--ll-ease);
+}
+
+.otpCell:focus {
+  border-color: var(--ll-sunny);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-sunny) 22%, transparent);
+}
+
+.otpFilled {
+  border-color: color-mix(in srgb, var(--ll-sunny) 55%, var(--ll-border-strong));
+  background: var(--ll-sunny-soft);
+}
+
+.otpInvalid {
+  border-color: var(--ll-coral);
+}
+
+.otpInvalid:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-coral) 20%, transparent);
+}
+
+.resendRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--ll-text-2);
+}
+
+.resendButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ll-sunny-ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.resendButton:disabled {
+  color: var(--ll-text-3);
+  font-weight: 500;
+  cursor: default;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  color: var(--ll-text-3);
+}
+
+/* ---------- مودال قوانین ---------- */
+
+/* مودال داخل همان قاب گوشی می‌ماند (نسبت به .shell که position دارد). */
+.modalBackdrop {
+  position: absolute;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--ll-scrim);
+}
+
+.modal {
+  width: min(340px, 100%);
+  max-height: min(74%, 560px);
+  padding: 22px;
+  overflow: auto;
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  box-shadow: var(--ll-shadow-lg);
+}
+
+.modalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.modalTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ll-text);
+}
+
+.modalClose {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ll-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ll-text-2);
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  background: var(--ll-surface-2);
+  color: var(--ll-text);
+}
+
+.modalList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ll-text-2);
+}
+
+.modalList li::marker {
+  color: var(--ll-sunny);
+}
+
+@media (max-width: 359px) {
+  .scroll {
+    padding-inline: 16px;
+  }
+
+  .otpRow {
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .spinner {
+    animation: none;
+  }
+
+  .input,
+  .phoneRow,
+  .otpCell,
+  .submit {
+    transition: none;
+  }
+}
