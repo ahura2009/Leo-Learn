@@ -80,17 +80,9 @@ export function LeagueScreen() {
 
       <Leaderboard view={view} state={state} />
 
-      {league.id === "eternals" ? (
-        <PowersPanel state={state} activePower={activePower} />
-      ) : (
-        <EternalsTease />
-      )}
+      {league.id === "eternals" && <PowersPanel state={state} activePower={activePower} />}
 
       {state.history.length > 0 && <HistoryList history={state.history} />}
-
-      <p className={l.localNote}>
-        جدول این دستگاه محلی است و رقبا تمرینی‌اند؛ پیشرفت لیگت در همین مرورگر ذخیره می‌شود.
-      </p>
     </div>
   );
 }
@@ -344,23 +336,6 @@ function PowersPanel({ state, activePower }: { state: LeagueState; activePower: 
           {hint}
         </p>
       )}
-    </section>
-  );
-}
-
-function EternalsTease() {
-  return (
-    <section className={l.tease} data-league="eternals" aria-labelledby="tease-title">
-      <LeagueEmblem league="eternals" size={58} />
-      <div className={l.teaseBody}>
-        <p className={l.kicker}>جایگاه ویژهٔ جاودانان</p>
-        <h2 id="tease-title" className={l.teaseTitle}>
-          در بالاترین لیگ، یک قدرت ویژه انتخاب می‌کنی
-        </h2>
-        <p className={l.teaseLead}>
-          سپر جاودان، ضریب طلایی یا هدیهٔ هفتگی؛ فقط یکی. با رسیدن به لیگ جاودانان باز می‌شود.
-        </p>
-      </div>
     </section>
   );
 }
