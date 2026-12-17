@@ -74,8 +74,6 @@ export type Episode = {
   title: string;
   kind: LessonKind;
   tone: EpisodeTone;
-  /** جابه‌جایی افقی دایره روی مسیر، کسری از عرض صفحه؛ صفر یعنی وسط */
-  offset: number;
   /** جایزهٔ XP با تمام کردن قسمت */
   xp: number;
   /** طول تقریبی قسمت به دقیقه */
@@ -84,19 +82,19 @@ export type Episode = {
   special?: boolean;
 };
 
-/* نقشهٔ ده قسمت اول فصل ۱ (بی‌محتوای آموزشی). جای دایره‌ها یک موج
-   متناوب چپ و راست می‌سازد؛ قسمت نهم رویداد ویژه است. */
+/* نقشهٔ ده قسمت اول فصل ۱ (بی‌محتوای آموزشی). همهٔ دایره‌ها در یک ستون
+   عمودیِ وسط‌چین‌اند؛ قسمت نهم رویداد ویژه است. */
 export const SEASON_ONE_EPISODES: Episode[] = [
-  { number: 1, title: "سلام و آشنایی", kind: "listening", tone: "green", offset: 0, xp: 15, minutes: 3 },
-  { number: 2, title: "کلمه‌های اطراف من", kind: "vocabulary", tone: "sky", offset: 0.13, xp: 15, minutes: 4 },
-  { number: 3, title: "من و تو", kind: "grammar", tone: "sunny", offset: 0.19, xp: 15, minutes: 4 },
-  { number: 4, title: "اهل کجایی؟", kind: "conversation", tone: "coral", offset: 0.13, xp: 15, minutes: 3 },
-  { number: 5, title: "مرور: سلام و آشنایی", kind: "review", tone: "orange", offset: 0, xp: 10, minutes: 3 },
-  { number: 6, title: "عددها و سن", kind: "listening", tone: "greenDeep", offset: -0.13, xp: 15, minutes: 4 },
-  { number: 7, title: "این چیه؟", kind: "vocabulary", tone: "skyDeep", offset: -0.19, xp: 15, minutes: 4 },
-  { number: 8, title: "مال من، مال تو", kind: "grammar", tone: "coralDeep", offset: -0.13, xp: 15, minutes: 4 },
-  { number: 9, title: "در کافه: سفارش", kind: "conversation", tone: "sunny", offset: 0, xp: 20, minutes: 5, special: true },
-  { number: 10, title: "آزمون میان‌دوره", kind: "test", tone: "orangeDeep", offset: 0.13, xp: 25, minutes: 5 },
+  { number: 1, title: "سلام و آشنایی", kind: "listening", tone: "green", xp: 15, minutes: 3 },
+  { number: 2, title: "کلمه‌های اطراف من", kind: "vocabulary", tone: "sky", xp: 15, minutes: 4 },
+  { number: 3, title: "من و تو", kind: "grammar", tone: "sunny", xp: 15, minutes: 4 },
+  { number: 4, title: "اهل کجایی؟", kind: "conversation", tone: "coral", xp: 15, minutes: 3 },
+  { number: 5, title: "مرور: سلام و آشنایی", kind: "review", tone: "orange", xp: 10, minutes: 3 },
+  { number: 6, title: "عددها و سن", kind: "listening", tone: "greenDeep", xp: 15, minutes: 4 },
+  { number: 7, title: "این چیه؟", kind: "vocabulary", tone: "skyDeep", xp: 15, minutes: 4 },
+  { number: 8, title: "مال من، مال تو", kind: "grammar", tone: "coralDeep", xp: 15, minutes: 4 },
+  { number: 9, title: "در کافه: سفارش", kind: "conversation", tone: "sunny", xp: 20, minutes: 5, special: true },
+  { number: 10, title: "آزمون میان‌دوره", kind: "test", tone: "orangeDeep", xp: 25, minutes: 5 },
 ];
 
 /** تبدیل عدد به رقم فارسی */

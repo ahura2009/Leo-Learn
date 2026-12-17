@@ -263,33 +263,54 @@ export function AppShell() {
           avatarRef={avatarRef}
         />
 
-        <main className={home.screen} ref={scrollRef}>
-          <div key={activeTab} className={home.pane}>
-            {activeTab === "home" ? (
-              <>
-                <h1 className={home.srOnly}>
-                  مسیر یادگیری — فصل {fa(season.id)}: قسمت {fa(headerEpisode.number)}
-                </h1>
-                <SeasonBar
-                  seasonId={season.id}
-                  episodeNumber={headerEpisode.number}
-                  unitNumber={unitOfEpisode(headerEpisode.number)}
-                />
-                <LearningPath
-                  done={state.done}
-                  statuses={statuses}
-                  progress={state.currentProgress}
-                  specialDone={state.specialDone}
-                  justDone={justDone}
-                  onOpenEpisode={openEpisode}
-                  registerNode={registerNode}
-                />
-              </>
-            ) : (
+        {activeTab === "home" ? (
+          /* صفحهٔ خانه: نوار فصل، جعبهٔ عکس و جعبهٔ متن ثابت‌اند؛ فقط
+             ناحیهٔ دایره‌ها اسکرول می‌شود و با پیشرفت تغییر می‌کند. */
+          <main key="home" className={home.homeMain}>
+            <h1 className={home.srOnly}>
+              مسیر یادگیری — فصل {fa(season.id)}: قسمت {fa(headerEpisode.number)}
+            </h1>
+            <SeasonBar
+              seasonId={season.id}
+              episodeNumber={headerEpisode.number}
+              unitNumber={unitOfEpisode(headerEpisode.number)}
+            />
+
+            <div className={home.pane}>
+              <div className={home.photoBox} aria-hidden="true" />
+              <div className={home.textBox}>درس ۱: اولین روز در بیرمنگام</div>
+            </div>
+
+            <div
+              className={home.pathScroll}
+              ref={(el) => {
+                scrollRef.current = el;
+              }}
+            >
+              <LearningPath
+                done={state.done}
+                statuses={statuses}
+                progress={state.currentProgress}
+                specialDone={state.specialDone}
+                justDone={justDone}
+                onOpenEpisode={openEpisode}
+                registerNode={registerNode}
+              />
+            </div>
+          </main>
+        ) : (
+          <main
+            key={activeTab}
+            className={home.screen}
+            ref={(el) => {
+              scrollRef.current = el;
+            }}
+          >
+            <div className={home.pane}>
               <ComingSoon tab={news} onHome={() => selectTab("home")} />
-            )}
-          </div>
-        </main>
+            </div>
+          </main>
+        )}
 
         <button
           className={`${shell.overlay} ${overlayOpen ? shell.overlayOpen : ""}`}

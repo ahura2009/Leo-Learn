@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { fa, KIND_LABEL, type Episode } from "../lib/curriculum";
 import type { EpisodeStatus } from "../lib/home-state";
 import home from "../home.module.css";
@@ -51,10 +50,8 @@ export function LessonNode({ episode, status, progress, specialDone, justDone, n
       data-status={status}
       data-just={justDone ? "true" : undefined}
       data-joined={isSpecial ? String(specialDone) : undefined}
-      style={{ "--dx": episode.offset } as CSSProperties}
     >
-      <div className={home.shift}>
-        <div className={home.nodeZone}>
+      <div className={home.nodeZone}>
           {status === "current" && (
             <>
               <span className={home.pulse} aria-hidden="true" />
@@ -127,7 +124,6 @@ export function LessonNode({ episode, status, progress, specialDone, justDone, n
               </svg>
             </span>
           )}
-        </div>
       </div>
     </li>
   );

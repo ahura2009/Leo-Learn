@@ -18,6 +18,55 @@
   display: none;
 }
 
+/* صفحهٔ خانه: بالای صفحه ثابت است و فقط ناحیهٔ دایره‌ها اسکرول می‌شود */
+.homeMain {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* جعبهٔ عکس — خالی، انتظار تصویر */
+.photoBox {
+  width: min(224px, 62%);
+  aspect-ratio: 16 / 10;
+  margin: 14px auto 0;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+
+/* جعبهٔ متنِ درس زیر عکس */
+.textBox {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 10px auto 0;
+  padding: 9px 16px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ll-text);
+  text-align: center;
+}
+
+.pathScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.pathScroll::-webkit-scrollbar {
+  display: none;
+}
+
 .pane {
   animation: paneIn 0.3s var(--ll-ease) both;
 }
@@ -139,7 +188,32 @@
 
 .path {
   --rowH: 120px;
-  padding: 16px 0 34px;
+  padding: 10px 0 34px;
+}
+.pathTrack {
+  position: relative;
+}
+/* نوار عمودیِ اتصال دایره‌ها: از مرکز اولین دایره تا مرکز آخرین دایره */
+.rail,
+.railDone {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  width: 8px;
+  margin-left: -4px;
+  border-radius: var(--ll-r-pill);
+  pointer-events: none;
+}
+.rail {
+  top: calc(var(--rowH) / 2);
+  bottom: calc(var(--rowH) / 2);
+  background: var(--ll-border-strong);
+}
+.railDone {
+  top: calc(var(--rowH) / 2);
+  background: var(--ll-green);
+  opacity: 0.85;
+  transition: height 0.5s var(--ll-ease);
 }
 .rows {
   list-style: none;
@@ -150,13 +224,8 @@
 }
 .row {
   position: relative;
+  z-index: 1;
   height: var(--rowH);
-}
-/* جابه‌جایی افقی نسبت به عرض مسیر: --dx کسری از عرض است */
-.shift {
-  position: relative;
-  left: calc(var(--dx, 0) * 100%);
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,8 +233,6 @@
 
 .nodeZone {
   position: relative;
-  width: 100%;
-  height: 100%;
   display: grid;
   place-items: center;
 }
