@@ -29,7 +29,6 @@ import { LeagueScreen } from "./components/LeagueScreen";
 import { LearningPath } from "./components/LearningPath";
 import { ProfileSheet } from "./components/ProfileSheet";
 import { SeasonBar } from "./components/SeasonBar";
-import { StoreScreen } from "./components/StoreScreen";
 import { LessonSheet, MoreSheet, ScoreSheet } from "./components/Sheets";
 import { TopBar } from "./components/TopBar";
 import { UiIcon, type IconName } from "./components/UiIcon";
@@ -323,8 +322,6 @@ export function AppShell() {
             <div className={home.pane}>
               {activeTab === "league" ? (
                 <LeagueScreen />
-              ) : activeTab === "store" ? (
-                <StoreScreen />
               ) : (
                 <ComingSoon tab={news} onHome={() => selectTab("home")} />
               )}

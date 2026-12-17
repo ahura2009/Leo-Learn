@@ -147,7 +147,7 @@
   color: var(--ll-primary-ink);
 }
 
-/* چهار قرص آمار کنار پروفایل: امتیاز، زنجیره، قدرت، جم */
+/* سه قرص آمار کنار پروفایل: امتیاز، زنجیره، قدرت */
 .stats {
   flex: 1;
   display: flex;
@@ -190,9 +190,6 @@
 }
 .pillPower img {
   height: 19px;
-}
-.pillGem img {
-  height: 17px;
 }
 .pillScore img {
   width: 19px;

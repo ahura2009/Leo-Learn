@@ -4,14 +4,13 @@ import type { CSSProperties } from "react";
 import shell from "../shell.module.css";
 import { UiIcon, type IconName } from "./UiIcon";
 
-export type TabId = "home" | "league" | "club" | "store";
+export type TabId = "home" | "league" | "club";
 
-/* تب‌های نوار پایین (فقط آیکون): خانه، لیگ، باشگاه، فروشگاه */
+/* تب‌های نوار پایین (فقط آیکون): خانه، لیگ، باشگاه */
 export const TABS: { id: TabId; label: string; icon?: IconName; glyph?: string }[] = [
   { id: "home", label: "خانه", icon: "home" },
   { id: "league", label: "لیگ", icon: "league" },
   { id: "club", label: "باشگاه", glyph: "i-club" },
-  { id: "store", label: "فروشگاه", icon: "gem" },
 ];
 
 type Props = {
@@ -21,7 +20,7 @@ type Props = {
   onMore: () => void;
 };
 
-/* نوار پایین با پنج مقصد (چهار تب + «بیشتر»). فقط آیکون؛ نام هر تب
+/* نوار پایین با چهار مقصد (سه تب + «بیشتر»). فقط آیکون؛ نام هر تب
    برای صفحه‌خوان با aria-label می‌آید. قرص فعال با تغییر تب می‌لغزد و
    آیکون تب تازه بالا می‌پرد. */
 export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {

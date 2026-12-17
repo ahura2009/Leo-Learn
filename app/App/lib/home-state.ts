@@ -1,4 +1,4 @@
-/* وضعیت تعاملی صفحهٔ خانه: امتیاز، XP، جم و قسمت‌های تمام‌شدهٔ مسیر.
+/* وضعیت تعاملی صفحهٔ خانه: امتیاز، XP و قسمت‌های تمام‌شدهٔ مسیر.
    همهٔ توابع خالص‌اند تا صفحه فقط نمایش بدهد. */
 
 import {
@@ -77,7 +77,6 @@ export type HomeState = {
   /** قدرت (انرژی) — مثل باتری، بین ۰ و POWER_MAX */
   power: number;
   xp: number;
-  gems: number;
   /** شمارهٔ قسمت‌های ترتیبیِ تمام‌شده */
   done: number[];
   /** پیشرفت قسمت فعلی، بین ۰ و ۱ */
@@ -92,7 +91,6 @@ export const initialHomeState: HomeState = {
   streak: 4,
   power: 65,
   xp: 1140,
-  gems: 250,
   done: [1, 2, 3],
   currentProgress: 0.6,
   specialDone: false,

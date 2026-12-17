@@ -22,7 +22,7 @@ type Props = {
 };
 
 /* نوار بالا: پروفایل (بدون نام)، سپس از راست به چپ امتیاز انگلیسی،
-   زنجیره، قدرت (آیکون آذرخش) و جم؛ دکمهٔ تم در انتها. */
+   زنجیره و قدرت (آیکون آذرخش)؛ دکمهٔ تم در انتها. */
 export function TopBar({
   state,
   theme,
@@ -84,15 +84,6 @@ export function TopBar({
         >
           <UiIcon name="bolt" />
           <span>{fa(state.power)}</span>
-        </span>
-
-        <span
-          className={`${shell.pill} ${shell.pillGem}`}
-          title="جم"
-          aria-label={`${fa(state.gems)} جم`}
-        >
-          <UiIcon name="gem" />
-          <span>{fa(state.gems)}</span>
         </span>
       </div>
 

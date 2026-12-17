@@ -12,7 +12,6 @@ const ICON = {
   scenarios: { w: 128, h: 101 },
   league: { w: 128, h: 112 },
   feed: { w: 128, h: 120 },
-  gem: { w: 119, h: 128 },
   more: { w: 128, h: 127 },
   flagUs: { w: 128, h: 90, file: "flag-us" },
   flagUk: { w: 128, h: 92, file: "flag-uk" },
