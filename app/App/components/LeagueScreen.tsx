@@ -6,11 +6,9 @@ import { assetPath } from "@/lib/asset-path";
 import { fa } from "../lib/curriculum";
 import {
   activePowerOf,
-  CHAMPION_ZONE,
   formatPeriodRange,
   LEAGUES,
   POWERS,
-  remainingLabel,
   standingFor,
   zoneOf,
   type LeagueState,
@@ -78,8 +76,6 @@ export function LeagueScreen() {
     <div className={l.league} data-league={league.id}>
       {state.pending && <ResultBanner result={state.pending} />}
 
-      <LeagueTop view={view} now={now} />
-
       <LeagueLadder currentId={league.id} />
 
       <Leaderboard view={view} state={state} />
@@ -106,7 +102,7 @@ function resultCopy(result: PeriodResult) {
     case "promoted":
       return {
         title: "ارتقا گرفتی!",
-        note: "جزو پنج نفر اول هفته بودی. دور تازه در لیگ بالاتر شروع شد.",
+        note: "جزو ده نفر اول هفته بودی. دور تازه در لیگ بالاتر شروع شد.",
       };
     case "demoted":
       return {
@@ -114,7 +110,7 @@ function resultCopy(result: PeriodResult) {
         note: "این هفته جزو پنج نفر آخر بودی. از همین هفته دوباره بالا برو.",
       };
     case "champion":
-      return { title: "قهرمان هفتهٔ جاودانان!", note: "جزو پنج نفر اول جاودانان ماندی." };
+      return { title: "قهرمان هفتهٔ جاودانان!", note: "جزو ده نفر اول جاودانان ماندی." };
     case "protected":
       return {
         title: "سپر جاودان فعال شد!",
@@ -123,7 +119,7 @@ function resultCopy(result: PeriodResult) {
     default:
       return {
         title: "در لیگ ماندی",
-        note: "این هفته در میانهٔ جدول بودی. برای ارتقا باید به پنج نفر اول برسی.",
+        note: "این هفته در میانهٔ جدول بودی. برای ارتقا باید به ده نفر اول برسی.",
       };
   }
 }
@@ -163,34 +159,6 @@ function ResultBanner({ result }: { result: PeriodResult }) {
   );
 }
 
-/* ---------- بالای صفحه: نشان بزرگ لیگ فعلی ---------- */
-
-function LeagueTop({ view, now }: { view: StandingSummary; now: number }) {
-  const { league, period, me, weeklyXp } = view;
-  return (
-    <header className={l.top}>
-      <div className={l.topHalo}>
-        <LeagueEmblem league={league.id} size={116} className={l.topEmblem} />
-      </div>
-      <h1 id="league-title" className={l.topName}>
-        {league.name}
-      </h1>
-      <p className={l.topSub}>
-        <span dir="ltr">{league.latin}</span>
-        <i aria-hidden="true">·</i>
-        <span>لیگ {fa(league.tier)} از {fa(LEAGUES.length)}</span>
-      </p>
-      <p className={l.topMeta}>
-        <span>رتبهٔ {fa(me.rank)} از {fa(league.cohort)}</span>
-        <i aria-hidden="true">·</i>
-        <span>{fa(weeklyXp)} XP این هفته</span>
-        <i aria-hidden="true">·</i>
-        <span>{remainingLabel(period.end - now)} تا پایان</span>
-      </p>
-    </header>
-  );
-}
-
 /* ---------- نردبان نُه لیگ ---------- */
 
 function LeagueLadder({ currentId }: { currentId: string }) {
@@ -207,7 +175,8 @@ function LeagueLadder({ currentId }: { currentId: string }) {
             aria-label={def.name}
             aria-current={cur ? "true" : undefined}
           >
-            <LeagueEmblem league={def.id} size={cur ? 52 : 27} />
+            <LeagueEmblem league={def.id} size={cur ? 82 : 68} />
+            {cur && <span className={l.ladderName}>{def.name}</span>}
           </li>
         );
       })}
@@ -217,60 +186,42 @@ function LeagueLadder({ currentId }: { currentId: string }) {
 
 /* ---------- جدول رتبه‌بندی ---------- */
 
-function ZoneDivider({ kind, league }: { kind: "promote" | "champion" | "demote"; league: StandingSummary["league"] }) {
-  const next = league.id === "eternals" ? null : LEAGUES[league.tier]; // لیگ بعدی
-  const prev = league.tier > 1 ? LEAGUES[league.tier - 2] : null;
-  const text =
-    kind === "promote"
-      ? `منطقهٔ ارتقا — ${fa(league.promote)} نفر اول به لیگ ${next?.name ?? ""} می‌روند`
-      : kind === "champion"
-        ? `قهرمانان هفته — ${fa(CHAMPION_ZONE)} نفر اول در جاودانان می‌مانند`
-        : league.demote === 0
-          ? ""
-          : `منطقهٔ سقوط — ${fa(league.demote)} نفر آخر به لیگ ${prev?.name ?? ""} برمی‌گردند`;
-  if (!text) return null;
+const ZONE_TEXT: Record<"promote" | "champion" | "stable" | "demote", string> = {
+  promote: "منطقهٔ ارتقا",
+  champion: "قهرمانان هفته",
+  stable: "منطقهٔ ثبات",
+  demote: "منطقهٔ سقوط",
+};
+
+function ZoneDivider({ kind }: { kind: "promote" | "champion" | "stable" | "demote" }) {
   return (
     <li className={l.zoneDivider} data-kind={kind}>
-      <svg aria-hidden="true">
-        <use href={kind === "demote" ? "#i-down" : "#i-up"} />
-      </svg>
-      <span>{text}</span>
+      <span>{ZONE_TEXT[kind]}</span>
     </li>
   );
 }
 
 function Leaderboard({ view, state }: { view: StandingSummary; state: LeagueState }) {
   const { league, rows } = view;
-  const demoteStartRank = league.demote > 0 ? league.cohort - league.demote + 1 : -1;
 
   return (
-    <section className={l.board} aria-labelledby="board-title">
-      <header className={l.boardHead}>
-        <div>
-          <h2 id="board-title" className={l.boardTitle}>
-            جدول این هفته
-          </h2>
-          <p className={l.boardSub}>
-            لیگ {league.name} · {fa(league.cohort)} نفر
-          </p>
-        </div>
-        <span className={l.boardRule}>
-          <i aria-hidden="true" />
-          زنده
-        </span>
-      </header>
-
+    <section className={l.board} aria-label="جدول رتبه‌بندی">
       <ol className={l.rows}>
-        {league.id === "eternals" ? (
-          <ZoneDivider kind="champion" league={league} />
-        ) : (
-          <ZoneDivider kind="promote" league={league} />
-        )}
+        {league.id === "eternals" ? <ZoneDivider kind="champion" /> : <ZoneDivider kind="promote" />}
         {rows.map((row) => {
           const isYou = row.isYou;
           const isEternal = league.id === "eternals";
           return (
-            <Frag key={row.id} before={row.rank === demoteStartRank ? <ZoneDivider kind="demote" league={league} /> : null}>
+            <Frag
+              key={row.id}
+              before={
+                row.rank === 11 ? (
+                  <ZoneDivider kind="stable" />
+                ) : row.rank === 26 ? (
+                  <ZoneDivider kind="demote" />
+                ) : null
+              }
+            >
               <li
                 className={l.row}
                 data-you={isYou}

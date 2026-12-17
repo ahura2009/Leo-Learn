@@ -285,182 +285,63 @@
   color: var(--ll-text-2);
 }
 
-/* ---------- بالای صفحه: نشان بزرگ لیگ فعلی (بدون باکس) ---------- */
-
-.top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 4px 0 2px;
-  text-align: center;
-}
-.topHalo {
-  display: grid;
-  place-items: center;
-  width: 138px;
-  height: 138px;
-  border-radius: 50%;
-  background: var(--lg-soft);
-  border: 1px solid color-mix(in srgb, var(--lg) 30%, var(--ll-border));
-}
-.league[data-league="eternals"] .topHalo {
-  background: var(--ll-primary);
-  border-color: color-mix(in srgb, var(--ll-sunny) 48%, transparent);
-}
-.topEmblem {
-  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.16));
-  animation: emblemIn 0.5s var(--ll-ease-spring) both;
-}
-@keyframes emblemIn {
-  from {
-    opacity: 0;
-    transform: scale(0.82) rotate(-6deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.topName {
-  margin: 10px 0 0;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 26px;
-  line-height: 1.3;
-  color: var(--ll-text);
-}
-.league[data-league="eternals"] .topName {
-  color: var(--ll-sunny-ink);
-}
-.topSub {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 2px 0 0;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--ll-text-2);
-}
-.topSub i,
-.topMeta i {
-  font-style: normal;
-  color: var(--ll-text-3);
-}
-.topSub span[dir="ltr"] {
-  font-size: 11.5px;
-  color: var(--ll-text-3);
-}
-.topMeta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--ll-text-3);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- نردبان نُه لیگ ---------- */
+/* ---------- ردیف نُه نشان: روی پس‌زمینهٔ خود اپ، افقی و اسکرول‌خور ---------- */
 
 .ladder {
   list-style: none;
-  margin: 0;
-  padding: 8px 8px;
+  margin: 0 -16px;
+  padding: 10px 16px 8px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2px;
-  border-radius: var(--ll-r-md);
-  background: var(--ll-surface);
-  border: 1px solid var(--ll-border);
+  align-items: flex-end;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  direction: rtl;
+}
+.ladder::-webkit-scrollbar {
+  display: none;
 }
 .ladderStep {
-  display: grid;
-  place-items: center;
-  opacity: 0.6;
+  flex: none;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.72;
   transition:
     opacity 0.3s var(--ll-ease),
     transform 0.3s var(--ll-ease-spring);
 }
 .ladderStep[data-state="past"] {
-  opacity: 0.86;
+  opacity: 0.9;
 }
 .ladderStep[data-state="now"] {
   opacity: 1;
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--lg) 45%, transparent));
+}
+.ladderName {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--ll-text);
+  white-space: nowrap;
 }
 
 /* ---------- جدول رتبه‌بندی ---------- */
 
 .board {
-  padding: 12px 0 6px;
+  padding: 0 0 4px;
   border-radius: var(--ll-r-lg);
   background: var(--ll-surface);
   border: 1px solid var(--ll-border);
   overflow: clip;
 }
-.boardHead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 0 14px 8px;
-}
-.boardTitle {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--ll-text);
-}
-.boardSub {
-  margin: 1px 0 0;
-  font-size: 11.5px;
-  line-height: 1.6;
-  color: var(--ll-text-3);
-}
-.boardRule {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 9px;
-  border-radius: var(--ll-r-pill);
-  background: var(--ll-green-soft);
-  color: var(--ll-green-ink);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 1;
-}
-.boardRule i {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ll-green);
-  animation: livePulse 2s ease-in-out infinite;
-}
-@keyframes livePulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
-}
-
 .rows {
   list-style: none;
   margin: 0;
@@ -469,28 +350,27 @@
 .zoneDivider {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  background: var(--ll-green-soft);
-  color: var(--ll-green-ink);
+  justify-content: center;
+  padding: 7px 14px;
+  background: var(--ll-green);
+  color: var(--ll-on-primary);
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 1.7;
-}
-.zoneDivider svg {
-  display: block;
-  flex: none;
-  width: 12px;
-  height: 12px;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.6;
 }
 .zoneDivider[data-kind="champion"] {
-  background: var(--ll-sunny-soft);
-  color: var(--ll-sunny-ink);
+  background: var(--ll-sunny-deep);
+  color: var(--ll-primary-press);
+}
+.zoneDivider[data-kind="stable"] {
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+  border-block: 1px solid var(--ll-border);
 }
 .zoneDivider[data-kind="demote"] {
-  background: var(--ll-coral-soft);
-  color: var(--ll-coral-ink);
+  background: var(--ll-coral);
+  color: var(--ll-on-primary);
 }
 
 .row {
@@ -1067,8 +947,6 @@
 @media (prefers-reduced-motion: reduce) {
   .emblemEternal,
   .result,
-  .topEmblem,
-  .boardRule i,
   .powerCard[data-active="true"] {
     animation: none;
   }

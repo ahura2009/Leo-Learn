@@ -47,9 +47,9 @@ export type LeagueDef = {
 };
 
 export const COHORT_SIZE = 30;
-export const PROMOTE_COUNT = 5;
+export const PROMOTE_COUNT = 10;
 export const DEMOTE_COUNT = 5;
-export const CHAMPION_ZONE = 5;
+export const CHAMPION_ZONE = 10;
 
 function league(
   id: LeagueId,
@@ -75,7 +75,7 @@ function league(
 }
 
 export const LEAGUES: LeagueDef[] = [
-  league("rookie", 1, "تازه‌کار", "Rookie", "اولین قدم‌ها روی مسیر", [10, 120], { demote: 0 }),
+  league("rookie", 1, "تازه‌کار", "Rookie", "اولین قدم‌ها روی مسیر", [10, 120]),
   league("bronze", 2, "برنز", "Bronze", "گرم شده‌ای؛ ادامه بده", [50, 220]),
   league("silver", 3, "نقره", "Silver", "حالا جدی گرفته‌ای", [100, 320]),
   league("gold", 4, "طلا", "Gold", "برق طلایی رقابت", [180, 480]),
@@ -485,8 +485,14 @@ function evaluatePeriod(state: LeagueState, period: Period): PeriodResult {
     outcome = "promoted";
     nextId = nextLeague(def.id)!.id;
   } else if (zone === "demote") {
-    outcome = "demoted";
-    nextId = prevLeague(def.id)!.id;
+    /* در پایین‌ترین لیگ جایی برای سقوط نیست؛ همان‌جا می‌مانی */
+    const below = prevLeague(def.id);
+    if (below) {
+      outcome = "demoted";
+      nextId = below.id;
+    } else {
+      outcome = "stayed";
+    }
   } else {
     outcome = "stayed";
   }

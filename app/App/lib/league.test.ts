@@ -34,7 +34,7 @@ test("نُه لیگ به ترتیب و با قوانین درست", () => {
     ["Rookie", "Bronze", "Silver", "Gold", "Platinum", "Emerald", "Ruby", "Diamond", "Eternals"],
   );
   assert.deepEqual(LEAGUES.map((l) => l.tier), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
-  assert.equal(leagueById("rookie").demote, 0);
+  assert.equal(leagueById("rookie").demote, 5);
   assert.equal(leagueById("eternals").promote, 0);
   assert.equal(nextLeague("diamond")!.id, "eternals");
   assert.equal(nextLeague("eternals"), null);
@@ -103,12 +103,13 @@ test("رتبه‌بندی و منطقه‌ها", () => {
   assert.equal(rows[0].isYou, true);
   assert.equal(rows[0].rank, 1);
   assert.equal(zoneOf(leagueById("gold"), 1), "promote");
-  assert.equal(zoneOf(leagueById("gold"), 5), "promote");
-  assert.equal(zoneOf(leagueById("gold"), 6), "safe");
+  assert.equal(zoneOf(leagueById("gold"), 10), "promote");
+  assert.equal(zoneOf(leagueById("gold"), 11), "safe");
   assert.equal(zoneOf(leagueById("gold"), 25), "safe");
   assert.equal(zoneOf(leagueById("gold"), 26), "demote");
-  assert.equal(zoneOf(leagueById("rookie"), 30), "safe");
-  assert.equal(zoneOf(leagueById("eternals"), 3), "champion");
+  assert.equal(zoneOf(leagueById("rookie"), 30), "demote");
+  assert.equal(zoneOf(leagueById("eternals"), 10), "champion");
+  assert.equal(zoneOf(leagueById("eternals"), 11), "safe");
   assert.equal(zoneOf(leagueById("eternals"), 20), "safe");
   assert.equal(zoneOf(leagueById("eternals"), 27), "demote");
 });
