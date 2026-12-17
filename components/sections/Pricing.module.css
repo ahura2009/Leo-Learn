@@ -565,12 +565,18 @@
   text-align: center;
 }
 
-.footNote {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 12.5px;
+/* متنِ لینک‌مانند زیر کارت‌ها؛ صفحهٔ مقایسه هنوز ساخته نشده، پس فقط متن است. */
+.compareLink {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.9;
-  color: var(--text-muted);
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 7px;
+  text-decoration-color: color-mix(in srgb, var(--gold-ink) 45%, transparent);
 }
 
 /* ---------- حرکت کمتر ---------- */
