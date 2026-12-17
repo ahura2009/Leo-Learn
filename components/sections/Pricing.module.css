@@ -72,11 +72,14 @@
   border-color: color-mix(in srgb, var(--gold) 80%, transparent);
 }
 
-/* Max — سطح بنفشِ مشکی یکدست با حاشیهٔ بنفش */
+/* Max — بنفشِ نزدیک به مشکی، با سطوح مشکیِ داخل کارت: آیکون‌ها، خط‌ها
+   و دکمه همه روی بستر سیاه و بنفش تیره می‌نشینند تا حس ویژه‌بودن بدهد. */
 .max {
+  /* سیاهِ داخل کارت و ترکیبِ بنفش با آن — فقط در همین کارت */
+  --max-black: #040308;
   padding: 34px 32px 32px;
-  border-color: color-mix(in srgb, var(--violet) 75%, transparent);
-  background: color-mix(in srgb, var(--violet) 22%, var(--violet-deep));
+  border-color: color-mix(in srgb, var(--violet) 70%, transparent);
+  background: color-mix(in srgb, var(--violet) 15%, var(--max-black));
 }
 
 .max:hover {
@@ -240,7 +243,7 @@
 }
 
 .max .rule {
-  background: color-mix(in srgb, var(--violet) 42%, transparent);
+  background: color-mix(in srgb, var(--violet) 32%, transparent);
 }
 
 /* ---------- امکانات: آیکون + عنوان + یک خط توضیح ---------- */
@@ -279,8 +282,8 @@
 }
 
 .max .featureIcon {
-  border: 1px solid color-mix(in srgb, var(--violet) 48%, transparent);
-  background: color-mix(in srgb, var(--violet) 28%, transparent);
+  border: 1px solid color-mix(in srgb, var(--violet) 46%, transparent);
+  background: var(--max-black);
   color: var(--violet-soft);
 }
 
@@ -543,15 +546,16 @@
 }
 
 .max .cta {
-  border-color: color-mix(in srgb, var(--violet-soft) 58%, transparent);
-  background: color-mix(in srgb, var(--violet) 24%, transparent);
-  color: var(--violet-soft);
+  border-color: var(--violet);
+  background: var(--violet);
+  color: var(--text);
   font-weight: 700;
 }
 
 .max .cta:hover {
   border-color: var(--violet-soft);
-  background: color-mix(in srgb, var(--violet) 40%, transparent);
+  background: var(--violet-soft);
+  color: var(--violet-deep);
 }
 
 /* ---------- پانوشت ---------- */
