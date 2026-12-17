@@ -6,11 +6,13 @@ import { UiIcon, type IconName } from "./UiIcon";
 
 export type TabId = "home" | "league" | "club";
 
-/* تب‌های نوار پایین (فقط آیکون): خانه، لیگ، باشگاه */
+/* تب‌های نوار پایین (فقط آیکون)، از راست به چپ: باشگاه، خانه، لیگ.
+   ترتیب آرایه همان ترتیب دیده‌شدن در RTL است؛ «بیشتر» بعد از این‌ها
+   می‌آید و در سمت چپ می‌نشیند. */
 export const TABS: { id: TabId; label: string; icon?: IconName; glyph?: string }[] = [
+  { id: "club", label: "باشگاه", glyph: "i-club" },
   { id: "home", label: "خانه", icon: "home" },
   { id: "league", label: "لیگ", icon: "league" },
-  { id: "club", label: "باشگاه", glyph: "i-club" },
 ];
 
 type Props = {
@@ -21,8 +23,9 @@ type Props = {
 };
 
 /* نوار پایین با چهار مقصد (سه تب + «بیشتر»). فقط آیکون؛ نام هر تب
-   برای صفحه‌خوان با aria-label می‌آید. قرص فعال با تغییر تب می‌لغزد و
-   آیکون تب تازه بالا می‌پرد. */
+   برای صفحه‌خوان با aria-label می‌آید. نشانگرِ بخش فعال یک برآمدگی
+   دایره‌ای است که از لبهٔ بالای نوار بیرون می‌زند: با تغییر تب می‌لغزد،
+   آیکونِ همان بخش بزرگ می‌شود و تب تازه بالا می‌پرد. */
 export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {
   const count = TABS.length + 1;
   const activeIndex = menuOpen ? TABS.length : Math.max(0, TABS.findIndex((t) => t.id === active));
@@ -31,10 +34,23 @@ export function BottomNav({ active, menuOpen, onSelect, onMore }: Props) {
     <nav className={shell.dock} aria-label="ناوبری اصلی">
       <div className={shell.tabs}>
         <span
-          className={shell.indicator}
+          className={shell.bump}
           style={{ "--i": activeIndex, "--n": count } as CSSProperties}
           aria-hidden="true"
-        />
+        >
+          {/* کمانِ دایره‌ای: دایره‌ای به قطر ۶۴ که ۳۰٪ آن (۱۹٫۲px) بالای نوار بیرون زده؛
+              دو گوشهٔ مقعر ۸px آن را نرم به لبهٔ نوار وصل می‌کند */}
+          <svg width="68.34" height="20.2" viewBox="0 0 68.34 20.2" focusable="false">
+            <path
+              className={shell.bumpFill}
+              d="M0 19.2 A8 8 0 0 0 6.83 15.36 A32 32 0 0 1 61.51 15.36 A8 8 0 0 0 68.34 19.2 L68.34 20.2 L0 20.2 Z"
+            />
+            <path
+              className={shell.bumpLine}
+              d="M0 19.2 A8 8 0 0 0 6.83 15.36 A32 32 0 0 1 61.51 15.36 A8 8 0 0 0 68.34 19.2"
+            />
+          </svg>
+        </span>
         {TABS.map((tab) => {
           const isActive = active === tab.id && !menuOpen;
           return (

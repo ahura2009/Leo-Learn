@@ -249,18 +249,38 @@ button.pill:focus-visible {
   align-items: stretch;
 }
 
-/* قرص فعال که با تغییر تب می‌لغزد — در RTL از راست شروع می‌شود */
-.indicator {
+/* نشانگر بخش فعال: برآمدگیِ کمانی که از لبهٔ بالای نوار بیرون می‌زند.
+   عرضش یک خانهٔ تب است تا مرکزش همیشه روی مرکز همان تب بنشیند — در RTL
+   از راست شروع می‌شود. جای عمودی: بالای نوار = border ۱px + padding-top ۶px
+   پایین‌تر از بالای tabs؛ خط پایهٔ کمان (y=۱۹٫۲) روی مرکز خط بالای نوار
+   می‌افتد، پس top = -(۱۹٫۲ + ۰٫۵ + ۶) = -۲۵٫۷px و ۱px پایین‌تر از خط
+   پایه (تا y=۲۰٫۲) خط بالای نوار را زیر خودش می‌پوشاند. */
+.bump {
   position: absolute;
   z-index: 0;
-  top: 8px;
-  height: 38px;
-  width: calc(100% / var(--n, 5) - 10px);
-  inset-inline-start: calc(var(--i) * (100% / var(--n, 5)) + 5px);
-  border-radius: 13px;
-  background: var(--ll-primary-soft);
+  top: -25.7px;
+  width: calc(100% / var(--n, 4));
+  inset-inline-start: calc(var(--i) * (100% / var(--n, 4)));
+  height: 20.2px;
+  display: flex;
+  justify-content: center;
   pointer-events: none;
   transition: inset-inline-start 0.34s var(--ll-ease-spring);
+}
+.bump svg {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+.bumpFill {
+  fill: var(--ll-surface);
+  transition: fill var(--ll-dur-base) var(--ll-ease);
+}
+.bumpLine {
+  fill: none;
+  stroke: var(--ll-border);
+  stroke-width: 1;
+  transition: stroke var(--ll-dur-base) var(--ll-ease);
 }
 
 .tab {
@@ -303,25 +323,30 @@ button.pill:focus-visible {
   height: 27px;
   color: var(--ll-orange-ink);
 }
-.tab:active .ic img {
-  transform: scale(0.88);
+.ic img,
+.ic svg {
+  transition: transform 0.25s var(--ll-ease-spring);
 }
+.tab:active .ic img,
 .tab:active .ic svg {
   transform: scale(0.88);
 }
+/* تب فعال به‌جای قرصِ رنگی، آیکونش بزرگ‌تر می‌شود و داخل برآمدگی می‌نشیند */
 .tabActive .ic img,
 .tabActive .ic svg {
   animation: navPop 0.45s var(--ll-ease-spring);
+  transform: translateY(-2px) scale(1.3);
+  transform-origin: 50% 50%;
 }
 @keyframes navPop {
   0% {
-    transform: scale(0.8) translateY(2px);
+    transform: translateY(2px) scale(0.8);
   }
   55% {
-    transform: scale(1.14) translateY(-2px);
+    transform: translateY(-4px) scale(1.42);
   }
   100% {
-    transform: scale(1) translateY(0);
+    transform: translateY(-2px) scale(1.3);
   }
 }
 
@@ -611,10 +636,14 @@ button.pill:focus-visible {
   .pillBump,
   .avatarBump,
   .dock,
-  .indicator,
+  .bump,
+  .bumpFill,
+  .bumpLine,
   .tab,
   .ic img,
+  .ic svg,
   .tabActive .ic img,
+  .tabActive .ic svg,
   .overlay,
   .sheet,
   .grabber,
