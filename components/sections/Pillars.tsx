@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { assetPath } from "@/lib/asset-path";
 import { Reveal } from "@/components/ui/Reveal";
 import { SITE } from "@/lib/site";
 import styles from "./Pillars.module.css";
@@ -7,8 +9,10 @@ import styles from "./Pillars.module.css";
    می‌شوند (متن راست، بعد چپ، بعد راست) و هر کدام یک صفحهٔ کامل‌اند تا
    موقع اسکرول فقط همان ردیف در قاب باشد و همسایه‌ها از پشت هدر
    بیرون نزنند.
-   هر قاب فعلاً به‌جای تصویر، ماکتی برداری از خود محصول است؛ وقتی
-   تصویر نهایی آماده شد فقط محتوای `.stage` عوض می‌شود. */
+   تصویر هر ردیف یک ماکت برداری فلت است؛ ردیف اول تلویزیون با نماد
+   پخش، ردیف دوم صفحهٔ گفت‌وگوی صوتی با عکس اختصاصی لئو، و ردیف سوم
+   کارت روزهای پیوسته. وقتی تصویر نهایی آماده شد فقط محتوای `.stage`
+   عوض می‌شود. */
 
 type Tone = "gold" | "blue" | "orange";
 
@@ -35,75 +39,96 @@ function Mark({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ماکت ردیف اول: کارت سناریوی کافه، همان چیزی که در اپ هست. */
-function ScenarioMock() {
+/* ماکت ردیف اول: یک تلویزیون رترو با نماد پخش روی صفحه — بدون هیچ
+   برچسب و نوشته‌ای. همان زبان فلتِ تصویرسازی برداری بخش‌های بعدی. */
+function TvMock() {
   return (
     <div className={styles.stage} aria-hidden="true">
       <span className={styles.blob} />
 
-      <div className={`${styles.floatCard} ${styles.scenarioCard}`}>
-        <div className={styles.badges}>
-          <span className={styles.badge}>سطح A1</span>
-          <span className={styles.badge}>۱۱ دقیقه</span>
-        </div>
+      <div className={styles.tvWrap}>
+        <svg viewBox="0 0 360 280" className={styles.tvSvg}>
+          {/* آنتن دو شاخه */}
+          <line x1="180" y1="56" x2="126" y2="16" className={styles.tvAntenna} />
+          <line x1="180" y1="56" x2="234" y2="16" className={styles.tvAntenna} />
+          <circle cx="126" cy="16" r="8" className={styles.tvAntennaTip} />
+          <circle cx="234" cy="16" r="8" className={styles.tvAntennaTip} />
 
-        <p className={styles.cardName}>سفارش در کافه</p>
+          {/* پایه‌ها */}
+          <path d="M92 244 L84 262 H122 L128 244 Z" className={styles.tvFoot} />
+          <path d="M268 244 L276 262 H238 L232 244 Z" className={styles.tvFoot} />
 
-        <div className={styles.steps}>
-          {[0, 1, 2, 3, 4].map((step) => (
-            <span
-              key={step}
-              className={`${styles.step} ${
-                step < 2 ? styles.stepDone : step === 2 ? styles.stepNow : ""
-              }`}
-            />
-          ))}
-        </div>
+          {/* بدنه */}
+          <rect x="36" y="54" width="288" height="196" rx="32" className={styles.tvBody} />
 
-        <div className={styles.freeRow}>
-          <span className={styles.freePill}>رایگان</span>
-          <span className={styles.freeNote}>بدون ثبت‌نام</span>
-        </div>
+          {/* صفحه */}
+          <rect x="60" y="78" width="196" height="148" rx="18" className={styles.tvScreen} />
+          <rect x="70" y="88" width="176" height="128" rx="12" className={styles.tvScreenInner} />
+
+          {/* نماد پخش */}
+          <circle cx="158" cy="152" r="44" className={styles.tvPlayPulse} />
+          <circle cx="158" cy="152" r="34" className={styles.tvPlay} />
+          <path d="M148 137 L172 152 L148 167 Z" className={styles.tvPlayTri} />
+
+          {/* ستون کنترل: دو پیچ و چند خط بلندگو */}
+          <circle cx="290" cy="104" r="13" className={styles.tvKnob} />
+          <line x1="290" y1="104" x2="290" y2="95" className={styles.tvKnobLine} />
+          <circle cx="290" cy="144" r="13" className={styles.tvKnob} />
+          <line x1="290" y1="144" x2="297" y2="139" className={styles.tvKnobLine} />
+          <line x1="276" y1="180" x2="304" y2="180" className={styles.tvSlit} />
+          <line x1="276" y1="192" x2="304" y2="192" className={styles.tvSlit} />
+          <line x1="276" y1="204" x2="304" y2="204" className={styles.tvSlit} />
+          <line x1="276" y1="216" x2="304" y2="216" className={styles.tvSlit} />
+        </svg>
       </div>
-
-      <span className={`${styles.chip} ${styles.chipA}`}>داستان کوتاه</span>
-      <span className={`${styles.chip} ${styles.chipB}`}>موقعیت واقعی</span>
     </div>
   );
 }
 
-/* ماکت ردیف دوم: یک نوبت گفت‌وگو از درس کافه با بازخورد فارسی. */
-function ChatMock() {
+/* ماکت ردیف دوم: صفحهٔ گفت‌وگوی صوتی به سبک چت صوتی؛ گوشی، عکس
+   پروفایل اختصاصی لئو، موج صدا و دکمهٔ میکروفون هم‌اندازهٔ پروفایل. */
+function VoiceChatMock() {
   return (
     <div className={styles.stage} aria-hidden="true">
       <span className={styles.blob} />
 
-      <div className={`${styles.floatCard} ${styles.chatCard}`}>
-        <div className={styles.msgLeo}>
-          <span className={styles.msgWho}>لئو</span>
-          <p className={styles.en} dir="ltr">
-            Hi! What can I get you?
-          </p>
-        </div>
-
-        <div className={styles.msgYou}>
-          <p className={styles.en} dir="ltr">
-            I&apos;d like a latte, please.
-          </p>
-        </div>
-
-        <div className={styles.feedback}>
-          <span className={styles.tick}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 12.6 4 4 8-9" />
+      <div className={styles.voiceWrap}>
+        <div className={styles.voiceCard}>
+          <span className={styles.voicePhones}>
+            <svg viewBox="0 0 24 24">
+              <path d="M4 13.5a8 8 0 0 1 16 0" />
+              <rect x="3" y="12.6" width="4.6" height="7.4" rx="2.3" />
+              <rect x="16.4" y="12.6" width="4.6" height="7.4" rx="2.3" />
             </svg>
           </span>
-          <span>آفرین! جوابت درست بود.</span>
+
+          <span className={styles.voiceAvatar}>
+            <Image
+              src={assetPath("/images/hero/leo-avatar.webp")}
+              alt=""
+              width={480}
+              height={480}
+              sizes="96px"
+              className={styles.voiceAvatarImg}
+            />
+          </span>
+
+          {/* موج صدای زنده */}
+          <span className={styles.wave}>
+            {Array.from({ length: 9 }).map((_, i) => (
+              <span key={i} className={styles.waveBar} />
+            ))}
+          </span>
+
+          <span className={styles.micBtn}>
+            <svg viewBox="0 0 24 24">
+              <rect x="9" y="2.8" width="6" height="11.2" rx="3" />
+              <path d="M5.4 11a6.6 6.6 0 0 0 13.2 0" />
+              <path d="M12 17.6V21M8.4 21h7.2" />
+            </svg>
+          </span>
         </div>
       </div>
-
-      <span className={`${styles.chip} ${styles.chipA}`}>بازخورد فارسی</span>
-      <span className={`${styles.chip} ${styles.chipB}`}>گفت‌وگوی دونفره</span>
     </div>
   );
 }
@@ -174,7 +199,7 @@ export function Pillars() {
         </Reveal>
 
         <Reveal className={styles.media} delay={120}>
-          <ScenarioMock />
+          <TvMock />
         </Reveal>
       </article>
 
@@ -195,7 +220,7 @@ export function Pillars() {
         </Reveal>
 
         <Reveal className={styles.media} delay={120}>
-          <ChatMock />
+          <VoiceChatMock />
         </Reveal>
       </article>
 

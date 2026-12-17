@@ -245,201 +245,245 @@
   }
 }
 
-/* ---------- ماکت ۱: کارت سناریو ---------- */
+/* ---------- ماکت ۱: تلویزیون با نماد پخش ---------- */
 
-.scenarioCard {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  transform: rotate(-2deg);
-  animation-name: cardBobTiltLeft;
+.tvWrap {
+  position: relative;
+  z-index: 1;
+  width: min(84%, 400px);
+  animation: cardBob 7s ease-in-out infinite;
 }
 
-@keyframes cardBobTiltLeft {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(-1deg);
-  }
-}
-
-.badges {
-  display: flex;
-  gap: 8px;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  background: var(--tone-wash);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--tone);
-}
-
-.cardName {
-  font-family: var(--font-heading);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-
-.step {
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-sunken);
-}
-
-.stepDone {
-  background: var(--tone);
-}
-
-.stepNow {
-  background: var(--tone-line);
-}
-
-.freeRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-}
-
-.freePill {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 18px;
-  border: 1px solid var(--tone-line);
-  border-radius: var(--radius-pill);
-  background: var(--tone-wash);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--tone);
-}
-
-.freeNote {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-/* ---------- ماکت ۲: گفت‌وگو ---------- */
-
-.chatCard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  transform: rotate(1.5deg);
-  animation-name: cardBobTiltRight;
-}
-
-@keyframes cardBobTiltRight {
-  0%,
-  100% {
-    transform: translateY(0) rotate(1.5deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(0.5deg);
-  }
-}
-
-.msgLeo,
-.msgYou {
-  max-width: 86%;
-  padding: 12px 16px;
-  font-family: var(--font-body);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.msgLeo {
-  align-self: flex-start;
-  border: 1px solid var(--hairline-strong);
-  border-start-start-radius: 6px;
-  border-start-end-radius: var(--radius-md);
-  border-end-end-radius: var(--radius-md);
-  border-end-start-radius: var(--radius-md);
-  background: var(--surface);
-}
-
-.msgWho {
+.tvSvg {
   display: block;
-  margin-bottom: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tvAntenna {
+  stroke: var(--tone);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.tvAntennaTip {
+  fill: var(--tone);
+}
+.tvFoot {
+  fill: var(--surface-raised);
+  stroke: var(--hairline-strong);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.tvBody {
+  fill: var(--surface-raised);
+  stroke: var(--hairline-strong);
+  stroke-width: 2;
+}
+.tvScreen {
+  fill: var(--surface-sunken);
+  stroke: var(--hairline-strong);
+  stroke-width: 2;
+}
+.tvScreenInner {
+  fill: var(--tone-wash);
+}
+/* حلقهٔ نبض دور دکمهٔ پخش — ملایم و آرام */
+.tvPlayPulse {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2.5;
+  opacity: 0.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: playPulse 2.6s ease-out infinite;
+}
+@keyframes playPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+.tvPlay {
+  fill: var(--tone);
+}
+.tvPlayTri {
+  fill: var(--on-gold);
+}
+.tvKnob {
+  fill: var(--surface-sunken);
+  stroke: var(--hairline-strong);
+  stroke-width: 2;
+}
+.tvKnobLine {
+  stroke: var(--tone);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.tvSlit {
+  stroke: var(--hairline-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---------- ماکت ۲: گفت‌وگوی صوتی با لئو ---------- */
+
+.voiceWrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  animation: cardBob 7s ease-in-out infinite;
+}
+
+.voiceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: clamp(198px, 46%, 236px);
+  padding: 18px 18px 22px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 32px;
+  background: var(--surface-raised);
+}
+
+/* گوشی، بالای صفحه */
+.voicePhones {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 38px;
+  border: 1px solid var(--tone-line);
+  border-radius: var(--radius-pill);
+  background: var(--tone-wash);
   color: var(--tone);
 }
-
-.msgYou {
-  align-self: flex-end;
-  border: 1px solid var(--tone-line);
-  border-end-end-radius: 6px;
-  border-start-start-radius: var(--radius-md);
-  border-start-end-radius: var(--radius-md);
-  border-end-start-radius: var(--radius-md);
-  background: var(--tone-wash);
-  color: var(--text);
-}
-
-.en {
-  margin: 0;
-  text-align: left;
-}
-
-.feedback {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--ok) 14%, transparent);
-  font-family: var(--font-body);
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--ok-soft);
-}
-
-.tick {
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--ok);
-  color: var(--surface-raised);
-}
-
-.tick svg {
-  width: 16px;
-  height: 16px;
+.voicePhones svg {
+  width: 25px;
+  height: 25px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.6;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* عکس پروفایل اختصاصی لئو */
+.voiceAvatar {
+  display: block;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border: 3px solid var(--tone);
+  border-radius: 50%;
+  background: var(--tone-wash);
+  box-shadow: 0 0 0 5px var(--tone-wash);
+}
+.voiceAvatarImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  transform: scale(1.06);
+}
+
+/* موج صدا */
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+}
+.waveBar {
+  width: 5px;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+  transform-origin: center;
+  animation: wavePulse 1.05s ease-in-out infinite;
+}
+.waveBar:nth-child(1) {
+  animation-delay: -0.8s;
+}
+.waveBar:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.waveBar:nth-child(3) {
+  animation-delay: -1s;
+}
+.waveBar:nth-child(4) {
+  animation-delay: -0.5s;
+}
+.waveBar:nth-child(5) {
+  animation-delay: 0s;
+}
+.waveBar:nth-child(6) {
+  animation-delay: -0.7s;
+}
+.waveBar:nth-child(7) {
+  animation-delay: -0.2s;
+}
+.waveBar:nth-child(8) {
+  animation-delay: -0.9s;
+}
+.waveBar:nth-child(9) {
+  animation-delay: -0.4s;
+}
+@keyframes wavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* دکمهٔ میکروفون — تقریباً هم‌اندازهٔ عکس پروفایل لئو */
+.micBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--surface-raised);
+}
+.micBtn::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 2px solid var(--tone-line);
+  border-radius: 50%;
+  animation: micRing 2.4s ease-out infinite;
+}
+@keyframes micRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+.micBtn svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -542,7 +586,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .floatCard,
-  .chip {
+  .chip,
+  .tvWrap,
+  .voiceWrap,
+  .tvPlayPulse,
+  .waveBar,
+  .micBtn::after {
     animation: none;
   }
 }
