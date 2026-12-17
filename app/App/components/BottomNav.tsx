@@ -4,15 +4,16 @@ import type { CSSProperties } from "react";
 import shell from "../shell.module.css";
 import { UiIcon, type IconName } from "./UiIcon";
 
-export type TabId = "home" | "league" | "club";
+export type TabId = "home" | "league" | "club" | "store";
 
-/* تب‌های نوار پایین (فقط آیکون)، از راست به چپ: باشگاه، خانه، لیگ.
+/* تب‌های نوار پایین (فقط آیکون)، از راست به چپ: لیگ، خانه، فروشگاه، باشگاه.
    ترتیب آرایه همان ترتیب دیده‌شدن در RTL است؛ «بیشتر» بعد از این‌ها
    می‌آید و در سمت چپ می‌نشیند. */
 export const TABS: { id: TabId; label: string; icon?: IconName; glyph?: string }[] = [
-  { id: "club", label: "باشگاه", glyph: "i-club" },
-  { id: "home", label: "خانه", icon: "home" },
   { id: "league", label: "لیگ", icon: "league" },
+  { id: "home", label: "خانه", icon: "home" },
+  { id: "store", label: "فروشگاه", icon: "gem" },
+  { id: "club", label: "باشگاه", glyph: "i-club" },
 ];
 
 type Props = {
@@ -22,7 +23,7 @@ type Props = {
   onMore: () => void;
 };
 
-/* نوار پایین با چهار مقصد (سه تب + «بیشتر»). فقط آیکون؛ نام هر تب
+/* نوار پایین با پنج مقصد (چهار تب + «بیشتر»). فقط آیکون؛ نام هر تب
    برای صفحه‌خوان با aria-label می‌آید. نشانگرِ بخش فعال یک برآمدگی
    دایره‌ای است که از لبهٔ بالای نوار بیرون می‌زند: با تغییر تب می‌لغزد،
    آیکونِ همان بخش بزرگ می‌شود و تب تازه بالا می‌پرد. */
