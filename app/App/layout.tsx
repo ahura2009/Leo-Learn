@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { assetPath } from "@/lib/asset-path";
 
 export const metadata: Metadata = {
   title: "Leo Lern — تمرین",
   description: "اپ تمرین انگلیسی لئو لرن",
   applicationName: "Leo Lern",
+  icons: { apple: assetPath("/images/pwa/icon-192.png") },
   appleWebApp: {
     capable: true,
     title: "Leo Lern",

@@ -810,3 +810,33 @@
     transition: none;
   }
 }
+
+/* شماره و رمز در شیت پروفایل */
+.profileCred {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.profileCred > div {
+  padding: 9px 10px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.profileCred span {
+  font-size: 11px;
+  color: var(--ll-text-3);
+}
+.profileCred b {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ll-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

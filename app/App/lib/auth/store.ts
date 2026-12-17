@@ -442,6 +442,9 @@ export async function setPassword(input: { password: string }): Promise<AuthUser
   }
 
   const passwordHash = await hashSecret(account.phone, input.password);
+  /* رمز فقط تا بسته شدن این نشست در حافظه می‌ماند تا در شیت پروفایل به
+     خود کاربر نشان داده شود؛ هیچ‌جا در localStorage ذخیره نمی‌شود. */
+  sessionPassword = input.password;
   const updated: StoredAccount = {
     ...account,
     passwordHash,
@@ -451,6 +454,17 @@ export async function setPassword(input: { password: string }): Promise<AuthUser
     ensureAccounts().map((item) => (item.id === account.id ? updated : item)),
   );
   return userFrom(updated);
+}
+
+/* رمزِ ساخته‌شده در همین نشست (فقط حافظه، نه ذخیره‌سازی) */
+let sessionPassword: string | null = null;
+
+/** شماره و رمز فعلی برای نمایش در شیت پروفایل؛ رمز فقط در همین نشست. */
+export function getCurrentCredentials(): { phone: string; password: string | null } | null {
+  if (typeof window === "undefined") return null;
+  const account = currentAccount();
+  if (!account) return null;
+  return { phone: account.phone, password: sessionPassword };
 }
 
 /** فقط برای نمایش در نسخهٔ آزمایشی: کد تأییدی که باید پیامک می‌شد. */

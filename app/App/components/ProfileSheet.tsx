@@ -6,6 +6,7 @@ import { assetPath } from "@/lib/asset-path";
 import { fa } from "../lib/curriculum";
 import { activePowerOf, leagueById, powerById, standingFor } from "../lib/league";
 import { getLeagueServerSnapshot, getLeagueSnapshot, subscribeLeague } from "../lib/league-store";
+import { getCurrentCredentials, subscribeSession } from "../lib/auth/store";
 import l from "../league.module.css";
 import shell from "../shell.module.css";
 import { LeagueEmblem } from "./LeagueEmblem";
@@ -33,6 +34,7 @@ export function ProfileSheet({ open, onGoLeague }: Props) {
     };
   }, [open]);
 
+  const creds = useSyncExternalStore(subscribeSession, getCurrentCredentials, () => null);
   const league = leagueById(state.leagueId);
   const isEternal = league.id === "eternals";
   const activePower = activePowerOf(state);
@@ -74,6 +76,19 @@ export function ProfileSheet({ open, onGoLeague }: Props) {
           </div>
         </div>
       </div>
+
+      {creds && (
+        <div className={l.profileCred}>
+          <div>
+            <span>شماره موبایل</span>
+            <b dir="ltr">{creds.phone}</b>
+          </div>
+          <div>
+            <span>رمز عبور</span>
+            <b dir="ltr">{creds.password ?? "در این نشست ساخته نشده"}</b>
+          </div>
+        </div>
+      )}
 
       {isEternal && (
         <div className={l.profilePower} data-has={power ? "true" : "false"}>
