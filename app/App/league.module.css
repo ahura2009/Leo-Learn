@@ -3,39 +3,166 @@
    همه از توکن‌های برند ساخته شده‌اند؛ متن سفید روی هر نُه رنگ کنتراست
    کافی دارد. */
 
-:global([data-league="rookie"]) {
-  --lg: color-mix(in srgb, var(--ll-green) 64%, black);
-}
-:global([data-league="bronze"]) {
-  --lg: color-mix(in srgb, var(--ll-orange) 60%, black);
-}
-:global([data-league="silver"]) {
-  --lg: color-mix(in srgb, var(--ll-sky) 12%, color-mix(in srgb, white 38%, black));
-}
-:global([data-league="gold"]) {
-  --lg: color-mix(in srgb, var(--ll-sunny) 54%, black);
-}
-:global([data-league="platinum"]) {
-  --lg: color-mix(in srgb, color-mix(in srgb, var(--ll-sky) 82%, white) 60%, black);
-}
-:global([data-league="emerald"]) {
-  --lg: color-mix(in srgb, color-mix(in srgb, var(--ll-green) 70%, var(--ll-sky)) 64%, black);
-}
-:global([data-league="ruby"]) {
-  --lg: color-mix(in srgb, var(--ll-coral) 70%, black);
-}
-:global([data-league="diamond"]) {
-  --lg: color-mix(in srgb, var(--ll-sky) 69%, black);
-}
-:global([data-league="eternals"]) {
-  --lg: var(--ll-primary);
-  --lg-accent: var(--ll-sunny);
-}
+/* ---------- رنگ نُه لیگ ----------
+   --lg رنگ اصلیِ متن و قاب هر لیگ است (با مشتق‌هایش) و متن سفید روی همهٔ
+   نُه رنگ کنتراست کافی دارد. متغیرهای --lg-rim / --lg-face / --lg-sym پالت
+   جداگانهٔ مدال سه‌بعدی LeagueEmblem‌اند: لبهٔ بیرونی، صفحهٔ فرورفتهٔ داخلی
+   و نماد روی آن. همه از توکن‌های برند ساخته شده‌اند. */
+
 :global([data-league]) {
   --lg-deep: color-mix(in srgb, var(--lg) 62%, black);
   --lg-lite: color-mix(in srgb, var(--lg) 45%, var(--ll-on-primary));
   --lg-soft: color-mix(in srgb, var(--lg) 16%, var(--ll-surface));
   --lg-ink: var(--ll-on-primary);
+
+  /* پیش‌فرض مدال؛ هر لیگ پایین‌تر بازنویسی‌اش می‌کند */
+  --lg-rim-hi: color-mix(in srgb, var(--lg) 50%, white);
+  --lg-rim: var(--lg);
+  --lg-rim-lo: color-mix(in srgb, var(--lg) 68%, black);
+  --lg-edge: color-mix(in srgb, var(--lg) 40%, black);
+  --lg-face-hi: color-mix(in srgb, var(--lg) 46%, black);
+  --lg-face-lo: color-mix(in srgb, var(--lg) 24%, black);
+  --lg-groove: color-mix(in srgb, var(--lg) 18%, black);
+  --lg-gloss: var(--ll-on-primary);
+  --lg-sym-hi: var(--ll-on-primary);
+  --lg-sym: color-mix(in srgb, var(--lg) 22%, white);
+  --lg-sym-lo: color-mix(in srgb, var(--lg) 48%, white);
+}
+
+/* تازه‌کار — لبهٔ زردِ آفتابی، رویهٔ آبیِ پرانرژی */
+:global([data-league="rookie"]) {
+  --lg: color-mix(in srgb, var(--ll-sky) 52%, var(--ll-primary));
+  --lg-rim-hi: color-mix(in srgb, var(--ll-sunny) 62%, white);
+  --lg-rim: var(--ll-sunny);
+  --lg-rim-lo: color-mix(in srgb, var(--ll-orange) 86%, black);
+  --lg-edge: color-mix(in srgb, var(--ll-orange) 52%, black);
+  --lg-face-hi: color-mix(in srgb, var(--ll-sky) 72%, var(--ll-primary));
+  --lg-face-lo: color-mix(in srgb, var(--ll-primary) 72%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-primary) 55%, black);
+  --lg-sym-hi: color-mix(in srgb, var(--ll-sunny) 45%, white);
+  --lg-sym: var(--ll-sunny);
+  --lg-sym-lo: color-mix(in srgb, var(--ll-orange) 88%, black);
+}
+
+/* برنز — مس گرم */
+:global([data-league="bronze"]) {
+  --lg: color-mix(in srgb, var(--ll-orange) 60%, black);
+  --lg-rim-hi: color-mix(in srgb, var(--ll-orange) 54%, white);
+  --lg-rim: color-mix(in srgb, var(--ll-orange) 60%, black);
+  --lg-rim-lo: color-mix(in srgb, var(--ll-orange) 42%, black);
+  --lg-edge: color-mix(in srgb, var(--ll-orange) 26%, black);
+  --lg-face-hi: color-mix(in srgb, var(--ll-orange) 38%, black);
+  --lg-face-lo: color-mix(in srgb, var(--ll-orange) 16%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-orange) 10%, black);
+  --lg-sym-hi: color-mix(in srgb, var(--ll-sunny) 30%, white);
+  --lg-sym: color-mix(in srgb, var(--ll-orange) 56%, white);
+  --lg-sym-lo: color-mix(in srgb, var(--ll-orange) 86%, white);
+}
+
+/* نقره — فلز سرد و روشن */
+:global([data-league="silver"]) {
+  --lg: color-mix(in srgb, var(--ll-sky) 12%, color-mix(in srgb, white 38%, black));
+  --lg-rim-hi: color-mix(in srgb, var(--ll-sky) 10%, white);
+  --lg-rim: color-mix(in srgb, var(--ll-sky) 10%, color-mix(in srgb, white 80%, black));
+  --lg-rim-lo: color-mix(in srgb, var(--ll-sky) 16%, color-mix(in srgb, white 52%, black));
+  --lg-edge: color-mix(in srgb, var(--ll-sky) 18%, color-mix(in srgb, white 24%, black));
+  --lg-face-hi: color-mix(in srgb, var(--ll-sky) 38%, black);
+  --lg-face-lo: color-mix(in srgb, var(--ll-sky) 16%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-sky) 8%, black);
+  --lg-sym-hi: color-mix(in srgb, white 94%, var(--ll-sky));
+  --lg-sym: color-mix(in srgb, white 76%, var(--ll-sky));
+  --lg-sym-lo: color-mix(in srgb, white 48%, var(--ll-sky));
+}
+
+/* طلا — طلای گرم */
+:global([data-league="gold"]) {
+  --lg: color-mix(in srgb, var(--ll-orange) 62%, black);
+  --lg-rim-hi: color-mix(in srgb, var(--ll-sunny) 46%, white);
+  --lg-rim: color-mix(in srgb, var(--ll-sunny) 82%, var(--ll-orange));
+  --lg-rim-lo: color-mix(in srgb, var(--ll-orange) 82%, black);
+  --lg-edge: color-mix(in srgb, var(--ll-orange) 58%, black);
+  --lg-face-hi: color-mix(in srgb, var(--ll-orange) 66%, black);
+  --lg-face-lo: color-mix(in srgb, var(--ll-orange) 34%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-orange) 20%, black);
+  --lg-sym-hi: color-mix(in srgb, var(--ll-sunny) 40%, white);
+  --lg-sym: var(--ll-sunny);
+  --lg-sym-lo: color-mix(in srgb, var(--ll-sunny) 70%, var(--ll-orange));
+}
+
+/* پلاتینیوم — آبیِ یخی و براق */
+:global([data-league="platinum"]) {
+  --lg: color-mix(in srgb, color-mix(in srgb, var(--ll-sky) 82%, white) 60%, black);
+  --lg-rim-hi: color-mix(in srgb, white 88%, var(--ll-sky));
+  --lg-rim: color-mix(in srgb, var(--ll-sky) 22%, white);
+  --lg-rim-lo: color-mix(in srgb, var(--ll-sky) 58%, var(--ll-primary));
+  --lg-edge: color-mix(in srgb, var(--ll-sky) 46%, var(--ll-primary));
+  --lg-face-hi: color-mix(in srgb, var(--ll-sky) 62%, var(--ll-primary));
+  --lg-face-lo: color-mix(in srgb, var(--ll-primary) 78%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-primary) 62%, black);
+  --lg-sym-hi: var(--ll-on-primary);
+  --lg-sym: color-mix(in srgb, white 86%, var(--ll-sky));
+  --lg-sym-lo: color-mix(in srgb, white 58%, var(--ll-sky));
+}
+
+/* زمرد — سبزِ زمردی */
+:global([data-league="emerald"]) {
+  --lg: color-mix(in srgb, color-mix(in srgb, var(--ll-green) 70%, var(--ll-sky)) 64%, black);
+  --lg-rim-hi: color-mix(in srgb, var(--ll-green) 52%, white);
+  --lg-rim: color-mix(in srgb, var(--ll-green) 68%, var(--ll-sky));
+  --lg-rim-lo: color-mix(in srgb, color-mix(in srgb, var(--ll-green) 70%, var(--ll-sky)) 60%, black);
+  --lg-edge: color-mix(in srgb, var(--ll-green) 30%, black);
+  --lg-face-hi: color-mix(in srgb, color-mix(in srgb, var(--ll-green) 58%, var(--ll-sky)) 40%, black);
+  --lg-face-lo: color-mix(in srgb, color-mix(in srgb, var(--ll-green) 58%, var(--ll-sky)) 22%, black);
+  --lg-groove: color-mix(in srgb, color-mix(in srgb, var(--ll-green) 58%, var(--ll-sky)) 12%, black);
+  --lg-sym-hi: color-mix(in srgb, var(--ll-green) 38%, white);
+  --lg-sym: color-mix(in srgb, var(--ll-green) 72%, white);
+  --lg-sym-lo: color-mix(in srgb, var(--ll-green) 84%, var(--ll-sky));
+}
+
+/* یاقوت — قرمزِ آتشین */
+:global([data-league="ruby"]) {
+  --lg: color-mix(in srgb, var(--ll-coral) 70%, black);
+  --lg-rim-hi: color-mix(in srgb, var(--ll-coral) 52%, white);
+  --lg-rim: color-mix(in srgb, var(--ll-coral) 88%, black);
+  --lg-rim-lo: color-mix(in srgb, var(--ll-coral) 58%, black);
+  --lg-edge: color-mix(in srgb, var(--ll-coral) 38%, black);
+  --lg-face-hi: color-mix(in srgb, var(--ll-coral) 46%, black);
+  --lg-face-lo: color-mix(in srgb, var(--ll-coral) 20%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-coral) 10%, black);
+  --lg-sym-hi: color-mix(in srgb, var(--ll-coral) 30%, white);
+  --lg-sym: color-mix(in srgb, var(--ll-coral) 88%, var(--ll-sunny));
+  --lg-sym-lo: color-mix(in srgb, var(--ll-coral) 74%, black);
+}
+
+/* الماس — آبیِ کریستالی */
+:global([data-league="diamond"]) {
+  --lg: color-mix(in srgb, var(--ll-sky) 69%, black);
+  --lg-rim-hi: color-mix(in srgb, white 72%, var(--ll-sky));
+  --lg-rim: color-mix(in srgb, var(--ll-sky) 54%, var(--ll-primary));
+  --lg-rim-lo: color-mix(in srgb, var(--ll-primary) 68%, var(--ll-sky));
+  --lg-edge: color-mix(in srgb, var(--ll-primary) 85%, black);
+  --lg-face-hi: color-mix(in srgb, var(--ll-sky) 42%, var(--ll-primary));
+  --lg-face-lo: color-mix(in srgb, var(--ll-primary) 58%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-primary) 40%, black);
+  --lg-sym-hi: color-mix(in srgb, white 96%, var(--ll-sky));
+  --lg-sym: color-mix(in srgb, white 82%, var(--ll-sky));
+  --lg-sym-lo: color-mix(in srgb, white 52%, var(--ll-sky));
+}
+
+/* جاودانان — طلا روی سرمه‌ای */
+:global([data-league="eternals"]) {
+  --lg: var(--ll-primary);
+  --lg-accent: var(--ll-sunny);
+  --lg-rim-hi: color-mix(in srgb, var(--ll-sunny) 46%, white);
+  --lg-rim: var(--ll-sunny);
+  --lg-rim-lo: color-mix(in srgb, var(--ll-orange) 80%, black);
+  --lg-edge: color-mix(in srgb, var(--ll-orange) 50%, black);
+  --lg-face-hi: color-mix(in srgb, var(--ll-primary) 82%, var(--ll-sky));
+  --lg-face-lo: color-mix(in srgb, var(--ll-primary-press) 72%, black);
+  --lg-groove: color-mix(in srgb, var(--ll-primary-press) 55%, black);
+  --lg-sym-hi: color-mix(in srgb, var(--ll-sunny) 40%, white);
+  --lg-sym: var(--ll-sunny);
+  --lg-sym-lo: color-mix(in srgb, var(--ll-sunny) 74%, var(--ll-orange));
 }
 
 .emblem {
@@ -257,13 +384,13 @@
 .ladderStep {
   display: grid;
   place-items: center;
-  opacity: 0.46;
+  opacity: 0.6;
   transition:
     opacity 0.3s var(--ll-ease),
     transform 0.3s var(--ll-ease-spring);
 }
 .ladderStep[data-state="past"] {
-  opacity: 0.78;
+  opacity: 0.86;
 }
 .ladderStep[data-state="now"] {
   opacity: 1;

@@ -207,7 +207,7 @@ function LeagueLadder({ currentId }: { currentId: string }) {
             aria-label={def.name}
             aria-current={cur ? "true" : undefined}
           >
-            <LeagueEmblem league={def.id} size={cur ? 54 : 22} />
+            <LeagueEmblem league={def.id} size={cur ? 52 : 27} />
           </li>
         );
       })}
