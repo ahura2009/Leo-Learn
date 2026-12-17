@@ -1,8 +1,7 @@
 /* قیمت — سه پلن Free / Plus / Max، همه ماهانه.
    هر پلن هویت خودش را دارد: Free سطح آرام و مینیمال، Plus سطح برجسته با
-   حاشیهٔ طلایی و دکمهٔ پر، Max سرمه‌ایِ تیره با قاب و جزئیات طلایی. با
-   هاور کارت کمی بالا می‌آید و حاشیه و سایه نرم عوض می‌شوند. رنگ‌ها فقط
-   از توکن‌های برند می‌آیند؛ هیچ هگز خامی اینجا نیست. */
+   حاشیهٔ طلایی و دکمهٔ پر، Max بنفشِ مشکی با حاشیه و جزئیات بنفش —
+   همان هویت بنفش پلن Max در برند. رنگ‌ها از توکن‌های برند می‌آیند. */
 
 .pricing {
   padding: 96px 0 88px;
@@ -73,15 +72,15 @@
   border-color: color-mix(in srgb, var(--gold) 80%, transparent);
 }
 
-/* Max — سطح سرمه‌ایِ یکدست با حاشیهٔ طلایی */
+/* Max — سطح بنفشِ مشکی یکدست با حاشیهٔ بنفش */
 .max {
   padding: 34px 32px 32px;
-  border-color: color-mix(in srgb, var(--gold-deep) 55%, transparent);
-  background: var(--dark-navy);
+  border-color: color-mix(in srgb, var(--violet) 75%, transparent);
+  background: color-mix(in srgb, var(--violet) 22%, var(--violet-deep));
 }
 
 .max:hover {
-  border-color: color-mix(in srgb, var(--gold) 75%, transparent);
+  border-color: color-mix(in srgb, var(--violet-soft) 62%, transparent);
 }
 
 /* ---------- نشان روی لبهٔ کارت ---------- */
@@ -159,7 +158,7 @@
 }
 
 .max .planName {
-  color: var(--gold-soft);
+  color: var(--violet-soft);
 }
 
 .tagline {
@@ -206,7 +205,7 @@
 }
 
 .max .unit {
-  color: var(--gold-soft);
+  color: var(--violet-soft);
 }
 
 .period {
@@ -241,7 +240,7 @@
 }
 
 .max .rule {
-  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  background: color-mix(in srgb, var(--violet) 42%, transparent);
 }
 
 /* ---------- امکانات: آیکون + عنوان + یک خط توضیح ---------- */
@@ -280,9 +279,9 @@
 }
 
 .max .featureIcon {
-  border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
-  color: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--violet) 48%, transparent);
+  background: color-mix(in srgb, var(--violet) 28%, transparent);
+  color: var(--violet-soft);
 }
 
 .featureBody {
@@ -544,15 +543,15 @@
 }
 
 .max .cta {
-  border-color: color-mix(in srgb, var(--gold-soft) 65%, transparent);
-  background: color-mix(in srgb, var(--gold) 6%, transparent);
-  color: var(--gold-soft);
+  border-color: color-mix(in srgb, var(--violet-soft) 58%, transparent);
+  background: color-mix(in srgb, var(--violet) 24%, transparent);
+  color: var(--violet-soft);
   font-weight: 700;
 }
 
 .max .cta:hover {
-  border-color: var(--gold-soft);
-  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  border-color: var(--violet-soft);
+  background: color-mix(in srgb, var(--violet) 40%, transparent);
 }
 
 /* ---------- پانوشت ---------- */
@@ -612,14 +611,11 @@
   }
 }
 
-/* کارت Max در هر دو تم سرمه‌ایِ تیره می‌ماند؛ در تم روشن توکن‌های روشن
-   را فقط داخل همین کارت به مقادیر تیرهٔ خودشان برمی‌گردانیم تا متن،
-   حاشیه و قاب طلایی‌اش همان‌طور که طراحی شده دیده شود. */
+/* کارت Max در هر دو تم بنفشِ مشکی می‌ماند؛ در تم روشن توکن‌های روشن
+   (متن و بنفش) را فقط داخل همین کارت به مقادیر تیرهٔ خودشان برمی‌گردانیم
+   تا متن روشن، حاشیه و جزئیات بنفش همان‌طور که طراحی شده دیده شود. */
 :global(:root[data-theme="light"]) .max {
   --ink: #070c18;
-  --dark-navy: #05173d;
-  --navy: #0a2a66;
-  --navy-bright: #1e4fb8;
   --surface: #0f1626;
   --surface-raised: #151e32;
   --surface-sunken: #05090f;
@@ -628,9 +624,9 @@
   --text: #f3f6fb;
   --text-secondary: #a3afc2;
   --text-muted: #77839a;
-  --gold: #f0b429;
-  --gold-soft: #ffd45e;
-  --gold-deep: #c8940a;
-  --on-gold: #241a00;
+  /* پله‌های بنفشِ تم تیره، تا کارت در تم روشن هم بنفشِ مشکی بماند */
+  --violet: #6d4bb0;
+  --violet-soft: #b9a0ec;
+  --violet-deep: #14101f;
   --hover-tint: rgba(255, 255, 255, 0.05);
 }

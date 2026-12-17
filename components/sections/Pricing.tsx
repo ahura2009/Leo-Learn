@@ -1,4 +1,22 @@
-import { Check } from "lucide-react";
+import {
+  BatteryCharging,
+  BookOpen,
+  Check,
+  CheckCheck,
+  Crown,
+  Gift,
+  Infinity as InfinityIcon,
+  Library,
+  Medal,
+  Palette,
+  PlayCircle,
+  RefreshCw,
+  Trophy,
+  Users,
+  Video,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaLink } from "@/components/ui/CtaLink";
 import { PLANS } from "@/lib/plans";
@@ -9,13 +27,31 @@ import styles from "./Pricing.module.css";
    (`lib/plans`) می‌آیند.
 
    طرح: هر پلن هویت خودش را دارد — Free آرام و بی‌رنگ، Plus با حاشیهٔ
-   طلایی و دکمهٔ پر به‌عنوان پیشنهاد ما، Max سرمه‌ایِ تیره با حاشیهٔ
-   طلایی. کارت‌ها فقط نام، قیمت، فهرست امکانات و دکمه را دارند؛ بدون
-   نشان کنار نام، بدون خط توضیح زیر نام و قیمت و بدون «مشاهدهٔ همهٔ
-   امکانات». زیر کارت‌ها فقط متنِ لینک‌مانند «مقایسهٔ پلن‌ها» نشسته؛
-   صفحهٔ مقایسه هنوز ساخته نشده است. */
+   طلایی و دکمهٔ پر به‌عنوان پیشنهاد ما، Max بنفشِ مشکی با حاشیه و
+   جزئیات بنفش. کارت‌ها فقط نام، قیمت، فهرست امکانات و دکمه را دارند؛
+   هر امکان آیکون مرتبط خودش را دارد. زیر کارت‌ها فقط متنِ لینک‌مانند
+   «مقایسهٔ پلن‌ها» نشسته؛ صفحهٔ مقایسه هنوز ساخته نشده است. */
 
 const BADGES: Partial<Record<string, string>> = { plus: "پیشنهاد ما" };
+
+/* آیکون هر امکان؛ کلیدها همان متن‌های فهرست `lib/plans` هستند */
+const FEATURE_ICONS: Record<string, LucideIcon> = {
+  "فصل اول": BookOpen,
+  "رقابت در لیگ": Trophy,
+  "پر شدن نیرو در ۴۸ ساعت": Zap,
+  "تمامی فصل‌ها": Library,
+  "تشکیل باشگاه": Users,
+  "شخصی‌سازی پروفایل": Palette,
+  "تمامی امکانات Free": CheckCheck,
+  "شرکت در لیگ جاودانگان": Medal,
+  "پر شدن نیرو در ۱۲ ساعت": BatteryCharging,
+  "تماشای قسمت‌های قبلی": PlayCircle,
+  "گفت‌وگوی تصویری": Video,
+  "نیروی بی‌نهایت": InfinityIcon,
+  "مرور شخصی‌سازی‌شده": RefreshCw,
+  "بونوس‌های ویژه": Gift,
+  "تشکیل باشگاه جاودانگان": Crown,
+};
 
 export function Pricing() {
   return (
@@ -58,18 +94,22 @@ export function Pricing() {
                 <hr className={styles.rule} />
 
                 <ul className={styles.features}>
-                  {plan.features.map((feature) => (
-                    <li key={feature} className={styles.feature}>
-                      <span className={styles.featureIcon} aria-hidden="true">
-                        <Check size={17} strokeWidth={2.2} />
-                      </span>
-                      <span className={styles.featureBody}>
-                        <span className={styles.featureTitle}>
-                          <span className={styles.featureText}>{feature}</span>
+                  {plan.features.map((feature) => {
+                    const Icon = FEATURE_ICONS[feature] ?? Check;
+
+                    return (
+                      <li key={feature} className={styles.feature}>
+                        <span className={styles.featureIcon} aria-hidden="true">
+                          <Icon size={18} strokeWidth={1.9} />
                         </span>
-                      </span>
-                    </li>
-                  ))}
+                        <span className={styles.featureBody}>
+                          <span className={styles.featureTitle}>
+                            <span className={styles.featureText}>{feature}</span>
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 <CtaLink
