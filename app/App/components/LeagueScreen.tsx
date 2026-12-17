@@ -78,9 +78,7 @@ export function LeagueScreen() {
     <div className={l.league} data-league={league.id}>
       {state.pending && <ResultBanner result={state.pending} />}
 
-      <LeagueHero view={view} now={now} />
-
-      <StandingPanel view={view} state={state} />
+      <LeagueTop view={view} now={now} />
 
       <LeagueLadder currentId={league.id} />
 
@@ -165,141 +163,31 @@ function ResultBanner({ result }: { result: PeriodResult }) {
   );
 }
 
-/* ---------- کارت اصلی لیگ ---------- */
+/* ---------- بالای صفحه: نشان بزرگ لیگ فعلی ---------- */
 
-function LeagueHero({ view, now }: { view: StandingSummary; now: number }) {
-  const { league, period } = view;
-  const elapsed = Math.max(0, Math.min(1, (now - period.start) / (period.end - period.start)));
-  const left = remainingLabel(period.end - now);
-
+function LeagueTop({ view, now }: { view: StandingSummary; now: number }) {
+  const { league, period, me, weeklyXp } = view;
   return (
-    <section className={l.hero} aria-labelledby="league-title">
-      {league.id === "eternals" && <div className={l.eternalSky} aria-hidden="true" />}
-      <div className={l.heroMain}>
-        <LeagueEmblem league={league.id} size={88} className={l.heroEmblem} />
-        <div className={l.heroText}>
-          <p className={l.heroKicker}>لیگ {fa(league.tier)} از {fa(LEAGUES.length)}</p>
-          <h1 id="league-title" className={l.heroName}>
-            {league.name}
-          </h1>
-          <p className={l.heroLatin} dir="ltr">
-            {league.latin}
-          </p>
-          <p className={l.heroTag}>{league.tagline}</p>
-        </div>
+    <header className={l.top}>
+      <div className={l.topHalo}>
+        <LeagueEmblem league={league.id} size={116} className={l.topEmblem} />
       </div>
-
-      <div className={l.timer}>
-        <div className={l.timerRow}>
-          <span className={l.timerLabel}>
-            <svg aria-hidden="true">
-              <use href="#i-clock" />
-            </svg>
-            تا پایان هفته
-          </span>
-          <b className={l.timerValue}>{left}</b>
-        </div>
-        <div
-          className={l.weekBar}
-          role="progressbar"
-          aria-label="گذشت زمان هفته"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(elapsed * 100)}
-        >
-          <span className={l.weekFill} style={{ width: `${elapsed * 100}%` }} />
-        </div>
-        <p className={l.periodRange}>{formatPeriodRange(period)}</p>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- جایگاه تو ---------- */
-
-const ZONE_LABEL: Record<string, string> = {
-  promote: "منطقهٔ ارتقا",
-  champion: "قهرمانان هفته",
-  safe: "منطقهٔ امن",
-  demote: "منطقهٔ سقوط",
-};
-
-function StandingPanel({ view, state }: { view: StandingSummary; state: LeagueState }) {
-  const { league, me, weeklyXp, zone, next, ranksToPromotion, xpToNextAbove, prev } = view;
-  const pos = (me.rank - 0.5) / league.cohort;
-  const activePower = activePowerOf(state);
-
-  let advice: string;
-  if (league.id === "eternals") {
-    if (zone === "champion") {
-      advice = `جزو ${fa(CHAMPION_ZONE)} نفر اول جاودانانی؛ همین‌جا بمان تا عنوان قهرمان هفته را نگه داری.`;
-    } else if (zone === "demote") {
-      advice =
-        activePower === "shield"
-          ? "در منطقهٔ سقوط هستی، ولی سپر جاودان فعال است و همین‌طور نگهت می‌دارد."
-          : `در منطقهٔ سقوط هستی؛ برای ماندن در جاودانان باید از ${fa(league.demote)} نفر آخر جلو بزنی.`;
-    } else {
-      advice = `در جاودانان امنی؛ برای قهرمانی هفته به ${fa(CHAMPION_ZONE)} نفر اول برس.`;
-    }
-  } else if (zone === "promote") {
-    advice = `در منطقهٔ ارتقایی هستی! تا پایان هفته همین‌جا بمان تا به لیگ ${next!.name} بروی.`;
-  } else if (zone === "demote") {
-    advice = `در منطقهٔ سقوط هستی؛ باید از ${fa(league.demote)} نفر آخر جلو بزنی تا در ${league.name} بمانی.`;
-  } else {
-    advice = `برای رفتن به لیگ ${next!.name} باید به ${fa(league.promote)} نفر اول برسی — ${fa(ranksToPromotion)} رتبه بالاتر.`;
-  }
-
-  const promoteWidth = league.promote > 0 ? (league.promote / league.cohort) * 100 : (CHAMPION_ZONE / league.cohort) * 100;
-  const demoteWidth = league.demote > 0 ? (league.demote / league.cohort) * 100 : 0;
-
-  return (
-    <section className={l.standing} aria-label="جایگاه تو">
-      <div className={l.standingGrid}>
-        <div className={l.stat}>
-          <span className={l.statLabel}>رتبهٔ تو</span>
-          <b className={l.statValue}>
-            {fa(me.rank)}
-            <i className={l.statOf}>از {fa(league.cohort)}</i>
-          </b>
-        </div>
-        <div className={l.stat}>
-          <span className={l.statLabel}>XP این هفته</span>
-          <b className={l.statValue}>
-            {fa(weeklyXp)}
-            <i className={l.statOf}>XP</i>
-          </b>
-        </div>
-        <div className={l.stat}>
-          <span className={l.statLabel}>تا لیگ بعد</span>
-          <b className={l.statValueSmall}>
-            {league.id === "eternals" ? "آخرین لیگ" : next!.name}
-          </b>
-        </div>
-      </div>
-
-      <div className={l.gauge} aria-hidden="true">
-        <span className={l.gaugePromote} style={{ width: `${promoteWidth}%` }} data-kind={league.id === "eternals" ? "champion" : "promote"} />
-        {demoteWidth > 0 && <span className={l.gaugeDemote} style={{ width: `${demoteWidth}%` }} />}
-        <span className={l.gaugeMark} style={{ insetInlineStart: `${pos * 100}%` }} />
-      </div>
-      <div className={l.gaugeLabels} aria-hidden="true">
-        <span>۱</span>
-        <span>{fa(league.cohort)}</span>
-      </div>
-
-      <div className={l.zoneRow}>
-        <span className={l.zoneChip} data-zone={zone}>
-          {ZONE_LABEL[zone]}
-        </span>
-        {xpToNextAbove !== null && xpToNextAbove > 0 && (
-          <span className={l.xpGap}>{fa(xpToNextAbove)} XP تا نفر بالایی</span>
-        )}
-      </div>
-      <p className={l.advice}>{advice}</p>
-      {prev && zone === "promote" && league.id !== "rookie" && (
-        <p className={l.adviceSub}>مراقب باش: اگر به پنج نفر آخر بیفتی به لیگ {prev.name} برمی‌گردی.</p>
-      )}
-    </section>
+      <h1 id="league-title" className={l.topName}>
+        {league.name}
+      </h1>
+      <p className={l.topSub}>
+        <span dir="ltr">{league.latin}</span>
+        <i aria-hidden="true">·</i>
+        <span>لیگ {fa(league.tier)} از {fa(LEAGUES.length)}</span>
+      </p>
+      <p className={l.topMeta}>
+        <span>رتبهٔ {fa(me.rank)} از {fa(league.cohort)}</span>
+        <i aria-hidden="true">·</i>
+        <span>{fa(weeklyXp)} XP این هفته</span>
+        <i aria-hidden="true">·</i>
+        <span>{remainingLabel(period.end - now)} تا پایان</span>
+      </p>
+    </header>
   );
 }
 
@@ -319,7 +207,7 @@ function LeagueLadder({ currentId }: { currentId: string }) {
             aria-label={def.name}
             aria-current={cur ? "true" : undefined}
           >
-            <LeagueEmblem league={def.id} size={cur ? 36 : 24} />
+            <LeagueEmblem league={def.id} size={cur ? 54 : 22} />
           </li>
         );
       })}
