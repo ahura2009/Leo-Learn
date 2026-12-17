@@ -25,6 +25,8 @@ type StoredAccount = {
   phone: string;
   /** null یعنی حساب بدون رمز ساخته شده و باید از مسیر بازیابی رمز عبور کند */
   passwordHash: string | null;
+  /** بعد از ثبت‌نام روشن است تا صفحهٔ ساخت رمز یک بار باز شود */
+  passwordPromptPending?: boolean;
   createdAt: string;
 };
 
@@ -115,6 +117,8 @@ function isAccount(value: unknown): value is StoredAccount {
     typeof item.name === "string" &&
     typeof item.phone === "string" &&
     (typeof item.passwordHash === "string" || item.passwordHash === null) &&
+    (item.passwordPromptPending === undefined ||
+      typeof item.passwordPromptPending === "boolean") &&
     typeof item.createdAt === "string"
   );
 }
@@ -318,6 +322,7 @@ export async function verifySignUp(input: {
     name: challenge.name ?? "",
     phone: challenge.phone,
     passwordHash: null,
+    passwordPromptPending: true,
     createdAt: new Date().toISOString(),
   };
   saveAccounts([...list, account]);
@@ -400,6 +405,52 @@ export async function signOut(): Promise<void> {
     /* بی‌صدا */
   }
   emitSession();
+}
+
+/* ---------- ساخت رمز بعد از ثبت‌نام ---------- */
+
+function currentAccount(): StoredAccount | null {
+  const current = ensureSession();
+  if (!current) return null;
+  return ensureAccounts().find((item) => item.id === current.userId) ?? null;
+}
+
+/** آیا بعد از ثبت‌نام باید صفحهٔ ساخت رمز باز شود؟ */
+export function needsPasswordPrompt(): boolean {
+  const account = currentAccount();
+  if (!account || account.passwordHash) return false;
+  return account.passwordPromptPending !== false;
+}
+
+/** صفحهٔ ساخت رمز باز شده — دیگر خودکار بازش نکن (چه رمز بگذارد چه «بعداً»). */
+export function dismissPasswordPrompt(): void {
+  const account = currentAccount();
+  if (!account || account.passwordPromptPending === false) return;
+  saveAccounts(
+    ensureAccounts().map((item) =>
+      item.id === account.id ? { ...item, passwordPromptPending: false } : item,
+    ),
+  );
+}
+
+/** گذاشتن رمز برای حساب واردشده (کاربر از قبل با نشست ثبت‌نام وارد شده است). */
+export async function setPassword(input: { password: string }): Promise<AuthUser> {
+  const account = currentAccount();
+  if (!account) throw new AuthApiError("NOT_SIGNED_IN");
+  if (!isPasswordValid(input.password, account.phone)) {
+    throw new AuthApiError("PASSWORD_INVALID");
+  }
+
+  const passwordHash = await hashSecret(account.phone, input.password);
+  const updated: StoredAccount = {
+    ...account,
+    passwordHash,
+    passwordPromptPending: false,
+  };
+  saveAccounts(
+    ensureAccounts().map((item) => (item.id === account.id ? updated : item)),
+  );
+  return userFrom(updated);
 }
 
 /** فقط برای نمایش در نسخهٔ آزمایشی: کد تأییدی که باید پیامک می‌شد. */

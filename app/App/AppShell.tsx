@@ -18,6 +18,7 @@ import {
   unitOfEpisode,
 } from "./lib/home-state";
 import { leagueAward } from "./lib/league-store";
+import { usePasswordPrompt } from "./lib/auth/usePasswordPrompt";
 import { applyTheme, readTheme, serverTheme, subscribeTheme } from "./lib/theme";
 import home from "./home.module.css";
 import shell from "./shell.module.css";
@@ -60,6 +61,9 @@ export function AppShell() {
   const [busy, setBusy] = useState(false);
 
   const theme = useSyncExternalStore(subscribeTheme, readTheme, serverTheme);
+
+  /* ده ثانیه بعد از ورودِ کاربر تازه‌ثبت‌نام‌شده به خانهٔ اپ، صفحهٔ ساخت رمز باز می‌شود */
+  usePasswordPrompt();
 
   const shellRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLElement>(null);

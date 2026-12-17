@@ -33,6 +33,7 @@ export type AuthErrorCode =
   | "RATE_LIMITED"
   | "CHALLENGE_NOT_FOUND"
   | "INVALID_CREDENTIALS"
+  | "NOT_SIGNED_IN"
   | "UNKNOWN";
 
 export class AuthApiError extends Error {
@@ -77,6 +78,8 @@ export function defaultMessage(code: AuthErrorCode): string {
       return "این درخواست معتبر نیست یا منقضی شده است. از اول شروع کن.";
     case "INVALID_CREDENTIALS":
       return "شمارهٔ موبایل یا رمز عبور درست نیست.";
+    case "NOT_SIGNED_IN":
+      return "نشستت پیدا نشد. دوباره وارد شو.";
     default:
       return "خطای غیرمنتظره‌ای رخ داد. دوباره تلاش کن.";
   }
