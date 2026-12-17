@@ -17,19 +17,22 @@ import {
   statusesFor,
   unitOfEpisode,
 } from "./lib/home-state";
+import { leagueAward } from "./lib/league-store";
 import { applyTheme, readTheme, serverTheme, subscribeTheme } from "./lib/theme";
 import home from "./home.module.css";
 import shell from "./shell.module.css";
 import { BottomNav, TABS, type TabId } from "./components/BottomNav";
 import { FxLayer, type BurstFx, type FlyFx } from "./components/FxLayer";
 import { IconSprite } from "./components/IconSprite";
+import { LeagueScreen } from "./components/LeagueScreen";
 import { LearningPath } from "./components/LearningPath";
+import { ProfileSheet } from "./components/ProfileSheet";
 import { SeasonBar } from "./components/SeasonBar";
 import { LessonSheet, MoreSheet, ScoreSheet } from "./components/Sheets";
 import { TopBar } from "./components/TopBar";
 import { UiIcon, type IconName } from "./components/UiIcon";
 
-type SheetId = "more" | "score" | null;
+type SheetId = "more" | "score" | "profile" | null;
 type Point = { x: number; y: number };
 
 const EPISODES_BY_NUMBER = new Map<number, Episode>(SEASON_ONE_EPISODES.map((e) => [e.number, e]));
@@ -177,7 +180,10 @@ export function AppShell() {
         return;
       }
       const after = homeReducer(before, { type: "completeEpisode", number });
-      const gain = after.xp - before.xp;
+      const base = after.xp - before.xp;
+      /* همان XP در دفتر لیگ ثبت می‌شود؛ قدرت «ضریب طلایی» جاودانان ممکن است اضافه‌اش کند */
+      const leagueGain = leagueAward(base, "lesson", number);
+      const gain = Math.max(base, leagueGain);
       dispatch({ type: "completeEpisode", number });
       celebrateNode(number, gain);
       later(() => setBusy(false), 1050);
@@ -192,7 +198,9 @@ export function AppShell() {
       return;
     }
     const after = homeReducer(before, { type: "completeSpecial" });
-    const gain = after.xp - before.xp;
+    const base = after.xp - before.xp;
+    const leagueGain = leagueAward(base, "special", SPECIAL_EPISODE.number);
+    const gain = Math.max(base, leagueGain);
     dispatch({ type: "completeSpecial" });
     celebrateNode(SPECIAL_EPISODE.number, gain);
     later(() => setBusy(false), 1050);
@@ -261,6 +269,7 @@ export function AppShell() {
           scoreOpen={sheet === "score"}
           bumpLevel={bumpLevel}
           avatarRef={avatarRef}
+          onOpenProfile={() => setSheet((s) => (s === "profile" ? null : "profile"))}
         />
 
         {activeTab === "home" ? (
@@ -307,7 +316,11 @@ export function AppShell() {
             }}
           >
             <div className={home.pane}>
-              <ComingSoon tab={news} onHome={() => selectTab("home")} />
+              {activeTab === "league" ? (
+                <LeagueScreen />
+              ) : (
+                <ComingSoon tab={news} onHome={() => selectTab("home")} />
+              )}
             </div>
           </main>
         )}
@@ -324,6 +337,11 @@ export function AppShell() {
         />
 
         <MoreSheet open={sheet === "more"} onClose={() => setSheet(null)} />
+        <ProfileSheet
+          open={sheet === "profile"}
+          onClose={() => setSheet(null)}
+          onGoLeague={() => selectTab("league")}
+        />
         <ScoreSheet open={sheet === "score"} score={state.score} />
         <LessonSheet
           open={lesson.open}

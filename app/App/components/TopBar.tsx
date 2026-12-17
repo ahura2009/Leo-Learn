@@ -18,6 +18,7 @@ type Props = {
   /** XP تازه اضافه شده — آواتار بالا می‌پرد */
   bumpLevel: boolean;
   avatarRef?: Ref<HTMLButtonElement>;
+  onOpenProfile?: () => void;
 };
 
 /* نوار بالا: پروفایل (بدون نام)، سپس از راست به چپ امتیاز انگلیسی،
@@ -30,6 +31,7 @@ export function TopBar({
   scoreOpen,
   bumpLevel,
   avatarRef,
+  onOpenProfile,
 }: Props) {
   const themeLabel = theme === "dark" ? "رفتن به تم روشن" : "رفتن به تم تاریک";
 
@@ -40,6 +42,8 @@ export function TopBar({
         className={`${shell.avatar} ${bumpLevel ? shell.avatarBump : ""}`}
         type="button"
         aria-label="پروفایل"
+        aria-haspopup="dialog"
+        onClick={onOpenProfile}
       >
         <Image
           src={assetPath("/images/avatars/avatar-03.webp")}

@@ -1,0 +1,1185 @@
+/* صفحهٔ لیگ: هویت نُه لیگ، کارت اصلی، جایگاه، نردبان، جدول، قدرت‌های
+   جاودانان و شیت پروفایل. رنگ هر لیگ از متغیرهای data-league می‌آید که
+   همه از توکن‌های برند ساخته شده‌اند؛ متن سفید روی هر نُه رنگ کنتراست
+   کافی دارد. */
+
+:global([data-league="rookie"]) {
+  --lg: color-mix(in srgb, var(--ll-green) 64%, black);
+}
+:global([data-league="bronze"]) {
+  --lg: color-mix(in srgb, var(--ll-orange) 60%, black);
+}
+:global([data-league="silver"]) {
+  --lg: color-mix(in srgb, var(--ll-sky) 12%, color-mix(in srgb, white 38%, black));
+}
+:global([data-league="gold"]) {
+  --lg: color-mix(in srgb, var(--ll-sunny) 54%, black);
+}
+:global([data-league="platinum"]) {
+  --lg: color-mix(in srgb, color-mix(in srgb, var(--ll-sky) 82%, white) 60%, black);
+}
+:global([data-league="emerald"]) {
+  --lg: color-mix(in srgb, color-mix(in srgb, var(--ll-green) 70%, var(--ll-sky)) 64%, black);
+}
+:global([data-league="ruby"]) {
+  --lg: color-mix(in srgb, var(--ll-coral) 70%, black);
+}
+:global([data-league="diamond"]) {
+  --lg: color-mix(in srgb, var(--ll-sky) 69%, black);
+}
+:global([data-league="eternals"]) {
+  --lg: var(--ll-primary);
+  --lg-accent: var(--ll-sunny);
+}
+:global([data-league]) {
+  --lg-deep: color-mix(in srgb, var(--lg) 62%, black);
+  --lg-lite: color-mix(in srgb, var(--lg) 45%, var(--ll-on-primary));
+  --lg-soft: color-mix(in srgb, var(--lg) 16%, var(--ll-surface));
+  --lg-ink: var(--ll-on-primary);
+}
+
+.emblem {
+  display: block;
+  flex: none;
+}
+.emblemEternal {
+  animation: eternalGlow 3.4s ease-in-out infinite;
+}
+@keyframes eternalGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--ll-sunny) 55%, transparent));
+  }
+}
+
+/* ---------- قالب صفحه ---------- */
+
+.league {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px 34px;
+}
+.loading {
+  padding: 80px 0;
+  text-align: center;
+  color: var(--ll-text-3);
+  font-size: 13px;
+}
+
+/* ---------- پیام پایان دوره ---------- */
+
+.result {
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  border-inline-start: 4px solid var(--ll-green);
+  animation: resultIn 0.45s var(--ll-ease-spring) both;
+}
+.result[data-outcome="demoted"] {
+  border-inline-start-color: var(--ll-coral);
+}
+.result[data-outcome="stayed"] {
+  border-inline-start-color: var(--ll-border-strong);
+}
+.result[data-outcome="champion"],
+.result[data-outcome="protected"] {
+  border-inline-start-color: var(--ll-sunny);
+}
+@keyframes resultIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.resultHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.resultText {
+  flex: 1;
+  min-width: 0;
+}
+.resultKicker {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ll-text-3);
+}
+.resultTitle {
+  margin: 1px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.resultMeta {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ll-text-2);
+}
+.resultClose {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ll-surface-2);
+  border: 1px solid var(--ll-border);
+  color: var(--ll-text-2);
+  appearance: none;
+  cursor: pointer;
+}
+.resultClose svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+.resultClose:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+}
+.resultNote {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ll-text-2);
+}
+
+/* ---------- کارت اصلی لیگ ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 16px 14px;
+  border-radius: var(--ll-r-xl);
+  background: var(--lg);
+  color: var(--lg-ink);
+  box-shadow: 0 4px 0 var(--lg-deep);
+  transition: background-color 0.35s var(--ll-ease);
+}
+.league[data-league="eternals"] .hero {
+  border: 1px solid color-mix(in srgb, var(--ll-sunny) 45%, transparent);
+  box-shadow:
+    0 4px 0 var(--ll-primary-press),
+    0 0 0 1px color-mix(in srgb, var(--ll-sunny) 18%, transparent);
+}
+.eternalSky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--ll-sunny) 75%, transparent) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1px, transparent 1.5px);
+  background-size:
+    48px 48px,
+    31px 31px;
+  background-position:
+    9px 7px,
+    17px 19px;
+}
+.heroMain {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.heroEmblem {
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.2));
+  animation: emblemIn 0.5s var(--ll-ease-spring) both;
+}
+@keyframes emblemIn {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.heroText {
+  min-width: 0;
+}
+.heroKicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.84;
+}
+.heroName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 1.3;
+  color: var(--lg-ink);
+}
+.heroLatin {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.5;
+  opacity: 0.78;
+}
+.heroTag {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  opacity: 0.92;
+}
+.timer {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid color-mix(in srgb, var(--lg-ink) 22%, transparent);
+}
+.timerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.timerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.9;
+}
+.timerLabel svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+.timerValue {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.league[data-league="eternals"] .timerValue {
+  color: var(--ll-sunny);
+}
+.weekBar {
+  height: 8px;
+  margin-top: 9px;
+  border-radius: var(--ll-r-pill);
+  background: color-mix(in srgb, var(--lg-ink) 22%, transparent);
+  overflow: hidden;
+}
+.weekFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lg-ink);
+  opacity: 0.92;
+  transition: width 0.6s var(--ll-ease);
+}
+.league[data-league="eternals"] .weekFill {
+  background: var(--ll-sunny);
+  opacity: 1;
+}
+.periodRange {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+/* ---------- جایگاه تو ---------- */
+
+.standing {
+  padding: 14px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.standingGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 0.9fr;
+  gap: 6px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.stat + .stat {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--ll-border);
+}
+.statLabel {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ll-text-3);
+  white-space: nowrap;
+}
+.statValue {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ll-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.statOf {
+  margin-inline-start: 4px;
+  font-style: normal;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--ll-text-3);
+}
+.statValueSmall {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 14.5px;
+  line-height: 2;
+  color: var(--ll-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* نوار رتبه: ناحیهٔ ارتقا سمت راست، سقوط سمت چپ، نشانگر جای تو */
+.gauge {
+  position: relative;
+  height: 12px;
+  margin-top: 16px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-border);
+}
+.gaugePromote,
+.gaugeDemote {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.gaugePromote {
+  inset-inline-start: 0;
+  border-radius: var(--ll-r-pill);
+  background: var(--lg);
+}
+.gaugePromote[data-kind="champion"] {
+  background: var(--ll-sunny-deep);
+}
+.gaugeDemote {
+  inset-inline-end: 0;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-coral);
+  opacity: 0.85;
+}
+.gaugeMark {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ll-text);
+  border: 3px solid var(--ll-surface);
+  box-shadow: 0 0 0 1.5px var(--ll-text);
+  transform: translate(50%, -50%);
+  transition: inset-inline-start 0.5s var(--ll-ease-spring);
+}
+.gaugeLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 10.5px;
+  color: var(--ll-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.zoneRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.zoneChip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.zoneChip[data-zone="promote"] {
+  background: var(--ll-green-soft);
+  color: var(--ll-green-ink);
+}
+.zoneChip[data-zone="champion"] {
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+}
+.zoneChip[data-zone="demote"] {
+  background: var(--ll-coral-soft);
+  color: var(--ll-coral-ink);
+}
+.xpGap {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ll-text-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.advice {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ll-text-2);
+}
+.adviceSub {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ll-text-3);
+}
+
+/* ---------- نردبان نُه لیگ ---------- */
+
+.ladder {
+  list-style: none;
+  margin: 0;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.ladderStep {
+  display: grid;
+  place-items: center;
+  opacity: 0.46;
+  transition:
+    opacity 0.3s var(--ll-ease),
+    transform 0.3s var(--ll-ease-spring);
+}
+.ladderStep[data-state="past"] {
+  opacity: 0.78;
+}
+.ladderStep[data-state="now"] {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+/* ---------- جدول رتبه‌بندی ---------- */
+
+.board {
+  padding: 12px 0 6px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  overflow: clip;
+}
+.boardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px 8px;
+}
+.boardTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.boardSub {
+  margin: 1px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ll-text-3);
+}
+.boardRule {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-green-soft);
+  color: var(--ll-green-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+}
+.boardRule i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ll-green);
+  animation: livePulse 2s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.zoneDivider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--ll-green-soft);
+  color: var(--ll-green-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.zoneDivider svg {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.zoneDivider[data-kind="champion"] {
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+}
+.zoneDivider[data-kind="demote"] {
+  background: var(--ll-coral-soft);
+  color: var(--ll-coral-ink);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 14px;
+}
+.row + .row,
+.zoneDivider + .row {
+  border-top: 1px solid color-mix(in srgb, var(--ll-border) 65%, transparent);
+}
+.row[data-you="true"] {
+  position: sticky;
+  bottom: 6px;
+  z-index: 2;
+  margin: 4px 8px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--lg);
+  border-radius: 13px;
+  background: var(--lg-soft);
+  box-shadow: var(--ll-shadow-md);
+}
+.row[data-you="true"] + .row,
+.row[data-you="true"] + .zoneDivider {
+  border-top: 0;
+}
+.rank {
+  flex: none;
+  width: 22px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ll-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.row[data-zone="promote"] .rank,
+.row[data-zone="champion"] .rank {
+  color: var(--ll-text);
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  overflow: hidden;
+}
+.avatarYou img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.av0 {
+  background: var(--ll-green-soft);
+  color: var(--ll-green-ink);
+}
+.av1 {
+  background: var(--ll-sky-soft);
+  color: var(--ll-sky-ink);
+}
+.av2 {
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+}
+.av3 {
+  background: var(--ll-coral-soft);
+  color: var(--ll-coral-ink);
+}
+.av4 {
+  background: var(--ll-orange-soft);
+  color: var(--ll-orange-ink);
+}
+.av5 {
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary-ink);
+}
+.av6 {
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+}
+.av7 {
+  background: color-mix(in srgb, var(--ll-sunny-soft) 55%, var(--ll-sky-soft));
+  color: var(--ll-orange-ink);
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.nameText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ll-text);
+}
+.youChip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: var(--ll-r-pill);
+  background: var(--lg);
+  color: var(--lg-ink);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 10.5px;
+  line-height: 1;
+}
+.xp {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--ll-text);
+  font-variant-numeric: tabular-nums;
+}
+.xp i {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 10.5px;
+  color: var(--ll-text-3);
+}
+
+/* ---------- قدرت‌های جاودانان ---------- */
+
+.powers,
+.history {
+  padding: 14px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+}
+.kicker {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ll-text-3);
+}
+.sectionTitle {
+  margin: 2px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.sectionLead {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ll-text-2);
+}
+.powerList {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.powerCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 10px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface-2);
+  border: 1.5px solid transparent;
+  transition:
+    border-color 0.3s var(--ll-ease),
+    background-color 0.3s var(--ll-ease);
+}
+.powerCard[data-active="true"] {
+  border-color: var(--ll-sunny);
+  background: var(--ll-sunny-soft);
+  animation: powerOn 0.45s var(--ll-ease-spring);
+}
+@keyframes powerOn {
+  0% {
+    transform: scale(0.97);
+  }
+  60% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.powerIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--ll-surface);
+  color: var(--ll-primary-ink);
+}
+.powerCard[data-active="true"] .powerIcon {
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+}
+.powerIcon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.powerBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.powerTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.powerSummary {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ll-text-2);
+}
+.powerDetail {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--ll-text-3);
+}
+.powerCard[data-active="true"] .powerDetail {
+  color: var(--ll-text-2);
+}
+.powerOn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.powerOn svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+.powerBtn {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ll-border-strong);
+  background: var(--ll-surface);
+  color: var(--ll-primary-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    border-color var(--ll-dur-base) var(--ll-ease),
+    transform var(--ll-dur-fast) var(--ll-ease);
+}
+.powerBtn:hover:not(:disabled) {
+  border-color: var(--ll-primary-ink);
+}
+.powerBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.powerBtn:focus-visible {
+  outline: 2px solid var(--ll-sky);
+  outline-offset: 2px;
+}
+.powerBtn:disabled {
+  opacity: 0.6;
+  color: var(--ll-text-3);
+  border-color: var(--ll-border);
+  cursor: default;
+}
+.powerHint {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ll-text-2);
+}
+
+/* دعوت به جاودانان برای لیگ‌های پایین‌تر */
+.tease {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: var(--ll-r-lg);
+  background: var(--ll-surface);
+  border: 1px dashed color-mix(in srgb, var(--ll-sunny) 60%, var(--ll-border-strong));
+}
+.teaseBody {
+  min-width: 0;
+}
+.teaseTitle {
+  margin: 2px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ll-text);
+}
+.teaseLead {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--ll-text-2);
+}
+
+/* ---------- سابقه ---------- */
+
+.histList {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.histRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.histText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.histText b {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ll-text);
+}
+.histText span {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ll-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.histOutcome {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--ll-r-pill);
+  background: var(--ll-surface-2);
+  color: var(--ll-text-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+}
+.histOutcome[data-outcome="promoted"] {
+  background: var(--ll-green-soft);
+  color: var(--ll-green-ink);
+}
+.histOutcome[data-outcome="demoted"] {
+  background: var(--ll-coral-soft);
+  color: var(--ll-coral-ink);
+}
+.histOutcome[data-outcome="champion"],
+.histOutcome[data-outcome="protected"] {
+  background: var(--ll-sunny-soft);
+  color: var(--ll-sunny-ink);
+}
+
+.localNote {
+  margin: 2px 4px 0;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--ll-text-3);
+  text-align: center;
+}
+
+/* ---------- شیت پروفایل ---------- */
+
+.profileHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profileAvatar {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--ll-border);
+}
+.profileAvatar img {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+}
+.profileWho {
+  min-width: 0;
+}
+.profileNameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.profileName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.nameEmblem {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+.profileLeague {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border-radius: var(--ll-r-pill);
+  background: var(--lg-soft);
+  border: 1px solid color-mix(in srgb, var(--lg) 38%, var(--ll-border));
+  color: var(--ll-text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.profileLeague i {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--ll-text-3);
+}
+.profilePower {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-sunny-soft);
+  border: 1px solid color-mix(in srgb, var(--ll-sunny) 45%, transparent);
+}
+.profilePower[data-has="false"] {
+  background: var(--ll-surface-2);
+  border-color: var(--ll-border);
+}
+.profilePowerIc {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--ll-sunny);
+  color: var(--ll-primary-press);
+}
+.profilePower[data-has="false"] .profilePowerIc {
+  background: var(--ll-surface);
+  color: var(--ll-text-3);
+}
+.profilePowerIc svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.profilePowerBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.profilePowerName {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ll-text);
+}
+.profilePowerDesc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ll-text-2);
+}
+.profileStats {
+  display: flex;
+  margin-top: 12px;
+  border-radius: var(--ll-r-md);
+  background: var(--ll-surface-2);
+  overflow: hidden;
+}
+.profileStat {
+  flex: 1;
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+}
+.profileStat + .profileStat {
+  border-inline-start: 1px solid var(--ll-border);
+}
+.profileStat b {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--ll-text);
+  font-variant-numeric: tabular-nums;
+}
+.profileStat span {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ll-text-3);
+  white-space: nowrap;
+}
+.profileBtn {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblemEternal,
+  .result,
+  .heroEmblem,
+  .boardRule i,
+  .powerCard[data-active="true"] {
+    animation: none;
+  }
+  .weekFill,
+  .gaugeMark,
+  .ladderStep,
+  .powerCard,
+  .powerBtn {
+    transition: none;
+  }
+}
