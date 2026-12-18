@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طراحی صفحهٔ خانهٔ Leo Lern</title>
+<meta name="description" content="ماکت صفحهٔ خانهٔ اپ Leo Lern: کارت درس جاری، مسیر فصل و نوار پایین در دو تم تیره و روشن.">
+<style>
+/* ============================================================
+   ماکت صفحهٔ خانهٔ Leo Lern
+   توکن‌های داخل گوشی همان مقادیر app/design-system.css هستند
+   (--ll-* برای تم تیرهٔ پیش‌فرض و تم روشن). رنگ تازه‌ای اضافه نشده.
+   دادهٔ نمایش‌داده‌شده از وضعیت واقعی صفحهٔ خانهٔ اپ است:
+   امتیاز ۱۲، زنجیرهٔ ۴، قدرت ۶۵ از ۱۰۰، سه قسمت تمام‌شده و
+   قسمت جاری ۴ «اهل کجایی؟» با ۶۰٪ پیشرفت.
+   ============================================================ */
+
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Dana"; src: url("../fonts/Dana-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+
+/* ---------- پایهٔ صفحهٔ نمایش (بیرون گوشی‌ها) ---------- */
+:root {
+  --font-heading: "Dana", system-ui, sans-serif;
+  --font-body: "Vazirmatn", system-ui, sans-serif;
+  --navy: #00256f;
+  --navy-deep: #001a4d;
+  --yellow: #ffc800;
+  --board-bg: #f4f6f8;
+  --board-card: #ffffff;
+  --board-line: #e2e8ee;
+  --board-text: #263238;
+  --board-text-2: #52616b;
+  --board-text-3: #61707a;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--board-bg); }
+body {
+  margin: 0;
+  background: var(--board-bg);
+  color: var(--board-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; color: inherit; }
+
+/* ---------- توکن‌های اپ — عیناً از app/design-system.css ---------- */
+[data-theme="dark"] {
+  --ll-navy: #00256f;
+  --ll-r-sm: 12px; --ll-r-md: 16px; --ll-r-lg: 20px; --ll-r-xl: 26px; --ll-r-pill: 999px;
+
+  --ll-bg: #171717;
+  --ll-surface: #222222;
+  --ll-surface-2: #2c2c2c;
+  --ll-card: #222222;
+  --ll-input: #1f1f1f;
+  --ll-border: #333333;
+  --ll-border-strong: #474747;
+  --ll-text: #ffffff;
+  --ll-text-2: #c5d0d6;
+  --ll-text-3: #a3b4be;
+  --ll-primary: #00256f;
+  --ll-primary-hover: #0b3a9c;
+  --ll-primary-press: #001a4d;
+  --ll-on-primary: #ffffff;
+  --ll-primary-edge: rgba(143, 176, 255, 0.42);
+  --ll-primary-ink: #8fb0ff;
+  --ll-primary-soft: #273b5e;
+  --ll-green: #58cc02;
+  --ll-green-deep: #46a302;
+  --ll-green-ink: #7ed957;
+  --ll-green-soft: #1d3522;
+  --ll-sky: #1cb0f6;
+  --ll-sky-deep: #0e8fd0;
+  --ll-sky-ink: #38b6f6;
+  --ll-sky-soft: #163247;
+  --ll-sunny: #ffc800;
+  --ll-sunny-deep: #d9a400;
+  --ll-sunny-ink: #ffd23f;
+  --ll-sunny-soft: #3a3110;
+  --ll-orange: #ff9600;
+  --ll-orange-deep: #d97e00;
+  --ll-orange-ink: #ffa733;
+  --ll-orange-soft: #3a2812;
+  --ll-coral: #ff4b4b;
+  --ll-coral-deep: #d93a3a;
+  --ll-coral-ink: #ff8a8a;
+  --ll-coral-soft: #3a1f22;
+  --ll-shadow-xs: 0 1px 2px rgba(2, 8, 20, 0.45);
+  --ll-shadow-sm: 0 1px 2px rgba(2, 8, 20, 0.45), 0 4px 10px -6px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --ll-navy: #00256f;
+  --ll-r-sm: 12px; --ll-r-md: 16px; --ll-r-lg: 20px; --ll-r-xl: 26px; --ll-r-pill: 999px;
+
+  --ll-bg: #f7f7f7;
+  --ll-surface: #ffffff;
+  --ll-surface-2: #efefef;
+  --ll-card: #ffffff;
+  --ll-input: #ffffff;
+  --ll-border: #e6e6e6;
+  --ll-border-strong: #d2d2d2;
+  --ll-text: #263238;
+  --ll-text-2: #52616b;
+  --ll-text-3: #61707a;
+  --ll-primary: #00256f;
+  --ll-primary-hover: #0b3a9c;
+  --ll-primary-press: #001a4d;
+  --ll-on-primary: #ffffff;
+  --ll-primary-edge: transparent;
+  --ll-primary-ink: #00256f;
+  --ll-primary-soft: #e6edf8;
+  --ll-green: #58cc02;
+  --ll-green-deep: #46a302;
+  --ll-green-ink: #3a8a02;
+  --ll-green-soft: #eaf8dd;
+  --ll-sky: #1cb0f6;
+  --ll-sky-deep: #0e8fd0;
+  --ll-sky-ink: #097bb5;
+  --ll-sky-soft: #e3f5fe;
+  --ll-sunny: #ffc800;
+  --ll-sunny-deep: #e0a800;
+  --ll-sunny-ink: #8a6400;
+  --ll-sunny-soft: #fff6d6;
+  --ll-orange: #ff9600;
+  --ll-orange-deep: #d97e00;
+  --ll-orange-ink: #ad6100;
+  --ll-orange-soft: #fff0dd;
+  --ll-coral: #ff4b4b;
+  --ll-coral-deep: #e03a3a;
+  --ll-coral-ink: #c93434;
+  --ll-coral-soft: #ffe6e6;
+  --ll-shadow-xs: 0 1px 2px rgba(38, 52, 69, 0.06);
+  --ll-shadow-sm: 0 1px 2px rgba(38, 52, 69, 0.05), 0 4px 10px -6px rgba(38, 52, 69, 0.14);
+  color-scheme: light;
+}
+
+/* ---------- صفحهٔ نمایش ---------- */
+.page {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: clamp(14px, 2vw, 26px) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 3.4vw, 38px);
+}
+.board-hero {
+  border-radius: 26px;
+  background: linear-gradient(140deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color: #fff;
+  padding: clamp(20px, 3.2vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eyebrow {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.22rem 0.9rem;
+  border-radius: 999px;
+}
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; }
+.board-hero h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  line-height: 1.4;
+}
+.board-hero .lede { margin: 0; color: #e6edf6; font-size: 0.96rem; line-height: 1.9; max-width: 60ch; }
+.board-hero .line { margin: 0; color: #c5d0d6; font-size: 0.86rem; line-height: 1.9; max-width: 72ch; }
+
+.board-block { display: flex; flex-direction: column; gap: 14px; }
+.board-block > h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.24rem;
+  line-height: 1.5;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.board-block > h2 .n {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #e6edf8;
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.board-block > .sub { margin: -6px 0 0; color: var(--board-text-3); font-size: 0.86rem; line-height: 1.9; max-width: 74ch; }
+
+/* ---------- صحنه: دو گوشی ---------- */
+.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; }
+.fitbox { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+.shot figcaption {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.shot figcaption .tag { font-family: var(--font-body); font-weight: 400; font-size: 0.78rem; color: var(--board-text-3); }
+
+/* ---------- قاب گوشی ---------- */
+.phone {
+  position: relative;
+  flex: none;
+  width: 412px;
+  padding: 11px;
+  border-radius: 58px;
+  background: linear-gradient(160deg, #2b3648 0%, #101826 46%, #070c16 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 3px rgba(7, 12, 22, 0.9),
+    0 38px 70px -30px rgba(11, 25, 50, 0.55),
+    0 0 70px -34px rgba(0, 37, 111, 0.45);
+  transform-origin: top center;
+}
+.phone::before, .phone::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -3px;
+  width: 3px;
+  border-radius: 3px;
+  background: #1e2a3d;
+}
+.phone::before { top: 148px; height: 32px; }
+.phone::after { top: 196px; height: 58px; }
+
+/* ---------- صفحهٔ اپ ---------- */
+.screen {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  border-radius: 47px;
+  overflow: hidden;
+  background: var(--ll-bg);
+  color: var(--ll-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* نوار وضعیت گوشی */
+.statusbar {
+  flex: none;
+  height: 32px;
+  padding: 9px 30px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  direction: ltr;
+  color: var(--ll-text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.statusbar svg { display: block; width: 56px; height: 14px; margin-top: 3px; opacity: 0.9; }
+
+/* ---------- نوار بالا ---------- */
+.topbar {
+  flex: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 16px 6px;
+}
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--ll-surface);
+  border: 2px solid var(--ll-surface);
+  box-shadow: 0 0 0 1.5px var(--ll-border-strong);
+}
+.stats { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; margin-inline-start: 4px; }
+.pill {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--ll-border);
+  border-radius: 12px;
+  background: var(--ll-surface);
+  color: var(--ll-text);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pill img { flex: none; display: block; width: auto; }
+.pill .ic-flag { height: 19px; border-radius: 2px; }
+.pill .ic-flame { height: 20px; }
+.pill .ic-bolt { height: 19px; }
+.theme-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
+  cursor: pointer;
+}
+.theme-btn svg { display: block; width: 19px; height: 19px; }
+[data-theme="dark"] .theme-btn { color: var(--ll-sunny-ink); }
+[data-theme="light"] .theme-btn { color: var(--ll-primary-ink); }
+
+/* ---------- بدنهٔ خانه ---------- */
+.home { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* کارت درس جاری */
+.hero {
+  flex: none;
+  margin: 6px 16px 0;
+  border-radius: 22px;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  overflow: hidden;
+}
+.hero-media { position: relative; height: 104px; background: var(--ll-surface-2); }
+.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.hero-chip {
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 10px;
+  height: 26px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--ll-navy);
+  color: var(--ll-on-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.hero-body { padding: 6px 14px 10px; }
+.hero-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--ll-text);
+}
+.hero-meta {
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ll-text-2);
+  font-size: 12.5px;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+.hero-meta svg { flex: none; display: block; width: 14px; height: 14px; }
+.hero-meta .kind-ic { --k-main: currentColor; --k-detail: var(--ll-surface); }
+.hero-meta .xp-ic { color: var(--ll-sunny-ink); }
+.hero-meta .dot { color: var(--ll-text-3); }
+.hero-progress { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.lp-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ep) 26%, var(--ll-surface));
+  overflow: hidden;
+}
+.lp-fill { display: block; height: 100%; width: 60%; border-radius: inherit; background: var(--ep); }
+.lp-val {
+  flex: none;
+  min-width: 28px;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ll-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 var(--ll-primary-press),
+    inset 0 0 0 1px var(--ll-primary-edge);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 200ms ease;
+}
+.cta:hover { background: var(--ll-primary-hover); }
+.cta:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ll-primary-press), inset 0 0 0 1px var(--ll-primary-edge); }
+.cta svg { display: block; width: 18px; height: 18px; }
+
+/* نوار فصل */
+.season {
+  flex: none;
+  height: 36px;
+  margin-top: 6px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.season-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ll-text);
+  white-space: nowrap;
+}
+.season-side { display: inline-flex; align-items: center; gap: 8px; }
+.season-count { font-size: 12px; color: var(--ll-text-3); white-space: nowrap; }
+.unit-chip {
+  height: 26px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary-ink);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- مسیر قسمت‌ها ----------
+   رنگ هر قسمت تیره‌تر شده تا شِمای سفید روی دایره واضح بماند (همان
+   محاسبهٔ home.module.css). --ep-lite برای جزئیات و --ep-edge لبهٔ پایین است. */
+.toneGreen      { --ep: color-mix(in srgb, var(--ll-green) 64%, black); }
+.toneSky        { --ep: color-mix(in srgb, var(--ll-sky) 68%, black); }
+.toneSunny      { --ep: color-mix(in srgb, var(--ll-sunny) 54%, black); }
+.toneCoral      { --ep: color-mix(in srgb, var(--ll-coral) 74%, black); }
+.toneOrange     { --ep: color-mix(in srgb, var(--ll-orange) 64%, black); }
+.toneGreenDeep  { --ep: color-mix(in srgb, var(--ll-green) 50%, black); }
+.toneSkyDeep    { --ep: color-mix(in srgb, var(--ll-sky) 54%, black); }
+.toneCoralDeep  { --ep: color-mix(in srgb, var(--ll-coral) 60%, black); }
+.toneSunnyDeep  { --ep: color-mix(in srgb, var(--ll-sunny) 42%, black); }
+.toneOrangeDeep { --ep: color-mix(in srgb, var(--ll-orange) 50%, black); }
+
+.toneGreen, .toneSky, .toneSunny, .toneCoral, .toneOrange,
+.toneGreenDeep, .toneSkyDeep, .toneCoralDeep, .toneSunnyDeep, .toneOrangeDeep {
+  --ep-ink: var(--ll-on-primary);
+  --ep-edge: color-mix(in srgb, var(--ep) 60%, black);
+  --ep-lite: color-mix(in srgb, var(--ep) 55%, var(--ll-on-primary));
+}
+
+.pathwrap { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.path { position: relative; }
+.rail, .rail-done {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  width: 8px;
+  margin-left: -4px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+/* ردیف‌ها: تمام‌شده ۸۲، جاری ۱۳۴، آماده ۹۲، قفل ۸۶، رویداد ویژه ۱۰۰
+   مرکز ردیف اول = ۴۱، مرکز ردیف سوم = ۲۰۵، مرکز ردیف دهم = ۸۷۳ */
+.rail { top: 41px; height: 832px; background: var(--ll-border-strong); }
+.rail-done { top: 41px; height: 164px; background: var(--ll-green); opacity: 0.85; }
+
+.rows { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; }
+.row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+.row[data-status="completed"] { height: 82px; }
+.row[data-status="current"] { height: 134px; }
+.row[data-status="available"] { height: 92px; }
+.row[data-status="locked"] { height: 86px; }
+.row[data-status="special"] { height: 100px; }
+
+.node-zone { position: relative; display: grid; place-items: center; }
+
+/* حلقهٔ پیشرفت دور درس جاری — ۶۰٪ */
+.ring { position: absolute; width: 108px; height: 108px; transform: rotate(-90deg); pointer-events: none; }
+.ring-track { fill: none; stroke: var(--ll-border-strong); stroke-width: 6; }
+.ring-fill { fill: none; stroke: var(--ll-sunny); stroke-width: 6; stroke-linecap: round; }
+.pulse {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--ep);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulse 2.6s ease-out infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  70%, 100% { transform: scale(1.24); opacity: 0; }
+}
+
+/* دکمهٔ دایره‌ای قسمت — عمق با لبهٔ پایین و هایلایت بالا */
+.node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--ep);
+  color: var(--ep-ink);
+  box-shadow:
+    0 6px 0 var(--ep-edge),
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+}
+.node-icon { position: relative; z-index: 1; display: block; width: 34px; height: 34px; }
+
+/* نیم‌قوس روشن کنار لبهٔ بیرونی — ۲۰٪ محیط */
+.rim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.rim circle, .rim rect {
+  fill: none;
+  stroke: var(--ll-on-primary);
+  stroke-opacity: 0.22;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 20 80;
+  transform-origin: 50% 50%;
+}
+.rim .rim-round { transform: rotate(-150deg); }
+.rim .rim-square { display: none; transform: rotate(-80deg); }
+.row[data-status="special"] .rim-round { display: none; }
+.row[data-status="special"] .rim-square { display: block; }
+
+.row[data-status="completed"] .node {
+  width: 64px;
+  height: 64px;
+  box-shadow:
+    0 5px 0 var(--ep-edge),
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+}
+.row[data-status="completed"] .node-icon { width: 30px; height: 30px; }
+
+.row[data-status="available"] .node { width: 70px; height: 70px; }
+
+.row[data-status="current"] .node {
+  width: 82px;
+  height: 82px;
+  box-shadow:
+    0 7px 0 var(--ep-edge),
+    inset 0 4px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+}
+.row[data-status="current"] .node-icon { width: 40px; height: 40px; }
+
+/* قفل: همان رنگ قسمت، کم‌رنگ و بی‌لبه */
+.row[data-status="locked"] .node {
+  width: 60px;
+  height: 60px;
+  background: color-mix(in srgb, var(--ep) 10%, var(--ll-surface));
+  color: color-mix(in srgb, var(--ep) 52%, var(--ll-text-3));
+  border: 1.5px solid color-mix(in srgb, var(--ep) 32%, var(--ll-border));
+  box-shadow: none;
+  --k-main: color-mix(in srgb, var(--ep) 52%, var(--ll-text-3));
+  --k-detail: color-mix(in srgb, var(--ep) 10%, var(--ll-surface));
+}
+.row[data-status="locked"] .rim { display: none; }
+.row[data-status="locked"] .node-icon { width: 30px; height: 30px; }
+
+/* رویداد ویژه: مربعِ گردِ طلایی با حلقهٔ روشن */
+.row[data-status="special"] .node {
+  width: 78px;
+  height: 78px;
+  border-radius: 26px;
+  box-shadow:
+    0 6px 0 var(--ep-edge),
+    0 0 0 5px color-mix(in srgb, var(--ll-sunny) 18%, transparent),
+    inset 0 3px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+.row[data-status="special"] .node-icon { width: 36px; height: 36px; }
+
+/* نشان‌های گوشهٔ گره */
+.done, .lock-badge, .spark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--ll-bg);
+}
+.done { inset-inline-end: -3px; bottom: -3px; width: 27px; height: 27px; background: var(--ll-surface); color: var(--ll-green-ink); box-shadow: var(--ll-shadow-xs); }
+.done svg { display: block; width: 15px; height: 15px; }
+.lock-badge { inset-inline-end: -4px; bottom: -4px; width: 23px; height: 23px; background: var(--ll-surface); color: var(--ll-text-3); }
+.lock-badge svg { display: block; width: 12px; height: 12px; }
+.spark { inset-inline-end: -6px; top: -6px; width: 28px; height: 28px; background: var(--ll-primary); color: var(--ll-sunny); border-color: var(--ll-bg); }
+.spark svg { display: block; width: 15px; height: 15px; }
+
+/* عنوان کوچک زیر گره جاری: همین‌جا معلوم است کدام درس در جریان است */
+.current-tag {
+  position: absolute;
+  top: calc(50% + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  height: 22px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--ep);
+  color: var(--ep-ink);
+  box-shadow: 0 3px 0 var(--ep-edge);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- نوار پایین ---------- */
+.dock {
+  position: relative;
+  z-index: 10;
+  flex: none;
+  padding: 4px 6px 5px;
+  background: var(--ll-surface);
+  border-top: 1px solid var(--ll-border);
+}
+.tabs { position: relative; height: 50px; display: flex; align-items: stretch; }
+/* برآمدگیِ کمانی روی تب فعال — همان هندسهٔ BottomNav */
+.bump {
+  position: absolute;
+  z-index: 0;
+  top: -23.7px;
+  width: calc(100% / 5);
+  inset-inline-start: calc(1 * (100% / 5));
+  height: 20.2px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.bump svg { display: block; flex: none; overflow: visible; }
+.bump-fill { fill: var(--ll-surface); }
+.bump-line { fill: none; stroke: var(--ll-border); stroke-width: 1; }
+
+.tab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ll-text-3);
+  cursor: pointer;
+}
+.ic { display: grid; place-items: center; width: 100%; height: 38px; }
+.ic img { display: block; height: 27px; width: auto; }
+.ic svg { display: block; width: 27px; height: 27px; color: var(--ll-orange-ink); }
+.tab.active .ic img, .tab.active .ic svg { transform: translateY(-2px) scale(1.3); transform-origin: 50% 50%; }
+
+/* ---------- مسیر کامل: دو نوار کنار هم ---------- */
+.strips { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; justify-content: center; }
+.strip { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.strip-card {
+  width: 216px;
+  padding: 6px 0 2px;
+  border-radius: 26px;
+  background: var(--ll-bg);
+  border: 1px solid var(--ll-border);
+}
+.strip-card .path { padding-bottom: 4px; }
+.strip figcaption { font-family: var(--font-heading); font-weight: 700; font-size: 0.88rem; color: var(--navy); }
+
+/* راهنمای حالت‌های گره */
+.legend-card {
+  background: var(--board-card);
+  border: 1px solid var(--board-line);
+  border-radius: 20px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.legend-title { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; font-size: 0.84rem; line-height: 1.85; color: var(--board-text-2); }
+.legend b { color: var(--board-text); font-weight: 600; }
+.legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; vertical-align: -1px; }
+
+/* یادداشت طراحی */
+.notes-card { background: var(--board-card); border: 1px solid var(--board-line); border-radius: 20px; padding: 16px 20px; }
+.notes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; line-height: 1.95; color: var(--board-text-2); }
+.notes li { position: relative; padding-inline-start: 16px; }
+.notes li::before { content: ""; position: absolute; inset-inline-start: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
+.notes b { color: var(--board-text); font-weight: 600; }
+.notes code { font-family: inherit; direction: ltr; unicode-bidi: isolate; background: #eef2f7; border-radius: 6px; padding: 0 5px; font-size: 0.8rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; }
+  .legend { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- آیکون‌های خطی — همان شِمای‌های IconSprite اپ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5.2 12.6 4.3 4.3L18.8 7.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4.6" y="10.6" width="14.8" height="10.4" rx="3" fill="currentColor"/>
+      <path d="M8 10.6V8a4 4 0 0 1 8 0v2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 1.8c.62 5.3 4.9 9.58 10.2 10.2-5.3.62-9.58 4.9-10.2 10.2-.62-5.3-4.9-9.58-10.2-10.2 5.3-.62 9.58-4.9 10.2-10.2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.6"/>
+        <path d="M12 7.2V12l3.3 2"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M14.8 5.6 8.4 12l6.4 6.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-club" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9.2" cy="8.6" r="3.1"/>
+        <path d="M3.6 19.6c.5-3.1 2.7-4.9 5.6-4.9s5.1 1.8 5.6 4.9"/>
+        <path d="M15.4 6a3 3 0 0 1 0 5.4"/>
+        <path d="M17.2 15.1c1.8.7 2.9 2.2 3.2 4.5"/>
+      </g>
+    </symbol>
+
+    <!-- نوع قسمت‌ها -->
+    <symbol id="k-listening" viewBox="0 0 24 24">
+      <path d="M4 14.6v-2.8a8 8 0 0 1 16 0v2.8" fill="none" stroke="var(--k-main, var(--ll-on-primary))" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="2.4" y="12.4" width="6" height="8.8" rx="3" fill="var(--k-main, var(--ll-on-primary))"/>
+      <rect x="15.6" y="12.4" width="6" height="8.8" rx="3" fill="var(--k-main, var(--ll-on-primary))"/>
+      <rect x="4.4" y="14.2" width="2" height="5.2" rx="1" fill="var(--k-detail, var(--ep-lite))"/>
+      <rect x="17.6" y="14.2" width="2" height="5.2" rx="1" fill="var(--k-detail, var(--ep-lite))"/>
+    </symbol>
+    <symbol id="k-vocabulary" viewBox="0 0 24 24">
+      <path d="M12 6.4C10.3 4.9 8 4.2 4.9 4.5a1.5 1.5 0 0 0-1.35 1.5v10.4c0 1 .86 1.7 1.84 1.55 3-.42 5.4.14 6.61 1.55 1.21-1.41 3.61-1.97 6.61-1.55.98.15 1.84-.55 1.84-1.55V6a1.5 1.5 0 0 0-1.35-1.5c-3.1-.3-5.4.4-7.1 1.9z" fill="var(--k-main, var(--ll-on-primary))"/>
+      <path d="M12 7.2v12.4" fill="none" stroke="var(--k-detail, var(--ep-lite))" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="k-grammar" viewBox="0 0 24 24">
+      <rect x="6.2" y="3.4" width="14.4" height="17.2" rx="3.6" fill="var(--k-main, var(--ll-on-primary))"/>
+      <path d="M3 7.4h5.4M3 12h5.4M3 16.6h5.4" fill="none" stroke="var(--k-main, var(--ll-on-primary))" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M10.6 12h6.2" fill="none" stroke="var(--k-detail, var(--ep-lite))" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="k-conversation" viewBox="0 0 24 24">
+      <path d="M2.6 8.6a4.9 4.9 0 0 1 4.9-4.9h5.7a4.9 4.9 0 0 1 4.9 4.9v2.7a4.9 4.9 0 0 1-4.9 4.9h-1.6l-4 3.2v-3.35a4.9 4.9 0 0 1-5-4.75z" fill="var(--k-main, var(--ll-on-primary))"/>
+      <path d="M19 10.2a3.8 3.8 0 0 1 2.7 3.65v1.8a3.8 3.8 0 0 1-3.8 3.8h-.1v2.5l-3.3-2.75" fill="none" stroke="var(--k-main, var(--ll-on-primary))" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="k-review" viewBox="0 0 24 24">
+      <g fill="none" stroke="var(--k-main, var(--ll-on-primary))" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.1 12a7.9 7.9 0 0 1 13.4-5.6l2 2"/>
+        <path d="M19.5 3.8v4.6h-4.6"/>
+        <path d="M19.9 12a7.9 7.9 0 0 1-13.4 5.6l-2-2"/>
+        <path d="M4.5 20.2v-4.6h4.6"/>
+      </g>
+    </symbol>
+    <symbol id="k-test" viewBox="0 0 24 24">
+      <path d="M6.6 3.4h10.8v4.4a5.4 5.4 0 0 1-10.8 0z" fill="var(--k-main, var(--ll-on-primary))"/>
+      <path d="M6.8 5.2H4.2a.9.9 0 0 0-.9 1c.15 2.6 1.5 4.1 3.9 4.45M17.2 5.2h2.6a.9.9 0 0 1 .9 1c-.15 2.6-1.5 4.1-3.9 4.45" fill="none" stroke="var(--k-main, var(--ll-on-primary))" stroke-width="2" stroke-linecap="round"/>
+      <rect x="10.7" y="12.2" width="2.6" height="3.4" fill="var(--k-main, var(--ll-on-primary))"/>
+      <rect x="7.2" y="15.2" width="9.6" height="2.5" rx="1.25" fill="var(--k-main, var(--ll-on-primary))"/>
+      <rect x="5.4" y="18.4" width="13.2" height="2.6" rx="1.3" fill="var(--k-main, var(--ll-on-primary))"/>
+    </symbol>
+
+    <symbol id="i-sys" viewBox="0 0 56 14">
+      <rect x="0" y="9" width="3" height="5" rx="1" fill="currentColor"/>
+      <rect x="5" y="7" width="3" height="7" rx="1" fill="currentColor"/>
+      <rect x="10" y="4.5" width="3" height="9.5" rx="1" fill="currentColor"/>
+      <rect x="15" y="2" width="3" height="12" rx="1" fill="currentColor"/>
+      <rect x="25" y="1" width="24" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".55"/>
+      <rect x="27" y="3" width="17" height="8" rx="2" fill="currentColor"/>
+      <rect x="51.5" y="4.5" width="2" height="5" rx="1" fill="currentColor" opacity=".5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="page">
+
+  <header class="board-hero">
+    <span class="eyebrow">طراحی صفحهٔ خانه · ماکت</span>
+    <h1>صفحهٔ خانهٔ Leo Lern</h1>
+    <p class="lede">یک نگاه، یک تصمیم: «از همین‌جا ادامه بده». کارت درس جاری بالای صفحه است و دکمهٔ ادامه همیشه در دسترس؛ مسیر فصل زیرش.</p>
+    <p class="line">همهٔ عددها و عنوان‌ها از دادهٔ واقعی صفحهٔ خانهٔ اپ آمده‌اند: امتیاز ۱۲، زنجیرهٔ ۴، قدرت ۶۵ از ۱۰۰، سه قسمت تمام‌شده و قسمت جاری ۴ «اهل کجایی؟» با ۶۰٪ پیشرفت.</p>
+  </header>
+
+  <!-- ۱ — صفحهٔ خانه در دو تم -->
+  <section class="board-block" aria-labelledby="b1">
+    <h2 id="b1"><span class="n" aria-hidden="true">۱</span>صفحهٔ خانه</h2>
+    <p class="sub">اولین نمای صفحه در ارتفاع ۳۹۰×۸۴۴. بالای صفحه ثابت است و ناحیهٔ گره‌ها زیر نوار فصل اسکرول می‌شود.</p>
+
+    <div class="stage">
+
+      <!-- گوشی تیره -->
+      <figure class="shot">
+        <div class="fitbox">
+          <div class="phone">
+            <div class="screen" data-theme="dark">
+              <div class="statusbar" aria-hidden="true"><span>۱۰:۵۲</span><svg><use href="#i-sys"/></svg></div>
+              <header class="topbar">
+                <button class="avatar" type="button" aria-label="پروفایل">
+                  <img src="../../images/avatars/avatar-03.webp" alt="">
+                </button>
+                <div class="stats">
+                  <span class="pill" title="امتیاز انگلیسی"><img class="ic-flag" src="../../images/app-icons/flag-us.png" alt=""><span>۱۲</span></span>
+                  <span class="pill" title="روز پیوسته"><img class="ic-flame" src="../../images/app-icons/flame.png" alt=""><span>۴</span></span>
+                  <span class="pill" title="قدرت"><img class="ic-bolt" src="../../images/app-icons/bolt.png" alt=""><span>۶۵</span></span>
+                </div>
+                <button class="theme-btn" type="button" aria-label="رفتن به تم روشن"><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+              </header>
+
+              <main class="home">
+                <section class="hero toneCoral" aria-label="درس جاری">
+                  <div class="hero-media">
+                    <img src="../../images/scenarios/airport.webp" alt="مسافری با چمدان در فرودگاه">
+                    <span class="hero-chip">قسمت ۴</span>
+                  </div>
+                  <div class="hero-body">
+                    <h1 class="hero-title">اهل کجایی؟</h1>
+                    <p class="hero-meta">
+                      <svg class="kind-ic" aria-hidden="true"><use href="#k-conversation"/></svg><span>مکالمه</span>
+                      <span class="dot" aria-hidden="true">·</span>
+                      <svg aria-hidden="true"><use href="#i-clock"/></svg><span>۳ دقیقه</span>
+                      <span class="dot" aria-hidden="true">·</span>
+                      <svg class="xp-ic" aria-hidden="true"><use href="#i-sparkle"/></svg><span>۱۵ XP</span>
+                    </p>
+                    <div class="hero-progress" role="img" aria-label="۶۰٪ این قسمت انجام شده است">
+                      <span class="lp-track"><span class="lp-fill"></span></span>
+                      <span class="lp-val" aria-hidden="true">۶۰٪</span>
+                    </div>
+                    <button class="cta" type="button">ادامه بده<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                  </div>
+                </section>
+
+                <div class="season">
+                  <span class="season-title">فصل ۱: شروع تازه</span>
+                  <span class="season-side">
+                    <span class="season-count">۳ از ۱۰ قسمت</span>
+                    <span class="unit-chip">درس ۱</span>
+                  </span>
+                </div>
+
+                <div class="pathwrap">
+                  <div class="path" aria-label="قسمت‌های فصل ۱">
+                    <span class="rail" aria-hidden="true"></span>
+                    <span class="rail-done" aria-hidden="true"></span>
+                    <ol class="rows" data-path></ol>
+                  </div>
+                </div>
+              </main>
+
+              <nav class="dock" aria-label="ناوبری اصلی">
+                <div class="tabs">
+                  <span class="bump" aria-hidden="true">
+                    <svg width="68.34" height="20.2" viewBox="0 0 68.34 20.2" focusable="false">
+                      <path class="bump-fill" d="M0 19.2 A8 8 0 0 0 6.83 15.36 A32 32 0 0 1 61.51 15.36 A8 8 0 0 0 68.34 19.2 L68.34 20.2 L0 20.2 Z"/>
+                      <path class="bump-line" d="M0 19.2 A8 8 0 0 0 6.83 15.36 A32 32 0 0 1 61.51 15.36 A8 8 0 0 0 68.34 19.2"/>
+                    </svg>
+                  </span>
+                  <button class="tab" type="button" aria-label="لیگ"><span class="ic"><img src="../../images/app-icons/league.png" alt=""></span></button>
+                  <button class="tab active" type="button" aria-label="خانه" aria-current="page"><span class="ic"><img src="../../images/app-icons/home.png" alt=""></span></button>
+                  <button class="tab" type="button" aria-label="فروشگاه"><span class="ic"><img src="../../images/app-icons/gem.png" alt=""></span></button>
+                  <button class="tab" type="button" aria-label="باشگاه"><span class="ic"><svg aria-hidden="true"><use href="#i-club"/></svg></span></button>
+                  <button class="tab" type="button" aria-label="بیشتر"><span class="ic"><img src="../../images/app-icons/more.png" alt=""></span></button>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <figcaption>تم تیره <span class="tag">پیش‌فرض اپ</span></figcaption>
+      </figure>
+
+      <!-- گوشی روشن -->
+      <figure class="shot">
+        <div class="fitbox">
+          <div class="phone">
+            <div class="screen" data-theme="light">
+              <div class="statusbar" aria-hidden="true"><span>۱۰:۵۲</span><svg><use href="#i-sys"/></svg></div>
+              <header class="topbar">
+                <button class="avatar" type="button" aria-label="پروفایل">
+                  <img src="../../images/avatars/avatar-03.webp" alt="">
+                </button>
+                <div class="stats">
+                  <span class="pill" title="امتیاز انگلیسی"><img class="ic-flag" src="../../images/app-icons/flag-us.png" alt=""><span>۱۲</span></span>
+                  <span class="pill" title="روز پیوسته"><img class="ic-flame" src="../../images/app-icons/flame.png" alt=""><span>۴</span></span>
+                  <span class="pill" title="قدرت"><img class="ic-bolt" src="../../images/app-icons/bolt.png" alt=""><span>۶۵</span></span>
+                </div>
+                <button class="theme-btn" type="button" aria-label="رفتن به تم تاریک"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+              </header>
+
+              <main class="home">
+                <section class="hero toneCoral" aria-label="درس جاری">
+                  <div class="hero-media">
+                    <img src="../../images/scenarios/airport.webp" alt="مسافری با چمدان در فرودگاه">
+                    <span class="hero-chip">قسمت ۴</span>
+                  </div>
+                  <div class="hero-body">
+                    <h1 class="hero-title">اهل کجایی؟</h1>
+                    <p class="hero-meta">
+                      <svg class="kind-ic" aria-hidden="true"><use href="#k-conversation"/></svg><span>مکالمه</span>
+                      <span class="dot" aria-hidden="true">·</span>
+                      <svg aria-hidden="true"><use href="#i-clock"/></svg><span>۳ دقیقه</span>
+                      <span class="dot" aria-hidden="true">·</span>
+                      <svg class="xp-ic" aria-hidden="true"><use href="#i-sparkle"/></svg><span>۱۵ XP</span>
+                    </p>
+                    <div class="hero-progress" role="img" aria-label="۶۰٪ این قسمت انجام شده است">
+                      <span class="lp-track"><span class="lp-fill"></span></span>
+                      <span class="lp-val" aria-hidden="true">۶۰٪</span>
+                    </div>
+                    <button class="cta" type="button">ادامه بده<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                  </div>
+                </section>
+
+                <div class="season">
+                  <span class="season-title">فصل ۱: شروع تازه</span>
+                  <span class="season-side">
+                    <span class="season-count">۳ از ۱۰ قسمت</span>
+                    <span class="unit-chip">درس ۱</span>
+                  </span>
+                </div>
+
+                <div class="pathwrap">
+                  <div class="path" aria-label="قسمت‌های فصل ۱">
+                    <span class="rail" aria-hidden="true"></span>
+                    <span class="rail-done" aria-hidden="true"></span>
+                    <ol class="rows" data-path></ol>
+                  </div>
+                </div>
+              </main>
+
+              <nav class="dock" aria-label="ناوبری اصلی">
+                <div class="tabs">
+                  <span class="bump" aria-hidden="true">
+                    <svg width="68.34" height="20.2" viewBox="0 0 68.34 20.2" focusable="false">
+                      <path class="bump-fill" d="M0 19.2 A8 8 0 0 0 6.83 15.36 A32 32 0 0 1 61.51 15.36 A8 8 0 0 0 68.34 19.2 L68.34 20.2 L0 20.2 Z"/>
+                      <path class="bump-line" d="M0 19.2 A8 8 0 0 0 6.83 15.36 A32 32 0 0 1 61.51 15.36 A8 8 0 0 0 68.34 19.2"/>
+                    </svg>
+                  </span>
+                  <button class="tab" type="button" aria-label="لیگ"><span class="ic"><img src="../../images/app-icons/league.png" alt=""></span></button>
+                  <button class="tab active" type="button" aria-label="خانه" aria-current="page"><span class="ic"><img src="../../images/app-icons/home.png" alt=""></span></button>
+                  <button class="tab" type="button" aria-label="فروشگاه"><span class="ic"><img src="../../images/app-icons/gem.png" alt=""></span></button>
+                  <button class="tab" type="button" aria-label="باشگاه"><span class="ic"><svg aria-hidden="true"><use href="#i-club"/></svg></span></button>
+                  <button class="tab" type="button" aria-label="بیشتر"><span class="ic"><img src="../../images/app-icons/more.png" alt=""></span></button>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <figcaption>تم روشن <span class="tag">همان توکن‌ها، روی زمینهٔ #f7f7f7</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ۲ — مسیر کامل فصل -->
+  <section class="board-block" aria-labelledby="b2">
+    <h2 id="b2"><span class="n" aria-hidden="true">۲</span>مسیر کامل فصل ۱</h2>
+    <p class="sub">ده گره اول نقشهٔ فصل با ترتیب واقعی: سه گرهٔ تمام‌شده، گره جاری با حلقهٔ زرد ۶۰٪، قسمت آمادهٔ بعدی، قسمت‌های قفل، رویداد ویژهٔ طلایی «در کافه: سفارش» و آزمون میان‌دوره. در گوشی فقط بخشی از این ستون داخل ناحیهٔ اسکرول دیده می‌شود؛ این‌جا کاملش آمده.</p>
+
+    <div class="strips">
+      <figure class="strip">
+        <div class="strip-card" data-theme="dark">
+          <div class="path">
+            <span class="rail" aria-hidden="true"></span>
+            <span class="rail-done" aria-hidden="true"></span>
+            <ol class="rows" data-path></ol>
+          </div>
+        </div>
+        <figcaption>تم تیره</figcaption>
+      </figure>
+      <figure class="strip">
+        <div class="strip-card" data-theme="light">
+          <div class="path">
+            <span class="rail" aria-hidden="true"></span>
+            <span class="rail-done" aria-hidden="true"></span>
+            <ol class="rows" data-path></ol>
+          </div>
+        </div>
+        <figcaption>تم روشن</figcaption>
+      </figure>
+    </div>
+
+    <div class="legend-card">
+      <h3 class="legend-title">حالت‌های گره روی مسیر</h3>
+      <ul class="legend">
+        <li><span class="sw" style="background: color-mix(in srgb, #58cc02 64%, black)"></span><b>تمام‌شده:</b> تیک سبز گوشهٔ گره؛ ریل تا آخرین گرهٔ تمام‌شده سبز است.</li>
+        <li><span class="sw" style="background: color-mix(in srgb, #ff4b4b 74%, black)"></span><b>درس جاری:</b> گره بزرگ‌تر، حلقهٔ زرد پیشرفت و برچسب عنوان زیرش.</li>
+        <li><span class="sw" style="background: color-mix(in srgb, #ff9600 64%, black)"></span><b>آماده:</b> قسمت بعدی باز است و می‌شود به آن پرید.</li>
+        <li><span class="sw" style="background: color-mix(in srgb, #1cb0f6 54%, white)"></span><b>قفل:</b> قفل کوچک گوشه؛ با تمام‌کردن قسمت قبلی باز می‌شود.</li>
+        <li><span class="sw" style="background: color-mix(in srgb, #ffc800 54%, black)"></span><b>رویداد ویژه:</b> مربع گرد طلایی با نشان درخشش، از اول باز است.</li>
+        <li><span class="sw" style="background: color-mix(in srgb, #ff9600 50%, black)"></span><b>آزمون:</b> گرهٔ جام، ته نقشهٔ ده‌قسمتی.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ۳ — یادداشت طراحی -->
+  <section class="board-block" aria-labelledby="b3">
+    <h2 id="b3"><span class="n" aria-hidden="true">۳</span>یادداشت طراحی</h2>
+    <div class="notes-card">
+      <ul class="notes">
+        <li><b>کارت درس جاری</b> جای جعبهٔ عکس خالی و کادر متن را گرفت: عکس صحنه، نشان «قسمت ۴»، عنوان، نوع قسمت، زمان، XP، نوار پیشرفت ۶۰٪ و دکمهٔ «ادامه بده» — همه از دادهٔ واقعی قسمت ۴ «اهل کجایی؟».</li>
+        <li><b>دکمهٔ اصلی آمد بالا.</b> قبلاً «ادامه بده» زیر گره جاری بود و در اولین نما پیدا نبود؛ حالا در کارت بالای صفحه است و چون کارت ثابت است همیشه در دسترس می‌ماند.</li>
+        <li><b>برچسب زیر گره جاری</b> از «ادامه بده» به عنوان همان قسمت («اهل کجایی؟») عوض شد تا تکراری نباشد و معلوم کند کدام گره در جریان است. بقیهٔ گره‌ها مثل قبل بی‌عنوان‌اند.</li>
+        <li><b>نوار فصل</b> حالا نام فصل را دارد: «فصل ۱: شروع تازه»، شمارش واقعی «۳ از ۱۰ قسمت» و نشان «درس ۱».</li>
+        <li><b>ارتفاع ردیف‌ها کم شد</b> (تمام‌شده ۸۲، جاری ۱۳۴، آماده ۹۲، قفل ۸۶) تا سه گرهٔ تمام‌شده و گره جاری با حلقه و برچسبش در اولین صفحه جا شوند.</li>
+        <li><b>بدون بخش تازه:</b> چیزی به صفحه اضافه نشد؛ همان ساختار «نوار بالا، درس جاری، مسیر، نوار پایین» است و همهٔ رنگ‌ها از توکن‌های `app/design-system.css` آمده‌اند.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------- ردیف‌های مسیر از همان دادهٔ curriculum.ts و home-state.ts ---------- */
+const EPISODES = [
+  { n: 1,  title: "سلام و آشنایی",        kind: "listening",    tone: "toneGreen",      status: "completed" },
+  { n: 2,  title: "کلمه‌های اطراف من",    kind: "vocabulary",   tone: "toneSky",        status: "completed" },
+  { n: 3,  title: "من و تو",              kind: "grammar",      tone: "toneSunny",      status: "completed" },
+  { n: 4,  title: "اهل کجایی؟",           kind: "conversation", tone: "toneCoral",      status: "current", p: 0.6 },
+  { n: 5,  title: "مرور: سلام و آشنایی", kind: "review",       tone: "toneOrange",     status: "available" },
+  { n: 6,  title: "عددها و سن",           kind: "listening",    tone: "toneGreenDeep",  status: "locked" },
+  { n: 7,  title: "این چیه؟",             kind: "vocabulary",   tone: "toneSkyDeep",    status: "locked" },
+  { n: 8,  title: "مال من، مال تو",       kind: "grammar",      tone: "toneCoralDeep",  status: "locked" },
+  { n: 9,  title: "در کافه: سفارش",       kind: "conversation", tone: "toneSkySunny",   status: "special" },
+  { n: 10, title: "آزمون میان‌دوره",      kind: "test",         tone: "toneOrangeDeep", status: "locked" },
+];
+/* رنگ قسمت ۹ در curriculum.ts «sunny» است */
+EPISODES[8].tone = "toneSunny";
+
+const KIND_LABEL = { listening: "شنیداری", vocabulary: "واژگان", grammar: "گرامر", conversation: "مکالمه", review: "مرور", test: "آزمون" };
+const FA = (v) => String(v).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+const RING_R = 49;
+const RING_C = 2 * Math.PI * RING_R;
+
+const RIM = '<svg class="rim" viewBox="0 0 100 100" aria-hidden="true"><circle class="rim-round" cx="50" cy="50" r="44" pathLength="100"/><rect class="rim-square" x="6" y="6" width="88" height="88" rx="28" pathLength="100"/></svg>';
+const CHECK = '<span class="done" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>';
+const LOCK = '<span class="lock-badge" aria-hidden="true"><svg><use href="#i-lock"></use></svg></span>';
+const SPARK = '<span class="spark" aria-hidden="true"><svg><use href="#i-sparkle"></use></svg></span>';
+
+function ariaFor(ep) {
+  const head = `قسمت ${FA(ep.n)}: ${ep.title} — ${KIND_LABEL[ep.kind]}`;
+  switch (ep.status) {
+    case "completed": return `${head}، تمام‌شده`;
+    case "current":   return `${head}، درس فعلی، ${FA(Math.round(ep.p * 100))}٪ پیشرفت`;
+    case "available": return `${head}، آماده برای شروع`;
+    case "special":   return `رویداد ویژه: ${ep.title}، آماده برای شروع`;
+    default:          return `${head}، قفل`;
+  }
+}
+
+function rowHtml(ep) {
+  let extras = "";
+  if (ep.status === "current") {
+    const offset = (RING_C * (1 - ep.p)).toFixed(2);
+    extras = `
+      <span class="pulse" aria-hidden="true"></span>
+      <svg class="ring" viewBox="0 0 108 108" aria-hidden="true">
+        <circle class="ring-track" cx="54" cy="54" r="${RING_R}"/>
+        <circle class="ring-fill" cx="54" cy="54" r="${RING_R}" stroke-dasharray="${RING_C.toFixed(2)}" stroke-dashoffset="${offset}"/>
+      </svg>`;
+  }
+  let badge = "";
+  if (ep.status === "completed") badge = CHECK;
+  else if (ep.status === "locked") badge = LOCK;
+  else if (ep.status === "special") badge = SPARK;
+
+  const tag = ep.status === "current" ? `<span class="current-tag" aria-hidden="true">${ep.title}</span>` : "";
+
+  return `
+    <li class="row ${ep.tone}" data-status="${ep.status}">
+      <div class="node-zone">
+        ${extras}
+        <span class="node" role="img" aria-label="${ariaFor(ep)}" ${ep.status === "current" ? 'data-current="1"' : ""}>
+          ${RIM}
+          <svg class="node-icon" aria-hidden="true"><use href="#k-${ep.kind}"></use></svg>
+          ${badge}
+        </span>
+        ${tag}
+      </div>
+    </li>`;
+}
+
+document.querySelectorAll("[data-path]").forEach((list) => {
+  list.innerHTML = EPISODES.map(rowHtml).join("");
+});
+
+/* ---------- اندازه‌کردن قاب گوشی با عرض صفحه ---------- */
+function fitPhones() {
+  document.querySelectorAll(".fitbox").forEach((box) => {
+    const phone = box.querySelector(".phone");
+    if (!phone) return;
+    const full = phone.offsetWidth || 412;
+    const s = Math.min(1, box.clientWidth / full);
+    phone.style.transform = "scale(" + s + ")";
+    box.style.height = Math.round(phone.offsetHeight * s) + "px";
+  });
+}
+window.addEventListener("resize", fitPhones);
+window.addEventListener("load", fitPhones);
+fitPhones();
+</script>
+</body>
+</html>

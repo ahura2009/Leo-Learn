@@ -1,0 +1,16 @@
+{
+  "name": "leo-learn-auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leo Lern auth API (phone + password + SMS OTP)",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "libphonenumber-js": "^1.13.17"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test"
+  }
+}
