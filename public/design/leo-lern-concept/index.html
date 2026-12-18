@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سند مفهومی Leo Lern</title>
+<meta name="description" content="سند طراحی مفهومی محصول Leo Lern: ساختار فصل‌ها و قسمت‌ها، داستان تعاملی، مسیر یادگیری، اصول طراحی، ارزش پیشنهادی و پرسش‌های باز برای بازخورد استاد.">
+<style>
+@font-face{font-family:"Dana";src:url("../fonts/Dana-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Dana";src:url("../fonts/Dana-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Dana";src:url("../fonts/Dana-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("../fonts/Vazirmatn-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+/* Layout: navy masthead panel over a single paper sheet; RTL document, light + dark tokens from the Leo Lern palette */
+:root{
+  --bg:#edf1f5;
+  --paper:#ffffff;
+  --ink:#263238;
+  --ink-2:#52616b;
+  --ink-3:#61707a;
+  --line:#d7e0e7;
+  --line-soft:#e6edf2;
+  --tint:#f3f7fa;
+  --head:#00256f;
+  --band-a:#001a4d;
+  --band-b:#00256f;
+  --on-band:#ffffff;
+  --on-band-2:#c5d0d6;
+  --navy-solid:#00256f;
+  --on-solid:#ffffff;
+  --blue:#097bb5;
+  --blue-bg:#e3f2fb;
+  --gold:#ffc800;
+  --gold-ink:#8a6400;
+  --gold-bg:#fff3c4;
+  --gold-dot:#d9a400;
+  --green:#2f7a00;
+  --green-bg:#e6f4e0;
+  --orange:#ad6100;
+  --orange-bg:#fdeede;
+  --focus:#1cb0f6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1e2a30;
+    --paper:#263238;
+    --ink:#ffffff;
+    --ink-2:#c5d0d6;
+    --ink-3:#a3b4be;
+    --line:rgba(255,255,255,.20);
+    --line-soft:rgba(255,255,255,.09);
+    --tint:#2f3e46;
+    --head:#ffffff;
+    --band-a:#001a4d;
+    --band-b:#00256f;
+    --on-band:#ffffff;
+    --on-band-2:#c5d0d6;
+    --navy-solid:#0b3a9c;
+    --on-solid:#ffffff;
+    --blue:#1cb0f6;
+    --blue-bg:rgba(28,176,246,.15);
+    --gold:#ffc800;
+    --gold-ink:#ffc800;
+    --gold-bg:rgba(255,200,0,.15);
+    --gold-dot:#ffc800;
+    --green:#7ed957;
+    --green-bg:rgba(88,204,2,.15);
+    --orange:#ff9600;
+    --orange-bg:rgba(255,150,0,.15);
+    --focus:#1cb0f6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1e2a30;
+  --paper:#263238;
+  --ink:#ffffff;
+  --ink-2:#c5d0d6;
+  --ink-3:#a3b4be;
+  --line:rgba(255,255,255,.20);
+  --line-soft:rgba(255,255,255,.09);
+  --tint:#2f3e46;
+  --head:#ffffff;
+  --band-a:#001a4d;
+  --band-b:#00256f;
+  --on-band:#ffffff;
+  --on-band-2:#c5d0d6;
+  --navy-solid:#0b3a9c;
+  --on-solid:#ffffff;
+  --blue:#1cb0f6;
+  --blue-bg:rgba(28,176,246,.15);
+  --gold:#ffc800;
+  --gold-ink:#ffc800;
+  --gold-bg:rgba(255,200,0,.15);
+  --gold-dot:#ffc800;
+  --green:#7ed957;
+  --green-bg:rgba(88,204,2,.15);
+  --orange:#ff9600;
+  --orange-bg:rgba(255,150,0,.15);
+  --focus:#1cb0f6;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Vazirmatn',ui-sans-serif,system-ui,'Segoe UI',Tahoma,sans-serif;
+  font-size:16px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+.page{
+  max-width:1060px;
+  margin-inline:auto;
+  padding-block:clamp(14px,2.4vw,28px) clamp(32px,5vw,64px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.page *{min-width:0}
+
+/* Masthead */
+.masthead{
+  position:relative;
+  overflow:hidden;
+  border-radius:26px;
+  background:linear-gradient(140deg,var(--band-a) 0%,var(--band-b) 100%);
+  color:var(--on-band);
+  padding:clamp(24px,4.4vw,56px);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(16px,2.4vw,26px);
+}
+.masthead::after{
+  content:"";
+  position:absolute;
+  inset-inline-start:-90px;
+  top:-110px;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.08);
+  pointer-events:none;
+}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Dana';font-weight:500;font-size:.82rem;line-height:1.6;
+  color:var(--on-band);
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  padding:.28rem .9rem;border-radius:999px;
+}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.doc-meta{font-size:.8rem;color:var(--on-band-2);line-height:1.7}
+.brand{
+  margin:0;align-self:flex-start;
+  font-family:'Dana';font-weight:800;font-size:clamp(2.5rem,6.2vw,4.1rem);
+  line-height:1.05;letter-spacing:-.01em;color:#fff;
+  position:relative;z-index:1;
+}
+.thesis{
+  margin:0;max-width:54ch;
+  font-family:'Dana';font-weight:500;font-size:clamp(1.04rem,2vw,1.34rem);
+  line-height:1.85;color:#e6edf6;position:relative;z-index:1;text-wrap:balance;
+}
+.thesis .hl{color:var(--gold)}
+.mast-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 28px;flex-wrap:wrap;position:relative;z-index:1;padding-top:clamp(12px,2vw,18px);border-top:1px solid rgba(255,255,255,.14)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 30px;margin:0;padding:0}
+.fact{display:flex;flex-direction:column;gap:1px}
+.fact dt{font-size:.72rem;color:var(--on-band-2);line-height:1.6;margin:0}
+.fact dd{margin:0;font-family:'Dana';font-weight:700;font-size:.96rem;color:#fff;line-height:1.6}
+.motif{flex:none;width:190px;max-width:46vw;height:auto;display:block}
+
+/* Sheet */
+.sheet{
+  background:var(--paper);
+  border:1px solid var(--line-soft);
+  border-radius:26px;
+  padding:clamp(22px,4.2vw,56px);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(26px,3.4vw,42px);
+}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec + .sec{border-top:1px solid var(--line-soft);padding-top:clamp(24px,3.2vw,36px)}
+.sec-head{display:flex;align-items:center;gap:12px}
+.sec-num{
+  flex:none;width:34px;height:34px;border-radius:11px;
+  background:var(--blue-bg);color:var(--blue);
+  font-family:'Dana';font-weight:700;font-size:1rem;line-height:1;
+  display:grid;place-items:center;
+}
+.sec-title{
+  margin:0;font-family:'Dana';font-weight:700;
+  font-size:clamp(1.26rem,2.4vw,1.58rem);line-height:1.5;color:var(--head);
+  text-wrap:balance;
+}
+.lead{margin:0;font-size:clamp(1.02rem,1.5vw,1.12rem);line-height:2.05;color:var(--ink)}
+.txt{margin:0;color:var(--ink-2);font-size:.97rem;line-height:1.95}
+.pull{
+  margin:0;font-family:'Dana';font-weight:700;
+  font-size:clamp(1.16rem,2.4vw,1.5rem);line-height:1.8;color:var(--head);
+  border-inline-start:4px solid var(--gold);
+  padding-inline-start:1rem;text-wrap:balance;
+}
+.note{margin:0;font-size:.83rem;color:var(--ink-3);line-height:1.8}
+strong{font-weight:600;color:var(--ink)}
+
+/* Component cards */
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.part{
+  background:var(--tint);border:1px solid var(--line-soft);border-radius:16px;
+  padding:18px 20px;display:flex;flex-direction:column;gap:9px;
+}
+.part h3{
+  margin:0;font-family:'Dana';font-weight:700;font-size:1.1rem;line-height:1.6;color:var(--head);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.part p{margin:0;color:var(--ink-2);font-size:.93rem;line-height:1.9}
+.tag{
+  font-family:'Vazirmatn';font-weight:600;font-size:.72rem;line-height:1.7;
+  padding:0 .6rem;border-radius:999px;background:var(--blue-bg);color:var(--blue);
+  display:inline-block;white-space:nowrap;
+}
+.tag.gold{background:var(--gold-bg);color:var(--gold-ink)}
+
+/* Structure tree */
+.tree{display:flex;flex-direction:column;gap:10px}
+.branch{
+  display:flex;flex-direction:column;gap:10px;
+  border-right:2px solid var(--line);padding-right:16px;margin-right:10px;
+}
+.node{
+  align-self:flex-start;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;
+  background:var(--tint);border:1px solid var(--line-soft);border-radius:13px;
+  padding:10px 15px;max-width:100%;
+}
+.node b{font-family:'Dana';font-weight:700;color:var(--head);font-size:.97rem;line-height:1.8}
+.node span{color:var(--ink-2);font-size:.87rem;line-height:1.8}
+.node.root{background:var(--navy-solid);border-color:transparent;padding:7px 17px}
+.node.root b{color:var(--on-solid)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow .half{flex:1 1 250px;flex-direction:column;align-items:flex-start;gap:4px}
+.flow .half b{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.node .tag{font-size:.71rem}
+.arrow{flex:none;color:var(--ink-3);font-size:1.45rem;line-height:1;padding-bottom:4px}
+
+/* Principles */
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:0;padding:0;list-style:none}
+.principle{display:flex;gap:12px;align-items:flex-start}
+.p-num{
+  flex:none;width:27px;height:27px;border-radius:50%;
+  border:1.5px solid var(--line);color:var(--head);
+  font-family:'Dana';font-weight:700;font-size:.83rem;line-height:1;
+  display:grid;place-items:center;margin-top:3px;
+}
+.p-body{display:flex;flex-direction:column;gap:2px}
+.p-title{font-family:'Dana';font-weight:700;font-size:1rem;line-height:1.7;color:var(--head)}
+.p-body p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.9}
+
+/* Value panels */
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{
+  background:var(--tint);border:1px solid var(--line-soft);border-radius:16px;
+  padding:20px 22px;display:flex;flex-direction:column;gap:10px;
+}
+.panel h3{
+  margin:0;font-family:'Dana';font-weight:700;font-size:1.06rem;line-height:1.6;color:var(--head);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.list li{position:relative;padding-inline-start:1.1rem;color:var(--ink-2);font-size:.93rem;line-height:1.9}
+.list li::before{content:"";position:absolute;inset-inline-start:0;top:.82em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.list.gold li::before{background:var(--gold-dot)}
+
+/* Decision status */
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.status{
+  border:1px solid var(--line-soft);border-radius:16px;padding:18px 20px;
+  display:flex;flex-direction:column;gap:10px;background:var(--tint);
+}
+.status-head{display:flex;align-items:center;gap:8px;margin:0;font-family:'Dana';font-weight:700;font-size:1.02rem;line-height:1.6;color:var(--head)}
+.state{font-family:'Vazirmatn';font-weight:600;font-size:.72rem;line-height:1.8;padding:0 .6rem;border-radius:999px;white-space:nowrap}
+.state.ok{background:var(--green-bg);color:var(--green)}
+.state.open{background:var(--orange-bg);color:var(--orange)}
+.marked{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.marked li{position:relative;padding-inline-start:1.3rem;font-size:.92rem;line-height:1.9;color:var(--ink-2)}
+.marked li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.marked.open li::before{background:transparent;border:2px solid var(--orange);top:calc(.8em - 1px)}
+
+/* Questions */
+.qa{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.q{display:flex;gap:12px;align-items:flex-start;background:var(--tint);border:1px solid var(--line-soft);border-radius:14px;padding:13px 16px}
+.qnum{
+  flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy-solid);color:var(--on-solid);
+  font-family:'Dana';font-weight:700;font-size:.85rem;line-height:1;display:grid;place-items:center;margin-top:2px;
+}
+.q p{margin:0;color:var(--ink);font-size:.95rem;line-height:1.95}
+
+/* Footer */
+.foot{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink-3);font-size:.8rem;line-height:1.9;padding-inline:8px}
+.foot .f-brand{font-family:'Dana';font-weight:700;color:var(--ink-2)}
+
+@media (max-width:720px){
+  .parts,.principles,.twocol,.status-grid{grid-template-columns:1fr}
+  .masthead,.sheet{border-radius:20px}
+  .motif{display:none}
+  .facts{gap:10px 22px}
+  .arrow{transform:rotate(-90deg);align-self:center;padding:0}
+  .flow{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+
+<div class="page" lang="fa" dir="rtl">
+
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="eyebrow">سند طراحی مفهومی محصول</span>
+      <span class="doc-meta">نسخهٔ ۰٫۱ &nbsp;·&nbsp; ۲۷ آذر ۱۴۰۵</span>
+    </div>
+    <h1 class="brand" dir="ltr" lang="en">Leo Lern</h1>
+    <p class="thesis"><span class="hl">داستان بستر است، آموزش هسته.</span> هر قسمت با یک داستان تعاملی هم‌سطح آغاز می‌شود و در مسیری از تمرین‌های مرحله‌ای ادامه پیدا می‌کند.</p>
+    <div class="mast-foot">
+      <dl class="facts">
+        <div class="fact"><dt>ساختار</dt><dd>۶ فصل پیش‌رونده</dd></div>
+        <div class="fact"><dt>مخاطب</dt><dd>عمدتاً ۱۴ تا ۴۰ سال</dd></div>
+        <div class="fact"><dt>زبان داستان</dt><dd>فارسی و انگلیسی</dd></div>
+        <div class="fact"><dt>وضعیت</dt><dd>پیش‌نویس برای بازخورد</dd></div>
+      </dl>
+      <svg class="motif" viewBox="0 0 208 28" aria-hidden="true" focusable="false">
+        <line x1="14" y1="14" x2="194" y2="14" stroke="rgba(255,255,255,.26)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="6.5" fill="#1cb0f6"/>
+        <circle cx="60" cy="14" r="6.5" fill="#ffc800"/>
+        <circle cx="106" cy="14" r="6.5" fill="#ff9600"/>
+        <circle cx="152" cy="14" r="6.5" fill="#58cc02"/>
+        <circle cx="194" cy="14" r="9" fill="none" stroke="#ffc800" stroke-width="2.4"/>
+        <circle cx="194" cy="14" r="3.6" fill="#ffc800"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="sheet">
+
+    <section class="sec" aria-labelledby="s1">
+      <div class="sec-head"><span class="sec-num" aria-hidden="true">۱</span><h2 class="sec-title" id="s1">تعریف در یک نگاه</h2></div>
+      <p class="lead">Leo Lern یک پلتفرم آموزش انگلیسی برای مخاطب عمدتاً ۱۴ تا ۴۰ سال است که شش فصل با سطح‌های پیش‌رونده دارد و سطح و پیشرفت را با امتیاز نشان می‌دهد. هر فصل از چند قسمت داستانی مستقل و بدون ترتیب اجباری تشکیل شده است. هر قسمت با یک داستان تعاملی دوزبانه آغاز می‌شود که کاربر با انتخاب گزینه‌ها آن را پیش می‌برد؛ واژه‌ها، گرامر و اصطلاح‌های همان داستان سپس در مسیر یادگیری مرحله‌ای و آیکون‌محور تمرین می‌شوند. آموزش هستهٔ محصول است، داستان بستر آن، و لئو شخصیت همراه یادگیرنده است.</p>
+      <p class="pull">«آموزش هستهٔ محصول است؛ داستان بستری است که یادگیری در آن معنا پیدا می‌کند.»</p>
+    </section>
+
+    <section class="sec" aria-labelledby="s2">
+      <div class="sec-head"><span class="sec-num" aria-hidden="true">۲</span><h2 class="sec-title" id="s2">مخاطب و فرضیهٔ ایده</h2></div>
+      <p class="txt"><strong>مخاطب اصلی:</strong> افراد ۱۴ تا ۴۰ سال، با تمرکز بر یادگیرنده‌ای که انگلیسی کاربردی برای موقعیت‌های واقعی می‌خواهد.</p>
+      <p class="txt"><strong>فرضیهٔ ایده:</strong> تمرین خشک و بی‌بستر انگیزهٔ یادگیرنده را زود از بین می‌برد. اگر آموزش در موقعیتی داستانی و قابل‌انتخاب قرار بگیرد و همان محتوا بعد در تمرین‌ها برگردد، یادگیرنده با معنا و پیوستگی بیشتری پیش می‌رود.</p>
+      <p class="note">این فرضیه از دل ایده آمده و هنوز با پژوهش کاربر یا بازار سنجیده نشده است.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="s3">
+      <div class="sec-head"><span class="sec-num" aria-hidden="true">۳</span><h2 class="sec-title" id="s3">مدل مفهومی</h2></div>
+      <p class="txt">محصول سه لایه دارد: فصل سطح را تعیین می‌کند، قسمت واحد مستقل تجربه است، و هر قسمت دو نیمهٔ پشت‌سرهم دارد؛ داستان در نقش بستر و مسیر یادگیری در نقش هستهٔ آموزش.</p>
+
+      <div class="tree" role="group" aria-label="نقشهٔ ساختار محصول">
+        <div class="node root"><b>محصول</b></div>
+        <div class="branch">
+          <div class="node"><b>۶ فصل</b><span>هر فصل یک مرحلهٔ سطح؛ سطح و پیشرفت با امتیاز نشان داده می‌شود</span></div>
+          <div class="branch">
+            <div class="node"><b>چند قسمت داستانی</b><span>مستقل از یکدیگر؛ بدون ترتیب اجباری؛ قابل رد کردن</span></div>
+            <div class="branch">
+              <div class="flow">
+                <div class="node half">
+                  <b>تجربهٔ داستانی <span class="tag">بستر</span></b>
+                  <span>رمان تصویری دوبعدی، فارسی و انگلیسی؛ انتخاب گزینه‌ها و پیشروی داستان</span>
+                </div>
+                <span class="arrow" aria-hidden="true">←</span>
+                <div class="node half">
+                  <b>مسیر یادگیری <span class="tag gold">هستهٔ آموزش</span></b>
+                  <span>فعالیت‌های مرحله‌ای، بی‌عنوان و آیکون‌محور</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="parts">
+        <article class="part">
+          <h3>فصل <span class="tag">۶ مرحله</span></h3>
+          <p><strong>چیست:</strong> یکی از شش مرحلهٔ پیشرفت که نمایندهٔ یک سطح است.</p>
+          <p><strong>نقش:</strong> سطح هر قسمت را تعیین می‌کند. نام و مقایسه با سطوح رایج حذف شده و سطح با امتیاز نمایش داده می‌شود.</p>
+        </article>
+        <article class="part">
+          <h3>قسمت</h3>
+          <p><strong>چیست:</strong> واحد مستقل تجربه درون یک فصل.</p>
+          <p><strong>نقش:</strong> یک بستهٔ یادگیری کامل: یک داستان به‌اضافهٔ یک مسیر تمرین. قسمت‌ها ترتیب اجباری ندارند.</p>
+        </article>
+        <article class="part">
+          <h3>تجربهٔ داستانی <span class="tag">بستر</span></h3>
+          <p><strong>چیست:</strong> آغاز هر قسمت؛ داستانی به سبک رمان تصویری دوبعدی، به فارسی و انگلیسی.</p>
+          <p><strong>نقش:</strong> ساختن موقعیت، انگیزه و بستر؛ کاربر بین گزینه‌ها انتخاب می‌کند و داستان پیش می‌رود.</p>
+        </article>
+        <article class="part">
+          <h3>مسیر یادگیری <span class="tag gold">هستهٔ آموزش</span></h3>
+          <p><strong>چیست:</strong> زنجیرهٔ مرحله‌ای فعالیت‌ها پس از داستان؛ تعداد و ترتیب فعالیت‌ها می‌تواند میان قسمت‌ها متفاوت باشد.</p>
+          <p><strong>نقش:</strong> تمرین شنیداری، نوشتاری، گرامر، واژگان، مکالمه و سایر مهارت‌ها. فعالیت‌ها عنوان ندارند و فقط با آیکون اختصاصی دیده می‌شوند؛ دسته‌بندی آموزشی فقط در ساختار داخلی سیستم است.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s4">
+      <div class="sec-head"><span class="sec-num" aria-hidden="true">۴</span><h2 class="sec-title" id="s4">اصول طراحی</h2></div>
+      <ol class="principles">
+        <li class="principle"><span class="p-num" aria-hidden="true">۱</span><div class="p-body"><span class="p-title">آموزش‌محوری</span><p>هر تصمیم تجربه در خدمت یادگیری است؛ داستان و بازی‌وارسازی ابزارند، نه هدف.</p></div></li>
+        <li class="principle"><span class="p-num" aria-hidden="true">۲</span><div class="p-body"><span class="p-title">داستان به‌مثابهٔ بستر</span><p>واژه، گرامر، ترکیب واژه و جمله و اصطلاح از دل محیط داستان می‌آیند و در مسیر یادگیری تمرین می‌شوند.</p></div></li>
+        <li class="principle"><span class="p-num" aria-hidden="true">۳</span><div class="p-body"><span class="p-title">استقلال داستانی و اختیار یادگیرنده</span><p>داستان‌ها به هم وابسته نیستند، ترتیب اجباری ندارند و یادگیرنده می‌تواند از یک قسمت بگذرد.</p></div></li>
+        <li class="principle"><span class="p-num" aria-hidden="true">۴</span><div class="p-body"><span class="p-title">رابط بی‌عنوان</span><p>فعالیت‌ها فقط با آیکون اختصاصی نمایش داده می‌شوند؛ نام و دستهٔ آموزشی در رابط دیده نمی‌شود.</p></div></li>
+        <li class="principle"><span class="p-num" aria-hidden="true">۵</span><div class="p-body"><span class="p-title">پیشرفت با امتیاز</span><p>به‌جای برچسب‌گذاری و مقایسه با سطوح رایج، سطح فصل و پیشرفت یادگیرنده با امتیاز مشخص می‌شود.</p></div></li>
+        <li class="principle"><span class="p-num" aria-hidden="true">۶</span><div class="p-body"><span class="p-title">لئو، همراه یادگیرنده</span><p>لئو شخصیتی است که در طول مسیر همراه یادگیرنده می‌ماند و به تجربه گرمی و پیوستگی می‌دهد.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="sec" aria-labelledby="s5">
+      <div class="sec-head"><span class="sec-num" aria-hidden="true">۵</span><h2 class="sec-title" id="s5">ارزش پیشنهادی و تمایز طراحی</h2></div>
+      <div class="twocol">
+        <div class="panel">
+          <h3>ارزش برای یادگیرنده</h3>
+          <ul class="list">
+            <li><strong>یادگیری در بستر موقعیت:</strong> داستان به تمرین‌ها معنا و انگیزه می‌دهد و آن‌ها را از حالت انتزاعی درمی‌آورد.</li>
+            <li><strong>هم‌پیوندی داستان و آموزش:</strong> آنچه در داستان دیده می‌شود، همان در تمرین‌ها برمی‌گردد.</li>
+            <li><strong>اختیار انتخاب:</strong> یادگیرنده هر قسمت را که بخواهد شروع می‌کند یا از آن می‌گذرد.</li>
+            <li><strong>تجربهٔ سبک:</strong> رابط مرحله‌ای و آیکون‌محور، حس خشک درس و آزمون را کم می‌کند.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>تمایز طراحی</h3>
+          <ul class="list gold">
+            <li><strong>ورود داستانی، هدف آموزشی:</strong> درس با انگیزه و موقعیت شروع می‌شود، اما مقصدش تمرین هدفمند است.</li>
+            <li><strong>استقلال روایی در کنار سطح‌بندی فصلی:</strong> هر قسمت داستان خودش را دارد، اما همهٔ قسمت‌های یک فصل یک سطح را هدف می‌گیرند.</li>
+            <li><strong>مسیر یادگیری بی‌عنوان و آیکون‌محور:</strong> توالی و آیکون به‌جای برچسب.</li>
+            <li><strong>قالب متغیر هر قسمت:</strong> تعداد و ترتیب فعالیت‌ها تابع هدف همان قسمت است.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">این تحلیل از دل ایده آمده است و تا انجام پژوهش بازار، فرضیهٔ طراحی محسوب می‌شود.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="s6">
+      <div class="sec-head"><span class="sec-num" aria-hidden="true">۶</span><h2 class="sec-title" id="s6">تصمیم‌های تأییدشده و تصمیم‌های باز</h2></div>
+      <div class="status-grid">
+        <div class="status">
+          <h3 class="status-head"><span class="state ok">تأییدشده</span> تصمیم‌های قطعی</h3>
+          <ul class="marked">
+            <li>۶ فصل؛ هر فصل یک مرحلهٔ سطح، بدون نام‌گذاری سطوح رایج؛ نمایش سطح با امتیاز.</li>
+            <li>قسمت‌های داستانی مستقل، بدون ترتیب اجباری و قابل رد کردن.</li>
+            <li>داستان تعاملی دوزبانه؛ انتخاب گزینه‌ها و پیشروی داستان.</li>
+            <li>واژه، گرامر، ترکیب واژه و جمله و اصطلاح، پیوسته به محیط داستان.</li>
+            <li>فعالیت‌های بی‌عنوان و آیکون‌محور؛ دسته‌بندی فقط داخلی.</li>
+            <li>لئو شخصیت همراه؛ مخاطب عمدتاً ۱۴ تا ۴۰ سال.</li>
+            <li>سند مفهومی مستقل از نسخهٔ فعلی محصول.</li>
+          </ul>
+        </div>
+        <div class="status">
+          <h3 class="status-head"><span class="state open">باز</span> تصمیم‌های به‌تعویق‌افتاده</h3>
+          <ul class="marked open">
+            <li>سنجش یادگیری و شکل پایان هر قسمت.</li>
+            <li>تمرین مکالمه و گفتار و سازوکار آن.</li>
+            <li>تعداد قسمت‌ها در هر فصل و طول هر قسمت.</li>
+            <li>سازوکار جزئی امتیاز و بازی‌وارسازی.</li>
+            <li>عمق شاخه‌شدن داستان و پایان‌های ممکن.</li>
+            <li>نقش جزئی لئو در جریان هر قسمت.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="s7">
+      <div class="sec-head"><span class="sec-num" aria-hidden="true">۷</span><h2 class="sec-title" id="s7">پرسش‌هایی برای نقد و راهنمایی استاد</h2></div>
+      <ol class="qa">
+        <li class="q"><span class="qnum" aria-hidden="true">۱</span><p>پیوند «داستان به‌مثابهٔ بستر» با تمرین‌های برآمده از همان داستان، از نظر آموزشی چه نقاط قوت و چه کورراه‌هایی دارد؟</p></li>
+        <li class="q"><span class="qnum" aria-hidden="true">۲</span><p>حذف نام سطح‌های رایج و نمایش سطح و پیشرفت با امتیاز چه ریسک‌هایی دارد و چه سازوکاری برای تضمین تناسب محتوا با یادگیرنده پیشنهاد می‌کنید؟</p></li>
+        <li class="q"><span class="qnum" aria-hidden="true">۳</span><p>برای پایان هر قسمت، چه مدل سبکی هم با تجربهٔ بازی‌محور سازگار باشد و هم یادگیری را بسنجد؟</p></li>
+        <li class="q"><span class="qnum" aria-hidden="true">۴</span><p>استقلال داستانی و امکان رد کردن قسمت‌ها چه اثری بر انسجام برنامهٔ درسی دارد؟</p></li>
+        <li class="q"><span class="qnum" aria-hidden="true">۵</span><p>تمرین مکالمه و گفتار را در قالبی که هنوز طراحی نشده، از چه راه‌هایی می‌توان بدون پیچیده‌کردن تجربه اضافه کرد؟</p></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span class="f-brand" dir="ltr" lang="en">Leo Lern</span>
+    <span>سند طراحی مفهومی &nbsp;·&nbsp; نسخهٔ ۰٫۱ &nbsp;·&nbsp; ۲۷ آذر ۱۴۰۵</span>
+    <span>این سند یک طراحی مفهومی را توصیف می‌کند و وضعیت محصول منتشرشده نیست.</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
